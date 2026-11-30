@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import path from 'path';
 import fs from 'fs';
+import { buildI18nAndSitemap } from './scripts/build_i18n_seo';
 
 function getHtmlInputs() {
   const inputs: Record<string, string> = {};
@@ -75,10 +76,13 @@ function copyStaticAssetsPlugin(): Plugin {
       }
 
       // 4. Root static metadata files
-      const rootFiles = ['announcements.json', 'CNAME', 'robots.txt', 'sitemap.xml', 'manifest.json', 'favicon.ico'];
+      const rootFiles = ['announcements.json', 'CNAME', 'robots.txt', 'manifest.json', 'favicon.ico'];
       for (const f of rootFiles) {
         copyFile(path.resolve(__dirname, f), path.resolve(outDir, f));
       }
+
+      // 5. Generate /en/ and /ar/ pre-rendered pages + clean sitemap.xml
+      buildI18nAndSitemap(outDir);
     }
   };
 }

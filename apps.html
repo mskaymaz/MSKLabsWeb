@@ -87,7 +87,7 @@
     <span class="lang-ar">التطبيقات المباشرة</span>
   </h2>
   <div class="app-grid" id="activeAppsGrid">
-    <a href="app.html?id=haydinamaza" class="app-card" data-platform="mobile">
+    <a href="/apps/haydinamaza" class="app-card" data-platform="mobile">
       <div class="app-icon"><img src="media/haydinamaza/icon.png" alt="HaydiNamaza"></div>
       <h3 class="app-name">HaydiNamaza</h3>
       <p class="app-vision">
@@ -99,7 +99,7 @@
         <span class="lang-tr">Yayında</span><span class="lang-en">Active</span><span class="lang-ar">مباشر</span>
       </span>
     </a>
-    <a href="app.html?id=rekatsay" class="app-card" data-platform="mobile">
+    <a href="/apps/rekatsay" class="app-card" data-platform="mobile">
       <div class="app-icon"><img src="media/rekatsay/icon.png" alt="RekatSay"></div>
       <h3 class="app-name">RekatSay</h3>
       <p class="app-vision">
@@ -111,7 +111,7 @@
         <span class="lang-tr">Yayında</span><span class="lang-en">Active</span><span class="lang-ar">مباشر</span>
       </span>
     </a>
-    <a href="app.html?id=date_counter" class="app-card" data-platform="desktop">
+    <a href="/apps/date_counter" class="app-card" data-platform="desktop">
       <div class="app-icon"><img src="media/date-counter/icon.png" alt="Date Counter"></div>
       <h3 class="app-name">
         <span class="lang-tr">Date Counter<span class="app-name-sub" style="display:block; font-size:0.70em; font-weight:400; opacity:0.85; margin-top:2px;">(Tarih &amp; Hedef Sayacı)</span></span>
@@ -377,7 +377,7 @@
         var dlCountText = (app.downloads_count ? app.downloads_count + ' indirme' : '');
 
         return `
-          <a href="app.html?id=${encodeURIComponent(app.app_id)}" class="app-card" data-platform="${app.platform || 'all'}">
+          <a href="${(typeof window.MSK_BUILD_LANG_PATH === 'function') ? window.MSK_BUILD_LANG_PATH(((window.location.pathname || '').match(/^\/(en|ar)(\/|$)/i) || [,'tr'])[1].toLowerCase(), '/apps/' + encodeURIComponent(app.app_id)) : ('/apps/' + encodeURIComponent(app.app_id))}" class="app-card" data-platform="${app.platform || 'all'}">
             <div class="app-icon">${iconHtml}</div>
             <h3 class="app-name">
               <span class="lang-tr">${formatAppTitleHtml(app.name_tr || '')}</span>

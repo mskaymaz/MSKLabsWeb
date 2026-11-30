@@ -257,7 +257,7 @@
     }
   ];
 
-  function setLang(lang, saveToStorage) {
+  function applyPageLang(lang, saveToStorage) {
     if (!lang) lang = 'tr';
     if (saveToStorage !== false) {
       try { localStorage.setItem('user_lang', lang); } catch(e) {}
@@ -272,7 +272,8 @@
   (function() {
     const urlParams = new URLSearchParams(window.location.search);
     const appId = (urlParams.get('app') || '').toLowerCase().trim();
-    const langParam = urlParams.get('lang');
+    const pathMatch = (window.location.pathname || '').match(/^\/(en|ar)(\/|$)/i);
+    const langParam = (pathMatch ? pathMatch[1].toLowerCase() : null) || urlParams.get('lang');
     let savedLang = null;
     let saveToStorage = true;
     try { savedLang = localStorage.getItem('user_lang'); } catch(e) {}
@@ -292,7 +293,7 @@
       saveToStorage = false;
     }
 
-    setLang(activeLang || 'tr', saveToStorage);
+    applyPageLang(activeLang || 'tr', false);
 
     if (appId && APPS_CONFIG[appId]) {
       document.getElementById('appNameText').innerText = APPS_CONFIG[appId].name;

@@ -277,7 +277,7 @@
   if (rawVerParam) document.getElementById('appBadgeVersion').innerText = appVer;
   document.getElementById('appBadgeOs').innerText = appOs;
 
-  function setLang(lang, saveToStorage) {
+  function applySupportLang(lang, saveToStorage) {
     if (!lang) { try { lang = localStorage.getItem('user_lang'); } catch(e) {} }
     lang = lang || 'tr';
     if (saveToStorage !== false) { try { localStorage.setItem('user_lang', lang); } catch(e) {} }
@@ -299,7 +299,7 @@
   }
 
   window.addEventListener('languageChanged', function(e) {
-    if (e.detail && e.detail.lang) setLang(e.detail.lang);
+    if (e.detail && e.detail.lang) applySupportLang(e.detail.lang, false);
   });
 
   function selectCategory(cat, element) {
@@ -342,7 +342,8 @@
       } catch (e) {}
     }
 
-    const langParam = urlParams.get('lang');
+    const pathMatch = (window.location.pathname || '').match(/^\/(en|ar)(\/|$)/i);
+    const langParam = (pathMatch ? pathMatch[1].toLowerCase() : null) || urlParams.get('lang');
     let savedLang = null, saveToStorage = true;
     try { savedLang = localStorage.getItem('user_lang'); } catch(e) {}
     let activeLang = null;
@@ -356,7 +357,7 @@
       else activeLang = 'tr';
       saveToStorage = false;
     }
-    setLang(activeLang || 'tr', saveToStorage);
+    applySupportLang(activeLang || 'tr', false);
     generateSupportCaptcha();
   });
 

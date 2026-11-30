@@ -1284,7 +1284,7 @@
       }
 
       // 1. Önce ilk render'ı yap (varsayılan veriyle hemen göster)
-      window.setLang(activeLang);
+      window.setLang(activeLang, false);
 
       // 2. Canlı D1 Public API'den Uygulama Verisini Çek
       var apiUrl = (window.SITE_CONFIG && window.SITE_CONFIG.apiUrl) || ((window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'http://localhost:8787/api' : 'https://msklabsdesk-backend.msklabs-org.workers.dev/api');

@@ -39,6 +39,16 @@
 - **<= 10 Lines Limit:** Keep ALL replies concise, bulleted, and strictly **<= 10 lines total** (1–3 lines for Yes/No, max 1–2 lines/single sentence per bullet). No unrequested elaboration unless asked.
 - **Commit Format:** On user-approved commits, summarize the change clearly in Turkish followed by `(yy/mm/dd_hh.mm)` (e.g., `Aktif hesap okuma düzeltildi (26/11/25_15.42)`).
 
+## 7. Çoklu Dil Alt Klasör & SEO Mimarisi / Multi-Language Subpath & SEO Architecture (Mandatory)
+* **TR (Talimat):**
+  1. **Alt Klasör Standardı (`?lang=` Yasağı):** SEO ve kanonik URL bütünlüğü için `?lang=en` / `?lang=ar` kullanılmaz; TR kökte (`/`), İngilizce `/en/...`, Arapça `/ar/...` alt klasörlerinde sunulur ve `scripts/build_i18n_seo.ts` ile `vite build` sırasında otomatik üretilir (`dist/sitemap.xml` dahil).
+  2. **İngilizce/Latin Slug & Kod Kuralı:** `en/` ve `ar/` altındaki sayfalar `TR_TO_INTL_PATH` ile İngilizce/Latin slug alır (`bizkimiz` → `who-we-are`, `destek` → `support`, `blog/anilts` → `blog/memoirs`). Tekil blog yazıları `kanalKodu + 3 haneli sıra + slug` (`biz001-...`, `an001-...`, `gun001-...`) ve EN/AR'da `slug_en` ile yayınlanır; tüm yazılarda `tr`, `en`, `ar` blokları eksiksiz olmalıdır.
+  3. **Tek `setLang` Kaynağı:** Hiçbir HTML sayfasında veya alt scriptte (`blog.js`, `destek.html`, `faq.html` vb.) global `function setLang` tanımlanmaz; dil değiştirme yalnızca `assets/js/layout.js` (`window.setLang`) üzerinden yürütülür. Uygulama kartları `app.html?id=...` yerine `/apps/<app_id>` temiz rotalarına bağlanır.
+* **EN (Agent Directive):**
+  1. **Subpath Standard (No `?lang=`):** Never emit `?lang=en` or `?lang=ar` in `sitemap.xml`, `hreflang`, or internal links. Serve TR at root (`/`), EN at `/en/...`, and AR at `/ar/...` via `scripts/build_i18n_seo.ts` during `vite build`.
+  2. **Localized Slugs & Blog Indexing:** Map Turkish paths to English/Latin slugs in `TR_TO_INTL_PATH` for both `/en/` and `/ar/`. Single blog posts must use `<channelPrefix><3-digit-seq>-<slug>` (`biz001-`, `an001-`, `gun001-`) with `slug_en` for EN/AR and complete `tr`/`en`/`ar` content blocks.
+  3. **Single `setLang` Authority:** Never shadow `window.setLang` from `assets/js/layout.js` in page-level scripts; use page-scoped helpers (`applyBlogLang`, `applySupportLang`, `applyPageLang`) and read URL path prefix (`/en/` or `/ar/`) first. Link app cards directly to `/apps/<app_id>` (never `app.html?id=`).
+
 
 ## Zorunlu Release, Tag & İkili Dosya Adlandırma Kuralı (IST-015 / IST-016)
 > **SSOT:** `D:\Code\istisare\istisareler\015-merkezi-release-tag-ve-surum-yayin-protokolu.md` (`IST-015`) & `016-melez-hizli-dagitim-r2-ve-worker-cache-mimarisi.md` (`IST-016`).

@@ -253,7 +253,7 @@
     page_url: 'index.html'
   };
 
-  function setLang(lang, saveToStorage) {
+  function applyPageLang(lang, saveToStorage) {
     if (!lang) lang = 'tr';
     if (saveToStorage !== false) {
       try { localStorage.setItem('user_lang', lang); } catch(e) {}
@@ -269,7 +269,8 @@
     const urlParams = new URLSearchParams(window.location.search);
     const appId = (urlParams.get('app') || '').toLowerCase().trim();
     const autoRedirect = urlParams.get('noredirect') === null;
-    const langParam = urlParams.get('lang');
+    const pathMatch = (window.location.pathname || '').match(/^\/(en|ar)(\/|$)/i);
+    const langParam = (pathMatch ? pathMatch[1].toLowerCase() : null) || urlParams.get('lang');
     let savedLang = null;
     let saveToStorage = true;
     try { savedLang = localStorage.getItem('user_lang'); } catch(e) {}
@@ -289,7 +290,7 @@
       saveToStorage = false;
     }
 
-    setLang(activeLang || 'tr', saveToStorage);
+    applyPageLang(activeLang || 'tr', false);
 
     const appData = APPS_CONFIG[appId] || DEFAULT_APP;
     document.getElementById('appNameText').innerText = appData.name;

@@ -495,13 +495,60 @@
     } catch(e) {}
   }
 
+  function getLangFromPath(p) {
+    var m = (p || '').match(/^\/(en|ar)(\/|$)/i);
+    return m ? m[1].toLowerCase() : null;
+  }
+
+  var TR_TO_INTL_PATH = {
+    '/bizkimiz': '/who-we-are',
+    '/destek': '/support',
+    '/vitrin': '/showcase',
+    '/kvkk': '/data-protection',
+    '/blog/anilts': '/blog/memoirs',
+    '/blog/bizce': '/blog/opinions',
+    '/blog/guncel': '/blog/news'
+  };
+  var INTL_TO_TR_PATH = {};
+  Object.keys(TR_TO_INTL_PATH).forEach(function(k) {
+    INTL_TO_TR_PATH[TR_TO_INTL_PATH[k]] = k;
+  });
+
+  function stripLangPrefix(p) {
+    var stripped = (p || '/').replace(/^\/(en|ar)(?=\/|$)/i, '');
+    if (stripped.length > 1 && stripped.endsWith('.html')) {
+      stripped = stripped.slice(0, -5);
+    }
+    return stripped || '/';
+  }
+
+  function buildLangPath(lang, cleanPath) {
+    var cp = stripLangPrefix(cleanPath || '/');
+    var trPath = INTL_TO_TR_PATH[cp] || cp;
+    if (trPath.indexOf('/blog/opinions/') === 0) trPath = '/blog/bizce/' + trPath.slice('/blog/opinions/'.length);
+    else if (trPath.indexOf('/blog/memoirs/') === 0) trPath = '/blog/anilts/' + trPath.slice('/blog/memoirs/'.length);
+    else if (trPath.indexOf('/blog/news/') === 0) trPath = '/blog/guncel/' + trPath.slice('/blog/news/'.length);
+
+    if (lang === 'en' || lang === 'ar') {
+      var intlPath = TR_TO_INTL_PATH[trPath] || trPath;
+      if (intlPath.indexOf('/blog/bizce/') === 0) intlPath = '/blog/opinions/' + intlPath.slice('/blog/bizce/'.length);
+      else if (intlPath.indexOf('/blog/anilts/') === 0) intlPath = '/blog/memoirs/' + intlPath.slice('/blog/anilts/'.length);
+      else if (intlPath.indexOf('/blog/guncel/') === 0) intlPath = '/blog/news/' + intlPath.slice('/blog/guncel/'.length);
+      return '/' + lang + (intlPath.startsWith('/') ? intlPath : '/' + intlPath);
+    }
+    return trPath;
+  }
+  window.MSK_BUILD_LANG_PATH = buildLangPath;
+  window.MSK_STRIP_LANG_PREFIX = stripLangPrefix;
+
   // Centralized Hreflang SEO Sync
   function syncHreflangTags(currentLang) {
     try {
       var head = document.head || document.getElementsByTagName('head')[0];
       if (!head) return;
       var currentUrl = new URL(window.location.href);
-      var baseUrl = currentUrl.origin + currentUrl.pathname;
+      var cleanPath = stripLangPrefix(currentUrl.pathname);
+      var origin = currentUrl.origin;
       var config = window.MSK_I18N_CONFIG;
       var supportedCodes = Object.keys(config.supportedLangs);
 
@@ -513,8 +560,7 @@
           link.setAttribute('hreflang', code);
           head.appendChild(link);
         }
-        var targetUrl = baseUrl + (code === config.defaultLang ? '' : '?lang=' + code);
-        link.setAttribute('href', targetUrl);
+        link.setAttribute('href', origin + buildLangPath(code, cleanPath));
       });
 
       var defaultLink = head.querySelector('link[rel="alternate"][hreflang="x-default"]');
@@ -524,7 +570,7 @@
         defaultLink.setAttribute('hreflang', 'x-default');
         head.appendChild(defaultLink);
       }
-      defaultLink.setAttribute('href', baseUrl);
+      defaultLink.setAttribute('href', origin + buildLangPath(config.defaultLang, cleanPath));
     } catch(e) {}
   }
 
@@ -537,6 +583,13 @@
 
     if (saveToStorage !== false) {
       try { localStorage.setItem('user_lang', lang); } catch(e) {}
+      var pathLang = getLangFromPath(window.location.pathname) || config.defaultLang;
+      if (pathLang !== lang) {
+        var customPostUrl = (typeof window.MSK_GET_POST_LANG_URL === 'function') ? window.MSK_GET_POST_LANG_URL(lang) : null;
+        var destPath = customPostUrl || buildLangPath(lang, window.location.pathname);
+        window.location.href = destPath + window.location.search + window.location.hash;
+        return;
+      }
     }
     
     var langInfo = config.supportedLangs[lang] || config.supportedLangs[config.defaultLang];
@@ -586,28 +639,22 @@
       window.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang: lang } }));
     } catch(e) {}
 
-    // Link URL Sync for Language Continuity
+    // Link URL Sync for Language Continuity (Subpath /en/ & /ar/)
     var links = document.querySelectorAll('a.app-card, a.back-btn, .top-main-nav a, .site-footer a, a.hub-card-link, .app-carousel a, .biz-kimiz-intro-card a, a.bizce-center-logo-link');
     links.forEach(function(a) {
       var href = a.getAttribute('href');
-      if (href && !href.startsWith('javascript:') && !href.startsWith('#')) {
+      if (href && !href.startsWith('javascript:') && !href.startsWith('#') && !/^https?:\/\//i.test(href)) {
         var hashParts = href.split('#');
         var urlPathAndQuery = hashParts[0];
         var hash = hashParts[1] ? '#' + hashParts[1] : '';
-        
         var queryParts = urlPathAndQuery.split('?');
-        var path = queryParts[0];
-
-        
+        var rawPath = queryParts[0];
         var params = new URLSearchParams(queryParts[1] || '');
-        if (lang !== config.defaultLang) {
-          params.set('lang', lang);
-        } else {
-          params.delete('lang');
-        }
-        
+        params.delete('lang');
         var newQuery = params.toString();
-        a.setAttribute('href', path + (newQuery ? '?' + newQuery : '') + hash);
+        var normalized = rawPath.startsWith('/') ? rawPath : '/' + rawPath;
+        var localizedPath = buildLangPath(lang, normalized);
+        a.setAttribute('href', localizedPath + (newQuery ? '?' + newQuery : '') + hash);
       }
     });
 
@@ -616,18 +663,22 @@
     }
   };
 
-  // Dynamic HTML lang and RTL attribute sync (URL -> localStorage -> navigator -> fallback)
+  // Dynamic HTML lang and RTL attribute sync (Path Prefix -> ?lang= redirect -> localStorage -> navigator -> fallback)
   function syncLangAttributes() {
     var config = window.MSK_I18N_CONFIG;
-    var activeLang = null;
-    var saveToStorage = true;
+    var activeLang = getLangFromPath(window.location.pathname);
+    var saveToStorage = false;
     try {
       var urlParams = new URLSearchParams(window.location.search);
-      var langParam = urlParams.get('lang');
-      if (langParam) {
-        activeLang = langParam.toLowerCase();
-        saveToStorage = false;
-      } else {
+      var langParam = (urlParams.get('lang') || '').toLowerCase();
+      if (!activeLang && langParam && config.supportedLangs[langParam]) {
+        urlParams.delete('lang');
+        var q = urlParams.toString();
+        var target = buildLangPath(langParam, window.location.pathname) + (q ? '?' + q : '') + window.location.hash;
+        window.location.replace(target);
+        return;
+      }
+      if (!activeLang) {
         activeLang = localStorage.getItem('user_lang');
       }
     } catch(e) {}
@@ -644,14 +695,13 @@
           }
         }
       } catch(e) {}
-      saveToStorage = false;
     }
 
     if (!activeLang || !config.supportedLangs[activeLang]) {
       activeLang = config.defaultLang;
     }
 
-    window.setLang(activeLang, saveToStorage);
+    window.setLang(activeLang, false);
   }
 
   // Pre-DOM theme apply (immediate execution to avoid theme flash)

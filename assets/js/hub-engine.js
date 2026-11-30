@@ -8,7 +8,9 @@
   var hubBlogData = [
     {
       id: 4,
+      code: "biz002",
       slug: "neden-ucretsiz",
+      slug_en: "why-free-apps",
       type: "bizce",
       category: "Yazılım & Felsefe",
       date: "30 Eylül 2026",
@@ -27,7 +29,9 @@
     },
     {
       id: 1,
+      code: "biz001",
       slug: "bizce-nedir",
+      slug_en: "what-is-opinions",
       type: "bizce",
       category: "Manifesto & İlk Makale",
       date: "29 Eylül 2026",
@@ -46,7 +50,9 @@
     },
     {
       id: 2,
+      code: "an001",
       slug: "aniltilar-nedir",
+      slug_en: "what-is-memoirs",
       type: "anilts",
       category: "Manifesto & İlk Makale",
       date: "29 Eylül 2026",
@@ -65,7 +71,9 @@
     },
     {
       id: 5,
+      code: "gun002",
       slug: "macin-ertelenme-dudugu-calar",
+      slug_en: "when-the-postponement-whistle-blows",
       type: "guncel",
       category: "Güncel Analiz & Toplum",
       date: "1 Ekim 2026",
@@ -84,7 +92,9 @@
     },
     {
       id: 3,
+      code: "gun001",
       slug: "guncel-nedir",
+      slug_en: "what-is-news",
       type: "guncel",
       category: "Manifesto & İlk Makale",
       date: "28 Eylül 2026",
@@ -213,13 +223,19 @@
     var latestPost = categoryPosts[0];
     var recommendedPost = unreadPosts.length > 0 ? unreadPosts[0] : (categoryPosts[1] || categoryPosts[0]);
 
+    function getPostCodeSlug(post, langCode) {
+      var base = (langCode && langCode !== 'tr' && post.slug_en) ? post.slug_en : (post.slug || String(post.id));
+      var code = post.code || '';
+      return (code && base.indexOf(code + '-') !== 0) ? code + '-' + base : base;
+    }
+
     // Render Latest Post
     var latestEl = document.getElementById(latestElId);
     if (latestEl && latestPost) {
       var latestTitleText = getPostTitle(latestPost);
-      var langParam = (lang !== 'tr') ? '&lang=' + lang : '';
-      var latestSlug = latestPost.slug || latestPost.id;
-      var latestUrl = '/blog/' + type + '/' + latestSlug + langParam;
+      var latestSlug = getPostCodeSlug(latestPost, lang);
+      var rawLatestUrl = '/blog/' + type + '/' + latestSlug;
+      var latestUrl = typeof window.MSK_BUILD_LANG_PATH === 'function' ? window.MSK_BUILD_LANG_PATH(lang, rawLatestUrl) : rawLatestUrl;
       latestEl.innerHTML = `
         <div class="hub-latest-title">
           <a href="${latestUrl}" style="color: var(--text-main); text-decoration: none;">${latestTitleText}</a>
@@ -232,9 +248,9 @@
     var recEl = document.getElementById(recElId);
     if (recEl && recommendedPost) {
       var recTitleText = getPostTitle(recommendedPost);
-      var recLangParam = (lang !== 'tr') ? '&lang=' + lang : '';
-      var recSlug = recommendedPost.slug || recommendedPost.id;
-      var recUrl = '/blog/' + type + '/' + recSlug + recLangParam;
+      var recSlug = getPostCodeSlug(recommendedPost, lang);
+      var rawRecUrl = '/blog/' + type + '/' + recSlug;
+      var recUrl = typeof window.MSK_BUILD_LANG_PATH === 'function' ? window.MSK_BUILD_LANG_PATH(lang, rawRecUrl) : rawRecUrl;
       recEl.innerHTML = `
         <div class="hub-rec-title" style="font-size:0.88rem; font-weight:600;">
           <a href="${recUrl}" style="color: var(--text-main); text-decoration: none;">${recTitleText}</a>
@@ -264,8 +280,9 @@
         statusBadge = `<span class="app-carousel-status pending" style="background: rgba(2, 132, 199, 0.15); color: #0284c7;"><span class="lang-tr">Planlama</span><span class="lang-en">Pipeline</span><span class="lang-ar">تخطيط</span></span>`;
       }
 
+      var appUrl = typeof window.MSK_BUILD_LANG_PATH === 'function' ? window.MSK_BUILD_LANG_PATH(lang, app.url) : app.url;
       html += `
-        <a href="${app.url}" class="app-carousel-item" onclick="event.stopPropagation();">
+        <a href="${appUrl}" class="app-carousel-item" onclick="event.stopPropagation();">
           <div class="app-carousel-icon">${iconMarkup}</div>
           <span class="app-carousel-name">${name}</span>
           ${statusBadge}
@@ -284,14 +301,13 @@
       el.addEventListener('click', function(e) {
         if (e.target.closest('a')) return; // Allow direct links (inner titles/carousel items) to function natively
         var targetLang = getLang();
-        var separator = defaultPath.indexOf('?') !== -1 ? '&' : '?';
-        var destUrl = defaultPath + (targetLang !== 'tr' ? separator + 'lang=' + targetLang : '');
+        var destUrl = typeof window.MSK_BUILD_LANG_PATH === 'function' ? window.MSK_BUILD_LANG_PATH(targetLang, defaultPath) : defaultPath;
         window.location.href = destUrl;
       });
     }
 
     bindCardClick('hubCardBizce', '/blog/bizce');
-    bindCardClick('hubCardApps', '/apps.html');
+    bindCardClick('hubCardApps', '/apps');
     bindCardClick('hubCardGuncel', '/blog/guncel');
     bindCardClick('hubCardAnilts', '/blog/anilts');
   }

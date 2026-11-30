@@ -555,17 +555,18 @@
   (function() {
     syncCentralConfig();
 
-    var urlParams = new URLSearchParams(window.location.search);
-    var langParam = urlParams.get('lang');
-    var savedLang = null;
-    try {
-      savedLang = localStorage.getItem('user_lang');
-    } catch(e) {}
-    
-    var activeLang = langParam || savedLang || 'tr';
-    if (typeof setLang === 'function') {
-      setLang(activeLang);
-    }
+    var pathMatch = (window.location.pathname || '').match(/^\/(en|ar)(\/|$)/i);
+      var urlParams = new URLSearchParams(window.location.search);
+      var langParam = urlParams.get('lang');
+      var savedLang = null;
+      try {
+        savedLang = localStorage.getItem('user_lang');
+      } catch (e) { }
+
+      var activeLang = (pathMatch ? pathMatch[1].toLowerCase() : null) || langParam || savedLang || 'tr';
+      if (typeof setLang === 'function') {
+        setLang(activeLang, false);
+      }
   })();
 </script>
 

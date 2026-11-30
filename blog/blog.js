@@ -35,7 +35,9 @@ var audioIsActive = false;
 var blogPostsData = [
   {
     "id": 1,
+    "code": "biz001",
     "slug": "bizce-nedir",
+    "slug_en": "what-is-opinions",
     "type": "bizce",
     "category": "Manifesto & İlk Makale",
     "category_en": "Manifesto & First Article",
@@ -66,7 +68,9 @@ var blogPostsData = [
   },
   {
     "id": 2,
+    "code": "an001",
     "slug": "aniltilar-nedir",
+    "slug_en": "what-is-memoirs",
     "type": "anilts",
     "category": "Manifesto & İlk Makale",
     "category_en": "Manifesto & First Article",
@@ -92,7 +96,9 @@ var blogPostsData = [
   },
   {
     "id": 3,
+    "code": "gun001",
     "slug": "guncel-nedir",
+    "slug_en": "what-is-news",
     "type": "guncel",
     "category": "Manifesto & İlk Makale",
     "category_en": "Manifesto & First Article",
@@ -118,7 +124,9 @@ var blogPostsData = [
   },
   {
     "id": 4,
+    "code": "biz002",
     "slug": "neden-ucretsiz",
+    "slug_en": "why-free-apps",
     "type": "bizce",
     "category": "Yazılım & Felsefe",
     "category_en": "Software & Philosophy",
@@ -130,11 +138,23 @@ var blogPostsData = [
       "title": "Neden Ücretsiz? — Neden Kullanıcıyı Önceleyen Bir Yazılım Anlayışı?",
       "summary": "Her şey bir ihtiyaçla başladı. MSK Labs'ın yazılım geliştirme felsefesi, reklam ve kullanıcı verisi politikası, sürdürülebilirlik mimarisi ve gelecek hedefleri üzerine kapsamlı bir değerlendirme.",
       "content": "<p class=\"lead\">Her şey bir ihtiyaçla başladı. Bazen bir yazılıma ihtiyacınız olur. Araştırırsınız, özelliklerini incelersiniz, deneme sürümünü kullanırsınız ve tam işinizi göreceğine karar verdiğinizde karşınıza fiyatı çıkar. Belki 500, belki 700 dolar… Peki, sizin ihtiyacınız olan özellikler yazılımın sunduğu imkânların yalnızca yüzde 10'u veya yüzde 20'siyse? Hiç kullanmayacağınız özelliklerin de bedelini ödemek zorunda mısınız?</p><p>Bir başka ihtimal daha var. Uygulama uygun fiyatlıdır, ancak tanıtımında anlatılan özellikleri beklediğiniz kalitede sunamaz. Bu kez de ödediğiniz para karşılığında ihtiyacınızı giderememiş olursunuz. Her iki durumda da kullanıcı olarak kendimize şu soruyu sorduk: <em>İnsanların gerçekten ihtiyaç duyduğu yazılımları, onları gereksiz maliyetlere ve kısıtlamalara maruz bırakmadan geliştirmek mümkün değil mi?</em> MSK Labs'ın yazılım yaklaşımının temelinde bu soru var.</p><h3>Biz de Yapabildiğimizi Yapalım, İnsanlara Faydamız Dokunsun</h3><p>Ekonomik durumumuz ne her istediğimizi rahatça satın alabilecek kadar iyi ne de hiçbir imkâna sahip olmayacak kadar kötü. Biz de pek çok insan gibi ihtiyacımız olan ürünleri araştırıyor, fiyatlarını değerlendiriyor ve hangisine gerçekten ihtiyacımız olduğunu düşünüyorduk.</p><p>Uzun süre bu konuda nasıl bir yol izleyebileceğimizi düşündük. Sonunda kendi imkânlarımız ve teknik seviyemiz ölçüsünde yazılımlar geliştirmeye karar verdik. Böylece iki hedefi aynı anda gerçekleştirebilecektik: Bir yandan teknik bilgimizi, yazılım geliştirme tecrübemizi ve mühendislik yaklaşımımızı ilerletecek; diğer yandan insanların gerçek ihtiyaçlarına cevap verebilecek ürünleri ücretsiz olarak kullanıma sunabilecektik.</p><p>Bunu yaparken kullanıcıdan bir karşılık beklememeyi de benimsedik. Bir insan geliştirdiğimiz uygulamayı kullanır, işini görür ve hayatını kolaylaştırırsa bizim açımızdan bu zaten anlamlı bir sonuçtur. İmkânı olan ve çalışmalarımıza gönüllü olarak destek vermek isteyenler elbette bizimle iletişime geçebilir. İstemeyenlere de söyleyecek bir sözümüz yok. Canları sağ, kullanımları helal ve hoş olsun. Bizim için asıl mesele, bir insanın uygulamamızdan faydalanabilmesidir.</p><h3>Ücretsiz Demek, Özensiz Demek Değildir</h3><p>Bir yazılımın ücretsiz olması, onun gelişigüzel hazırlanabileceği anlamına gelmez. Bizim açımızdan ücretsiz sunulan bir ürünün de belirli bir kalite anlayışı, geliştirme disiplini ve sorumluluğu olmalıdır.</p><p>Bu nedenle uygulamalarımızı geliştirirken doğrudan kod yazmaya başlamıyoruz. Önce ekip olarak ihtiyaçları, özellikleri, yapılandırmaları ve kullanılacak teknikleri değerlendiriyoruz. Ardından yapay zekâ sistemlerinden de yararlanarak benzer uygulamaların dünya çapındaki gereksinimlerini, olası sorunlarını ve teknik çözüm yollarını araştırıyoruz. Toplanan bilgileri yeniden değerlendiriyor, kararlarımızı gözden geçiriyor ve uygulama sürecine bundan sonra geçiyoruz.</p><p>İlk sürümün hazırlanmasıyla işimiz bitmiyor. Uygulamanın niteliğine göre bir ila iki aydan sekiz ila on aya kadar uzayabilen deneme süreçlerinde, ürünü kullanacak kişilere demo sürümleri sunuyoruz. Onlardan gelen talepleri ve yaşadıkları sorunları değerlendirerek yeni sürümler hazırlıyor, denemeleri sürdürüyoruz. Örneğin, <strong>Haydi Namaza (Let's Pray)</strong> uygulamamızda yaklaşık sekiz aydır demo denemelerine devam ediyoruz. Amacımız, bir uygulamayı yalnızca ortaya çıkarmış olmak için yayımlamak değil, kullanılabilirliğini ve niteliğini mümkün olduğunca geliştirmektir.</p><p>Elbette bütün bu çalışmalar, hiçbir hata yaşanmayacağı anlamına gelmiyor. Yazılım geliştirme sürecinde hata giderme, iyileştirme ve yeni sürümler hazırlama ihtiyacı her zaman olabilir. Kullanıcılarımızın sorunlarını ve taleplerini bize iletebilecekleri bir destek ve talep yapısı da bu nedenle var ve aktif bir şekilde kullanıyoruz. Hazır olduğunu düşündüğümüz ürünü değil, yeterince olgunlaştırmaya çalıştığımız ürünü sunmayı önemsiyoruz.</p><h3>Reklam Olabilir, Ama Kullanıcının Huzuru Pahasına Değil</h3><p>Burada bir konuyu açıklığa kavuşturalım: MSK Labs olarak bütün reklamları tamamen reddettiğimizi söylemiyoruz. Uygulamalarımızda ve internet sitemizde reklam alanları bulunabilir. Ancak reklamın nerede ve nasıl gösterileceği bizim için önemlidir.</p><p>Bir uygulamayı açtığınız anda karşınıza çıkan, sizi on saniye boyunca izlemeye zorlayan bir reklam düşünün. Ya da tam bir işlem yaparken günlük kullanım kotanızın dolduğu söylenerek devam edebilmek için otuz saniyelik reklam izlemeye mecbur bırakıldığınızı… Biz kullanıcı deneyimini bu tür uygulamalar üzerine kurmak istemiyoruz. Kullanıcı bir PDF belgesini düzenliyorsa belgesini düzenleyebilmeli; bir hesaplama yapıyorsa işlemini tamamlayabilmeli; dikkatini dağıtan unsurlarla uğraşmak zorunda kalmamalıdır.</p><p>Bu nedenle reklam alanlarını, mümkün olduğu ölçüde, aktif çalışma ekranlarından uzakta; ayarlar, hakkımızda, güncelleme, biz kimiz ve benzeri bölümlerde konumlandırmayı düşünüyoruz. Bizim yaklaşımımızda reklam, uygulamanın önüne geçen bir unsur değil, kullanıcıyı rahatsız etmeden sürdürülebilirliğe katkı sağlayabilecek ikincil bir araç olmalıdır.</p><h3>İnsanları İhtiyaç Duymadıkları Şeyleri Satın Almaya Yönlendirmek İstemiyoruz</h3><p>MSK Labs'ın bu konudaki yaklaşımı yalnızca teknik bir tercih değildir. İnancımızla, insanlara bakışımızla ve çalışma prensiplerimizle de doğrudan ilişkilidir. Reklam, bir ürün hakkında insanları bilgilendirebilir; bunun kendiliğinden yanlış olduğunu düşünmıyoruz. Ancak insanın dikkatini sürekli çekmeye çalışan, ihtiyaç duymadığı ürünleri arzulamasını teşvik eden, satın alma dürtülerini besleyen ve gerçekçi olmayan vaatlerle kararlarını etkileyen reklam anlayışını helal ve doğru bulmuyor, mesafeli duruyoruz.</p><p>Bir ürünün çok iyi olduğunu söylemek kolaydır. Asıl mesele, ürünün gerçekten ne sunduğunu dürüstçe anlatabilmektir. Ürünün eksiklikleri varsa bunları gizlememek, yapamayacağı şeyleri yapabiliyormuş gibi göstermemek ve insanları yanlış beklentilere sürüklememek gerekir. Bize göre Müslüman bir üretici veya satıcı, yalnızca ürününü satmayı değil, karşısındaki insanın hakkını gözetmeyi de düşünmelidir. İnsanların huzurunu kaçıran, onları gereksiz harcamalara yönelten ve gerçeği olduğundan farklı gösteren bir ticari anlayışı doğru bulmuyoruz.</p><h3>Kullanıcı Verileri Satılık Değildir</h3><p>Ücretsiz yazılımlar söz konusu olduğunda önemli sorulardan biri de şudur: <em>Bir uygulama ücretsizse bunun karşılığında kullanıcıdan ne alınıyor?</em></p><p>Biz MSK Labs olarak insanların mahremiyetlerinin ticari kazanç uğruna araç hâline getirilmesini doğru bulmuyoruz. İnancımız ve insan haklarına bakışımız, kişisel bilgilerin korunmasını önemli bir sorumluluk olarak görmemizi gerektiriyor. Kullanıcının anlamını bilmediği, uzun ve karmaşık metinleri okumadan kabul etmek zorunda kalmasını da doğru bulmuyoruz. Uygulamalarımızı mümkün olduğunca kişisel verilere ihtiyaç duymayacak biçimde tasarlıyoruz. Mecburi kullanılan ve ihtiyaç duyulan verilerde ise neden ihtiyaç duyulduğu açıkça ifade edilerek gerekli onay ve izin alınacaktır.</p><h3>Peki, Para Kazanmayacaksanız Bu Çalışmalar Nasıl Devam Edecek?</h3><p>Bu sorunun son derece haklı bir tarafı var. Yazılım geliştirmek emek ister; sunucu, alan adı ve altyapı maliyetleri vardır. Biz bu konuyu çalışmalarımızın en dikkatli ele alınması gereken başlıklarından biri olarak görüyoruz.</p><p>Bu nedenle uygulamaları tasarlarken barındırma, sunucu kullanımı ve bakım maliyetlerini mümkün olduğunca azaltacak mimariler oluşturmaya çalışıyoruz. Hedefimiz, kullanıcı sayısı milyonları aşsa dahi sürdürülebilirliği mümkün olan, maliyetleri kontrol altında tutabilen sistemler geliştirmek. Tüm bu tedbirler uygulamalarımızın ücretsiz olma niteliğini değiştirmeyecektir.</p><p>Ödeme ve destek her zaman bizim için kullanıcının kendi rızası sonucu yapılacak, zorunluluk özelliği taşımayan bir konu olacaktır. Uygulamaların temel özelliklerinin herkes tarafından ücretsiz kullanılabilmesi bizim için vazgeçilmez bir ilkedir.</p><h3>MSK Labs: Bir Uygulama Ekibinden Daha Fazlası</h3><p>MSK Labs adındaki <strong>MSK</strong>; <em>Müslüman, Samimi ve Kararlı</em> anlayışımızı temsil ediyor. <strong>Labs</strong> ise <em>araştırma, geliştirme, deneme ve daha ileri teknik çalışmalar yapma</em> hedefimizi yansıtıyor.</p><p>Önümüzdeki <strong>4 yıllık dönemde</strong>, insanlara fayda sağlayan 20'den fazla uygulama geliştirmeyi; yüzlerce makale, anı ve değerlendirme yazısı yayımlamayı hedefliyoruz. <strong>8 yıllık hedefimiz</strong> ise çalışmalarımızı uluslararası ölçekte tanınabilecek bir seviyeye taşımak; yazılım geliştirme yaklaşımımızla ve mühendislik kalitemizle örnek gösterilen bir yapı oluşturabilmektir.</p><p>İş ortaklarımıza yalnızca müşteri gözüyle bakmıyoruz. Onların ihtiyaçlarını anlayan, birlikte düşünen ve ortaya çıkan üründen her iki tarafın da memnuniyet duyacağı bir çalışma ilişkisi kurmayı önemsiyoruz. Böylece insanlara ücretsiz sunduğumuz ürünlerle toplumsal fayda üretirken, özel yazılım çalışmalarımızla da teknik kapasitemizi geliştirebileceğimiz bir yapı oluşturmayı hedefliyoruz.</p><h3>Bizce Mesele Yalnızca Ücretsiz Yazılım Değil</h3><p>Dünyada her şeyin bir karşılığı olabilir; ticareti veya emeğin karşılığını yanlış bulmuyoruz. Ancak her faydanın mutlaka doğrudan bir ödeme karşılığında sunulması gerektiğini düşünmüyoruz. İmkânımız elverdiği sürece, insanların faydalanabileceği nitelikli yazılımları ücretsiz olarak sunmaya devam edeceğiz. Bizce mesele yalnızca ücretsiz yazılım geliştirmek değil; insanlara fayda sağlayan, dürüst ve sorumlu bir yazılım anlayışını yaşatabilmektir.</p><blockquote class=\"manifesto-quote\"><p>“Karşılık beklemeden yapılan fayda, en kalıcı olanıdır.”</p><cite>— MSK Labs Yazılım Yaklaşımı</cite></blockquote>"
+    },
+    "en": {
+      "title": "Why Free? — Why a User-First Software Philosophy?",
+      "summary": "It all started with a need. A comprehensive look at MSK Labs' software development philosophy, ethical ad and user-data policy, sustainability architecture, and long-term goals.",
+      "content": "<p class=\"lead\">It all started with a need. Sometimes you need a piece of software. You research it, inspect its features, try the trial version, and just when you decide it fits your workflow, you hit the price tag — maybe $500 or $700. What if you only need 10% or 20% of what it offers? Should you be forced to pay for features you will never use?</p><p>There is another common scenario: the app is affordable, yet fails to deliver the advertised quality. In both cases, we asked ourselves: <em>Is it not possible to build software people genuinely need without exposing them to unnecessary costs and restrictions?</em> That question sits at the heart of MSK Labs.</p><h3>Build What We Can, Benefit People</h3><p>We decided to develop software within our own technical means. By doing so, we pursue two goals at once: advancing our engineering craft while offering useful tools free of charge, without expecting anything in return. If someone uses our app and finds their daily work easier, that alone is meaningful.</p><h3>Free Does Not Mean Careless</h3><p>Offering software for free never justifies cutting corners. Before writing code, our team evaluates real requirements, studies global standards, and runs extended beta/demo cycles (for example, over eight months of testing on <strong>HaydiNamaza</strong>) before releasing a mature product. Active user feedback through our support desk guides continuous improvements.</p><h3>Ads Without Sacrificing Peace of Mind</h3><p>We do not reject advertising altogether, but placement and ethics matter. We refuse forced 10-second splash ads or 30-second paywalls blocking active tasks. Any ad slots stay away from core work screens (e.g., in About or Info sections) and never promote deceptive claims.</p><h3>User Data Is Not for Sale</h3><p>Privacy is a moral and engineering commitment. We design apps to require minimal personal data, avoiding unreadable legalese and never selling user privacy for commercial gain.</p><h3>Sustainability Without Paywalls</h3><p>To keep core features permanently free even at scale, we design low-cost serverless/edge architectures. Voluntary support remains strictly optional.</p><h3>MSK Labs: More Than an App Team</h3><p><strong>MSK</strong> stands for <em>Muslim, Sincere, and Determined (Müslüman, Samimi, Kararlı)</em>; <strong>Labs</strong> reflects continuous R&amp;D. Our vision is to build 20+ helpful apps and hundreds of articles, keeping honesty and human benefit above mere profit.</p><blockquote class=\"manifesto-quote\"><p>“Benefit given without expecting anything in return is the most enduring.”</p><cite>— MSK Labs Software Philosophy</cite></blockquote>"
+    },
+    "ar": {
+      "title": "لماذا مجاناً؟ — لماذا فلسفة البرمجيات التي تضع المستخدم أولاً؟",
+      "summary": "بدأ كل شيء بحاجة. تقييم شامل لفلسفة MSK Labs في تطوير البرمجيات، وسياسة الإعلانات وبيانات المستخدمين، ومعمارية الاستدامة.",
+      "content": "<p class=\"lead\">بدأ كل شيء بحاجة. أحياناً تحتاج إلى برنامج فتبحث وتجرب النسخة التجريبية، وعندما تقرر أنه مناسب لعملك تفاجأ بسعر باهظ لميزات لا تستخدم سوى 10% أو 20% منها. ومن هنا سألنا أنفسنا: <em>أليس من الممكن تطوير برمجيات تلبي حاجة الناس دون تكاليف أو قيود غير ضرورية؟</em></p><h3>نقدّم ما نستطيع لنفع الناس</h3><p>قررنا تطوير برمجيات ضمن إمكاناتنا التقنية لنحقق هدفين معاً: تطوير خبرتنا الهندسية وتقديم منتجات نافعة مجاناً دون انتظار مقابل. يكفينا أن يستفيد المستخدم وتُيسَّر له أعماله.</p><h3>المجاني لا يعني الإهمال</h3><p>تقديم برنامج مجاني لا يعني التهاون في الجودة. ندرس المتطلبات بدقة ونجري اختبارات طويلة (مثل أكثر من 8 أشهر لتطبيق <strong>HaydiNamaza</strong>) قبل الاعتماد، مع استقبال الملاحظات عبر مركز الدعم.</p><h3>الإعلانات دون إزعاج المستخدم</h3><p>لا نرفض الإعلانات كلياً، لكننا نرفض الإعلانات القسرية التي تعطل عمل المستخدم أو تفرض انتظاراً إجبارياً أثناء المهام. تُوضع مساحات الإعلان بعيداً عن شاشات العمل الأساسية وبعيداً عن التضليل.</p><h3>بيانات المستخدم ليست للبيع</h3><p>الخصوصية التزام أخلاقي وهندسي. نصمم تطبيقاتنا بأقل قدر ممكن من البيانات الشخصية ولا نتاجر بخصوصية المستخدمين أبداً.</p><h3>الاستدامة مع بقاء الأساس مجانياً</h3><p>نعتمد معماريات سحابية منخفضة التكلفة لضمان استمرارية الخدمة مجاناً للجميع، ويبقى أي دعم مادي اختيارياً بالكامل.</p><blockquote class=\"manifesto-quote\"><p>«النفع الذي يُقدَّم دون انتظار مقابل هو الأكثر بقاءً وأثراً.»</p><cite>— منهج MSK Labs البرمجي</cite></blockquote>"
     }
   },
   {
     "id": 5,
+    "code": "gun002",
     "slug": "macin-ertelenme-dudugu-calar",
+    "slug_en": "when-the-postponement-whistle-blows",
     "type": "guncel",
     "category": "Güncel Analiz & Toplum",
     "category_en": "Current Analysis & Society",
@@ -217,6 +237,33 @@ function updateHeaderAndTabs() {
   }
 }
 
+function getPostCodeSlug(post, lang) {
+  if (!post) return '';
+  var baseSlug = (lang && lang !== 'tr' && post.slug_en) ? post.slug_en : (post.slug || String(post.id || ''));
+  var code = post.code || '';
+  if (code && baseSlug.indexOf(code + '-') !== 0) {
+    return code + '-' + baseSlug;
+  }
+  return baseSlug;
+}
+
+window.MSK_GET_POST_LANG_URL = function(lang) {
+  if (!currentPost) return null;
+  var sec = currentPost.type || currentSection || 'bizce';
+  var postSlug = getPostCodeSlug(currentPost, lang);
+  if (typeof window.MSK_BUILD_LANG_PATH === 'function') {
+    return window.MSK_BUILD_LANG_PATH(lang, '/blog/' + sec + '/' + postSlug);
+  }
+  return '/blog/' + sec + '/' + postSlug;
+};
+
+function buildBlogLangUrl(subPath) {
+  if (typeof window.MSK_BUILD_LANG_PATH === 'function') {
+    return window.MSK_BUILD_LANG_PATH(currentLang || 'tr', subPath);
+  }
+  return subPath;
+}
+
 function switchSection(sec) {
   stopTTS();
   currentSection = sec;
@@ -227,9 +274,8 @@ function switchSection(sec) {
 
   // Sync browser address bar URL parameters smoothly
   try {
-    var langParam = currentLang && currentLang !== 'tr' ? '?lang=' + currentLang : '';
-    var newUrl = '/blog/' + sec + langParam;
-    if (window.location.pathname !== '/blog/' + sec) {
+    var newUrl = buildBlogLangUrl('/blog/' + sec);
+    if (window.location.pathname !== newUrl) {
       window.history.pushState({ section: sec }, '', newUrl);
       if (window.MSK_Analytics && typeof window.MSK_Analytics.trackPageView === 'function') window.MSK_Analytics.trackPageView(true);
     }
@@ -429,7 +475,7 @@ function updateReaderViewLanguage() {
   }
 }
 
-function setLang(lang, saveToStorage) {
+function applyBlogLang(lang, saveToStorage) {
   currentLang = lang || 'tr';
   if (saveToStorage !== false) {
     try {
@@ -689,7 +735,8 @@ function updateBlogMetaAndSchema(post, langData) {
 function openPost(id) {
   stopTTS();
   currentPost = blogPostsData.find(function(p) {
-    return p.id === id || String(p.id) === String(id) || p.slug === id;
+    var strippedId = String(id).replace(/^[a-z]{2,4}\d{3}-/i, '');
+    return p.id === id || String(p.id) === String(id) || p.slug === id || p.slug === strippedId || p.slug_en === id || p.slug_en === strippedId;
   });
   if (!currentPost) return;
 
@@ -733,8 +780,7 @@ function openPost(id) {
   }
 
   try {
-    var langParam = currentLang && currentLang !== 'tr' ? '?lang=' + currentLang : '';
-    var postSlug = currentPost.slug;
+    var postSlug = getPostCodeSlug(currentPost, currentLang);
     if (!postSlug || /^\d+$/.test(String(postSlug))) {
       var rawTitle = (currentPost.tr && currentPost.tr.title) || currentPost.title || '';
       var cleanTitle = rawTitle.toLowerCase().trim()
@@ -745,9 +791,9 @@ function openPost(id) {
         .replace(/^-+|-+$/g, '');
       postSlug = cleanTitle || currentPost.slug || id;
     }
-    var newUrl = '/blog/' + currentSection + '/' + postSlug + langParam;
+    var newUrl = buildBlogLangUrl('/blog/' + currentSection + '/' + postSlug);
     var curPath = window.location.pathname.replace(/\/+$/, '');
-    var targetPath = ('/blog/' + currentSection + '/' + postSlug).replace(/\/+$/, '');
+    var targetPath = newUrl.replace(/\/+$/, '');
     if (curPath !== targetPath || window.location.search.indexOf('id=') !== -1) {
       window.history.pushState({ post: postSlug, section: currentSection }, '', newUrl);
       if (window.MSK_Analytics && typeof window.MSK_Analytics.trackPageView === 'function') window.MSK_Analytics.trackPageView(true);
@@ -781,8 +827,7 @@ function showList() {
   }
 
   try {
-    var langParam = currentLang && currentLang !== 'tr' ? '?lang=' + currentLang : '';
-    var newUrl = '/blog/' + currentSection + langParam;
+    var newUrl = buildBlogLangUrl('/blog/' + currentSection);
     window.history.pushState({ section: currentSection }, '', newUrl);
   } catch(e) {}
 
@@ -802,10 +847,9 @@ function showList() {
 
 /* --- Sosyal Medya ve Bağlantı Paylaşım Fonksiyonları --- */
 function getPostShareUrl() {
-  if (!currentPost) return window.location.origin + '/blog';
-  var langParam = currentLang && currentLang !== 'tr' ? '?lang=' + currentLang : '';
-  var postSlug = currentPost.slug || currentPost.id;
-  return window.location.origin + '/blog/' + (currentPost.type || currentSection || 'bizce') + '/' + postSlug + langParam;
+  if (!currentPost) return window.location.origin + buildBlogLangUrl('/blog');
+  var postSlug = getPostCodeSlug(currentPost, currentLang);
+  return window.location.origin + buildBlogLangUrl('/blog/' + (currentPost.type || currentSection || 'bizce') + '/' + postSlug);
 }
 
 function shareWhatsApp() {
@@ -1304,7 +1348,7 @@ function handleUrlParams() {
       pathSlug = sub[1];
     } else if (sub.length === 1) {
       var single = sub[0].toLowerCase();
-      if (['bizce', 'aniltilar', 'anilts', 'guncel', 'news', 'vlog'].indexOf(single) !== -1) {
+      if (['bizce', 'opinions', 'aniltilar', 'anilts', 'memoirs', 'guncel', 'news', 'vlog'].indexOf(single) !== -1) {
         pathSection = single;
       } else if (single !== 'blog.html') {
         pathSlug = single;
@@ -1316,7 +1360,7 @@ function handleUrlParams() {
   var typeParam = pathSection || (params.get('type') || params.get('cat') || '').toLowerCase();
   var postIdParam = pathSlug || params.get('id') || params.get('post') || '';
   var sec = 'bizce';
-  if (typeParam === 'anilts' || typeParam === 'aniltilar' || typeParam === 'anilti') {
+  if (typeParam === 'anilts' || typeParam === 'aniltilar' || typeParam === 'anilti' || typeParam === 'memoirs') {
     sec = 'anilts';
   } else if (typeParam === 'guncel' || typeParam === 'news') {
     sec = 'guncel';
@@ -1351,30 +1395,28 @@ window.addEventListener('languageChanged', function(e) {
 });
 
 function initBlogPage() {
+  var pathMatch = (window.location.pathname || '').match(/^\/(en|ar)(\/|$)/i);
   var urlParams = new URLSearchParams(window.location.search);
   var langParam = urlParams.get('lang');
   var storedLang = localStorage.getItem('user_lang');
-  var activeLang = null;
-  var saveToStorage = true;
+  var activeLang = pathMatch ? pathMatch[1].toLowerCase() : null;
 
-  if (langParam) {
+  if (!activeLang && langParam) {
     activeLang = langParam.toLowerCase();
-    saveToStorage = false;
-  } else if (storedLang) {
+  } else if (!activeLang && storedLang) {
     activeLang = storedLang;
-  } else {
+  } else if (!activeLang) {
     var sysLang = (navigator.language || '').toLowerCase();
     if (sysLang.indexOf('tr') === 0) activeLang = 'tr';
     else if (sysLang.indexOf('ar') === 0) activeLang = 'ar';
     else if (sysLang.indexOf('en') === 0) activeLang = 'en';
     else activeLang = 'tr';
-    saveToStorage = false;
   }
 
   currentLang = activeLang || 'tr';
 
   handleUrlParams();
-  setLang(currentLang, saveToStorage);
+  applyBlogLang(currentLang, false);
   updateSectionSeoMeta(currentSection, currentLang);
   applyFontSize();
   loadRemotePosts();
@@ -1393,17 +1435,17 @@ document.addEventListener('click', function(e) {
   var href = a.getAttribute('href') || '';
   var dataNav = a.getAttribute('data-nav') || '';
 
-  if (dataNav === 'anilts' || href.indexOf('/blog/anilts') !== -1 || href.indexOf('type=anilts') !== -1 || href.indexOf('cat=anilts') !== -1) {
+  if (dataNav === 'anilts' || href.indexOf('/blog/anilts') !== -1 || href.indexOf('/blog/memoirs') !== -1 || href.indexOf('type=anilts') !== -1 || href.indexOf('cat=anilts') !== -1) {
     e.preventDefault();
-    try { window.history.pushState({ section: 'anilts' }, '', '/blog/anilts' + (currentLang && currentLang !== 'tr' ? '?lang=' + currentLang : '')); } catch(err) {}
+    try { window.history.pushState({ section: 'anilts' }, '', buildBlogLangUrl('/blog/anilts')); } catch(err) {}
     switchSection('anilts');
-  } else if (dataNav === 'guncel' || href.indexOf('/blog/guncel') !== -1 || href.indexOf('type=guncel') !== -1 || href.indexOf('cat=guncel') !== -1) {
+  } else if (dataNav === 'guncel' || href.indexOf('/blog/guncel') !== -1 || href.indexOf('/blog/news') !== -1 || href.indexOf('type=guncel') !== -1 || href.indexOf('cat=guncel') !== -1) {
     e.preventDefault();
-    try { window.history.pushState({ section: 'guncel' }, '', '/blog/guncel' + (currentLang && currentLang !== 'tr' ? '?lang=' + currentLang : '')); } catch(err) {}
+    try { window.history.pushState({ section: 'guncel' }, '', buildBlogLangUrl('/blog/guncel')); } catch(err) {}
     switchSection('guncel');
-  } else if (dataNav === 'bizce' || href.indexOf('/blog/bizce') !== -1 || href.indexOf('type=bizce') !== -1 || href.indexOf('cat=bizce') !== -1) {
+  } else if (dataNav === 'bizce' || href.indexOf('/blog/bizce') !== -1 || href.indexOf('/blog/opinions') !== -1 || href.indexOf('type=bizce') !== -1 || href.indexOf('cat=bizce') !== -1) {
     e.preventDefault();
-    try { window.history.pushState({ section: 'bizce' }, '', '/blog/bizce' + (currentLang && currentLang !== 'tr' ? '?lang=' + currentLang : '')); } catch(err) {}
+    try { window.history.pushState({ section: 'bizce' }, '', buildBlogLangUrl('/blog/bizce')); } catch(err) {}
     switchSection('bizce');
   }
 });
@@ -1500,9 +1542,19 @@ function loadRemotePosts() {
             };
           }
 
+          var chPrefixMap = { bizce: 'biz', anilts: 'an', guncel: 'gun' };
+          var slugEnVal = p.slug_en || (existingLocal ? existingLocal.slug_en : '');
+          if (!slugEnVal && (p.title_en || p.title)) {
+            slugEnVal = String(p.title_en || p.title).toLowerCase().trim()
+              .replace(/[^a-z0-9\s-]/g, '').replace(/[\s_-]+/g, '-').replace(/^-+|-+$/g, '');
+          }
+          var codeVal = p.code || (existingLocal ? existingLocal.code : '');
+
           return {
             id: p.id,
+            code: codeVal,
             slug: p.slug,
+            slug_en: slugEnVal || p.slug,
             type: sec,
             audio: audioData,
             category: p.channel_name_tr || 'Genel',
@@ -1515,21 +1567,31 @@ function loadRemotePosts() {
             video_url: p.video_url || null,
             published_at: p.published_at,
             tr: {
-              title: p.title_tr || p.title || '',
-              summary: p.summary_tr || p.summary || '',
-              content: p.content_tr || p.content || ''
+              title: p.title_tr || p.title || (existingLocal && existingLocal.tr ? existingLocal.tr.title : ''),
+              summary: p.summary_tr || p.summary || (existingLocal && existingLocal.tr ? existingLocal.tr.summary : ''),
+              content: p.content_tr || p.content || (existingLocal && existingLocal.tr ? existingLocal.tr.content : '')
             },
             en: {
-              title: p.title_en || p.title || '',
-              summary: p.summary_en || p.summary || '',
-              content: p.content_en || p.content || ''
+              title: p.title_en || (existingLocal && existingLocal.en ? existingLocal.en.title : '') || p.title || '',
+              summary: p.summary_en || (existingLocal && existingLocal.en ? existingLocal.en.summary : '') || p.summary || '',
+              content: p.content_en || (existingLocal && existingLocal.en ? existingLocal.en.content : '') || p.content || ''
             },
             ar: {
-              title: p.title_ar || p.title || '',
-              summary: p.summary_ar || p.summary || '',
-              content: p.content_ar || p.content || ''
+              title: p.title_ar || (existingLocal && existingLocal.ar ? existingLocal.ar.title : '') || p.title || '',
+              summary: p.summary_ar || (existingLocal && existingLocal.ar ? existingLocal.ar.summary : '') || p.summary || '',
+              content: p.content_ar || (existingLocal && existingLocal.ar ? existingLocal.ar.content : '') || p.content || ''
             }
           };
+        });
+
+        var chCounters = {};
+        remotePosts.forEach(function(rp) {
+          var t = rp.type || 'bizce';
+          var pfx = t === 'anilts' ? 'an' : (t === 'guncel' ? 'gun' : (t === 'bizce' ? 'biz' : t.slice(0, 3)));
+          chCounters[t] = (chCounters[t] || 0) + 1;
+          if (!rp.code) {
+            rp.code = pfx + String(chCounters[t]).padStart(3, '0');
+          }
         });
 
         blogPostsData = remotePosts;
@@ -1554,7 +1616,7 @@ function loadRemotePosts() {
           var urlSlug = '';
           if (blogIdx !== -1 && segments.length > blogIdx + 1) {
             var lastSegment = segments[segments.length - 1];
-            if (['bizce', 'aniltilar', 'anilts', 'guncel', 'news', 'vlog', 'blog.html'].indexOf(lastSegment.toLowerCase()) === -1) {
+            if (['bizce', 'opinions', 'aniltilar', 'anilts', 'memoirs', 'guncel', 'news', 'vlog', 'blog.html'].indexOf(lastSegment.toLowerCase()) === -1) {
               urlSlug = lastSegment;
             }
           }
