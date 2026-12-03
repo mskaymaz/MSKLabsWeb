@@ -60,3 +60,4 @@
 ## 8. `blogs` İçerik Aktarımı ve Birebir Çeviri Kuralı
 - **`blogs` Metinlerinde Sıfır Değişiklik:** `D:\Code\mskaymaz\blogs` reposundan alınan yazılarda hiçbir düzeltme, değiştirme, ekleme, kısaltma, uzatma, yumuşatma veya noktalama değişikliği **kesinlikle yapılmaz**; Türkçe metin birebir aktarılır.
 - **Birebir EN / AR Çeviri:** İngilizce (`EN`) ve Arapça (`AR`) çevirilerde de anlam, üslup veya ifade hafifletilmeden/yumuşatılmadan mümkün olan en sadık ve birebir karşılık verilir; Türkçe okuyanın anladığının aynısını diğer dillerde de anlaşılmalıdır.
+- **Sıfır Uzunluk/Kelime Sınırı:** Yazılarda, bloglarda ve açıklama metinlerinde kelime, harf veya satır sayısı sınırı uygulanmaz; metinler ne kadar yazıldıysa o kadar eksiksiz yayınlanır.
