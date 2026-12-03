@@ -742,7 +742,7 @@ function renderSeriesNavigationBox() {
     var pUrl = buildBlogLangUrl('/blog/' + p.type + '/' + pSlug);
     var safeId = String(p.id).replace(/'/g, "\\'");
     return '<li style="padding: 0.6rem 0.85rem; border-radius: 8px; border: 1px solid transparent; transition: background 0.15s;">' +
-      '<a href="' + pUrl + '" onclick="event.preventDefault(); openPost(\'' + safeId + '\');" style="color: var(--bizce-primary, #0284c7); font-weight: 600; text-decoration: none; display: block;">' +
+      '<a href="' + pUrl + '" data-series-link="1" onclick="event.preventDefault(); event.stopPropagation(); openPost(\'' + safeId + '\');" style="color: var(--bizce-primary, #0284c7); font-weight: 600; text-decoration: none; display: block;">' +
         numLabel + pTitle +
       '</a>' +
     '</li>';
@@ -1829,6 +1829,8 @@ document.addEventListener('click', function(e) {
   if (!a || a.closest('#postSeriesBox') || a.getAttribute('data-series-link')) return;
   var href = a.getAttribute('href') || '';
   var dataNav = a.getAttribute('data-nav') || '';
+  var cleanHrefPath = href.split('?')[0].split('#')[0].replace(/\/+$/, '');
+  if (/\/blog\/(bizce|opinions|anilts|aniltilar|memoirs|guncel|news|vlog)\/[^/]+$/i.test(cleanHrefPath)) return;
 
   if (dataNav === 'anilts' || href.indexOf('/blog/anilts') !== -1 || href.indexOf('/blog/memoirs') !== -1 || href.indexOf('type=anilts') !== -1 || href.indexOf('cat=anilts') !== -1) {
     e.preventDefault();
