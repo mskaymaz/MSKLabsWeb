@@ -455,6 +455,12 @@ function generateBlogPostPages(outDir: string, validCleanPaths: string[]): void 
       }
       html = replaceMetaContent(html, 'property=["\']og:title["\']', title);
       html = replaceMetaContent(html, 'name=["\']twitter:title["\']', title);
+      if (post.image) {
+        const cleanImg = String(post.image).replace(/^\.\.\//, '/');
+        const fullImg = cleanImg.startsWith('http') ? cleanImg : `${BASE_URL}${cleanImg.startsWith('/') ? '' : '/'}${cleanImg}`;
+        html = replaceMetaContent(html, 'property=["\']og:image["\']', fullImg);
+        html = replaceMetaContent(html, 'name=["\']twitter:image["\']', fullImg);
+      }
       fs.writeFileSync(outPath, html, 'utf-8');
     }
   }

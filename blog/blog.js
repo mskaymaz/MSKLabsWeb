@@ -45,6 +45,7 @@ var blogPostsData = [
     "date": "29 Eylül 2026",
     "readTime": "6 dk okuma",
     "icon": "💡",
+    "image": "/media/blog/bizce/001-bizce-nedir.webp",
     "audio": {
       "tr": { "status": "approved", "url": "/media/audio/post_1_tr.mp3", "version": 1 },
       "en": { "status": "approved", "url": "/media/audio/post_1_en.mp3", "version": 1 },
@@ -78,6 +79,7 @@ var blogPostsData = [
     "date": "29 Eylül 2026",
     "readTime": "7 dk okuma",
     "icon": "📖",
+    "image": "/media/blog/aniltilar/001-aniltilar-nedir.webp",
     "tr": {
       "title": "ANILTILAR Nedir? — Yaşanmışlıklardan İbret, Tecrübelerden Hikmet",
       "summary": "Geçmişin izleri, geleceğin dersleri. ANILTILAR, anıların ve iniltilerin buluştuğu; yaşanmışlıkların tecrübeye, tecrübelerin de derslere dönüştüğü bir alandır.",
@@ -106,6 +108,7 @@ var blogPostsData = [
     "date": "28 Eylül 2026",
     "readTime": "6 dk okuma",
     "icon": "📢",
+    "image": "/media/blog/guncel/001-guncel-nedir.webp",
     "tr": {
       "title": "GÜNCEL Nedir? — Görünenin Ötesine Bakmak",
       "summary": "GÜNCEL, MSK Labs'ın yaşanan güncel olaylara kendi bakış açısıyla yaklaşmak ve olayları yalnızca görünen yönleriyle değil, mümkün olduğunca arka planıyla birlikte değerlendirmek amacıyla oluşturduğu bir bölümdür.",
@@ -134,6 +137,7 @@ var blogPostsData = [
     "date": "30 Eylül 2026",
     "readTime": "8 dk okuma",
     "icon": "💻",
+    "image": "/media/blog/bizce/002-neden-ucretsiz.webp",
     "tr": {
       "title": "Neden Ücretsiz? — Neden Kullanıcıyı Önceleyen Bir Yazılım Anlayışı?",
       "summary": "Her şey bir ihtiyaçla başladı. MSK Labs'ın yazılım geliştirme felsefesi, reklam ve kullanıcı verisi politikası, sürdürülebilirlik mimarisi ve gelecek hedefleri üzerine kapsamlı bir değerlendirme.",
@@ -177,6 +181,288 @@ var blogPostsData = [
       "title": "عندما تُنفخ صفارة التأجيل، يعود الجميع إلى حياتهم المعتادة",
       "summary": "تحليل حول المباراة الودية بين قونية سبور والمنتخب الفلسطيني: الفرق بين المظاهر الرسمية والتضامن الفعلي الواعي.",
       "content": "<p class=\"lead\">أُعلن عن المباراة الودية بين قونية سبور والمنتخب الوطني الفلسطيني كفاعلية تضامنية لدعم فلسطين. ولكن في ظل ما يواجهه الشعب الفلسطيني من ظلم صارخ وإبادة جماعية، ما هو الأثر الحقيقي لمباراة كرة قدم؟ عندما تُطلق صفارة نهاية المباراة في الدقيقة 89:59 لتُستكمل لاحقاً، ماذا يتغير حقاً بالنسبة لفلسطين؟</p><figure class=\"blog-post-figure\" style=\"margin: 1.5rem 0; text-align: center;\"><img src=\"/media/blog/guncel/001_filistin_konya_maci/001_Filistin_Konya_Maci.png\" alt=\"مباراة قونية سبور وفلسطين\" style=\"max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.12);\" loading=\"lazy\"><figcaption style=\"margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); opacity: 0.85;\">صورة مباراة قونية سبور وفلسطين الودية</figcaption></figure><p>إن دعم فلسطين وإبقاء القضية حية في الوعي أمر بالغ الأهمية. لكن قيمة أي عمل يجب أن تظهر في نتائجه العملية لا في طريقة عرضه الإعلامي فقط. امتلاء المدرجات ورفع الأعلام قد يقدمان مشاهد مؤشرة، لكن السؤال الأساسي هو: كيف تسهم هذه المشاهد عملياً في إيقاف الظلم القائم؟</p><p><strong>الجوهر يكمن في الفرق بين إعطاء انطباع بالتضامن وبين تقديم دعم فعالي ومؤثر حقاً.</strong></p><p>المقاطعة الاقتصادية والتوعية المستمرة وتحديد البدائل الوطنية هي خطوات عملية يومية يجب أن تستمر إلى ما بعد صافرة النهاية. <strong>مجرد قول «قاطعوا» للناس ليس كافياً لمقاطعة واعية وفعالة.</strong> كما أن التناقض بين استقبال ممثلي الدولة الإرهابية بنحو 20 راية مصنوعة من أقمشة خاصة عالية الجودة، وبين توزيع أعلام صغيرة زهيدة على الجمهور، يدعو للتأمل في مدى الجدية والالتزام.</p><p>ما يجب المساءلة عنه هنا ليس كرة القدم، بل <strong>العقلية التي تختزل التضامن في أنشطة شكلية وظاهرية فقط.</strong></p><blockquote class=\"manifesto-quote\"><p>«العبرة ليست بإقامة مباراة لأجل فلسطين، بل بما نواصل فعله لأجل فلسطين بعد انتهاء المباراة.»</p><cite>— تقييم MSK Labs GÜNCEL</cite></blockquote>"
+    }
+  },
+  {
+    "id": 6,
+    "code": "biz003",
+    "slug": "meb-projesi-2012-giris",
+    "slug_en": "meb-project-2012-introduction",
+    "type": "bizce",
+    "category": "Eğitim & Sistem",
+    "category_en": "Education & System",
+    "category_ar": "التعليم والنظام",
+    "date": "1 Aralık 2026",
+    "published_at": "2026-12-01T10:00:00Z",
+    "readTime": "6 dk okuma",
+    "icon": "🎓",
+    "image": "/media/blog/bizce/003-meb-projesi-2012-giris.webp",
+    "seriesId": "meb-projesi-2012",
+    "seriesOrder": 1,
+    "tr": {
+      "title": "Sınavsız Geçiş Projesi — Bölüm 1: Giriş: Neden Yazıldı, Neden Duyulmadı?",
+      "summary": "Temmuz 2012'de 105 bin lise öğrencisi üzerinden modellenen Sınavsız Liseye ve Üniversiteye Geçiş Projesi'nin hikâyesi: neden yazıldı, MEB'e neden 4 kez iletildi ve neden uygulanmadı?",
+      "content": "<p class=\"lead\">Kendi üniversite sınavı yıllarımda ve sonrasında çevremde gördüğüm öğrencilerde hep aynı soruyu sordum: Ortaokul ve lisede geçen onca yıl bir zaman israfı mı?</p>\n<p>Eğitim dediğimiz şey kişiye bilgi, tecrübe ve yetenek kazandırır. Ama biz eğitim değil sadece öğretim yaptığımız için yıllarca anlatılan ders hikayeleri çoğu zaman bir işe yaramıyordu. Bunu bildikleri için de ortaokuldan liseye, liseden üniversiteye geçişte tek günlü sınav barajları kurgulanmıştı.</p>\n<p>Elbette bir kriter olmalıydı. Fakat bunun için çocukların yıllarca oyalanmasına, çocukluklarının ve gençliklerinin çalınmasına gerek yoktu. Kısa süreli ezberlenip geçilen sınavlar, çoklu şıklardan işaretlenerek atlanan hedefler, bir Cumartesi ve Pazar sabahı birkaç saatlik dilimde bütün hayalleri yıkan veya insanı ihya eden sınav barajları bana çok tutarsız geliyordu. O dönem henüz sınav yaşlarına gelmemiş iki çocuğum vardı. Onları ve ülkemin milyonlarca gencini bu anlamsız tempodan uzak tutmak, bir sınav günüyle hayatın kararması kamburunu ülkenin sırtından kaldırmak istedim.</p>\n<p>Temmuz 2012'de <strong>Gazi Üniversitesi Matematik Öğretmenliği Yüksek Lisans</strong> eğitimini tamamladığım dönemde hazırladığım bu çalışma, o yıl yaşadığım şehir Konya'da lisede okuyan <strong>105 bin küsur</strong> öğrenci üzerinden analiz edilerek kurgulandı. Sadece Konya'daki eğitime duyarlı sanayicilerin desteğiyle bile tüm altyapısı kurulabilecek kadar düşük maliyetli bir sistemdi.</p>\n<p>Projeyi MEB'e tam <strong>4 kez</strong> ilettim. Önce BİMER üzerinden gönderdim, ardından 2 kez MEB komisyonlarına katılan iki öğretmen arkadaşım aracılığıyla farklı zamanlarda ulaştırdım. Son olarak ülkenin en büyük sendikasına götürdüm. Bana, <em>\"Bu güzel bir çalışma ama sen sıradan bir matematik öğretmenisin; altına birkaç profesör veya doçent imza atsın, yukarısı için daha etkili olur\"</em> dediler.</p>\n<p>Ankara'daki üniversiteme (Gazi Üniversitesi) gidip bu projeyi algılayacak birkaç hocamla görüştüm. Projeyi beğendiler, <em>\"Uzay çağına ait bir proje olmuş, tebrik ederiz\"</em> dediler ama imza atmadılar. Sebebini sorduğumda söyledikleri şuydu: <em>\"MEB'deki adamları tanıyoruz, bunlar bu projeyi anlamazlar. Sonra her gün bizi Bakanlığa çağırıp 'burada ne demek istediniz, brifing verin, şunu açıklayın' diye işimizi gücümüzü, eğitimimizi aksatırlar. Seni seviyoruz ama bizi buna bulaştırma.\"</em> Boynumu büktüm ve Konya'ya geri döndüm.</p>\n<p>Bütün bu çabanın sonunda yalnızca bir kez MEB Projeler Genel Müdürlüğü'nden yetkili bir bey telefonla aradı. Bana bunu ne için yaptığımı sordu. Ben de kendisine, <em>\"Gençliğin bir günde hayatının kararmasını istemiyorum; çünkü bir insan tek bir sınavla analiz edilemez\"</em> dedim ve henüz sınav yaşında olmayan iki çocuğum ile birlikte ülkemin gençliğinin de böyle bir sisteme ihtiyacı olduğunu vurguladım. Buna rağmen yetkili, <em>\"Mali karşılığı, yani bütçesi olmadığı için bunun bir proje olamayacağını\"</em> söyleyip konuyu kapattı. Oysa gönderilen tüm dokümanlarda 2012 yılı Konya ili evreninde gereken bütçe ve maliyet raporları ile fizibilite çalışması vardı.</p>\n<p>Mesele bütçe değildi; bütçeden birilerinin cebine girecek bir meblağ olmamasıydı. Bu tasarımı kavrayacak zihnî donanıma sahip değillerdi; otomasyonun getireceği verimi okuyacak ferasetten yoksundular ve konforlu koltuklarında kişisel menfaat üretmeyen bir fikri anlamaya niyetleri yoktu.</p>\n<h3>Peki Ne Öneriyordu Bu Proje?</h3>\n<p>Temel fikir şuydu: Ortaokuldan liseye, liseden üniversiteye geçiş <strong>sınavsız</strong> olacak. Örneğin lise 4 yılı <strong>derslere göre muhtelif kademelere</strong> bölünecek (derslerin konu nitelikleri ve ana başlıkları göz önünde bulundurularak Matematikte 16, Türkçede 10, Tarihte 15, Fizikte 8 gibi farklı kademe yapıları oluşturulacak) ve öğrenci sınıf değil ders bazında kademe geçecek. Zorunlu devam baskısı kalkacak; öğrenmek isteyen öğrenciyle nitelikli branşlaşmaya gidilecek.</p>\n<p><em>(Ortaokulda devamlılık meselesi yaş ve gelişim düzeyi gereği alanın uzmanlarınca değerlendirilmeli; derse girmeyip atölye ve yetenek rotasına yönelmesi gereken gençlerin durumu ise bu serinin sonunda ayrı bir ek başlık olarak ele alınacaktır.)</em></p>\n<p>Bugün hâlâ MEB yapısının bu kapasiteye geldiğini düşünmüyorum. Başka sesimi duyurabileceğim bir yol kalmadığı için, olur ki bir ışık yanar, bir kıvılcım buradan çıkar ve ülkem kazanır diye bu projeyi bölüm bölüm bir yazı dizisi halinde yayınlamaya karar verdim.</p>\n<p>Bu projeyi yazdıktan sonraki yıllarda çocuklarım büyüdü. Her ikisi de yeterince sıkıntı ve masraf sonucunda lise ve üniversite sınavlarına girdiler. Elhamdülillah her ikisi de dereceli bir şekilde sınavları kazandılar; şu an kızım Tıp Fakültesi öğrencisi, oğlum da İTÜ Elektrik-Elektronik Fakültesinde mühendislik okuyor. Oğlum ilk girişinde kazandı; kızım ise sınav esnasında yaşadığı sağlık sorunu nedeniyle üçüncü girişinde bölümünü kazandı. İşte 2012'de ortadan kaldırmak istediğim tam olarak bu kamburdu.</p>\n<p class=\"article-author-note\"><strong>Yazar:</strong> Mustafa Salih · 1 Aralık 2026</p>"
+    },
+    "en": {
+      "title": "Exam-Free Transition Project — Part 1: Why It Was Written, Why It Went Unheard",
+      "summary": "The story behind the July 2012 Exam-Free High School & University Transition Project modeled on 105,000+ students in Konya: why it was drafted, submitted 4 times to the Ministry, and shelved.",
+      "content": "<p class=\"lead\">Ever since my own university entrance years, observing students around me, I kept asking the same question: Are all those years spent in middle and high school a waste of time?</p>\n<p>True education equips a person with knowledge, experience, and capability. Yet because we practiced mere rote instruction rather than real education, years of classroom lessons often yielded little practical value—leading authorities to rely on single-day exam barriers for transitions between middle school, high school, and university.</p>\n<p>Certainly, an objective criterion was needed. Yet there was no need to steal children's youth with short-term memorization, multiple-choice drills, and a few weekend morning hours that could make or break a young person's future. In July 2012, while completing my M.Sc. in Mathematics Education at Gazi University, I designed this model based on an analysis of over <strong>105,000 high school students</strong> in Konya—at a cost low enough to be funded even by local education-minded industrialists.</p>\n<p>I submitted the proposal to the Ministry of National Education (MEB) <strong>4 times</strong>—via BİMER, through teacher colleagues on ministry commissions, and through the largest teachers' union, where I was told: <em>\"It's a strong proposal, but you are just an ordinary math teacher; get a few professors to co-sign it.\"</em> When I visited professors at Gazi University, they praised it as a <em>\"space-age project\"</em> yet declined to sign, fearing endless bureaucratic briefings at the Ministry.</p>\n<p>Ultimately, an official from MEB's Projects Directorate called once and dismissed it, claiming it <em>\"had no budget line, so it couldn't be a project\"</em>—even though full feasibility and Konya-wide cost reports were attached. The real issue was never the budget; it was the lack of vision to grasp automation and efficiency.</p>\n<h3>What Did the Project Propose?</h3>\n<p>Transitions from middle school to high school and university would become <strong>exam-free</strong> (no single-day high-stakes barrier). High school courses would be divided into <strong>subject-based tiers</strong> (e.g., 16 tiers in Math, 10 in Turkish, 15 in History, 8 in Physics), allowing students to advance per subject rather than by age-grade.</p>\n<p>Because no other channel remained to be heard, I decided to publish this project as a multi-part series in hopes that it sparks constructive reform for our youth.</p>\n<p class=\"article-author-note\"><strong>Author:</strong> Mustafa Salih · December 1, 2026</p>"
+    },
+    "ar": {
+      "title": "مشروع الانتقال دون امتحانات — الجزء 1: لماذا كُتب ولماذا لم يُسمع؟",
+      "summary": "قصة مشروع الانتقال دون امتحانات موحدة الذي أُعدّ في يوليو 2012 بناءً على بيانات أكثر من 105 آلاف طالب في قونية: لماذا صُمّم، وكيف قُدّم 4 مرات للوزارة ولم يُطبّق؟",
+      "content": "<p class=\"lead\">منذ سنوات امتحاني الجامعي، وأنا أطرح السؤال ذاته كلما رأيت الطلاب من حولي: هل كل تلك السنوات في المرحلتين الإعدادية والثانوية مجرد هدر للوقت؟</p>\n<p>التعليم الحقيقي يمنح الإنسان المعرفة والخبرة والمهارة. لكن الاكتفاء بالتلقين جعل الحاجة قائمة لحواجز امتحانية في يوم واحد تحدد مصير الطالب. في يوليو 2012، أثناء إتمامي ماجستير تعليم الرياضيات بجامعة غازي، أعددت هذا المشروع استناداً إلى تحليل بيانات أكثر من <strong>105 آلاف طالب ثانوي</strong> في ولاية قونية، بتكلفة منخفضة وقابلة للتنفيذ محلياً.</p>\n<p>قدّمت المشروع لوزارة التربية الوطنية <strong>4 مرات</strong> عبر القنوات الرسمية والنقابية، وحتى الأساتذة الجامعيون أشادوا به بوصفه «مشروعاً من عصر الفضاء» لكنهم امتنعوا عن التوقيع خوفاً من الروتين البيروقراطي. وفي النهاية، أُغلق الملف بحجة غياب بند مالي، رغم إرفاق دراسات الجدوى والتكلفة كاملة.</p>\n<h3>ماذا اقترح المشروع؟</h3>\n<p>الفكرة الأساسية هي إلغاء الامتحان الموحد المصيري، وتقسيم المواد الدراسية إلى <strong>مستويات متدرجة حسب المادة</strong> (مثل 16 مستوى للرياضيات، 10 للغة التركية، 15 للتاريخ، 8 للفيزياء)، بحيث يتقدم الطالب وفق كفاءته في كل مادة بدلاً من التقييد بالصف السنوي.</p>\n<p>وبعد أن أُغلقت السبل الرسمية، قررت نشر هذا المشروع على هيئة سلسلة مقالات لعلّها تفتح باباً لإصلاحٍ ينفع الأجيال القادمة.</p>\n<p class=\"article-author-note\"><strong>الكاتب:</strong> مصطفى صالح · 1 ديسمبر 2026</p>"
+    }
+  },
+  {
+    "id": 7,
+    "code": "biz004",
+    "slug": "meb-projesi-2012-kademeli-egitim",
+    "slug_en": "meb-project-2012-tiered-education",
+    "type": "bizce",
+    "category": "Eğitim & Sistem",
+    "category_en": "Education & System",
+    "category_ar": "التعليم والنظام",
+    "date": "1 Aralık 2026",
+    "published_at": "2026-12-01T11:00:00Z",
+    "readTime": "5 dk okuma",
+    "icon": "📚",
+    "image": "/media/blog/bizce/004-meb-projesi-2012-02-kademeli-egitim.webp",
+    "seriesId": "meb-projesi-2012",
+    "seriesOrder": 2,
+    "tr": {
+      "title": "Sınavsız Geçiş Projesi — Bölüm 2: Kademeli Eğitim ve Ders Grupları",
+      "summary": "Modül 1: Sınıf geçme yerine ders bazlı kademe sistemi, offline video ders desteği, fırsat eşitliği ve A/B/C ders gruplarının yapısı.",
+      "content": "<p class=\"lead\">Bu sistemde öğrenci sınıf geçmez; dersin kademesine göre ayrılmış sınıflarda uzman öğretmenlerden eğitim alarak <strong>kademe geçer</strong>. Örneğin Matematik 1. kademeden geçemeyen bir öğrenci, diğer derslerden geçer not aldıkça onların 2. ve 3. kademelerine ilerler; başarısız olduğu dersi ise başarana kadar o kademede bekler.</p>\n<p>Kademe sayısı dersin konu ağırlığına göre değişir: Matematikte 16, Türkçede 10, Tarihte 12, Fizikte 13 kademe olabilir. <em>\"17 yaşındaki öğrenciyle 14 yaşındaki öğrenci aynı sınıfta olur mu?\"</em> diye sorulabilir. Biz yaşıt eğitimi değil; Matematik, Türkçe öğretimi yapıyoruz. Öğrenememişse ders seviyesi aynıdır. Üstelik bugün okullara gayri resmi olarak <em>\"çocukları sınıfta bırakmayın\"</em> tavsiyesi verilmesi ve hak etmeyenin notla geçirilmesi bundan çok daha büyük bir pedagojik sorundur. Küçük okullarda çakışan derslerde ve tek öğretmenli ilçelerde ise devreye uzaktan eğitim girer.</p>\n<h3>Offline Video Eğitimler ve Fırsat Eşitliği</h3>\n<p>Sistemin ikinci desteği <strong>offline video eğitimler ve soru çözümleridir</strong>. Öğrenci, MEB bünyesindeki uzman öğretmenler tarafından hazırlanan ve inceleme komisyonundan geçen ders anlatımlarına her an ulaşır. Komisyon; yalnızca uygunluğu değil, <em>\"öğrenciye gerçekten öğretiyor mu, yoksa şık ezberletiyor mu\"</em> ölçütünü denetler. Aynı konuda birden fazla anlatımın bulunması ve beğeni sistemi, <em>\"onun öğretmeni iyi, ondan öğreniyor\"</em> bahanesini ortadan kaldırır.</p>\n<p>Fırsat eşitliği için devlet, en imkânsızından başlayarak ihtiyacı olan öğrenciye temiz çalışan bir tablet ve her eve ücretsiz eğitim interneti sağlar. İnternetin ulaşmadığı kırsalda ise MEB birimleri ve köy öğretmenleri üzerinden USB bellek veya DVD ile videolar öğrenciye doğrudan ulaştırılır.</p>\n<h3>Ders Grupları (A, B, C)</h3>\n<ul>\n<li><strong>A Grubu:</strong> Üniversite tercihinde zorunlu olan dersler (örneğin sayısal için Türkçe, Matematik, Fizik, Kimya, Biyoloji).</li>\n<li><strong>B Grubu:</strong> Temel eğitim kapsamında olup tercih alanında olmayan dersler (Tarih, Coğrafya, Felsefe grubu gibi).</li>\n<li><strong>C Grubu:</strong> Meslek, teknoloji, beden eğitimi, müzik, resim-iş gibi sınav dışı dersler.</li>\n</ul>\n<p>Bugün %90 oranında boş geçen C grubu dersler ve meslek alanları için ayrı yetenek ve atölye kampüsleri (İmam Hatip Liseleri için de Diyanet'in Kur'an Kursu yapıları geliştirilerek) kurulabilir. Üstelik hiçbir ders grubu etkisiz değildir: A grubunda eşit puan alan öğrencilerde sıra B ve C grubundaki başarılara gelir.</p>\n<p class=\"article-author-note\"><strong>Yazar:</strong> Mustafa Salih · 1 Aralık 2026</p>"
+    },
+    "en": {
+      "title": "Exam-Free Transition Project — Part 2: Tiered Education & Subject Groups",
+      "summary": "Module 1: Subject-based tier progression instead of grade promotion, offline video lessons, equal opportunity, and the A/B/C subject group framework.",
+      "content": "<p class=\"lead\">In this system, students do not pass entire school years; they advance through <strong>subject-specific tiers</strong> taught by specialized teachers. A student who fails Math Tier 1 can still progress to Tiers 2 and 3 in other subjects while repeating only Math Tier 1 until mastered.</p>\n<p>The number of tiers reflects each subject's depth—for instance, 16 tiers in Math, 10 in Turkish, 12 in History, and 13 in Physics. Instead of forcing unearned grade promotions that undermine real learning, tiered classes ensure mastery. In smaller rural schools, distance education fills scheduling gaps.</p>\n<h3>Offline Video Lessons & Equal Opportunity</h3>\n<p>A second pillar is an approved library of <strong>offline video lessons and problem-solving sessions</strong> vetted by an expert commission to ensure conceptual understanding rather than rote trickery. To guarantee equal opportunity, needy students receive reliable tablets and basic educational internet, while remote villages receive lessons via USB drives or DVDs distributed through local teachers.</p>\n<h3>Three Subject Groups (A, B, C)</h3>\n<ul>\n<li><strong>Group A:</strong> Core subjects required for a student's intended university track (e.g., Turkish, Math, Physics, Chemistry, Biology).</li>\n<li><strong>Group B:</strong> Foundational general-education subjects outside the primary track (e.g., History, Geography, Philosophy).</li>\n<li><strong>Group C:</strong> Vocational, technology, physical education, music, and art courses—supported by dedicated workshop campuses, and serving as tie-breakers alongside Group B when Group A scores are equal.</li>\n</ul>\n<p class=\"article-author-note\"><strong>Author:</strong> Mustafa Salih · December 1, 2026</p>"
+    },
+    "ar": {
+      "title": "مشروع الانتقال دون امتحانات — الجزء 2: التعليم المتدرج ومجموعات المواد",
+      "summary": "الوحدة 1: الترقّي عبر مستويات كل مادة بدلاً من الصف السنوي، دروس الفيديو دون إنترنت، تكافؤ الفرص، وتقسيم المواد إلى مجموعات A وB وC.",
+      "content": "<p class=\"lead\">في هذا النظام لا ينتقل الطالب من صف دراسي كامل إلى آخر، بل يتدرج في <strong>مستويات كل مادة على حدة</strong> بإشراف معلمين متخصصين. فإذا تعثر في المستوى الأول للرياضيات، يمكنه التقدم في بقية المواد مع بقائه في مستوى الرياضيات حتى يتقنه.</p>\n<p>يختلف عدد المستويات حسب ثقل المادة (مثلاً 16 في الرياضيات، 10 في التركية، 12 في التاريخ، 13 في الفيزياء)، مما يمنع الترفيع الشكلي غير المستحق، مع دعم المدارس الصغيرة بالتعليم عن بُعد.</p>\n<h3>الدروس المرئية دون إنترنت وتكافؤ الفرص</h3>\n<p>يرتكز النظام على مكتبة <strong>دروس وحلول مرئية تعمل دون إنترنت</strong> وتراجعها لجان متخصصة للتأكد من الفهم الحقيقي لا الحفظ السطحي. ولتحقيق تكافؤ الفرص، توفر الدولة أجهزة لوحية وإنترنت تعليمي مجاني للمحتاجين، وتُوزع الدروس في القرى النائية عبر وسائط التخزين.</p>\n<h3>تقسيم المواد إلى ثلاث مجموعات (A, B, C)</h3>\n<ul>\n<li><strong>المجموعة A:</strong> المواد الأساسية المطلوبة للتخصص الجامعي المستهدف.</li>\n<li><strong>المجموعة B:</strong> المواد الثقافية والتأسيسية العامة (كالتاريخ والجغرافيا والفلسفة).</li>\n<li><strong>المجموعة C:</strong> المواد المهنية والتقنية والرياضية والفنية، وتُدعم بمراكز ورش متخصصة وتُستخدم مع المجموعة B للمفاضلة عند تساوي درجات المجموعة A.</li>\n</ul>\n<p class=\"article-author-note\"><strong>الكاتب:</strong> مصطفى صالح · 1 ديسمبر 2026</p>"
+    }
+  },
+  {
+    "id": 8,
+    "code": "biz005",
+    "slug": "meb-projesi-2012-sinav-ve-kota",
+    "slug_en": "meb-project-2012-exams-and-quotas",
+    "type": "bizce",
+    "category": "Eğitim & Sistem",
+    "category_en": "Education & System",
+    "category_ar": "التعليم والنظام",
+    "date": "2 Aralık 2026",
+    "published_at": "2026-12-02T10:00:00Z",
+    "readTime": "6 dk okuma",
+    "icon": "📝",
+    "image": "/media/blog/bizce/005-meb-projesi-2012-03-sinav-ve-kota.webp",
+    "seriesId": "meb-projesi-2012",
+    "seriesOrder": 3,
+    "tr": {
+      "title": "Sınavsız Geçiş Projesi — Bölüm 3: Öğrenci Sınavı, Dinamik Puanlama ve Kota Sistemi",
+      "summary": "Modül 2: Randevulu kademe sınavları, 50 (geçer) ve 80 (yeter) barajları, dinamik soru puanlaması ve 8 ücretsiz sınav hakkı.",
+      "content": "<p class=\"lead\">Kademe geçme sürecinde öğrenci artık öğretmenin yazılı tarihini, dönem sonunu veya yıl bitimini beklemez. MEB'in kapalı devre ağa sahip sınav merkezlerinden randevu alır —hatta yer müsaitse başvurduğu anda— bilgisayar başında sınava girer ve barajı geçtiği an bir üst kademeye geçer.</p>\n<h3>Geçer (50) ve Yeter (80) Not — Okul Bitirme</h3>\n<p>Üniversite tercihi için zorunlu alan derslerinden (A grubu) <strong>80 (yeter)</strong>, diğer temel derslerden (B grubu) ise belirlenen kademeye kadar <strong>50 (geçer)</strong> puan almak gerekir. Böylece üniversite düşünmeyen bir genç tüm derslerden 50 puanı geçerek lise diplomasını alır ve erken hayatta kendi işine yönelebilir. Fikrini değiştiren bir öğrenci ise mezuniyetten sonra bile cüzi bir ücretle tekrar sınava girip 50 ile geçtiği dersleri 80'e yükseltebilir.</p>\n<h3>Ölçmede Öğretmen Farklılığının Bitmesi</h3>\n<p>Hastalık veya ailevi sebeplerle sınav kaçırma mazereti tarihe karışır; öğrenci hazır olduğu gün sınava girer. Aynı okulun iki öğretmeni arasındaki soru ve sözlü puanı uçurumu, özel okullarda verilen haksız 100 puanlar ortadan kalkar. Ölçme yetkisi öğretmenden alındığında sınıf yoklama zoruyla gelenlerin değil, gerçekten öğrenmek isteyenlerin yeri olur; öğretmen de gardiyan değil rehber olur.</p>\n<h3>Dinamik Soru Havuzu ve 8 Hak Kotası</h3>\n<p>Sistem iki ayaklı bir soru bankasına dayanır: Herkese açık alıştırma havuzu ve yalnızca sınav merkezlerinden erişilen kapalı devre sınav havuzu. Soruların puanları <strong>dinamiktir</strong>: çözüldükçe puanı düşer, çözülemedikçe yükselir.</p>\n<p>Öğrenci aynı kademeden <strong>8 kez ücretsiz</strong> sınava girer; ertesi gün ezberle tekrar denemeyi önlemek için iki sınav arasında en az <strong>3 veya 5 gün</strong> bekler. 8 hak sonrasında ise bir simit parası gibi cüzi bir ücret öder. Tek bir genel sınav için yüz simit parası ödenen mevcut düzenle kıyaslandığında bu ölçü hem adil hem disiplinlidir.</p>\n<p class=\"article-author-note\"><strong>Yazar:</strong> Mustafa Salih · 2 Aralık 2026</p>"
+    },
+    "en": {
+      "title": "Exam-Free Transition Project — Part 3: Student Exams, Dynamic Scoring & Quotas",
+      "summary": "Module 2: Appointment-based tier exams, 50 (pass) and 80 (proficiency) thresholds, dynamic question scoring, and 8 free attempts per tier.",
+      "content": "<p class=\"lead\">To advance a tier, students no longer wait for semester finals or teacher-scheduled tests. They book an appointment at a closed-network MEB exam center—even same-day if seats are open—and advance immediately upon passing.</p>\n<h3>Pass (50) vs. Proficiency (80) Thresholds</h3>\n<p>Students aiming for university tracks must score <strong>80 (proficiency)</strong> in their Group A subjects, while <strong>50 (pass)</strong> in Group B suffices for a high school diploma. Those who change their minds later—even after graduation—can retake specific tiers for a nominal fee to upgrade their 50s to 80s.</p>\n<h3>Eliminating Grading Bias</h3>\n<p>By separating instruction from assessment, discrepancies between lenient and harsh graders—or inflated private-school grades—disappear. Teachers become mentors and coaches rather than gatekeepers.</p>\n<h3>Dynamic Question Bank & 8-Attempt Quota</h3>\n<p>The platform uses a public practice bank and a secure closed-network exam bank with <strong>dynamic question weights</strong> (points adjust based on solve rates). Each student receives <strong>8 free attempts</strong> per tier, spaced by a <strong>3–5 day cooldown</strong> to discourage blind guessing, followed by a tiny nominal fee for additional tries.</p>\n<p class=\"article-author-note\"><strong>Author:</strong> Mustafa Salih · December 2, 2026</p>"
+    },
+    "ar": {
+      "title": "مشروع الانتقال دون امتحانات — الجزء 3: اختبارات الطلاب والتقييم الديناميكي ونظام الحصص",
+      "summary": "الوحدة 2: اختبارات المستويات بنظام المواعيد، حد النجاح (50) والكفاءة (80)، التقييم الديناميكي للأسئلة، و8 محاولات مجانية.",
+      "content": "<p class=\"lead\">لا ينتظر الطالب بعد الآن نهاية الفصل أو مواعيد المعلم، بل يحجز موعداً في مراكز الاختبار المغلقة التابعة للوزارة، ويجتاز الاختبار الحاسوبي لينتقل فوراً إلى المستوى الأعلى.</p>\n<h3>درجة النجاح (50) ودرجة الكفاءة (80)</h3>\n<p>يتطلب التخصص الجامعي تحقيق <strong>80 درجة (كفاءة)</strong> في مواد المجموعة A، بينما تكفي <strong>50 درجة (نجاح)</strong> لنيل شهادة الثانوية، مع إتاحة رفع الدرجات لاحقاً حتى بعد التخرج.</p>\n<h3>إنهاء التفاوت في التقييم</h3>\n<p>بفصل التقييم عن المعلم، ينتهي التفاوت بين المدارس والمعلمين في منح الدرجات، ويتحول المعلم إلى موجّه ومدرب حقيقي بدلاً من كونه رقيب درجات.</p>\n<h3>بنك الأسئلة الديناميكي و8 محاولات مجانية</h3>\n<p>يعتمد النظام على بنك تدريب مفتوح وبنك اختبار مغلق بأوزان <strong>ديناميكية للأسئلة</strong>. ويحصل الطالب على <strong>8 محاولات مجانية</strong> لكل مستوى مع فاصل <strong>3–5 أيام</strong> بين المحاولات لمنع التكرار العشوائي، ثم رسم رمزي بعد استنفادها.</p>\n<p class=\"article-author-note\"><strong>الكاتب:</strong> مصطفى صالح · 2 ديسمبر 2026</p>"
+    }
+  },
+  {
+    "id": 9,
+    "code": "biz006",
+    "slug": "meb-projesi-2012-sinav-merkezleri",
+    "slug_en": "meb-project-2012-exam-centers",
+    "type": "bizce",
+    "category": "Eğitim & Sistem",
+    "category_en": "Education & System",
+    "category_ar": "التعليم والنظام",
+    "date": "2 Aralık 2026",
+    "published_at": "2026-12-02T11:00:00Z",
+    "readTime": "6 dk okuma",
+    "icon": "🏛️",
+    "image": "/media/blog/bizce/006-meb-projesi-2012-04-sinav-merkezleri.webp",
+    "seriesId": "meb-projesi-2012",
+    "seriesOrder": 4,
+    "tr": {
+      "title": "Sınavsız Geçiş Projesi — Bölüm 4: Bağımsız Sınav Merkezleri",
+      "summary": "Modül 3: Okullardan izole 15×15 m kütüphane atmosferinde sınav salonları, bölge/mobil merkezler, 07.00–23.00 operasyon, güvenlik ve özel gereksinimli öğrenci odaları.",
+      "content": "<p class=\"lead\">Ölçme ve değerlendirmenin güvenirliğini sağlamak için sınav merkezleri, okul binalarından ve sınava konu dersleri veren branş öğretmenlerinden tecrit edilmiş yerler olarak tasarlanır. Amaç öğretmene güvensizlik değil, sınav anındaki her türlü etkileşimi sıfıra indirmektir.</p>\n<h3>Fiziki Yapı ve Bölge Merkezleri</h3>\n<p>Merkezler, kütüphane atmosferine sahip; en az 4–5 metre tavan yüksekliğinde, endirek aydınlatılmış ferah renkte ve <strong>en az 15×15 metre</strong> büyüklüğünde salonlardan oluşur. Kabinler duvarlardan en az 1,5 metre içeriden başlar. Taşra için ilçe ölçeğinde <em>bölge sınav merkezleri</em> ve mobil merkezler planlanır; sıfırdan bina yapmak yerine mevcut halk kütüphaneleri veya halk eğitim binaları dönüştürülerek kurulum maliyeti en fazla iki yılda amorti edilir.</p>\n<h3>Güvenlik, Personel ve Denetleme</h3>\n<p>Merkezler sabah <strong>07.00'den 23.00'e</strong> kadar randevu sistemiyle çalışır. Girişte özel eğitimli güvenlik görev yapar; içeride teknik personel ile pedagojik eğitim almış nöbetçi ve yönetici öğretmenler bulunur. Yasaklı cihazlar girişteki <strong>sinyal kesicili özel emanet odasına</strong> bırakılır.</p>\n<p>Hem salonlar hem emanet odası 24 saat kamerayla izlenir ve kayıtlar olası itirazlar için <strong>1 yıl</strong> saklanır (yalnızca MEB itiraz komisyonunun erişimine açık şekilde). Kamerası veya intranet bağlantısı arızalı hiçbir kabine randevu verilmez.</p>\n<p>Günümüz teknolojisiyle kalemle yazılabilen dijital ekranlar sayesinde karalamalar da itiraz süresince saklanabilir; ayrıca <strong>özel gereksinimli, DEHB'li veya yüksek sınav kaygılı öğrenciler</strong> için izole, destek ekibi ve tarafsız refakatçi eşliğinde esnek sınav odaları mutlaka sağlanmalıdır.</p>\n<p class=\"article-author-note\"><strong>Yazar:</strong> Mustafa Salih · 2 Aralık 2026</p>"
+    },
+    "en": {
+      "title": "Exam-Free Transition Project — Part 4: Independent Exam Centers",
+      "summary": "Module 3: Isolated 15×15m library-like exam halls, regional and mobile centers, 07:00–23:00 operations, security, and accessible rooms for special-needs students.",
+      "content": "<p class=\"lead\">To guarantee assessment integrity, exam centers are physically separated from schools and subject teachers—eliminating any possibility of hints or interference during testing.</p>\n<h3>Physical Design & Regional Centers</h3>\n<p>Centers feature spacious, high-ceilinged (4–5 m), softly lit halls of at least <strong>15×15 meters</strong> with well-spaced booths. Rather than constructing new buildings everywhere, existing public libraries and adult-education centers can be converted—paying back setup costs within two years—alongside mobile centers for rural districts.</p>\n<h3>Security, Staffing & Accessibility</h3>\n<p>Centers operate from <strong>07:00 to 23:00</strong> by appointment, staffed by technical operators and pedagogically trained supervising teachers. Prohibited devices are stored in signal-jammed lockers. Halls are monitored 24/7 with recordings retained for <strong>1 year</strong> strictly for official appeals.</p>\n<p>With modern digital stylus screens, scratch work can also be archived for reviews, and dedicated isolated rooms with neutral proctors must be provided for <strong>students with special needs, ADHD, or severe test anxiety</strong>.</p>\n<p class=\"article-author-note\"><strong>Author:</strong> Mustafa Salih · December 2, 2026</p>"
+    },
+    "ar": {
+      "title": "مشروع الانتقال دون امتحانات — الجزء 4: مراكز الاختبار المستقلة",
+      "summary": "الوحدة 3: قاعات اختبار هادئة بمساحة 15×15 متراً معزولة عن المدارس، مراكز إقليمية ومتنقلة، عمل من 07:00 إلى 23:00، وأمن وخصوصية مع غرف لذوي الاحتياجات الخاصة.",
+      "content": "<p class=\"lead\">لضمان نزاهة التقييم، تُصمم مراكز الاختبار معزولة عن المدارس ومعلمي المواد، لمنع أي تفاعل أو تلميح أثناء الامتحان.</p>\n<h3>البنية الفيزيائية والمراكز الإقليمية</h3>\n<p>تتكون المراكز من قاعات واسعة بمساحة لا تقل عن <strong>15×15 متراً</strong> وارتفاع سقف 4–5 أمتار بأجواء مكتبية هادئة. ويمكن تحويل المكتبات العامة ومراكز التعليم الشعبي بدلاً من بناء منشآت جديدة، مع توفير مراكز متنقلة للمناطق الريفية.</p>\n<h3>الأمن والتشغيل والاحتياجات الخاصة</h3>\n<p>تعمل المراكز من <strong>07:00 صباحاً حتى 23:00 مساءً</strong> بنظام المواعيد، مع أمانات مزودة بحجب الإشارة للأجهزة الممنوعة ومراقبة بالكاميرات تُحفظ لمدة <strong>سنة واحدة</strong> للبت في الاعتراضات. كما تُخصص غرف مرنة ومعزولة للطلاب من <strong>ذوي الاحتياجات الخاصة أو فرط الحركة أو القلق الامتحاني</strong>.</p>\n<p class=\"article-author-note\"><strong>الكاتب:</strong> مصطفى صالح · 2 ديسمبر 2026</p>"
+    }
+  },
+  {
+    "id": 10,
+    "code": "biz007",
+    "slug": "meb-projesi-2012-universite-gecis",
+    "slug_en": "meb-project-2012-university-placement",
+    "type": "bizce",
+    "category": "Eğitim & Sistem",
+    "category_en": "Education & System",
+    "category_ar": "التعليم والنظام",
+    "date": "2 Aralık 2026",
+    "published_at": "2026-12-02T12:00:00Z",
+    "readTime": "5 dk okuma",
+    "icon": "🎯",
+    "image": "/media/blog/bizce/007-meb-projesi-2012-05-universite-gecis.webp",
+    "seriesId": "meb-projesi-2012",
+    "seriesOrder": 5,
+    "tr": {
+      "title": "Sınavsız Geçiş Projesi — Bölüm 5: Üniversiteye Geçiş, Puanlama ve 4 Aşamalı Averaj",
+      "summary": "Modül 4: Lise 1–4 tüm kademelerin en yüksek puanlarıyla üniversiteye geçiş puanı, eşitlikte 4 aşamalı averaj sistemi ve mezun hakları.",
+      "content": "<p class=\"lead\">Bu sistemde üniversiteye geçiş, tek bir pazar sabahı yapılan sınava değil; öğrencinin lise 1'den 4'ün sonuna kadar girdiği tüm kademe sınavlarının analizine dayanır. Üniversite tercihi yapabilmek için ilgili A grubu alan derslerinden <strong>80 (yeter)</strong> puan barajını aşmak gerekir.</p>\n<h3>Üniversiteye Geçiş Puanı</h3>\n<p>Öğrencinin tercih edeceği bölümle ilişkili A grubu derslerin tüm kademelerinden aldığı <strong>en yüksek puanların toplamı</strong>, ana geçiş puanını oluşturur (örneğin sayısalcı için Matematik'teki 16 kademe ile Türkçe, Fizik, Kimya, Biyoloji kademelerinin en yüksek puanları). Ağırlık oranları YÖK komisyonları ve üniversiteler eliyle bölümlere göre düzenlenebilir.</p>\n<h3>Eşitlikte 4 Aşamalı Averaj Sistemi</h3>\n<p>Çok sayıda öğrencinin aynı toplam puanda buluşması durumunda şu dört aşamalı averaj devreye girer:</p>\n<ol>\n<li><strong>1. Averaj:</strong> A grubu derslerde girilen tüm sınavların ortalaması ve giriş sayısı (hazır olduğunda giren sorumlu öğrenciyi seçmek için).</li>\n<li><strong>2. Averaj:</strong> B grubu derslerde ulaşılan kademeler ve en yüksek puanlar.</li>\n<li><strong>3. Averaj:</strong> B grubu derslerdeki tüm girişlerin puan ortalamaları.</li>\n<li><strong>4. Averaj:</strong> C grubu (teknoloji, meslek, beden eğitimi, resim gibi) derslerin puanları.</li>\n</ol>\n<p>Alternatif olarak giriş puanının %60'ı A, %30'u B, %10'u C/D grubundan oluşacak karma bir model de kurulabilir.</p>\n<h3>Tercih ve Mezun Öğrenci Hakları</h3>\n<p>Tercih listesi internet üzerinden doldurulup onaylanır; öğrenci son ana kadar listesini güncelleyip <strong>karekodlu çıktısını</strong> alabilir. Mezunlar ise önceki puanlarıyla yarışabildikleri gibi her kademeden <strong>3 ücretsiz hak</strong> ile sınav merkezlerinde puanlarını yükselterek yeniden hayata tutunabilirler.</p>\n<p class=\"article-author-note\"><strong>Yazar:</strong> Mustafa Salih · 2 Aralık 2026</p>"
+    },
+    "en": {
+      "title": "Exam-Free Transition Project — Part 5: University Placement & 4-Stage Tie-Breaker",
+      "summary": "Module 4: Calculating university admission scores from highest tier grades across high school, the 4-stage tie-breaker average system, and graduate rights.",
+      "content": "<p class=\"lead\">University admission no longer hinges on a single Sunday morning exam, but on the cumulative record of every subject tier completed across four years of high school—requiring at least <strong>80 (proficiency)</strong> in relevant Group A courses.</p>\n<h3>Admission Score & 4-Stage Tie-Breaker</h3>\n<p>The primary score sums the student's <strong>highest achieved scores</strong> across all tiers of their track's Group A subjects, weighted by faculty requirements. When applicants tie on total score, a 4-stage tie-breaker applies:</p>\n<ol>\n<li><strong>Stage 1:</strong> Average score and attempt count across all Group A exams (rewarding prepared, responsible test-taking).</li>\n<li><strong>Stage 2:</strong> Highest tier scores achieved in Group B subjects.</li>\n<li><strong>Stage 3:</strong> Overall attempt averages in Group B subjects.</li>\n<li><strong>Stage 4:</strong> Performance in Group C (vocational, technology, sports, arts) courses.</li>\n</ol>\n<h3>Preferences & Graduate Rights</h3>\n<p>Preferences are submitted online with QR-verified receipts. Graduates retain their prior scores and receive <strong>3 free attempts</strong> per tier to raise their grades—ensuring no one is permanently locked out by a low high-school average.</p>\n<p class=\"article-author-note\"><strong>Author:</strong> Mustafa Salih · December 2, 2026</p>"
+    },
+    "ar": {
+      "title": "مشروع الانتقال دون امتحانات — الجزء 5: القبول الجامعي ونظام المفاضلة رباعي المراحل",
+      "summary": "الوحدة 4: احتساب درجة القبول الجامعي من أعلى درجات المستويات خلال الثانوية، نظام المفاضلة من 4 مراحل عند التساوي، وحقوق الخريجين.",
+      "content": "<p class=\"lead\">لا يعتمد القبول الجامعي على امتحان صباح أحدٍ واحد، بل على مجموع <strong>أعلى الدرجات</strong> التي حققها الطالب عبر جميع مستويات مواد المجموعة A طوال المرحلة الثانوية (بشرط تجاوز عتبة 80).</p>\n<h3>نظام المفاضلة رباعي المراحل عند التساوي</h3>\n<ol>\n<li><strong>المرحلة 1:</strong> متوسط جميع المحاولات وعدد مرات الدخول في المجموعة A.</li>\n<li><strong>المرحلة 2:</strong> أعلى المستويات والدرجات في مواد المجموعة B.</li>\n<li><strong>المرحلة 3:</strong> متوسط جميع المحاولات في المجموعة B.</li>\n<li><strong>المرحلة 4:</strong> درجات مواد المجموعة C (التقنية والمهنية والرياضية والفنية).</li>\n</ol>\n<h3>الرغبات وحقوق الخريجين</h3>\n<p>تُقدَّم الرغبات إلكترونياً مع إيصال موثق برمز QR. ويحتفظ الخريجون بدرجاتهم السابقة مع منحهم <strong>3 محاولات مجانية</strong> لكل مستوى لرفع درجاتهم متى شاؤوا.</p>\n<p class=\"article-author-note\"><strong>الكاتب:</strong> مصطفى صالح · 2 ديسمبر 2026</p>"
+    }
+  },
+  {
+    "id": 11,
+    "code": "biz008",
+    "slug": "meb-projesi-2012-ogretmen-ve-denetleme",
+    "slug_en": "meb-project-2012-teachers-and-inspection",
+    "type": "bizce",
+    "category": "Eğitim & Sistem",
+    "category_en": "Education & System",
+    "category_ar": "التعليم والنظام",
+    "date": "2 Aralık 2026",
+    "published_at": "2026-12-02T13:00:00Z",
+    "readTime": "6 dk okuma",
+    "icon": "⚖️",
+    "image": "/media/blog/bizce/008-meb-projesi-2012-06-ogretmen-ve-denetleme.webp",
+    "seriesId": "meb-projesi-2012",
+    "seriesOrder": 6,
+    "tr": {
+      "title": "Sınavsız Geçiş Projesi — Bölüm 6: Öğretmenin Öğretimi, Uzmanlık Basamakları ve Denetleme",
+      "summary": "Modül 5: Antrenör rolündeki öğretmen, 4 uzmanlık basamağı, öğrenci tercih hakkı ve 7+ üyeli karekodlu gizli denetim kurulu.",
+      "content": "<p class=\"lead\">Bu sistemde öğretmen, spordaki bir antrenör gibi öğrencisiyle birlikte görsel, bilişsel ve duyuşsal öğretmeyi gerçekleştiren kişidir. Öğretmenlik kutsal bir meslektir; bunu kolay para ve bol tatil kapısı gibi görmek toplumu çöküşe sürükler.</p>\n<h3>4 Uzmanlık Basamağı</h3>\n<p>Kademe yapısına paralel olarak öğretmenlikte de <strong>dört basamak</strong> öngörülür: <em>Başlangıç</em> yalnızca lise 1 kademelerinde, <em>1. Uzman</em> lise 1–2'de, <em>2. Uzman</em> lise 1–3'te, <em>3. Uzman</em> ise tüm lise kademelerinde ders verir. Öğrencilerinin merkezi sınavlardaki başarısı arttıkça öğretmene üst uzmanlık ve ciddi maaş artışı teklif edilir; sürekli başarısız kalan öğretmen ise alt basamağa iner.</p>\n<h3>Veli-Öğretmen Barışı ve Denetleme</h3>\n<p>Ölçme yetkisi öğretmenden alındığı için veli-öğretmen sürtüşmesi biter; öğretmen öğrencinin karşısında değil yanında yer alır. Öğrenciler kendi okulunda başarılı öğretmeni seçebilirken, tercih edilmeyen öğretmen MEB destekli seminerlerle kendini geliştirir.</p>\n<p>Başarısızlığı süren öğretmen için ise <strong>7 ve üzeri rastgele üyeden</strong> oluşan kurul, öğretmenin adını, okulunu ve kıdemini gizleyen <strong>karekodlu sistemle</strong> dersi canlı izleyip puanlar ve reçete niteliğinde eğitimler verir. Yoğun eğitime rağmen sonuç alınamıyorsa, bir kez atanan kişinin ölene kadar sınıfta kalması topluma zulüm olacağından, unvanı geri alınıp uygun başka bir göreve yönlendirilmelidir. Devlet okullara ayırdığı ödeneği ise idari konfora değil, doğrudan eğitim ortamlarının kalitesine harcamalıdır.</p>\n<p class=\"article-author-note\"><strong>Yazar:</strong> Mustafa Salih · 2 Aralık 2026</p>"
+    },
+    "en": {
+      "title": "Exam-Free Transition Project — Part 6: Teacher Training, Mastery Tiers & Inspection",
+      "summary": "Module 5: Teachers as coaches, 4 career mastery tiers, student teacher-choice, and blind QR-coded inspection boards of 7+ members.",
+      "content": "<p class=\"lead\">In this model, the teacher acts like an athletic coach—guiding students cognitively, visually, and emotionally rather than acting as a grading gatekeeper.</p>\n<h3>4 Career Mastery Tiers</h3>\n<p>Mirroring student tiers, teaching is structured into <strong>four levels</strong>: <em>Entry</em> (Grade 9 tiers), <em>Specialist 1</em> (Grades 9–10), <em>Specialist 2</em> (Grades 9–11), and <em>Specialist 3</em> (all tiers). Promotions and substantial pay raises follow verified student success in independent exams, while persistent underperformance steps down a tier.</p>\n<h3>Parent-Teacher Harmony & Blind Inspection</h3>\n<p>Removing grading power from teachers ends parent-teacher friction. Students can select top-performing teachers, while struggling teachers receive targeted MEB training. If underperformance persists, a <strong>7+ member blind review board</strong> evaluates live lessons via an anonymized <strong>QR-coded system</strong> and prescribes intensive remediation; if no improvement occurs, the teacher is reassigned to a non-teaching role—putting students' futures first.</p>\n<p class=\"article-author-note\"><strong>Author:</strong> Mustafa Salih · December 2, 2026</p>"
+    },
+    "ar": {
+      "title": "مشروع الانتقال دون امتحانات — الجزء 6: تأهيل المعلم ومراتب التخصص والرقابة",
+      "summary": "الوحدة 5: المعلم بصفته مدرباً، 4 مراتب تخصصية، حق الطالب في اختيار المعلم، ولجنة تقييم سرية من 7+ أعضاء بنظام رمز QR.",
+      "content": "<p class=\"lead\">في هذا النظام يعمل المعلم كمدرب رياضي يرافق طلابه معرفياً ووجدانياً، لا كمراقب درجات. فالتعليم رسالة سامية تتطلب تطوراً مستمراً.</p>\n<h3>4 مراتب تخصصية للمعلمين</h3>\n<p>تتوزع مسيرة المعلم على <strong>أربع مراتب</strong> (مبتدئ، خبير 1، خبير 2، خبير 3) ترتبط ترقيتها ورواتبها بنجاح الطلاب في الاختبارات المستقلة، بينما يتراجع مستوى من يتكرر إخفاقه.</p>\n<h3>الانسجام مع أولياء الأمور والرقابة الموضوعية</h3>\n<p>نزع سلطة الدرجات ينهي التوتر بين المعلم وولي الأمر. وعند استمرار ضعف الأداء، تقيّم <strong>لجنة عشوائية من 7 أعضاء فأكثر</strong> الدرس مباشرة عبر نظام <strong>رمز QR</strong> يخفي هوية المعلم ومدرسته، وتصف له برامج تطوير مكثفة، وإن تعذر التحسن يُنقل لوظيفة مناسبة أخرى حمايةً لمستقبل الطلاب.</p>\n<p class=\"article-author-note\"><strong>الكاتب:</strong> مصطفى صالح · 2 ديسمبر 2026</p>"
+    }
+  },
+  {
+    "id": 12,
+    "code": "an002",
+    "slug": "hulusi-bey-amca",
+    "slug_en": "uncle-hulusi-bey",
+    "type": "anilts",
+    "category": "Eğitim & Hatıra",
+    "category_en": "Education & Memoir",
+    "category_ar": "التعليم والذكريات",
+    "date": "1 Aralık 2026",
+    "published_at": "2026-12-01T14:00:00Z",
+    "readTime": "7 dk okuma",
+    "icon": "📖",
+    "image": "/media/blog/aniltilar/002-hulusi-bey.webp",
+    "tr": {
+      "title": "Hulusi Bey Amca",
+      "summary": "Ortaokul 1. sınıfta üst üste 2 alınan din dersi sınavları, arşivden çıkarılan kâğıtlar, kızılcık sopası ve öğretmenlik sorumluluğu üzerine unutulmayan bir Anıltı.",
+      "content": "<p class=\"lead\">Yıllar önce Amasya ilindeki güzide ortaokullardan birinde görev yapan, 60 yaşını geçmiş bir meslek dersleri öğretmeniydi. Ortaokul 1. sınıftaydım ve ailemden uzakta, başka bir şehirde okuyordum.</p>\n<p>İslam inançları tam, mümkün olduğunca İslam'ı yaşamaya gayret eden bir Müslüman aile ferdiyim. Böyle olunca ailem de benden özellikle meslek ve din derslerinden iyi notlar almamı beklerdi. Hulusi Bey Amca benim din dersi öğretmenimdi. Gerçekten dede tiplemesinin ileri seviye bir örneğiydi; fakat hayatımda yaşadığım dönüm noktalarından birini bana yaşatmıştı.</p>\n<p>Din dersinden ilk sınav yapıldı. Küçük el yazım nedeniyle yaklaşık iki sayfa kâğıt doldurdum. Sonuç geldi: 10 üzerinden sadece 2. Babamla telefonla görüştük; çok çekindim ve utandım. İkinci sınava girdim, sonuç yine 2. Üçüncü sınava tüm umudumuzu bağladık; yine sayfaları doldurdum, sonuç müthiş bir istikrarla yine 2!</p>\n<p>Duruma canı çok sıkılan babam başka şehirden kalkıp okuluma geldi ve idare ile görüştü. Ben ısrarla <em>\"Gerçekten bu notları hak etmiyorum, sınavları güzel yaptım\"</em> diye diretiyordum. Sonunda müdür yardımcısı sınav kâğıtlarımı arşivden çıkarıp inceledi: İlk ve son sınavlarım <strong>10</strong>, ikinci sınavım ise <strong>9</strong> olarak düzeltildi.</p>\n<p>Meğer Hulusi Bey Amca'nın gözleri görmüyormuş. Yazılı kâğıdı okumayı işkence gibi gördüğü için küçük yazanlarınkini okuyamayıp direkt 2 veriyor, iri yazanların ise ilk birkaç cümlesine bakıp tam puan veriyormuş. Kâğıtların arasında soruya cevapla başlayıp ardından büyük futbol takımlarının maç anlatımlarıyla devam eden üç öğrenci kâğıdı yakalandı.</p>\n<p>Sınıfa girdiğimizde Hulusi Bey Amca önce benim ismimi okuyup özür dilercesine notlarımın 10, 9, 10 olduğunu söyleyerek tebrik etti. Sonra sıra maç anlatımlı kâğıtlara geldi: Ceket kolunun içine sakladığı 60 santimlik kiren (kızılcık) çubuğunu çıkarıp o üç öğrenciye tüm hışmıyla girişti. Harika bir din dersiydi; din, yani yaşam ve hayat dersiydi.</p>\n<p>O gün bir çocuğun kâğıdına dikkat etmeden 2 veren gözlerle, maç anlatanlara 9–10 verip ardından kızılcık sopasıyla saldıran eller aynı insana aitti. Suçu sadece gözlerinin görmemesi değildi; aktaramadığı bilginin, yapamadığı ölçmenin faturasını öğrencilere kesmesiydi. Maaş karşılığı derse girip çıkanın elinde en masum ders bile bir gün kızılcık sopasına döner.</p>\n<p>Öğretmen olduğunu düşünen beyler… Aynanın karşısına geçip gözlerinizin içine baka baka <em>\"Ben ne yapıyorum?\"</em> diye sorun. Öğretmen, sadece bilgi sahibi olan değil; sahip olduğu bilgiyi güzellikle, sabırla ve doğru yöntemle öğrencisine aktarabilendir. Eğer maaş karşılığı derse girip çıkan bir memursanız, toplumun geleceğine dinamit yerleştiriyorsunuz demektir.</p>\n<p class=\"article-author-note\"><strong>Yazar:</strong> Okan · 1 Aralık 2026</p>"
+    },
+    "en": {
+      "title": "Uncle Hulusi Bey",
+      "summary": "An unforgettable middle-school memoir about repeatedly receiving 2/10 on religion exams, archived answer sheets, a cornelian-cherry cane, and the moral weight of true teaching.",
+      "content": "<p class=\"lead\">Years ago, at a respected middle school in Amasya, there was a vocational-religion teacher over sixty years old. I was in sixth grade, studying away from my family in another city.</p>\n<p>Coming from a practicing Muslim family, my parents naturally expected strong grades in religion classes. On our first exam, I answered every question neatly in small handwriting across two pages. The grade came back: 2 out of 10. On the second exam: 2 again. On the third: yet another 2.</p>\n<p>Deeply troubled, my father traveled from our hometown to speak with the school administration. When the vice principal retrieved my archived exam papers and reviewed them, my grades were corrected to <strong>10, 9, and 10</strong>.</p>\n<p>It turned out Uncle Hulusi could barely see. Unable to read small handwriting, he simply gave 2s, while glancing only at the first few lines of large handwriting and awarding full marks. During the audit, three students' papers were uncovered that started with a sentence on religion and continued for pages with football match commentary.</p>\n<p>In class, after publicly acknowledging my corrected grades, he pulled a 60 cm cornelian-cherry switch from his sleeve and furiously struck those three students. It was an unforgettable lesson—not just on religion, but on life and responsibility.</p>\n<p>The same eyes that carelessly gave a diligent child 2/10 and the same hands that rewarded football commentary with 9–10 were the ones swinging the cane. A teacher is not someone who merely holds knowledge or collects a salary, but someone who patiently, fairly, and diligently conveys it.</p>\n<p class=\"article-author-note\"><strong>Author:</strong> Okan · December 1, 2026</p>"
+    },
+    "ar": {
+      "title": "العم خلوصي بك",
+      "summary": "ذكريات مؤثرة من الصف الأول الإعدادي حول الحصول المتكرر على درجة 2 من 10 في مادة الدين، ومراجعة أوراق الأرشيف، ومسؤولية المعلم الحقيقية.",
+      "content": "<p class=\"lead\">قبل سنوات، في إحدى المدارس الإعدادية المرموقة بمدينة أماسيا، كان يعمل معلم للتربية الدينية تجاوز الستين من عمره. كنت حينها في الصف الأول الإعدادي أدرس بعيداً عن أسرتي.</p>\n<p>في الامتحان الأول أجبت عن جميع الأسئلة بخط صغير في صفحتين، فجاءت النتيجة: 2 من 10. وفي الامتحان الثاني: 2 أيضاً. وفي الثالث: النتيجة نفسها 2!</p>\n<p>حضر والدي من مدينتنا غاضباً وراجع إدارة المدرسة. وعندما أخرج نائب المدير أوراقي من الأرشيف وقُرئت كاملة، عُدّلت درجاتي إلى <strong>10 و9 و10</strong>.</p>\n<p>تبيّن أن بصر الأستاذ كان ضعيفاً جداً؛ فكان يعطي 2 تلقائياً لمن خطه صغير، ويعطي الدرجة الكاملة لمن خطه كبير بعد قراءة السطور الأولى فقط—حتى كُشفت ثلاث أوراق بدأ أصحابها بالإجابة ثم أكملوا صفحات طويلة بوصف مباريات كرة القدم!</p>\n<p>العبرة أن التقصير في الأمانة والقياس الصحيح يجعل الطالب يدفع ثمن عجز المعلم. المعلم الحق ليس موظفاً يتقاضى راتباً فحسب، بل هو من ينقل المعرفة بعدل وصبر وإخلاص.</p>\n<p class=\"article-author-note\"><strong>الكاتب:</strong> أوكان · 1 ديسمبر 2026</p>"
+    }
+  },
+  {
+    "id": 13,
+    "code": "an003",
+    "slug": "meslekci-mehmet-amca",
+    "slug_en": "vocational-teacher-mehmet",
+    "type": "anilts",
+    "category": "Eğitim & Hatıra",
+    "category_en": "Education & Memoir",
+    "category_ar": "التعليم والذكريات",
+    "date": "1 Aralık 2026",
+    "published_at": "2026-12-01T15:00:00Z",
+    "readTime": "7 dk okuma",
+    "icon": "📖",
+    "image": "/media/blog/aniltilar/003-meslekci-mehmet-amca.webp",
+    "tr": {
+      "title": "Meslekçi Mehmet Amca",
+      "summary": "Ortaokul 1. sınıfta müfredat dışı ezber yüzünden bütünlemeye bırakılan bir öğrencinin Kur'an-ı Kerim sözlüsü ve ilâhî adalet muhasebesi.",
+      "content": "<p class=\"lead\">Ortaokul 1. sınıfta birinci dönemde teşekkür belgesi almıştım. Çok heyecanlıydım; ikinci dönem de teşekkür alabilecek notlara ulaşmıştım. Son sınavımız sözlüydü: Kur'an-ı Kerim.</p>\n<p>Ben ilkokula başlamadan Kur'an-ı Kerim'i okumayı öğrenmiş, ortaokulun tüm sure ezberlerini önceden tamamlamıştım. Derslerde yüzüne okumak yerine ileri seviye ezber veriyordum. Yâsîn suresinin birinci sayfasını ezbere okurken sayfada 6–7 yanlışım çıktı. Hiç beklemediğim şekilde Meslekçi Mehmet Amca bana 4 verdi; 10'luk sistemde 4 kalma notuydu. Hem teşekkür belgeme kara bir gölge düştü hem de bütünlemeye kaldım.</p>\n<p>Oysa Meslekçi Mehmet Amca babamın askerlik arkadaşıydı. Muhtemelen daha iyi olmamı istiyordu ama bu, kabararak yürüyen üst perdeden bir tavırla bir gencin heyecanla beklediği teşekkür belgesini elinden alıp onu kıracak şekilde yapılmamalıydı.</p>\n<p>Bütünleme günü beni daha önce tanımayan üç hocadan oluşan komisyonun karşısına oturdum. Kur'an-ı Kerim'in ilk sayfalarını açıp yüzünden okumamı istediler. Birkaç satır okumuştum ki arkadan gür bir ses yükseldi: <em>\"Onu yüzünden sınav yapmayın, onun sınavı Yâsîn suresinden!\"</em></p>\n<p>Komisyondaki hocalar, <em>\"Yapma be hocam, daha birinci sınıf bu çocuk, hâfız bile değilken sınıfta bırakılır mı?\"</em> diye itiraz etti. <em>\"Siz karışmayın, onun babası benim askerlik arkadaşım\"</em> dedi. Allah'tan hocalar beni onun insafına bırakmadılar, yüzüne okumamı dinleyip 8 verdiler ve dersi geçtim.</p>\n<p>Meslekçi Mehmet Amca daha sonra siyasette milletvekilliği gibi önemli makamlara bile geldi. Hakkımı helal etmedim, etmeyeceğim de… Adaletin ilâhî seviyede tecelli edeceği günü sabırla bekliyorum. Gençlere ve gençliğe zulmetmekten uzak durun; aynanın karşısına geçin ve kendinize <em>\"Ben nerede yanlış yaptım?\"</em> diye sorun.</p>\n<p class=\"article-author-note\"><strong>Yazar:</strong> Okan · 1 Aralık 2026</p>"
+    },
+    "en": {
+      "title": "Vocational Teacher Uncle Mehmet",
+      "summary": "A sixth-grade Qur'an oral exam memoir: being failed into summer re-exams over an extra-curricular memorization task, rescued by a fair exam board.",
+      "content": "<p class=\"lead\">In the first semester of sixth grade, I earned an honor certificate, and by the end of the second semester I had the grades to earn it again. Only one oral exam remained: Qur'an recitation.</p>\n<p>Because I had learned to read the Qur'an before primary school, I volunteered for advanced memorization beyond the syllabus. While reciting the first page of Surah Ya-Sin from memory, I made 6–7 minor mistakes. Unexpectedly, Uncle Mehmet—who happened to be my father's old army friend—gave me 4 out of 10, a failing grade that cost me my honor certificate and sent me to summer make-up exams.</p>\n<p>On the make-up exam day, three unfamiliar teachers opened the first pages of the Qur'an and asked me to read by sight. After a few lines, a loud voice echoed from behind: <em>\"Don't test him by sight! His exam is Surah Ya-Sin from memory!\"</em></p>\n<p>The examiners objected: <em>\"He's only a first-year student and not even a hafiz—how can you fail him for that?\"</em> He replied, <em>\"Stay out of it, his father is my army buddy.\"</em> Thankfully, the committee refused to yield, evaluated my sight-reading fairly, and passed me with an 8.</p>\n<p>Years later, Uncle Mehmet rose to high political office. Yet I have never forgiven that injustice. Those who occupy teaching desks must never crush young hearts under the guise of authority.</p>\n<p class=\"article-author-note\"><strong>Author:</strong> Okan · December 1, 2026</p>"
+    },
+    "ar": {
+      "title": "المعلم المهني العم محمد",
+      "summary": "ذكريات امتحان القرآن الكريم الشفهي في الصف الأول الإعدادي، والرسوب بسبب حفظٍ إضافي خارج المنهج، وإنصاف لجنة الامتحان التكميلي.",
+      "content": "<p class=\"lead\">في الفصل الأول من الصف الأول الإعدادي نلتُ شهادة التقدير، وكنت على وشك نيلها في الفصل الثاني أيضاً، ولم يبقَ سوى الامتحان الشفهي للقرآن الكريم.</p>\n<p>لأنني كنت أتقن القراءة منذ الصغر، تقدمتُ طوعاً لحفظ سور إضافية. وعندما تلوت الصفحة الأولى من سورة يس غيباً أخطأت في 6–7 مواضع، فأعطاني العم محمد —زميل والدي في الخدمة العسكرية— 4 من 10، فحُرِمت من شهادة التقدير وبقيتُ للدور الثاني.</p>\n<p>في امتحان الدور الثاني، طلب مني ثلاثة معلمين القراءة نظراً من المصحف، وما إن قرأت بضعة أسطر حتى دوّى صوته من الخلف: <em>«لا تمتحنوه نظراً، امتحانه في حفظ سورة يس!»</em> فاعترض المعلمون وأنصفوني ومنحوني 8 درجات لأنجح في المادة.</p>\n<p>تولّى العم محمد لاحقاً مناصب سياسية رفيعة، لكنني لم أسامحه على ظلمه لطفل متحمس. على من يجلس على كرسي التعليم ألا يستغل سلطته لكسر نفوس الشباب.</p>\n<p class=\"article-author-note\"><strong>الكاتب:</strong> أوكان · 1 ديسمبر 2026</p>"
+    }
+  },
+  {
+    "id": 14,
+    "code": "an004",
+    "slug": "tavuk-cevirme",
+    "slug_en": "rotisserie-chicken",
+    "type": "anilts",
+    "category": "Yatılı & Esnaf Hatırası",
+    "category_en": "Boarding School & Memoir",
+    "category_ar": "ذكريات القسم الداخلي",
+    "date": "1 Aralık 2026",
+    "published_at": "2026-12-01T16:00:00Z",
+    "readTime": "6 dk okuma",
+    "icon": "🍗",
+    "image": "/media/blog/aniltilar/004-tavuk-cevirme.webp",
+    "tr": {
+      "title": "Tavuk Çevirme",
+      "summary": "Devlet parasız yatılı lise yıllarında artan harçlıkla girilen lüks lokanta, çatal-bıçak çekingenliği ve kasadaki esnaf amcanın gözleri dolduran ikramı.",
+      "content": "<p class=\"lead\">Bundan yıllarca önce güzel ülkemin güzide bir lisesinde devlet parasız yatılı okuyan bir öğrenciydim. Aylık 9 TL civarı olan harçlığımıza bir gün zam yapılıp 23 TL'ye çıkarıldı ve üç aylık birikmişin verileceği aya denk gelince birden zengin gibi olmuştuk.</p>\n<p>Üç kafadar sporcu arkadaştık: biri dereceli güreşçi, diğeri dövüş sanatları ustası, ben de amatör basketbol ve maraton koşucusu. Şehrin göbeğinde, o zamanlar yalnızca lüks et lokantalarında bulunan tavuk çevirmeden yemek için bir lokantaya girdik. Kıyafetlerimiz temiz ama yatılı öğrenci hâliyle derbederdi.</p>\n<p>Güreşçi arkadaşım garsona <em>\"Kardeş, bize 3 tane hiç kesilmemiş tavuk çevirmeden bütün ver\"</em> dedi. Tavuklarımız bulgur pilavı, salata ve söğüşle birlikte geldi. Etrafımıza baktık: herkes bir elinde bıçak, diğerinde çatal, özenle kesip yiyordu. Bizim için ise <em>\"Balık, tavuk, kelle; bunların hepsi yenilir elle\"</em> düsturu geçerliydi.</p>\n<p>Arkadaşım <em>\"Kasmaya gerek yok, bildiğimiz yoldan devam\"</em> deyip <em>\"Bismillah\"</em> ile tavuğun budunu koparıp yemeye başladı. Biz de tabağa eğilip elle yemeye koyulduk. Biraz doyup etrafa baktığımızda bir de ne görelim: meğer lokanta müşterilerinin yarısından fazlası böyle bir özgürlüğü başlatacak öncü arıyormuş! Çoğu kişi çatal bıçağı bırakıp bizim gibi elle yemeye başlamıştı.</p>\n<p>Yemeği bitirip kasaya gittik. Kasadaki amcabey kim olduğumuzu sordu; devlet parasız yatılı okuduğumuzu söyledik. O günler insanlık dolu günlerdi. Kasadaki amcabey, <em>\"Afiyet olsun gençler, yemeğiniz benden. Ne zaman isterseniz gelin, beni bulun\"</em> dedi. Paramızı vermek istedik ama kabul etmedi. Lokantadan çıktığımızda gözlerimiz dolmuş, nutkumuz tutulmuştu; yurda kadar kimse tek kelime konuşamadı.</p>\n<p>İçeri girerken gözümüze \"patron kılıklı\" görünen o adam, çıkarken ömrümüz boyunca unutamayacağımız bir \"amcabey\" olmuştu. Ayrıca insanlar çoğu zaman <em>\"Başkaları ne der?\"</em> diye istemedikleri kalıpların içine sıkışıyor; oysa birileri cesaret edip öncülük yapınca herkes rahatlayıp kendi özüne dönüyor.</p>\n<p class=\"article-author-note\"><strong>Yazar:</strong> Okan · 1 Aralık 2026</p>"
+    },
+    "en": {
+      "title": "Rotisserie Chicken",
+      "summary": "A boarding-school memoir: three teenage athletes splurging their raised stipend at an upscale restaurant, ditching forks and knives, and a shopkeeper's unforgettable generosity.",
+      "content": "<p class=\"lead\">Years ago, I was a state-funded boarding high school student. When our modest stipend suddenly jumped from 9 TL to 23 TL right on a quarterly payout, three of us felt rich overnight.</p>\n<p>We were three athletic friends—a ranked wrestler, a martial artist, and me, a distance runner and basketball player. We walked into an upscale downtown restaurant, the only kind of place serving whole rotisserie chicken back then, looking clean yet unmistakably scruffy in our boarding-school clothes.</p>\n<p>Looking around, every guest was neatly slicing meat with a knife and fork. We had never eaten chicken that way. My friend whispered, <em>\"No need to pretend—let's eat the way we know,\"</em> said <em>Bismillah</em>, and tore off a drumstick by hand. Minutes later, when we finally looked up from our plates, over half the dining room had ditched their cutlery and followed our lead!</p>\n<p>At the register, the older owner asked who we were. Hearing we were boarding-school students, he smiled warmly: <em>\"Enjoy it, boys—your meal is on me. Come find me anytime.\"</em> We insisted on paying, but he refused. Walking back to the dorm, tears welled in our eyes and none of us could utter a single word.</p>\n<p>The man who looked like a stern boss at the door became an unforgettable uncle by the time we left—and we learned how often people stay trapped in rigid social molds simply waiting for someone brave enough to be authentic.</p>\n<p class=\"article-author-note\"><strong>Author:</strong> Okan · December 1, 2026</p>"
+    },
+    "ar": {
+      "title": "الدجاج المشوي",
+      "summary": "ذكريات من القسم الداخلي بالثانوية: ثلاثة أصدقاء يدخلون مطعماً فاخراً بعد زيادة المنحة، وتناول الطعام باليد، وكرم صاحب المطعم الذي أبكاهم.",
+      "content": "<p class=\"lead\">قبل سنوات، كنت طالباً في القسم الداخلي المجاني بالثانوية. وذات يوم زادت منحتنا الشهرية من 9 إلى 23 ليرة وتزامن ذلك مع صرف مستحقات ثلاثة أشهر، فشعرنا وكأننا أصبحنا أغنياء.</p>\n<p>كنا ثلاثة أصدقاء رياضيين، فقررنا دخول مطعم فاخر وسط المدينة لتناول الدجاج المشوي، رغم ملابسنا البسيطة التي تشي بحال طلاب السكن الداخلي. حولنا كان الجميع يستخدمون الشوكة والسكين، أما نحن فقلنا «بسم الله» وبدأنا نأكل بأيدينا. وبعد دقائق، التفتنا لنرى أن أكثر من نصف زبائن المطعم تركوا الشوكة والسكين واتّبعوا طريقتنا!</p>\n<p>عند الحساب، سألنا العم صاحب المطعم عمّن نكون، فلما علم أننا طلاب سكن داخلي قال: <em>«هنيئاً لكم يا أبنائي، غداؤكم على حسابي، وتعالوا متى شئتم.»</em> خرجنا والدموع في أعيننا ولم ينطق أحدنا بكلمة حتى وصلنا إلى السكن.</p>\n<p>الرجل الذي ظنناه مالكاً متجهماً عند الدخول صار أباً كريماً لا يُنسى عند الخروج، وتعلمنا كيف أن الناس غالباً ما يتقيدون بقوالب شكلية بانتظار من يجرؤ على البساطة.</p>\n<p class=\"article-author-note\"><strong>الكاتب:</strong> أوكان · 1 ديسمبر 2026</p>"
     }
   }
 ];
@@ -388,6 +674,72 @@ function toggleTTSAccordion(forceOpen) {
   }
 }
 
+function renderSeriesNavigationBox() {
+  var elContent = document.getElementById('readContent');
+  if (!elContent || !elContent.parentNode) return;
+
+  var box = document.getElementById('postSeriesBox');
+  if (!currentPost || !currentPost.seriesId) {
+    if (box) box.style.display = 'none';
+    return;
+  }
+
+  var seriesPosts = blogPostsData.filter(function(p) {
+    return p.seriesId === currentPost.seriesId;
+  }).sort(function(a, b) {
+    return (a.seriesOrder || 0) - (b.seriesOrder || 0);
+  });
+
+  if (seriesPosts.length === 0) {
+    if (box) box.style.display = 'none';
+    return;
+  }
+
+  if (!box) {
+    box = document.createElement('nav');
+    box.id = 'postSeriesBox';
+    box.className = 'post-series-box';
+    box.setAttribute('aria-label', 'Series Navigation');
+    box.style.cssText = 'margin-top: 2rem; padding: 1.25rem; background: var(--bg-surface, #f8fafc); border: 1px solid var(--border-color, #e2e8f0); border-radius: 12px;';
+    elContent.parentNode.insertBefore(box, elContent.nextSibling);
+  }
+  box.style.display = 'block';
+
+  var lang = currentLang || 'tr';
+  var headingText = lang === 'ar'
+    ? '📚 سلسلة المشروع التعليمي (٦ أجزاء)'
+    : (lang === 'en' ? '📚 Series Index: Exam-Free Education Project (6 Parts)' : '📚 Yazı Dizisi: Sınavsız Liseye ve Üniversiteye Geçiş Projesi (6 Bölüm)');
+  var currentBadgeText = lang === 'ar'
+    ? 'تقرأ هذا المقال حالياً'
+    : (lang === 'en' ? 'Currently reading' : 'Şu an bu yazıyı okuyorsunuz');
+
+  var itemsHtml = seriesPosts.map(function(p, idx) {
+    var pLang = p[lang] || p.tr || {};
+    var pTitle = pLang.title || p.slug || '';
+    var isCurrent = String(p.id) === String(currentPost.id);
+    var numLabel = (idx + 1) + '. ';
+
+    if (isCurrent) {
+      return '<li style="padding: 0.65rem 0.85rem; border-radius: 8px; background: var(--bg-card, #ffffff); border: 1px solid var(--bizce-primary, #0284c7); display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">' +
+        '<span style="font-weight: 700; color: var(--text-primary, #0f172a);">' + numLabel + pTitle + '</span>' +
+        '<span style="font-size: 0.78rem; font-weight: 600; color: var(--bizce-primary, #0284c7); background: rgba(2, 132, 199, 0.1); padding: 0.2rem 0.6rem; border-radius: 999px; white-space: nowrap;">(' + currentBadgeText + ')</span>' +
+      '</li>';
+    }
+
+    var pSlug = getPostCodeSlug(p, lang);
+    var pUrl = buildBlogLangUrl('/blog/' + p.type + '/' + pSlug);
+    var safeId = String(p.id).replace(/'/g, "\\'");
+    return '<li style="padding: 0.6rem 0.85rem; border-radius: 8px; border: 1px solid transparent; transition: background 0.15s;">' +
+      '<a href="' + pUrl + '" onclick="event.preventDefault(); openPost(\'' + safeId + '\');" style="color: var(--bizce-primary, #0284c7); font-weight: 600; text-decoration: none; display: block;">' +
+        numLabel + pTitle +
+      '</a>' +
+    '</li>';
+  }).join('');
+
+  box.innerHTML = '<h4 style="margin: 0 0 0.85rem 0; font-size: 1rem; font-weight: 700; color: var(--text-primary, #0f172a);">' + headingText + '</h4>' +
+    '<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem;">' + itemsHtml + '</ul>';
+}
+
 function updateReaderViewLanguage() {
   if (!currentPost) return;
 
@@ -406,10 +758,23 @@ function updateReaderViewLanguage() {
   if (elDate) elDate.innerText = currentPost.date;
 
   if (elContent) {
-    var rawContent = langData.content || '';
-    elContent.innerHTML = rawContent.replace(/\.\.\/media\//g, '/media/');
+    var rawContent = (langData.content || '').replace(/\.\.\/media\//g, '/media/');
+    if (currentPost.image && !/<img\b/i.test(rawContent)) {
+      var imgSrc = currentPost.image.startsWith('../') ? currentPost.image.replace(/^\.\.\//, '/') : currentPost.image;
+      var safeAlt = String(langData.title || '').replace(/"/g, '&quot;');
+      var figHtml = '<figure class="blog-post-figure" style="margin: 1.5rem 0; text-align: center;"><img src="' + imgSrc + '" alt="' + safeAlt + '" style="max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.12);" loading="lazy"></figure>';
+      var leadCloseIdx = rawContent.indexOf('</p>');
+      if (leadCloseIdx !== -1) {
+        rawContent = rawContent.slice(0, leadCloseIdx + 4) + figHtml + rawContent.slice(leadCloseIdx + 4);
+      } else {
+        rawContent = figHtml + rawContent;
+      }
+    }
+    elContent.innerHTML = rawContent;
     applyFontSize();
   }
+
+  renderSeriesNavigationBox();
 
   var readTimeStr = getDynamicReadTime(langData.content, currentLang);
   if (elTime) elTime.innerText = '⏱️ ' + readTimeStr;
@@ -697,6 +1062,21 @@ function updateBlogMetaAndSchema(post, langData) {
   var ogUrl = document.querySelector('meta[property="og:url"]');
   if (ogUrl) ogUrl.setAttribute('content', shareUrl);
 
+  var rawImg = post.image ? (post.image.startsWith('../') ? post.image.replace(/^\.\.\//, '/') : post.image) : '';
+  var fullImgUrl = rawImg ? (rawImg.indexOf('http') === 0 ? rawImg : 'https://msklabs.org' + (rawImg.charAt(0) === '/' ? rawImg : '/' + rawImg)) : 'https://msklabs.org/img/MSKLabsLogo.svg';
+
+  var ogImage = document.querySelector('meta[property="og:image"]');
+  if (ogImage) ogImage.setAttribute('content', fullImgUrl);
+
+  var twTitle = document.querySelector('meta[name="twitter:title"]');
+  if (twTitle) twTitle.setAttribute('content', titleText);
+
+  var twDesc = document.querySelector('meta[name="twitter:description"]');
+  if (twDesc && descText) twDesc.setAttribute('content', descText);
+
+  var twImage = document.querySelector('meta[name="twitter:image"]');
+  if (twImage) twImage.setAttribute('content', fullImgUrl);
+
   var canonical = document.querySelector('link[rel="canonical"]');
   if (canonical) canonical.setAttribute('href', shareUrl);
 
@@ -707,14 +1087,17 @@ function updateBlogMetaAndSchema(post, langData) {
     ldScript.type = 'application/ld+json';
     document.head.appendChild(ldScript);
   }
+  var pubDate = (post.published_at && String(post.published_at).slice(0, 10)) || "2026-09-29";
   var articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": langData.title || "",
     "description": descText || "",
+    "image": fullImgUrl,
+    "inLanguage": currentLang || "tr",
     "url": shareUrl,
-    "datePublished": "2026-09-29",
-    "dateModified": "2026-10-02",
+    "datePublished": pubDate,
+    "dateModified": pubDate,
     "author": {
       "@type": "Organization",
       "name": "MSK Labs",
@@ -1563,8 +1946,10 @@ function loadRemotePosts() {
             date: dateStr,
             readTime: '5 dk okuma',
             icon: sec === 'anilts' ? '📖' : (sec === 'guncel' ? '📰' : (sec === 'vlog' ? '🎬' : '💡')),
-            image: p.cover_image || null,
+            image: p.cover_image || (existingLocal ? existingLocal.image : null),
             video_url: p.video_url || null,
+            seriesId: p.series_id || (existingLocal ? existingLocal.seriesId : null),
+            seriesOrder: p.series_order || (existingLocal ? existingLocal.seriesOrder : null),
             published_at: p.published_at,
             tr: {
               title: p.title_tr || p.title || (existingLocal && existingLocal.tr ? existingLocal.tr.title : ''),
@@ -1594,7 +1979,12 @@ function loadRemotePosts() {
           }
         });
 
-        blogPostsData = remotePosts;
+        var localOnlyPosts = blogPostsData.filter(function(lp) {
+          return !remotePosts.some(function(rp) {
+            return String(rp.id) === String(lp.id) || String(rp.id).replace(/^post_/, '') === String(lp.id) || rp.slug === lp.slug;
+          });
+        });
+        blogPostsData = remotePosts.concat(localOnlyPosts);
 
         var readerView = document.getElementById('readerView');
         var readContent = document.getElementById('readContent');
