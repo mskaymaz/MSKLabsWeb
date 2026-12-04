@@ -639,3 +639,56 @@ html[dir="rtl"] .bizce-header-right-column,
 body.lang-ar .bizce-header-right-column {
   justify-content: flex-end !important; /* RTL modunda sol tarafa hizalanır */
 }
+
+/* Önceki / Sonraki Yazı Gezinti Kutusu */
+.post-prev-next-box {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.post-prev-next-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.15rem;
+  background: var(--bg-surface, #f8fafc);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.post-prev-next-card:hover {
+  border-color: var(--bizce-primary, #0284c7);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.1);
+}
+
+.post-prev-next-card.is-next {
+  text-align: end;
+}
+
+.post-prev-next-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--bizce-primary, #0284c7);
+  letter-spacing: 0.02em;
+}
+
+.post-prev-next-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-primary, #0f172a);
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .post-prev-next-box {
+    grid-template-columns: 1fr;
+  }
+  .post-prev-next-card.is-next {
+    text-align: start;
+  }
+}

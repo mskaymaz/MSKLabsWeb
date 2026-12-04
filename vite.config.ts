@@ -114,7 +114,8 @@ function blogRewritePlugin(): Plugin {
       server.middlewares.use((req, _res, next) => {
         if (req.url) {
           const urlPath = req.url.split('?')[0];
-          if (urlPath === '/blog' || urlPath === '/blog/' || (urlPath.startsWith('/blog/') && !urlPath.includes('.'))) {
+          const isBlogRoute = /^\/(?:(en|ar)\/)?blog(?:\/|$)/.test(urlPath) && !urlPath.includes('.');
+          if (isBlogRoute) {
             const query = req.url.includes('?') ? '?' + req.url.split('?')[1] : '';
             const target = '/blog/blog.html' + query;
             req.url = target;

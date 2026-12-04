@@ -752,6 +752,76 @@ function renderSeriesNavigationBox() {
     '<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem;">' + itemsHtml + '</ul>';
 }
 
+function renderPrevNextNavigationBox() {
+  var elContent = document.getElementById('readContent');
+  if (!elContent || !elContent.parentNode) return;
+
+  var box = document.getElementById('postPrevNextBox');
+  if (!currentPost) {
+    if (box) box.style.display = 'none';
+    return;
+  }
+
+  var sameTypePosts = blogPostsData.filter(function(p) {
+    return p.type === currentPost.type;
+  }).sort(function(a, b) {
+    if (a.published_at && b.published_at) {
+      return new Date(b.published_at) - new Date(a.published_at);
+    }
+    var aNum = parseInt(String(a.id).replace(/\D/g, ''), 10) || 0;
+    var bNum = parseInt(String(b.id).replace(/\D/g, ''), 10) || 0;
+    return bNum - aNum;
+  });
+
+  var idx = -1;
+  for (var i = 0; i < sameTypePosts.length; i++) {
+    if (String(sameTypePosts[i].id) === String(currentPost.id)) {
+      idx = i;
+      break;
+    }
+  }
+  if (idx === -1) {
+    if (box) box.style.display = 'none';
+    return;
+  }
+
+  var prevPost = (idx + 1 < sameTypePosts.length) ? sameTypePosts[idx + 1] : null;
+  var nextPost = (idx - 1 >= 0) ? sameTypePosts[idx - 1] : null;
+  if (!prevPost && !nextPost) {
+    if (box) box.style.display = 'none';
+    return;
+  }
+
+  if (!box) {
+    box = document.createElement('nav');
+    box.id = 'postPrevNextBox';
+    box.className = 'post-prev-next-box';
+    var anchor = document.getElementById('postSeriesBox') || elContent;
+    anchor.parentNode.insertBefore(box, anchor.nextSibling);
+  }
+  box.style.display = 'grid';
+
+  var lang = currentLang || 'tr';
+  var prevLabel = lang === 'ar' ? '← المقال السابق' : (lang === 'en' ? '← Previous Post' : '← Önceki Yazı');
+  var nextLabel = lang === 'ar' ? 'المقال التالي →' : (lang === 'en' ? 'Next Post →' : 'Sonraki Yazı →');
+  box.setAttribute('aria-label', lang === 'ar' ? 'التنقل بين المقالات' : (lang === 'en' ? 'Post Navigation' : 'Yazı Gezintisi'));
+
+  function buildNavCard(post, label, alignClass) {
+    if (!post) return '<div class="post-prev-next-empty"></div>';
+    var pLang = post[lang] || post.tr || {};
+    var pTitle = String(pLang.title || post.slug || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    var pSlug = getPostCodeSlug(post, lang);
+    var pUrl = buildBlogLangUrl('/blog/' + post.type + '/' + pSlug);
+    var safeId = String(post.id).replace(/'/g, "\\'");
+    return '<a href="' + pUrl + '" class="post-prev-next-card ' + alignClass + '" data-prev-next-link="1" onclick="event.preventDefault(); event.stopPropagation(); openPost(\'' + safeId + '\');">' +
+      '<span class="post-prev-next-label">' + label + '</span>' +
+      '<span class="post-prev-next-title">' + pTitle + '</span>' +
+    '</a>';
+  }
+
+  box.innerHTML = buildNavCard(prevPost, prevLabel, 'is-prev') + buildNavCard(nextPost, nextLabel, 'is-next');
+}
+
 function updateReaderViewLanguage() {
   if (!currentPost) return;
 
@@ -787,6 +857,7 @@ function updateReaderViewLanguage() {
   }
 
   renderSeriesNavigationBox();
+  renderPrevNextNavigationBox();
 
   var readTimeStr = getDynamicReadTime(langData.content, currentLang);
   if (elTime) elTime.innerText = '⏱️ ' + readTimeStr;
