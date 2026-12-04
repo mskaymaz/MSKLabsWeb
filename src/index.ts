@@ -18,6 +18,11 @@ export default {
     const url = new URL(request.url);
     const pathname = url.pathname;
 
+    // Eski bozuk PWA kısayollarından gelen /assets/index.html isteklerini ana sayfaya yönlendir
+    if (pathname === '/assets/index.html') {
+      return Response.redirect(new URL('/', url.origin).toString(), 301);
+    }
+
     // 0. Bakım Modu Kalkanı (Maintenance Shield Interceptor - HTTP 503 & Admin Bypass)
     const isStaticAsset = /\.(js|css|png|jpg|jpeg|gif|svg|ico|webp|woff|woff2|ttf|eot|webmanifest|json|map)$/i.test(pathname);
     const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/') || pathname.startsWith('/api/admin') || pathname.startsWith('/api/v1/admin');

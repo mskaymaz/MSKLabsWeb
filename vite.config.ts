@@ -145,34 +145,12 @@ export default defineConfig({
     copyStaticAssetsPlugin(),
     VitePWA({
       registerType: 'autoUpdate',
+      injectRegister: null,
       devOptions: {
         enabled: false
       },
       includeAssets: ['favicon.ico', 'pwa-192x192.png', 'pwa-512x512.png', 'img/MSKLabs_favicon.png'],
-      manifest: {
-        name: 'MSK Labs — Ücretsiz & Kullanıcı Odaklı Uygulamalar',
-        short_name: 'MSK Labs',
-        description: 'MSK Labs bağımsız mobil ve masaüstü yazılım ekosistemi ve yayın platformu',
-        theme_color: '#0f172a',
-        background_color: '#0f172a',
-        display: 'standalone',
-        start_url: '/',
-        scope: '/',
-        icons: [
-          {
-            src: '/pwa-192x192.png',
-            sizes: '192x192',
-            type: 'image/png',
-            purpose: 'any maskable'
-          },
-          {
-            src: '/pwa-512x512.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'any maskable'
-          }
-        ]
-      },
+      manifest: false,
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg}'],
         cleanupOutdatedCaches: true,
