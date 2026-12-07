@@ -14,7 +14,41 @@ import {
  * ARCH-003 & COM-INBOUND-001 — Modular Route, Middleware & Inbound Email Worker Entry
  */
 export default {
-  async fetch(request: Request, env: Env, _ctx: ExecutionContext): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    const url = new URL(request.url);
+    const isDevHost = url.hostname.startsWith('dev.');
+
+    // dev.msklabs.org ortamını arama motorlarına tamamen kapat
+    if (isDevHost && url.pathname === '/robots.txt') {
+      return new Response('User-agent: *\nDisallow: /\n', {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'X-Robots-Tag': 'noindex, nofollow',
+        },
+      });
+    }
+
+    const response = await handleFetch(request, env, ctx);
+    if (!isDevHost) {
+      return response;
+    }
+
+    const headers = new Headers(response.headers);
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
+  },
+
+  async email(message: any, env: Env, ctx: ExecutionContext): Promise<void> {
+    await handleInboundEmail(message, env, ctx);
+  }
+};
+
+async function handleFetch(request: Request, env: Env, _ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     const pathname = url.pathname;
 
@@ -151,9 +185,4 @@ export default {
     } catch (err) {
       return globalErrorHandler(err, context);
     }
-  },
-
-  async email(message: any, env: Env, ctx: ExecutionContext): Promise<void> {
-    await handleInboundEmail(message, env, ctx);
-  }
-};
+}
