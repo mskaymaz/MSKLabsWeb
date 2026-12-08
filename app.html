@@ -1137,9 +1137,6 @@
         // Google Drive Direct Download
         var gdUrl = sl.google_drive || relInfo.drive || '';
         if (gdUrl) {
-          var drivePassHtml = relInfo.drivePass
-            ? `<div class="rar-pass-badge">${activeLang === 'ar' ? '🔑 كلمة مرور الملف: <strong>' + relInfo.drivePass + '</strong>' : (activeLang === 'en' ? '🔑 Archive Password: <strong>' + relInfo.drivePass + '</strong>' : '🔑 RAR Arşiv Şifresi: <strong>' + relInfo.drivePass + '</strong>')}</div>`
-            : '';
           downloadCards.push(`
             <a href="${gdUrl}" target="_blank" rel="noopener noreferrer" class="download-card">
               <div class="download-card-header">
@@ -1148,7 +1145,6 @@
               </div>
               <div class="download-card-status">
                 ${activeLang === 'ar' ? 'تنزيل بديل عبر Google Drive' : (activeLang === 'en' ? 'Alternative Google Drive Download' : 'Alternatif Google Drive İndirme')}
-                ${drivePassHtml}
               </div>
               <span class="download-tag tag-active">⚡ ${activeLang === 'ar' ? 'تنزيل مباشر' : (activeLang === 'en' ? 'Direct Download' : 'Doğrudan İndir')}</span>
             </a>
