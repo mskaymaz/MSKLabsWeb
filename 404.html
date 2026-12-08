@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/global.css?v=31">
-  <link rel="icon" type="image/png" href="img/favicon-96x96.png" sizes="96x96">
+  <link rel="stylesheet" href="/assets/css/global.css?v=31">
+  <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
 
   <style>
     .error-wrapper {
@@ -29,6 +29,7 @@
       align-items: center;
       justify-content: center;
       padding: 40px 20px;
+      width: 100%;
     }
     .error-card {
       background: var(--bg-card, #ffffff);
@@ -105,50 +106,107 @@
       transform: translateY(-2px);
     }
   </style>
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/analytics.js"></script>
-    <!-- Google tag (gtag.js) - Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WZES84LTL3"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-WZES84LTL3');
-    </script>
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/analytics.js" defer></script>
+  <!-- Google tag (gtag.js) - Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WZES84LTL3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WZES84LTL3');
+  </script>
 </head>
 <body class="lang-tr">
 
-  <header class="site-header-sticky"></header>
-
-  <div class="layout-wrapper">
-    <main class="error-wrapper">
-      <div class="error-card">
-        <div class="error-code">404</div>
-        <h1 class="error-title">
-          <span class="lang-tr">Sayfa Bulunamadı</span>
-          <span class="lang-en">Page Not Found</span>
-          <span class="lang-ar">الصفحة غير موجودة</span>
-        </h1>
-        <p class="error-desc">
-          <span class="lang-tr">Ulaşmaya çalıştığınız sayfa kaldırılmış, adı değiştirilmiş veya geçici olarak kullanım dışı kalmış olabilir.</span>
-          <span class="lang-en">The page you are looking for might have been removed, renamed, or is temporarily unavailable.</span>
-          <span class="lang-ar">ربما تمت إزالة الصفحة التي تبحث عنها، أو تغيير اسمها، أو أنها غير متاحة مؤقتاً.</span>
-        </p>
-        <div class="error-actions">
-          <a href="index.html" class="btn-primary">
-            🏠 <span class="lang-tr">Ana Sayfaya Dön</span><span class="lang-en">Go to Home</span><span class="lang-ar">الرئيسية</span>
-          </a>
-          <a href="apps.html" class="btn-secondary">
-            📱 <span class="lang-tr">Uygulamalarımızı İnceleyin</span><span class="lang-en">Our Apps</span><span class="lang-ar">تطبيقاتنا</span>
-          </a>
+<header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle">
+        <span>🔍 404</span>
+      </div>
+      <div class="header-logo-center">
+        <a href="/index.html" title="MSK Labs Ana Sayfa">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher">
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Tema Değiştir">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Menüyü Aç/Kapat" onclick="toggleMobileMenu()">
+            ☰
+          </button>
         </div>
       </div>
-    </main>
-
-    <footer class="site-footer"></footer>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/index.html">Ana Sayfa</a>
+        <span class="nav-divider">|</span>
+        <a href="/blog">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/apps.html">Uygulamalarımız</a>
+        <span class="nav-divider">|</span>
+        <a href="/about.html">Hakkımızda</a>
+        <span class="nav-divider">|</span>
+        <a href="/destek.html">Destek &amp; Talep</a>
+        <span class="nav-divider">|</span>
+        <a href="/contact.html">İletişim</a>
+      </nav>
+    </div>
   </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/index.html">🏠 Ana Sayfa</a>
+    <a href="/blog">✍️ Blog</a>
+    <a href="/apps.html">📱 Uygulamalarımız</a>
+    <a href="/about.html">ℹ️ Hakkımızda</a>
+    <a href="/destek.html">🎫 Destek &amp; Talep</a>
+    <a href="/contact.html">📞 İletişim</a>
+  </div>
+</header>
 
-  <script src="assets/js/layout.js"></script>
+<div class="layout-wrapper">
+  <main class="error-wrapper">
+    <div class="error-card">
+      <div class="error-code">404</div>
+      <h1 class="error-title">Sayfa Bulunamadı</h1>
+      <p class="error-desc">
+        Ulaşmaya çalıştığınız sayfa kaldırılmış, adı değiştirilmiş veya geçici olarak kullanım dışı kalmış olabilir.
+      </p>
+      <div class="error-actions">
+        <a href="/index.html" class="btn-primary">🏠 Ana Sayfaya Dön</a>
+        <a href="/apps.html" class="btn-secondary">📱 Uygulamalarımızı İnceleyin</a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/index.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Ana Sayfa</a> |
+    <a href="/blog" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
+    <a href="/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Uygulamalarımız</a> |
+    <a href="/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Hakkımızda</a> |
+    <a href="/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Biz Kimiz</a> |
+    <a href="/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">İletişim</a>
+  </div>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Vitrin</a> |
+    <a href="/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Destek &amp; Talep</a> |
+    <a href="/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">SSS</a> |
+    <a href="/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Gizlilik Politikası</a> |
+    <a href="/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Çerez Politikası</a> |
+    <a href="/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">KVKK</a> |
+    <a href="/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Kullanım Koşulları</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. Tüm hakları saklıdır.
+  </p>
+</footer>
+
+<script src="/assets/js/layout.js?v=20261208_01" defer></script>
 </body>
 </html>
-

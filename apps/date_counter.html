@@ -11,7 +11,7 @@
   <link rel="canonical" href="https://msklabs.org/apps/date_counter">
   <meta property="og:title" content="Date Counter – Masaüstü Tarih &amp; Hedef Sayacı | MSK Labs">
   <meta property="og:description" content="Date Counter; emeklilik, sınav, proje teslimi ve özel günlerinizi anlık takip eden reklamsız ve ücretsiz MSK Labs masaüstü tarih ve hedef sayacı uygulamasıdır.">
-  <meta property="og:url" content="https://msklabs.org/apps/date_counter.html">
+  <meta property="og:url" content="https://msklabs.org/apps/date_counter">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://msklabs.org/media/date-counter/logo.svg">
   <script type="application/ld+json">
@@ -40,11 +40,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/global.css?v=26">
+  <link rel="stylesheet" href="/assets/css/global.css?v=26">
   
-  <script src="../assets/js/config.js"></script>
-  <script src="../assets/js/analytics.js"></script>
-  <script src="../assets/js/layout.js"></script>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/analytics.js"></script>
+  <script src="/assets/js/layout.js?v=20261208_01"></script>
 
   <style>
     /* Üst Navigasyon (Geri Dön) */
@@ -351,28 +351,70 @@
       gtag('config', 'G-WZES84LTL3');
     </script>
   <!-- MSK Labs Favicon -->
-  <link rel="icon" type="image/png" href="../img/favicon-96x96.png" sizes="96x96">
-  <link rel="shortcut icon" href="../img/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="../img/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
+  <link rel="shortcut icon" href="/img/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
 </head>
 
 <body class="lang-tr">
 
-  <header class="site-header-sticky"></header>
+  <header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle">
+        <span>📱 UYGULAMALARIMIZ</span>
+      </div>
+      <div class="header-logo-center">
+        <a href="/index.html" title="MSK Labs Ana Sayfa">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher">
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Tema Değiştir">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Menüyü Aç/Kapat" onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/index.html">Ana Sayfa</a>
+        <span class="nav-divider">|</span>
+        <a href="/blog">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/apps.html">Uygulamalarımız</a>
+        <span class="nav-divider">|</span>
+        <a href="/about.html">Hakkımızda</a>
+        <span class="nav-divider">|</span>
+        <a href="/destek.html">Destek &amp; Talep</a>
+        <span class="nav-divider">|</span>
+        <a href="/contact.html">İletişim</a>
+      </nav>
+    </div>
+  </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/index.html">🏠 Ana Sayfa</a>
+    <a href="/blog">✍️ Blog</a>
+    <a href="/apps.html">📱 Uygulamalarımız</a>
+    <a href="/about.html">ℹ️ Hakkımızda</a>
+    <a href="/destek.html">🎫 Destek &amp; Talep</a>
+    <a href="/contact.html">📞 İletişim</a>
+  </div>
+</header>
 
   <div class="layout-wrapper">
-    <!-- Masaüstü Sol Reklam -->
-    <aside class="desktop-ad desktop-ad-left">
-      <div class="ad-placeholder">Masaüstü Sol Reklam<br>(120x300)</div>
-    </aside>
-
     <div class="portfolio-container">
 
       <div class="top-nav">
-        <a href="../apps.html" class="back-btn">
+        <a href="/apps.html" class="back-btn">
           <span class="lang-tr">← Tüm Uygulamalar</span>
-          <span class="lang-en">← All Apps</span>
-          <span class="lang-ar">← جميع التطبيقات</span>
+          
+          
         </a>
       </div>
 
@@ -380,143 +422,135 @@
       <div class="detail-card">
         <div class="app-header">
           <div class="app-big-icon">
-            <img src="../media/date-counter/logo.svg" alt="Date Counter" onerror="this.onerror=null; this.src='../media/date-counter/icon.png';">
+            <img src="/media/date-counter/logo.svg" alt="Date Counter" onerror="this.onerror=null; this.src='/media/date-counter/icon.png';">
           </div>
           <div class="app-title-group">
             <h1>Date Counter <span style="font-size: 1.1rem; font-weight: 600; color: #64748b;">(Tarih &amp; Hedef Sayacı)</span></h1>
             <div class="badges">
               <span class="badge badge-platform">
                 <span class="lang-tr">💻 Masaüstü Sistem (Windows)</span>
-                <span class="lang-en">💻 Desktop App (Windows)</span>
-                <span class="lang-ar">💻 تطبيق سطح المكتب (Windows)</span>
+                
+                
               </span>
               <span class="badge badge-status">
                 <span class="lang-tr">✨ v1.1.2 Yayında</span>
-                <span class="lang-en">✨ v1.1.2 Released</span>
-                <span class="lang-ar">✨ v1.1.2 نشط</span>
+                
+                
               </span>
               <span class="badge badge-free">
                 <span class="lang-tr">🆓 Ücretsizdir.</span>
-                <span class="lang-en">🆓 Free.</span>
-                <span class="lang-ar">🆓 مجاني.</span>
+                
+                
               </span>
             </div>
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:4px;">
               <a href="#download-section" class="hero-download-btn">
                 <span class="lang-tr">🚀 Uygulamayı İndir</span>
-                <span class="lang-en">🚀 Download App</span>
-                <span class="lang-ar">🚀 تنزيل التطبيق</span>
+                
+                
               </a>
-              <a href="../media/date-counter/guides/DateCounter_Kullanim_Kilavuzu_TR.pdf" target="_blank" rel="noopener noreferrer" download="DateCounter_Kullanim_Kilavuzu_TR.pdf" class="hero-guide-btn lang-tr" title="Kullanım Kılavuzu (PDF)">
+              <a href="/media/date-counter/guides/DateCounter_Kullanim_Kilavuzu_TR.pdf" target="_blank" rel="noopener noreferrer" download="DateCounter_Kullanim_Kilavuzu_TR.pdf" class="hero-guide-btn lang-tr" title="Kullanım Kılavuzu (PDF)">
                 <span>📖 Kullanım Kılavuzu (PDF)</span>
               </a>
-              <a href="../media/date-counter/guides/DateCounter_Kullanim_Kilavuzu_TR.html" target="_blank" rel="noopener noreferrer" class="hero-guide-btn lang-tr" title="Kılavuzu Web'de Oku">
+              <a href="/media/date-counter/guides/DateCounter_Kullanim_Kilavuzu_TR.html" target="_blank" rel="noopener noreferrer" class="hero-guide-btn lang-tr" title="Kılavuzu Web'de Oku">
                 <span>🌐 Web'de Oku</span>
               </a>
-              <a href="../media/date-counter/guides/DateCounter_User_Guide_EN.pdf" target="_blank" rel="noopener noreferrer" download="DateCounter_User_Guide_EN.pdf" class="hero-guide-btn lang-en" title="User Guide (PDF)">
-                <span>📖 User Guide (PDF)</span>
-              </a>
-              <a href="../media/date-counter/guides/DateCounter_User_Guide_EN.html" target="_blank" rel="noopener noreferrer" class="hero-guide-btn lang-en" title="Read Guide Online">
-                <span>🌐 Read Online</span>
-              </a>
-              <a href="../media/date-counter/guides/DateCounter_User_Guide_AR.pdf" target="_blank" rel="noopener noreferrer" download="DateCounter_User_Guide_AR.pdf" class="hero-guide-btn lang-ar" title="دليل الاستخدام (PDF)">
-                <span>📖 دليل الاستخدام (PDF)</span>
-              </a>
-              <a href="../media/date-counter/guides/DateCounter_User_Guide_AR.html" target="_blank" rel="noopener noreferrer" class="hero-guide-btn lang-ar" title="قراءة الدليل عبر الويب">
-                <span>🌐 قراءة عبر الويب</span>
-              </a>
+              
+              
+              
+              
             </div>
           </div>
         </div>
 
         <div class="app-description">
           <span class="lang-tr"><strong>Date Counter (Tarih &amp; Hedef Sayacı)</strong>; hedef yaş hesaplamalarının yanı sıra sınav süreçleri, proje teslim tarihleri, askerlik dönüşü, yıl dönümleri veya hayatınızdaki önemli dönüm noktalarını anlık olarak takip etmenizi sağlayan şık ve gelişmiş bir masaüstü zaman yönetim aracıdır. Masaüstünüzde ve görev çubuğunuzda gözü yormayan şeffaf ve minimalist tasarımıyla yer alan uygulama; sade kullanım, yüksek kişiselleştirme, hassas zaman senkronizasyonu, tam 3 dil desteği ve %100 çevrimdışı gizlilik ilkeleriyle geliştirilmiştir. Hesap açma zorunluluğu yoktur; tüm hedef tarihleriniz doğrudan bilgisayarınızda güvenle saklanır.</span>
-          <span class="lang-en"><strong>Date Counter (Date &amp; Goal Tracker)</strong> is a sleek and advanced desktop time management tool designed to track target age milestones as well as exam schedules, project deadlines, military service countdowns, anniversaries, or important milestone dates in your life. Featuring a clean and minimalist desktop and taskbar docking design, it is built on principles of ease of use, high customizability, precise time synchronization, full 3-language support, and 100% offline privacy. No account required; all target dates remain safe on your device.</span>
-          <span class="lang-ar">تطبيق <strong>Date Counter (عداد التاريخ والأهداف)</strong> هو أداة أنيقة ومتقدمة لإدارة الوقت على سطح المكتب تتيح لك متابعة حسابات العمر المستهدف، إلى جانب فترات الامتحانات، مواعيد تسليم المشاريع، العودة من الخدمة العسكرية، الذكريات السنوية، أو المحطات الهامة في حياتك بشكل فوري. بتصميم شفاف وبسيط على سطح المكتب وشريط المهام، تم تطويره وفق مبادئ سهولة الاستخدام، التخصيص العالي، التزامن الدقيق للوقت، الدعم الكامل لـ 3 لغات، والخصوصية الكاملة بدون إنترنت. لا يتطلب حساباً؛ تبقى جميع مواعيدك المحفوظة آمنة على جهازك.</span>
+          
+          
         </div>
 
         <div class="features-title">
           <span class="lang-tr">Öne Çıkan Özellikler</span>
-          <span class="lang-en">Key Features</span>
-          <span class="lang-ar">الميزات الرئيسية</span>
+          
+          
         </div>
 
         <div class="features-grid">
           <div class="feature-box">
             <h4>🔒 
               <span class="lang-tr">Görev Çubuğu Entegrasyonu (Taskbar Docking)</span>
-              <span class="lang-en">Taskbar Docking &amp; Widget</span>
-              <span class="lang-ar">تكامل شريط المهام ودجت</span>
+              
+              
             </h4>
             <p>
               <span class="lang-tr">Ekranı kaplamadan görev çubuğunda yatay kaydırılabilir, Always-on-Top (Her zaman üstte) ve şeffaf sayaç görünümü.</span>
-              <span class="lang-en">Horizontal dockable widget on the taskbar, Always-on-Top floating mode, and transparent counter layout.</span>
-              <span class="lang-ar">ودجت أفقية على شريط المهام دون تغطية الشاشة، مع وضع البقاء في المقدمة دائماً والشريط الشفاف.</span>
+              
+              
             </p>
           </div>
 
           <div class="feature-box">
             <h4>🎯 
               <span class="lang-tr">3 Farklı Hesaplama Modu</span>
-              <span class="lang-en">3 Flexible Target Modes</span>
-              <span class="lang-ar">3 أنماط حساب مرنة</span>
+              
+              
             </h4>
             <p>
               <span class="lang-tr">Hedeflenen Süre (65), kullanıcının belirlediği Özel Yaş veya sınav/proje teslimi gibi gelecekteki Özel Tarih hedefleri.</span>
-              <span class="lang-en">Target Duration (65), custom target age, or specific milestone dates like exams, projects, and anniversaries.</span>
-              <span class="lang-ar">المدة المستهدفة (65)، العمر المستهدف المخصص، أو التواريخ الهامة المحددة مثل الامتحانات والمشاريع.</span>
+              
+              
             </p>
           </div>
 
           <div class="feature-box">
             <h4>📊 
               <span class="lang-tr">Çoklu Zaman Formatı Gösterimi</span>
-              <span class="lang-en">Multiple Time Format Display</span>
-              <span class="lang-ar">عرض بتنسيقات زمنية متعددة</span>
+              
+              
             </h4>
             <p>
               <span class="lang-tr">Kalan süreyi Detaylı (Yıl, Ay, Gün, HH:MM:SS), Gün Bazlı (Toplam gün), veya Toplam Saat, Dakika ve Saniye formatlarında canlı görüntüleyebilme.</span>
-              <span class="lang-en">Live display of remaining time in Detailed (Year, Month, Day, HH:MM:SS), Day-based, or Total Hours, Minutes, and Seconds formats.</span>
-              <span class="lang-ar">عرض مباشر للوقت المتبقي بتنسيق تفصيلي (سنة، شهر، يوم، HH:MM:SS)، حسب الأيام الإجمالية، أو بإجمالي الساعات والدقائق.</span>
+              
+              
             </p>
           </div>
 
           <div class="feature-box">
             <h4>🎨 
               <span class="lang-tr">Gelişmiş Görsel Tasarım &amp; Fontlar</span>
-              <span class="lang-en">Custom Visuals &amp; Typography</span>
-              <span class="lang-ar">تخصيص المظهر والخطوط</span>
+              
+              
             </h4>
             <p>
               <span class="lang-tr">İnce (Thin), Normal, Kalın (Bold) fontlar, renk özelleştirme, font boyutları ve ekran ölçekleme (Scale) tercihleri.</span>
-              <span class="lang-en">Thin, Normal, Bold font weights, custom color accents, font families, font sizes, and UI scaling control.</span>
-              <span class="lang-ar">خطوط رفيعة، عادية، وعريضة، تخصيص الألوان، وأحجام الخطوط وقياس الواجهة التكيفية (Scale).</span>
+              
+              
             </p>
           </div>
 
           <div class="feature-box">
             <h4>🌐 
               <span class="lang-tr">Tam 3 Dil Desteği (TR, EN, AR)</span>
-              <span class="lang-en">Full 3 Language Support</span>
-              <span class="lang-ar">دعم كامل لـ 3 لغات</span>
+              
+              
             </h4>
             <p>
               <span class="lang-tr">Türkçe, İngilizce ve Arapça anlık dinamik arayüz değişimi, tam yerelleştirilmiş bildirimler ve rehberler.</span>
-              <span class="lang-en">Instant real-time interface language switching between Turkish, English, and Arabic.</span>
-              <span class="lang-ar">التبديل الفوري والديناميكي للواجهة بين التركية، الإنجليزية، والعربية بنقرة واحدة.</span>
+              
+              
             </p>
           </div>
 
           <div class="feature-box">
             <h4>🛡️ 
               <span class="lang-tr">%100 Gizlilik &amp; Çevrimdışı Güvenlik</span>
-              <span class="lang-en">100% Offline &amp; Privacy</span>
-              <span class="lang-ar">100% عمل بدون إنترنت وخصوصية</span>
+              
+              
             </h4>
             <p>
               <span class="lang-tr">Üyelik veya hesap gerektirmez; tüm hedef verileriniz yerel bilgisayarınızda (`settings.json`) saklanır, son derece hafif mimari.</span>
-              <span class="lang-en">No signup required; all settings and target dates stay safe locally on your PC (`settings.json`) with low CPU usage.</span>
-              <span class="lang-ar">بدون تسجيل حساب؛ يتم حفظ جميع البيانات محلياً على جهازك (`settings.json`) وبنية خفيفة تستهلك المعالج بحد أدنى.</span>
+              
+              
             </p>
           </div>
         </div>
@@ -525,8 +559,8 @@
         <div class="manual-pdf-section" style="display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 14px 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; margin: 25px 0 30px 0; flex-wrap: wrap;">
           <div style="font-size: 0.95rem; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px;">
             <span class="lang-tr">📖 Kullanım Kılavuzu (PDF)</span>
-            <span class="lang-en">📖 User Manual (PDF)</span>
-            <span class="lang-ar">📖 دليل المستخدم (PDF)</span>
+            
+            
           </div>
           <div style="display: flex; align-items: center;">
             <span class="lang-tr">
@@ -534,16 +568,8 @@
                 📖 Kullanım Kılavuzu (Hazırlanıyor)
               </a>
             </span>
-            <span class="lang-en">
-              <a href="javascript:void(0)" onclick="alert('User manual (PDF) is being prepared and will be available soon.')" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; background: #ffffff; border: 1px solid #0284c7; color: #0284c7; border-radius: 8px; font-weight: 700; font-size: 0.88rem; text-decoration: none; transition: all 0.2s ease;">
-                📖 User Manual (In Progress)
-              </a>
-            </span>
-            <span class="lang-ar">
-              <a href="javascript:void(0)" onclick="alert('دليل المستخدم (PDF) قيد التجهيز وسيتم نشره قريباً.')" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; background: #ffffff; border: 1px solid #0284c7; color: #0284c7; border-radius: 8px; font-weight: 700; font-size: 0.88rem; text-decoration: none; transition: all 0.2s ease;">
-                📖 دليل المستخدم (قيد التجهيز)
-              </a>
-            </span>
+            
+            
           </div>
         </div>
 
@@ -552,13 +578,13 @@
           <div class="download-section-title">
             <span>
               <span class="lang-tr">📥 İndirme Seçenekleri</span>
-              <span class="lang-en">📥 Download Options</span>
-              <span class="lang-ar">📥 خيارات التنزيل</span>
+              
+              
             </span>
             <span class="download-version-badge">
               <span class="lang-tr">Uygulama Versiyonu: <strong>v1.1.2</strong></span>
-              <span class="lang-en">App Version: <strong>v1.1.2</strong></span>
-              <span class="lang-ar">إصدار التطبيق: <strong>v1.1.2</strong></span>
+              
+              
             </span>
           </div>
 
@@ -573,13 +599,13 @@
               </div>
               <div class="download-card-status">
                 <span class="lang-tr">Doğrudan İndir</span>
-                <span class="lang-en">Direct Download</span>
-                <span class="lang-ar">تنزيل مباشر</span>
+                
+                
               </div>
               <span class="download-tag tag-active">
                 <span class="lang-tr">⚡ Doğrudan Otomatik İndir (Tavsiye Edilen)</span>
-                <span class="lang-en">⚡ Direct Auto Download (Recommended)</span>
-                <span class="lang-ar">⚡ تنزيل تلقائي مباشر (موصى به)</span>
+                
+                
               </span>
             </a>
 
@@ -587,54 +613,52 @@
             <a href="https://drive.google.com/uc?export=download&confirm=no_antivirus&id=1cgJpGF6I1u2IuNlMWYaAMH66JO-18EDy" target="_blank" rel="noopener noreferrer" class="download-card">
               <div class="download-card-header">
                 <div class="download-card-icon">
-                  <img src="../assets/img/store/google-drive.png" alt="Google Drive" class="store-brand-icon">
+                  <img src="/assets/img/store/google-drive.png" alt="Google Drive" class="store-brand-icon">
                 </div>
                 <div class="download-card-title">Google Drive</div>
               </div>
               <div class="download-card-status">
                 <span class="lang-tr">İndir</span>
-                <span class="lang-en">Download</span>
-                <span class="lang-ar">تنزيل</span>
+                
+                
               </div>
               <span class="download-tag tag-active">
                 <span class="lang-tr">⚡ İndirme Bağlantısı</span>
-                <span class="lang-en">⚡ Download Link</span>
-                <span class="lang-ar">⚡ رابط التنزيل</span>
+                
+                
               </span>
             </a>
           </div>
         </div>
       </div>
 
-      <!-- Sayfa Altı Reklam Alanı -->
-      <div class="infeed-ad-container">
-        <div class="ad-placeholder">Sayfa Altı Reklam Alanı (Bottom Banner)</div>
-      </div>
+      </div> <!-- .portfolio-container Bitişi -->
 
-    </div> <!-- .portfolio-container Bitişi -->
-
-    <!-- Masaüstü Sağ Reklam -->
-    <aside class="desktop-ad desktop-ad-right">
-      <div class="ad-placeholder">Masaüstü Sağ Reklam<br>(120x300)</div>
-    </aside>
-
-  </div> <!-- .layout-wrapper Bitişi -->
+    </div> <!-- .layout-wrapper Bitişi -->
 
   <!-- Alt Bilgi / Footer -->
-  <footer class="site-footer" style="text-align: center; padding: 2rem 1rem; color: #64748b; font-size: 0.88rem;">
-    <div style="margin-bottom: 0.75rem;">
-      <a href="../index.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Ana Sayfa</span><span class="lang-en">Home</span><span class="lang-ar">الرئيسية</span></a> |
-      <a href="../blog/blog.html?type=bizce" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Bizce</span><span class="lang-en">Bizce</span><span class="lang-ar">بيزجه</span></a> |
-      <a href="../blog/blog.html?type=anilts" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Anıltılar</span><span class="lang-en">Anıltılar</span><span class="lang-ar">Anıltılar</span></a> |
-      <a href="../about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Hakkımızda</span><span class="lang-en">About Us</span><span class="lang-ar">عن الشركة</span></a> |
-      <a href="../destek.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Destek &amp; Talep</span><span class="lang-en">Support &amp; Feedback</span><span class="lang-ar">الدعم والطلبات</span></a> |
-      <a href="../contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">İletişim</span><span class="lang-en">Contact</span><span class="lang-ar">اتصل بنا</span></a> |
-      <a href="../faq.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">SSS</span><span class="lang-en">FAQ</span><span class="lang-ar">الأسئلة الشائعة</span></a> |
-      <a href="../privacy.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Gizlilik Politikası</span><span class="lang-en">Privacy Policy</span><span class="lang-ar">سياسة الخصوصية</span></a> |
-      <a href="../terms.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Kullanım Koşulları</span><span class="lang-en">Terms of Service</span><span class="lang-ar">شروط الخدمة</span></a>
-    </div>
-    <p class="copyright-line" style="margin: 0;">© 2026 MSK Labs. Tüm hakları saklıdır.</p>
-  </footer>
+  <footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/index.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Ana Sayfa</a> |
+    <a href="/blog" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
+    <a href="/apps.html" class="active-nav-link" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Uygulamalarımız</a> |
+    <a href="/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Hakkımızda</a> |
+    <a href="/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Biz Kimiz</a> |
+    <a href="/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">İletişim</a>
+  </div>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Vitrin</a> |
+    <a href="/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Destek &amp; Talep</a> |
+    <a href="/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">SSS</a> |
+    <a href="/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Gizlilik Politikası</a> |
+    <a href="/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Çerez Politikası</a> |
+    <a href="/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">KVKK</a> |
+    <a href="/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Kullanım Koşulları</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. Tüm hakları saklıdır.
+  </p>
+</footer>
 </body>
 
 </html>

@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://msklabs.org/cookies">
   <meta property="og:title" content="Çerez (Cookie) Politikası ve Tercih Yönetimi | MSK Labs">
   <meta property="og:description" content="MSK Labs web platformu için Çerez (Cookie) Politikası, yerel depolama teknolojileri ve çerez tercih yönetimi esasları.">
-  <meta property="og:url" content="https://msklabs.org/cookies.html">
+  <meta property="og:url" content="https://msklabs.org/cookies">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://msklabs.org/img/MSKLabsLogo.svg">
   <meta name="twitter:card" content="summary_large_image">
@@ -127,14 +127,14 @@
       line-height: 1.5;
     }
     .cookie-table th {
-      background: var(--bg-hover, #f8fafc);
+      background: var(--bg-surface, #f1f5f9);
       color: var(--text-main, #0f172a);
       font-weight: 700;
     }
     .legal-footer-meta {
       margin-top: 36px;
       padding: 14px 18px;
-      background: var(--bg-hover, #f8fafc);
+      background: var(--bg-surface, #f1f5f9);
       border: 1px solid var(--border-color, #e2e8f0);
       border-radius: 10px;
       font-size: 0.82rem;
@@ -177,35 +177,80 @@
 </head>
 <body class="lang-tr">
 
-<header class="site-header-sticky"></header>
+<header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle">
+        <span>🍪 ÇEREZ POLİTİKASI</span>
+      </div>
+      <div class="header-logo-center">
+        <a href="/index.html" title="MSK Labs Ana Sayfa">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher">
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Tema Değiştir">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Menüyü Aç/Kapat" onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/index.html">Ana Sayfa</a>
+        <span class="nav-divider">|</span>
+        <a href="/blog">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/apps.html">Uygulamalarımız</a>
+        <span class="nav-divider">|</span>
+        <a href="/about.html">Hakkımızda</a>
+        <span class="nav-divider">|</span>
+        <a href="/destek.html">Destek &amp; Talep</a>
+        <span class="nav-divider">|</span>
+        <a href="/contact.html">İletişim</a>
+      </nav>
+    </div>
+  </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/index.html">🏠 Ana Sayfa</a>
+    <a href="/blog">✍️ Blog</a>
+    <a href="/apps.html">📱 Uygulamalarımız</a>
+    <a href="/about.html">ℹ️ Hakkımızda</a>
+    <a href="/destek.html">🎫 Destek &amp; Talep</a>
+    <a href="/contact.html">📞 İletişim</a>
+  </div>
+</header>
 
 <div class="layout-wrapper">
 
-  <aside class="desktop-ad desktop-ad-left">
-    <div class="ad-placeholder">Masaüstü Sol Reklam<br>(120x300)</div>
-  </aside>
+  
 
   <main class="portfolio-container">
 
     <h1 class="page-title">
       <span class="lang-tr">Çerez (Cookie) Politikası</span>
-      <span class="lang-en">Cookie Policy</span>
-      <span class="lang-ar">سياسة ملفات تعريف الارتباط</span>
+      
+      
     </h1>
 
     <div class="legal-meta-bar">
       <div>
         <span>🍪 </span>
         <strong class="lang-tr">Şeffaf Çerez ve Tercih Yönetimi</strong>
-        <strong class="lang-en">Transparent Cookie &amp; Preferences Framework</strong>
-        <strong class="lang-ar">إطار إدارة ملفات تعريف الارتباط والتفضيلات</strong>
+        
+        
       </div>
       <div style="display:flex; gap:8px;">
         <button type="button" onclick="if(window.MSKCookieConsent){window.MSKCookieConsent.openPreferences();}else{alert('Çerez ayar paneli yükleniyor...');}" class="open-pref-btn" aria-label="Çerez Ayarları">
-          ⚙️ <span class="lang-tr">Çerez Ayarları</span><span class="lang-en">Cookie Preferences</span><span class="lang-ar">إعدادات الكوكيز</span>
+          ⚙️ <span class="lang-tr">Çerez Ayarları</span>
         </button>
         <button type="button" onclick="window.print()" class="print-btn" aria-label="Yazdır">
-          🖨️ <span class="lang-tr">PDF / Yazdır</span><span class="lang-en">Print / PDF</span><span class="lang-ar">طباعة / PDF</span>
+          🖨️ <span class="lang-tr">PDF / Yazdır</span>
         </button>
       </div>
     </div>
@@ -213,7 +258,7 @@
     <div class="static-page-card legal-content">
       <h2 style="font-size:1.35rem; font-weight:700; color:var(--text-main, #0f172a); margin-bottom:16px;">MSK Labs — Çerez (Cookie) Politikası ve Tercih Yönetimi (Taslak)</h2>
 
-      <div class="legal-highlight-box" style="margin:16px 0; padding:14px 18px; border-radius:10px; background:var(--bg-subtle, #f8fafc); border-left:4px solid var(--primary-color, #0284c7);"><p style="margin:0; line-height:1.7;"><strong>Belge Niteliği:</strong> Çevrim İçi Çerezler, Yerel Depolama (Local Storage) Teknolojileri ve Tercih Yönetimi Aydınlatma Metni  <br><strong>Kapsam:</strong> <code>msklabs.org</code> İnternet Sitesi ve Bağlı Tüm Web Alt Alan Adları</p></div>
+      <div class="legal-highlight-box" style="margin:16px 0; padding:14px 18px; border-radius:10px; background:var(--bg-surface, #f1f5f9); color:var(--text-main, #0f172a); border-left:4px solid var(--primary-color, #0284c7);"><p style="margin:0; line-height:1.7;"><strong>Belge Niteliği:</strong> Çevrim İçi Çerezler, Yerel Depolama (Local Storage) Teknolojileri ve Tercih Yönetimi Aydınlatma Metni  <br><strong>Kapsam:</strong> <code>msklabs.org</code> İnternet Sitesi ve Bağlı Tüm Web Alt Alan Adları</p></div>
 
       <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
 
@@ -313,25 +358,39 @@
 
       <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
 
-      <div class="legal-highlight-box" style="margin:16px 0; padding:14px 18px; border-radius:10px; background:var(--bg-subtle, #f8fafc); border-left:4px solid var(--primary-color, #0284c7);"><p style="margin:0; line-height:1.7;">📅 <strong>Son Güncelleme:</strong> 30 Ekim 2026</p></div>
+      <div class="legal-highlight-box" style="margin:16px 0; padding:14px 18px; border-radius:10px; background:var(--bg-surface, #f1f5f9); color:var(--text-main, #0f172a); border-left:4px solid var(--primary-color, #0284c7);"><p style="margin:0; line-height:1.7;">📅 <strong>Son Güncelleme:</strong> 30 Ekim 2026</p></div>
     </div>
 
 
-    <!-- SAYFA ALTI REKLAM ALANI -->
-    <div class="infeed-ad-container">
-      <div class="ad-placeholder">Sayfa Sonu Reklamı (Bottom Banner)</div>
-    </div>
+    </main>
 
-  </main>
-
-  <aside class="desktop-ad desktop-ad-right">
-    <div class="ad-placeholder">Masaüstü Sağ Reklam<br>(120x300)</div>
-  </aside>
+  
 
 </div>
 
-<footer class="site-footer"></footer>
-<script src="assets/js/layout.js"></script>
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/index.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Ana Sayfa</a> |
+    <a href="/blog" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
+    <a href="/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Uygulamalarımız</a> |
+    <a href="/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Hakkımızda</a> |
+    <a href="/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Biz Kimiz</a> |
+    <a href="/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">İletişim</a>
+  </div>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Vitrin</a> |
+    <a href="/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Destek &amp; Talep</a> |
+    <a href="/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">SSS</a> |
+    <a href="/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Gizlilik Politikası</a> |
+    <a href="/cookies.html" class="active-nav-link" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Çerez Politikası</a> |
+    <a href="/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">KVKK</a> |
+    <a href="/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Kullanım Koşulları</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. Tüm hakları saklıdır.
+  </p>
+</footer>
+<script src="/assets/js/layout.js?v=20261208_01"></script>
 </body>
 </html>
 

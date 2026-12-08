@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://msklabs.org/kvkk">
   <meta property="og:title" content="KVKK Aydınlatma Metni ve Başvuru Rehberi | MSK Labs">
   <meta property="og:description" content="MSK Labs 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) Madde 10 Kapsamında Genel Aydınlatma Metni ve Veri Sahibi Hakları.">
-  <meta property="og:url" content="https://msklabs.org/kvkk.html">
+  <meta property="og:url" content="https://msklabs.org/kvkk">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://msklabs.org/img/MSKLabsLogo.svg">
   <meta name="twitter:card" content="summary_large_image">
@@ -99,7 +99,7 @@
     .legal-footer-meta {
       margin-top: 36px;
       padding: 14px 18px;
-      background: var(--bg-hover, #f8fafc);
+      background: var(--bg-surface, #f1f5f9);
       border: 1px solid var(--border-color, #e2e8f0);
       border-radius: 10px;
       font-size: 0.82rem;
@@ -136,38 +136,83 @@
 </head>
 <body class="lang-tr">
 
-<header class="site-header-sticky"></header>
+<header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle">
+        <span>⚖️ KVKK</span>
+      </div>
+      <div class="header-logo-center">
+        <a href="/index.html" title="MSK Labs Ana Sayfa">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher">
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Tema Değiştir">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Menüyü Aç/Kapat" onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/index.html">Ana Sayfa</a>
+        <span class="nav-divider">|</span>
+        <a href="/blog">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/apps.html">Uygulamalarımız</a>
+        <span class="nav-divider">|</span>
+        <a href="/about.html">Hakkımızda</a>
+        <span class="nav-divider">|</span>
+        <a href="/destek.html">Destek &amp; Talep</a>
+        <span class="nav-divider">|</span>
+        <a href="/contact.html">İletişim</a>
+      </nav>
+    </div>
+  </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/index.html">🏠 Ana Sayfa</a>
+    <a href="/blog">✍️ Blog</a>
+    <a href="/apps.html">📱 Uygulamalarımız</a>
+    <a href="/about.html">ℹ️ Hakkımızda</a>
+    <a href="/destek.html">🎫 Destek &amp; Talep</a>
+    <a href="/contact.html">📞 İletişim</a>
+  </div>
+</header>
 
 <div class="layout-wrapper">
 
-  <aside class="desktop-ad desktop-ad-left">
-    <div class="ad-placeholder">Masaüstü Sol Reklam<br>(120x300)</div>
-  </aside>
+  
 
   <main class="portfolio-container">
 
     <h1 class="page-title">
       <span class="lang-tr">KVKK Aydınlatma Metni &amp; Başvuru Rehberi</span>
-      <span class="lang-en">KVKK Data Protection Disclosure &amp; Rights Guide</span>
-      <span class="lang-ar">بيان حماية البيانات الشخصية ودليل الحقوق</span>
+      
+      
     </h1>
 
     <div class="legal-meta-bar">
       <div>
         <span>⚖️ </span>
         <strong class="lang-tr">6698 Sayılı Kanun Madde 10 Kapsamında Bilgilendirme</strong>
-        <strong class="lang-en">Disclosure Pursuant to Statutory Data Protection Laws</strong>
-        <strong class="lang-ar">بيان بموجب المادة 10 من قانون حماية البيانات الشخصية</strong>
+        
+        
       </div>
       <button type="button" onclick="window.print()" class="print-btn" aria-label="Yazdır">
-        🖨️ <span class="lang-tr">PDF / Yazdır</span><span class="lang-en">Print / PDF</span><span class="lang-ar">طباعة / PDF</span>
+        🖨️ <span class="lang-tr">PDF / Yazdır</span>
       </button>
     </div>
 
     <div class="static-page-card legal-content">
       <h2 style="font-size:1.35rem; font-weight:700; color:var(--text-main, #0f172a); margin-bottom:16px;">MSK Labs — 6698 Sayılı KVKK Kapsamında Genel Aydınlatma Metni (Taslak)</h2>
 
-      <div class="legal-highlight-box" style="margin:16px 0; padding:14px 18px; border-radius:10px; background:var(--bg-subtle, #f8fafc); border-left:4px solid var(--primary-color, #0284c7);"><p style="margin:0; line-height:1.7;"><strong>Belge Niteliği:</strong> 6698 Sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") Madde 10 Uyarınca Aydınlatma Yükümlülüğü ve Veri Sahibi Başvuru Rehberi  <br><strong>Kapsam:</strong> <code>msklabs.org</code> Web Platformu, Tüm Alt Alan Adları, Masaüstü Yazılımları ve Mobil Uygulama Ekosistemi</p></div>
+      <div class="legal-highlight-box" style="margin:16px 0; padding:14px 18px; border-radius:10px; background:var(--bg-surface, #f1f5f9); color:var(--text-main, #0f172a); border-left:4px solid var(--primary-color, #0284c7);"><p style="margin:0; line-height:1.7;"><strong>Belge Niteliği:</strong> 6698 Sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") Madde 10 Uyarınca Aydınlatma Yükümlülüğü ve Veri Sahibi Başvuru Rehberi  <br><strong>Kapsam:</strong> <code>msklabs.org</code> Web Platformu, Tüm Alt Alan Adları, Masaüstü Yazılımları ve Mobil Uygulama Ekosistemi</p></div>
 
       <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
 
@@ -195,7 +240,7 @@
 
       <ol><li><strong>Kimlik Verileri:</strong> Kullanıcının yalnızca web sitesindeki destek formunu doldururken veya doğrudan kurumsal e-posta adreslerimize mesaj gönderirken kendi isteğiyle beyan ettiği Ad ve Soyad bilgisi. <em>(Uygulamalarımızın indirilmesinde veya çalıştırılmasında kimlik bilgisi talep edilmez.)</em></li><li><strong>İletişim Verileri:</strong> Kullanıcının destek talebi yanıtlama amacıyla paylaştığı e-posta adresi veya isteğe bağlı olarak kaydolduğu e-bülten aboneliği adresi.</li><li><strong>Müşteri İşlem ve Destek Verileri:</strong> Kullanıcı tarafından iletilen hata bildirimleri, teknik geri bildirimler, talep/şikâyet biletleri ve bu taleplerin çözümlenmesi sürecindeki yazışma kayıtları.</li><li><strong>İşlem ve Ağ Güvenliği Verileri:</strong> 5651 sayılı Kanun yükümlülüklerimiz ve sunucu altyapımızı siber saldırılara karşı koruma amacıyla web sunucularımız tarafından otomatik tutulan geçici internet protokolü (IP) adresi, erişim zaman damgaları ve tarayıcı kullanıcı arayüzü (User-Agent) bilgisi.</li><li><strong>Kullanıcı Tercih Verileri:</strong> Kullanıcının tarayıcısının yerel depolama alanında (<code>localStorage</code>) saklanan açık/koyu tema tercihi, arayüz dili ve çerez onay tercihleri.</li></ol>
 
-      <div class="legal-highlight-box" style="margin:16px 0; padding:14px 18px; border-radius:10px; background:var(--bg-subtle, #f8fafc); border-left:4px solid var(--primary-color, #0284c7);"><p style="margin:0; line-height:1.7;">⚠️ <strong>Özel Nitelikli Kişisel Veriler Hakkında Kesin Taahhüt:</strong>  <br>MSK Labs; kullanıcılardan hiçbir koşulda sağlık, biyometrik, inanç, etnik köken veya benzeri hiçbir <strong>özel nitelikli kişisel veri talep etmemekte ve işlememektedir.</strong></p></div>
+      <div class="legal-highlight-box" style="margin:16px 0; padding:14px 18px; border-radius:10px; background:var(--bg-surface, #f1f5f9); color:var(--text-main, #0f172a); border-left:4px solid var(--primary-color, #0284c7);"><p style="margin:0; line-height:1.7;">⚠️ <strong>Özel Nitelikli Kişisel Veriler Hakkında Kesin Taahhüt:</strong>  <br>MSK Labs; kullanıcılardan hiçbir koşulda sağlık, biyometrik, inanç, etnik köken veya benzeri hiçbir <strong>özel nitelikli kişisel veri talep etmemekte ve işlememektedir.</strong></p></div>
 
       <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
 
@@ -209,7 +254,7 @@
 
       <h2>Madde 4 — Yerel Öncelikli (Local-First) Mimari ve Kullanıcı Veri Egemenliği</h2>
 
-      <div class="legal-highlight-box" style="margin:16px 0; padding:14px 18px; border-radius:10px; background:var(--bg-subtle, #f8fafc); border-left:4px solid var(--primary-color, #0284c7);"><p style="margin:0; line-height:1.7;">🛡️ <strong>TAVİZSİZ MAHREMİYET TAAHHÜDÜ:</strong>  </p></div>
+      <div class="legal-highlight-box" style="margin:16px 0; padding:14px 18px; border-radius:10px; background:var(--bg-surface, #f1f5f9); color:var(--text-main, #0f172a); border-left:4px solid var(--primary-color, #0284c7);"><p style="margin:0; line-height:1.7;">🛡️ <strong>TAVİZSİZ MAHREMİYET TAAHHÜDÜ:</strong>  </p></div>
 
       <p>Uygulamalarımız <strong>merkezi kullanıcı hesabı açma veya oturum zorunluluğu getirmeyen, yerel öncelikli (local-first)</strong> mimariyle tasarlanmıştır:</p>
 
@@ -263,25 +308,39 @@
 
       <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
 
-      <div class="legal-highlight-box" style="margin:16px 0; padding:14px 18px; border-radius:10px; background:var(--bg-subtle, #f8fafc); border-left:4px solid var(--primary-color, #0284c7);"><p style="margin:0; line-height:1.7;">📅 <strong>Son Güncelleme:</strong> 30 Ekim 2026</p></div>
+      <div class="legal-highlight-box" style="margin:16px 0; padding:14px 18px; border-radius:10px; background:var(--bg-surface, #f1f5f9); color:var(--text-main, #0f172a); border-left:4px solid var(--primary-color, #0284c7);"><p style="margin:0; line-height:1.7;">📅 <strong>Son Güncelleme:</strong> 30 Ekim 2026</p></div>
     </div>
 
 
-    <!-- SAYFA ALTI REKLAM ALANI -->
-    <div class="infeed-ad-container">
-      <div class="ad-placeholder">Sayfa Sonu Reklamı (Bottom Banner)</div>
-    </div>
+    </main>
 
-  </main>
-
-  <aside class="desktop-ad desktop-ad-right">
-    <div class="ad-placeholder">Masaüstü Sağ Reklam<br>(120x300)</div>
-  </aside>
+  
 
 </div>
 
-<footer class="site-footer"></footer>
-<script src="assets/js/layout.js"></script>
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/index.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Ana Sayfa</a> |
+    <a href="/blog" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
+    <a href="/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Uygulamalarımız</a> |
+    <a href="/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Hakkımızda</a> |
+    <a href="/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Biz Kimiz</a> |
+    <a href="/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">İletişim</a>
+  </div>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Vitrin</a> |
+    <a href="/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Destek &amp; Talep</a> |
+    <a href="/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">SSS</a> |
+    <a href="/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Gizlilik Politikası</a> |
+    <a href="/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Çerez Politikası</a> |
+    <a href="/kvkk.html" class="active-nav-link" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">KVKK</a> |
+    <a href="/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Kullanım Koşulları</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. Tüm hakları saklıdır.
+  </p>
+</footer>
+<script src="/assets/js/layout.js?v=20261208_01"></script>
 </body>
 </html>
 

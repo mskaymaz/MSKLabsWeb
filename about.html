@@ -3,39 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hakkımızda & Biz Kimiz | MSK Labs</title>
+    <title>Hakkımızda &amp; Biz Kimiz | MSK Labs</title>
     <meta name="description" content="MSK Labs vizyonu, mobil ve masaüstü yazılım çözümleri ve kurumsal felsefemiz.">
     <meta name="theme-color" content="#0f172a">
     <link rel="canonical" href="https://msklabs.org/about">
-    <meta property="og:title" content="Hakkımızda & Biz Kimiz | MSK Labs">
+    <meta property="og:title" content="Hakkımızda &amp; Biz Kimiz | MSK Labs">
     <meta property="og:description" content="MSK Labs vizyonu, mobil ve masaüstü yazılım çözümleri ve kurumsal felsefemiz.">
-    <meta property="og:url" content="https://msklabs.org/about.html">
+    <meta property="og:url" content="https://msklabs.org/about">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://msklabs.org/img/BizKimiz2.jpg">
     <script>!function(){var t=localStorage.getItem("user_theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"===t&&document.documentElement.setAttribute("data-theme","dark")}()</script>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Flex:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/global.css?v=26">
+    <link rel="stylesheet" href="/assets/css/global.css?v=26">
 
     <!-- MSK Labs Favicon & Kısayol İkonları -->
-    <link rel="icon" type="image/png" href="img/favicon-96x96.png" sizes="96x96">
-    <link rel="shortcut icon" href="img/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
-    <script src="assets/js/config.js"></script>
-    <script src="assets/js/analytics.js"></script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "MSK Labs",
-    "url": "https://msklabs.org",
-    "logo": "https://msklabs.org/img/MSKLabsLogo.svg",
-    "description": "Kullanıcı odaklı, güvenli ve gizliliği önceleyen bağımsız yazılım laboratuvarı.",
-    "sameAs": ["https://github.com/mskaymaz"]
-  }
-  </script>
+    <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
+    <link rel="shortcut icon" href="/img/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+    <script src="/assets/js/config.js" defer></script>
+    <script src="/assets/js/analytics.js" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "MSK Labs",
+      "url": "https://msklabs.org",
+      "logo": "https://msklabs.org/img/MSKLabsLogo.svg",
+      "description": "Kullanıcı odaklı, güvenli ve gizliliği önceleyen bağımsız yazılım laboratuvarı.",
+      "sameAs": ["https://github.com/mskaymaz"]
+    }
+    </script>
     <!-- Google tag (gtag.js) - Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-WZES84LTL3"></script>
     <script>
@@ -47,31 +47,67 @@
 </head>
 <body class="lang-tr">
 
-<header class="site-header-sticky"></header>
+<header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle">
+        <span>ℹ️ HAKKIMIZDA</span>
+      </div>
+      <div class="header-logo-center">
+        <a href="/index.html" title="MSK Labs Ana Sayfa">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher">
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Tema Değiştir">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Menüyü Aç/Kapat" onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/index.html">Ana Sayfa</a>
+        <span class="nav-divider">|</span>
+        <a href="/blog">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/apps.html">Uygulamalarımız</a>
+        <span class="nav-divider">|</span>
+        <a href="/about.html" class="active-nav-link">Hakkımızda</a>
+        <span class="nav-divider">|</span>
+        <a href="/destek.html">Destek &amp; Talep</a>
+        <span class="nav-divider">|</span>
+        <a href="/contact.html">İletişim</a>
+      </nav>
+    </div>
+  </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/index.html">🏠 Ana Sayfa</a>
+    <a href="/blog">✍️ Blog</a>
+    <a href="/apps.html">📱 Uygulamalarımız</a>
+    <a href="/about.html" class="active-nav-link">ℹ️ Hakkımızda</a>
+    <a href="/destek.html">🎫 Destek &amp; Talep</a>
+    <a href="/contact.html">📞 İletişim</a>
+  </div>
+</header>
 
 <div class="layout-wrapper">
+  <main class="portfolio-container">
 
-  <!-- Masaüstü Sol Reklam (1280px üzerinde görünür) -->
-  <aside class="desktop-ad desktop-ad-left">
-    <div class="ad-placeholder">Masaüstü Sol Reklam<br>(120x600)</div>
-  </aside>
+    <h1 class="page-title" style="margin-bottom: 6px;">Hakkımızda</h1>
 
-  <!-- Ana İçerik Alanı -->
-  <div class="portfolio-container">
-
-    <h1 class="page-title" style="margin-bottom: 6px;">
-      <span class="lang-tr">Hakkımızda</span>
-      <span class="lang-en">About Us</span>
-      <span class="lang-ar">من نحن</span>
-    </h1>
-
-    <!-- BİZ KİMİZ ÖZEL BANNER GÖRSELİ (Başlığın Hemen Altında) -->
+    <!-- BİZ KİMİZ ÖZEL BANNER GÖRSELİ -->
     <div class="about-hero-container">
-      <img src="img/BizKimiz2.jpg" alt="MSK Labs Biz Kimiz" class="about-hero-img">
+      <img src="/img/BizKimiz2.jpg" alt="MSK Labs Biz Kimiz" class="about-hero-img">
     </div>
 
     <div class="static-page-card">
-      <div class="lang-tr">
+      <div>
         <h2>MSK Labs Vizyonu</h2>
         <p>MSK Labs, mobil (Android) ve masaüstü (Windows) platformları için kullanıcı dostu, yüksek performanslı ve hayatı kolaylaştıran özgün yazılım çözümleri geliştiren bağımsız bir teknoloji projesidir.</p>
         <p>Amacımız; ibadet takibinden emeklilik hesaplamalarına, donanım sağlığından konum bazlı hizmet araçlarına kadar geniş bir alanda güvenilir ve yenilikçi uygulamalar sunmaktır.</p>
@@ -80,90 +116,70 @@
         <ul>
           <li><strong>Güvenlik ve Gizlilik:</strong> Kullanıcı verilerini gereksiz yere işlemeyiz, izin almadan dış sunuculara aktarmayız.</li>
           <li><strong>Performans:</strong> Şarj ve sistem kaynağı dostu, hızlı ve hafif yazılımlar tasarlarız.</li>
-          <li><strong>Erişilebilirlik:</strong> Çoklu dil desteği (Türkçe, İngilizce, Arapça) ile küresel erişim ve kullanım kolaylığı sağlarız.</li>
+          <li><strong>Erişilebilirlik:</strong> Sade arayüz ve anlaşılır Türkçe içeriklerle herkes için kolay kullanım sağlarız.</li>
         </ul>
       </div>
 
-      <div class="lang-en">
-        <h2>MSK Labs Vision</h2>
-        <p>MSK Labs designs innovative, high-performance mobile (Android) and desktop (Windows) software solutions engineered to simplify daily routines.</p>
-        
-        <h2>Core Principles</h2>
-        <ul>
-          <li><strong>Privacy First:</strong> Respecting user data and device privacy.</li>
-          <li><strong>Resource Efficiency:</strong> Lightweight, battery-friendly applications.</li>
-          <li><strong>Global Accessibility:</strong> Multi-language support (TR, EN, AR).</li>
-        </ul>
-      </div>
-
-      <div class="lang-ar">
-        <h2>رؤية MSK Labs</h2>
-        <p>تلتزم MSK Labs بتطوير تطبيقات هاتف ومكتبية موثوقة وسهلة الاستخدام.</p>
-      </div>
-
-      <!-- BİZ KİMİZ TEXT METİN BLOKU (BizKimizText.jpg HTML DÖNÜŞÜMÜ) -->
+      <!-- BİZ KİMİZ TEXT METİN BLOKU -->
       <div class="biz-kimiz-text-container">
         <div class="biz-kimiz-top-slogan">
-          <span class="lang-tr">Kullanıcı Dostu Yazılım &amp;<br>İnsan Odaklı Geliştirme</span>
-          <span class="lang-en">User Friendly Software &amp;<br>Human Friendly Development</span>
-          <span class="lang-ar">برمجيات صديقة للمستخدم &amp;<br>تطوير قائم على الإنسان</span>
+          Kullanıcı Dostu Yazılım &amp;<br>İnsan Odaklı Geliştirme
         </div>
 
         <div class="biz-kimiz-pill-box">
-          <span class="lang-tr">Kullanım deneyimini bozmayan, kişisel verileri toplamayan,<br>kullanıcı dostu, geliştirici ve koruyucu<br>yazılımlar üretir.</span>
-          <span class="lang-en">Non-intrusive, privacy-respecting,<br>user-friendly, protective and empowering<br>software development.</span>
-          <span class="lang-ar">برمجيات مجانية دائماً، تحمي الخصوصية،<br>سهلة الاستخدام، مطورة وحامية للمستخدمين.</span>
+          Kullanım deneyimini bozmayan, kişisel verileri toplamayan,<br>kullanıcı dostu, geliştirici ve koruyucu<br>yazılımlar üretir.
         </div>
 
         <div class="biz-kimiz-italic-notice">
-          <span class="lang-tr">Lütfen fikirlerinizi ve tavsiyelerinizi ayrıntılı bir şekilde gönderiniz.</span>
-          <span class="lang-en">Please send your ideas and recommendations in detail.</span>
-          <span class="lang-ar">يرجى إرسال أفكارك وتوصياتك بالتفصيل.</span>
+          Lütfen fikirlerinizi ve tavsiyelerinizi ayrıntılı bir şekilde gönderiniz.
         </div>
 
         <div class="biz-kimiz-contact-pill">
-          <div class="biz-kimiz-contact-title">
-            <span class="lang-tr">İletişim ve fikirler için</span>
-            <span class="lang-en">For contact and feedback</span>
-            <span class="lang-ar">للتواصل والأفكار</span>
-          </div>
-          <a href="destek.html" class="biz-kimiz-contact-email">
-            <span class="lang-tr">Destek &amp; Talep Sayfası</span>
-            <span class="lang-en">Support &amp; Feedback Page</span>
-            <span class="lang-ar">صفحة الدعم والطلبات</span>
-          </a>
+          <div class="biz-kimiz-contact-title">İletişim ve fikirler için</div>
+          <a href="/destek.html" class="biz-kimiz-contact-email">Destek &amp; Talep Sayfası</a>
         </div>
 
         <a href="https://msklabs.org" class="biz-kimiz-web-url">
-          <img src="img/WebClick.svg" alt="Click" class="web-click-icon">
+          <img src="/img/WebClick.svg" alt="Click" class="web-click-icon">
           <span>www.msklabs.org</span>
         </a>
 
         <div class="biz-kimiz-bottom-tagline">
-          <span class="lang-tr">Mühendisliği &amp; Tasarımı &amp; Geliştirilmesi<br>Müslümanlar Tarafından Yapılmıştır.</span>
-          <span class="lang-en">Engineered &amp; Developed &amp; Designed<br>by Muslims</span>
-          <span class="lang-ar">تمت الهندسة والتصميم والتطوير<br>بواسطة المسلمين</span>
+          Mühendisliği &amp; Tasarımı &amp; Geliştirilmesi<br>Müslümanlar Tarafından Yapılmıştır.
         </div>
 
         <div class="biz-kimiz-email-footer">
-          <span class="lang-tr">e-posta : <a href="mailto:iletisim@msklabs.org">iletisim@msklabs.org</a></span>
-          <span class="lang-en">e-mail : <a href="mailto:contact@msklabs.org">contact@msklabs.org</a></span>
-          <span class="lang-ar">البريد الإلكتروني : <a href="mailto:contact@msklabs.org">contact@msklabs.org</a></span>
+          e-posta : <a href="mailto:iletisim@msklabs.org">iletisim@msklabs.org</a>
         </div>
       </div>
-
     </div>
 
-  </div>
-
-  <!-- Masaüstü Sağ Reklam (1280px üzerinde görünür) -->
-  <aside class="desktop-ad desktop-ad-right">
-    <div class="ad-placeholder">Masaüstü Sağ Reklam<br>(120x600)</div>
-  </aside>
-
+  </main>
 </div>
 
-<footer class="site-footer"></footer>
-<script src="assets/js/layout.js"></script>
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/index.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Ana Sayfa</a> |
+    <a href="/blog" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
+    <a href="/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Uygulamalarımız</a> |
+    <a href="/about.html" class="active-nav-link" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Hakkımızda</a> |
+    <a href="/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Biz Kimiz</a> |
+    <a href="/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">İletişim</a>
+  </div>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Vitrin</a> |
+    <a href="/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Destek &amp; Talep</a> |
+    <a href="/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">SSS</a> |
+    <a href="/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Gizlilik Politikası</a> |
+    <a href="/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Çerez Politikası</a> |
+    <a href="/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">KVKK</a> |
+    <a href="/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Kullanım Koşulları</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. Tüm hakları saklıdır.
+  </p>
+</footer>
+
+<script src="/assets/js/layout.js?v=20261208_01" defer></script>
 </body>
 </html>

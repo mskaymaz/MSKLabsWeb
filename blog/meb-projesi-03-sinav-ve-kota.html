@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sınavsız Liseye ve Üniversiteye Geçiş Projesi — Bölüm 3: Öğrenci Sınavı, Dinamik Puanlama ve Kota Sistemi | MSK Labs Blog</title>
+  <meta name="description" content="Öğrenci Sınavı, Dinamik Puanlama ve Kota Sistemi: Kademe geçme, geçer (50) ve yeter (80) not, dinamik soru puanlaması ve 8 hak kotası.">
+  <script>!function(){var t=localStorage.getItem("user_theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"===t&&document.documentElement.setAttribute("data-theme","dark")}()</script>
+  <link rel="canonical" href="https://msklabs.org/blog/meb-projesi-03-sinav-ve-kota">
+  <meta property="og:title" content="Sınavsız Liseye ve Üniversiteye Geçiş Projesi — Bölüm 3: Öğrenci Sınavı, Dinamik Puanlama ve Kota Sistemi | MSK Labs">
+  <meta property="og:description" content="Öğrenci Sınavı, Dinamik Puanlama ve Kota Sistemi.">
+  <meta property="og:url" content="https://msklabs.org/blog/meb-projesi-03-sinav-ve-kota">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://msklabs.org/media/blog/bizce/005-meb-projesi-2012-03-sinav-ve-kota.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Sınavsız Liseye ve Üniversiteye Geçiş Projesi (Temmuz 2012) — Bölüm 3 - Öğrenci Sınavı, Dinamik Puanlama ve Kota Sistemi",
+    "datePublished": "2026-10-12",
+    "author": {
+      "@type": "Person",
+      "name": "Mustafa Salih"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "MSK Labs",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://msklabs.org/img/MSKLabsLogo.svg"
+      }
+    },
+    "mainEntityOfPage": "https://msklabs.org/blog/meb-projesi-03-sinav-ve-kota"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/global.css?v=55">
+  <link rel="stylesheet" href="/assets/css/blog.css?v=55">
+  <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
+  <link rel="shortcut icon" href="/img/favicon.ico">
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/analytics.js" defer></script>
+  <!-- Google tag (gtag.js) - Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WZES84LTL3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WZES84LTL3');
+  </script>
+</head>
+<body class="lang-tr">
+
+<header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle">
+        <span>✍️ BLOG</span>
+      </div>
+      <div class="header-logo-center">
+        <a href="/index.html" title="MSK Labs Ana Sayfa">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher">
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Tema Değiştir">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Menüyü Aç/Kapat" onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/index.html">Ana Sayfa</a>
+        <span class="nav-divider">|</span>
+        <a href="/blog" class="active-nav-link">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/apps.html">Uygulamalarımız</a>
+        <span class="nav-divider">|</span>
+        <a href="/about.html">Hakkımızda</a>
+        <span class="nav-divider">|</span>
+        <a href="/destek.html">Destek &amp; Talep</a>
+        <span class="nav-divider">|</span>
+        <a href="/contact.html">İletişim</a>
+      </nav>
+    </div>
+  </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/index.html">🏠 Ana Sayfa</a>
+    <a href="/blog" class="active-nav-link">✍️ Blog</a>
+    <a href="/apps.html">📱 Uygulamalarımız</a>
+    <a href="/about.html">ℹ️ Hakkımızda</a>
+    <a href="/destek.html">🎫 Destek &amp; Talep</a>
+    <a href="/contact.html">📞 İletişim</a>
+  </div>
+</header>
+
+<div class="layout-wrapper">
+  <main class="portfolio-container main-content-area">
+
+    <div style="margin-bottom: 16px;">
+      <a href="/blog" style="display:inline-flex; align-items:center; gap:6px; text-decoration:none; font-weight:600; font-size:0.9rem; color:var(--primary-color, #0284c7);">← Tüm Blog Yazılarına Dön</a>
+    </div>
+
+    <article class="static-page-card">
+      <header style="margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color, #e2e8f0);">
+        <div class="post-meta" style="margin-bottom: 0.75rem; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+          <span class="post-tag">Eğitim Projesi · Bölüm 3/6</span>
+          <div style="display:flex; flex-direction:column; align-items:flex-end; text-align:right; font-size:0.85rem; color:var(--text-muted, #64748b); line-height:1.35;">
+            <strong style="color:var(--text-main, #0f172a); font-weight:600;">Mustafa Salih</strong>
+            <time datetime="2026-10-12">12 Ekim 2026</time>
+          </div>
+        </div>
+        <h1 style="font-size: 1.55rem; font-weight: 800; margin: 0 0 0.4rem 0; color: var(--text-main, #0f172a);">Sınavsız Liseye ve Üniversiteye Geçiş Projesi <span style="font-size: 0.75em; font-weight: 400; color: var(--text-muted, #64748b); white-space: nowrap;">(Temmuz 2012)</span></h1>
+        <p style="font-size: 1.05rem; font-weight: 600; color: var(--text-muted, #475569); margin: 0;">Bölüm 3 - Öğrenci Sınavı, Dinamik Puanlama ve Kota Sistemi</p>
+      </header>
+
+      <figure style="margin: 0 0 1.5rem 0; text-align: center;">
+        <img src="/media/blog/bizce/005-meb-projesi-2012-03-sinav-ve-kota.webp" alt="Öğrenci Sınavı, Dinamik Puanlama ve Kota Sistemi" style="width: 100%; max-height: 380px; object-fit: cover; border-radius: 14px;" loading="lazy">
+      </figure>
+
+      <div id="readContent" class="article-body">
+        <p><strong>Kademe Geçme</strong><br>
+        Kademe geçme sürecinde öğrenci artık öğretmenin yazılı tarihini, dönem sonunu veya yıl bitimini beklemez. Öğrenci, MEB'in internete açık olmayan kapalı devre (intranet veya benzeri güvenli) bir ağ kullanan sınav merkezlerinden randevu alır; yer müsaitse başvurduğu anda da bilgisayar başında sınava girebilir. Aşamalı puanlanmış soruları çözüp barajı geçtiği an bir üst kademeye geçer. Bu esneklik bazı öğrencileri gevşetebilse de birçoğunu daha ciddi bir sorumluluğa yöneltir. Üstelik kademeli eğitim sayesinde mevcut okullarda (özellikle merkezî okullarda) boşalacak derslikler etüt ve ders çalışma birimlerine dönüştürülebileceği için, öğrenci ders aralarında kendi çalışma programını okul içinde de rahatlıkla uygulayabilir.</p>
+
+        <p><strong>Geçer (50) ve Yeter (80) Not — Okul Bitirme (Diploma)</strong><br>
+        Üniversite tercihi için zorunlu alan derslerinden (A grubu) en az <strong>80 (yeter)</strong>, diğer temel derslerden (B grubu) ise MEB'in belirlediği zorunlu kademeye kadar en az <strong>50 (geçer)</strong> puan almak gerekir. Böylece üniversite düşünmeyen bir genç, lise diploması için MEB'in belirlediği zorunlu kademelerin her birinde en az 50 puan alarak diplomasını alır ve ileri kademelerden muaf olur. Elbette yalnızca 50 hedefleyip erken hayatta kendi işine —örneğin ziraata, ev hanımlığına veya özel sektöre— yönelmek isteyen gençler olacaktır. İnsanların tercihine zorla müdahale edilmemelidir.</p>
+
+        <p>Ancak kendi işlerinde bile öğrenen ile öğrenmeyen arasındaki farkı göstermek amacıyla bilgilendirme seminerleri düzenlenir. Bu seminerlerde, alanında eğitim almış kişilerle yalnızca geleneksel piyasa alışkanlıklarıyla çalışanların iş yapma biçimleri, iş süreleri, süreç düzenleri ve karşılaştıkları ürün sorunları gerçek hayat örnekleri üzerinden karşılaştırılır; böylece eğitimin sağladığı pratik verimlilik somut biçimde görülür. Katılmayanlara ise yaptırım uygulanması gerekmez.</p>
+
+        <p><strong>Öğrenci Eğilimi ve Alan Değiştirme</strong><br>
+        Sözel eğilimli bir öğrenci, sayısal dersleri 50 ile geçip asıl alanına odaklanabilir. Peki ya 10. sınıfta, hatta liseden mezun olduktan sonra fikir değiştirirse? Kimseye dilekçe vermeden, izin almadan ilgili derslere çalışıp (mezunlar için örneğin ücretsiz 3 sınav sonrası standart cüzi ücretin 2 katı gibi bir sınav ücreti ödeyerek) ilgili kademe sınavlarına yeniden girer; yeni sonucu, üniversite tercihinde kullanılacak ders puanı kaydına otomatik olarak işlenir. Sistem zaten 9. sınıftan itibaren öğrencinin seviyesini net biçimde analiz ettiği için, hangi bölüme ne kadar yakın olduğunu tercih dönemine gelmeden önceden görür. Şu anki sistemde düşük puan ile diploma almış bir öğrencinin yaşadığı eşitsizliklere rağmen puanını güncelleme imkânı yoktur; bu sistemde ise kendi iradesi ve zamanlamasıyla kendini geliştirme imkânı vardır.</p>
+
+        <p><strong>Sınav Kaçırma Riskini Kaldırma ve Ölçmede Öğretmen Farklılığı</strong><br>
+        Hastalık, ailevi bir mesele veya ulaşım aksaklığı yüzünden tek sınav fırsatını (YKS, LGS) yitirme devri kapanır; öğrenci bekleme süresi dışında kendini hazır hissettiği gün sınava girer. Ölçmede aynı okulun iki öğretmeni arasındaki soru ve sözlü puanı uçurumu da biter. Bir öğretmenin dengeli soru dağılımı yaparken diğerinin <em>"zoru çözen kolayı zaten yapar"</em> diyerek öğrencileri mağdur etmesi ortadan kalkar. Örneğin sayısal yeteneği sınırlı bir öğrenci, polinomlarda yerine koyma veya polinomun derecesini bulma gibi giriş seviyesi soruları rahatça çözebildiği hâlde polinom bölmesi gibi karmaşık adımlarda tıkanabilir; girişten ileri seviyeye dengeli ölçüm yapıldığında ise en azından temel sorulara cevap vererek daha tutarlı biçimde değerlendirilir. <strong>Hele son dönemlerde özel okullarda öğrencilere kıyak olarak verilen 100 puanların da kesinlikle adaletli bir şekilde önüne geçilmiş olacaktır.</strong> Açık konuşmak gerekirse ölçme yetkisi, istisnalar dışında öğretmenin elindeki görünmeyen bir sopaya dönüştü. Bu sopa ortadan kalktığında sınıf, yoklama zoruyla gelenlerin değil gerçekten öğrenmek isteyenlerin yeri olur; öğretmen de gardiyan değil, bilgisini aktarabilen ve not korkusu salmadan yalnızca yetkinliğiyle saygı gören örnek kişi olur.</p>
+
+        <p><strong>Sınav Sorularının Hazırlanışı ve Dinamik Puan</strong><br>
+        Sistem iki ayaklı bir soru bankası yapısına dayanır: Herkese açık alıştırma havuzu ve yalnızca sınav merkezlerinden erişilen kapalı devre sınav havuzu. Bir dersin bir kademesinden on binlerce sorunun tamamını ezberlemek pratikte mümkün değildir; dershane veya etüt merkezleri üzerinden ihtimallerle savaşmak yerine kapalı ağı korumak esastır. Açık alıştırma havuzunda ise <strong>tedrici (aşamalı)</strong> bir soru sistemi işler: Öğrenci basit soruları çözdükçe oturumundaki seviyesi yükselir; zorlandığı noktada başarı oranı düşerse sistem sağlam bir temel oluşturmak için onu bir alt seviyeye indirir ya da öğrenci isterse kendi isteğiyle alt seviyede pekiştirme yapabilir. Sorular MEB öğretmenlerince hazırlanıp komisyon onayından geçer. Puanları ise <strong>dinamiktir</strong>: doğru cevaplanma oranı arttıkça puanı düşer, düştükçe yükselir. Bu değişim en fazla 100 üzerinden 1–3 puan bandında tutulur ya da sorular önce açık havuzda belli görüntüleme aldıktan sonra puanı oturmuş halde sınav havuzuna alınır.<br>
+        MEB havuzuna soru gönderen öğretmenlere, gönderdikleri soruların sınavlarda kullanılma adedi 3, 6 veya 12 aylık periyotlarla bilerek (çevredeki öğrencilerle paylaşılma ihtimalinden dolayı) gecikmeli bildirilir; günlük/aylık gönderim kotası konur ve sorunun aldığı beğeni ile puan düzeyine göre ek kazanç sağlanır.</p>
+
+        <p><strong>Sınava Giriş Kotaları (8 Hak, 3–5 Gün Ara)</strong><br>
+        Öğrenci aynı kademeden <strong>8 kez ücretsiz</strong> (bu adet değiştirilebilir, bizim tasarımız bu şekildedir) sınava girer; ertesi gün ezberle tekrar denemeyi ve merkezleri meşgul etmeyi önlemek için iki sınav arasında en az <strong>3 veya 5 gün</strong> bekler. 8 hak sonrasında ise cüzi bir ücret (örneğin bir simit parası) öder. Bugün tek bir genel sınav için bir öğrencinin yüz simit parası ödemek zorunda kaldığı düşünüldüğünde, 8 ücretsiz hakkın ardından gelen bu küçük bedel bir eşitsizlik değil; sistemin verimli kullanılması için, ekstra ücret ödemek istemeyen ve ölçme sürecini doğru değerlendiren öğrencinin elindeki ücretsiz imkânları daha bilinçli kullanmasını sağlayan makul bir ölçüdür.</p>
+      </div>
+
+      <nav id="postSeriesBox" class="post-series-box" aria-label="Yazı Dizisi" style="margin-top: 2rem; padding: 1.25rem; background: var(--bg-surface, #f8fafc); border: 1px solid var(--border-color, #e2e8f0); border-radius: 12px;">
+        <h4 style="margin: 0 0 0.85rem 0; font-size: 1rem; font-weight: 700; color: var(--text-main, #0f172a);">📚 Yazı Dizisi: Sınavsız Liseye ve Üniversiteye Geçiş Projesi (6 Bölüm)</h4>
+        <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem;">
+          <li style="padding: 0.6rem 0.85rem; border-radius: 8px;"><a href="/blog/meb-projesi-01-giris" style="color: var(--bizce-primary, #0284c7); font-weight: 600; text-decoration: none; display: block;">1. Bölüm 1 — Giriş: Neden Yazıldı, Neden Duyulmadı?</a></li>
+          <li style="padding: 0.6rem 0.85rem; border-radius: 8px;"><a href="/blog/meb-projesi-02-kademeli-egitim" style="color: var(--bizce-primary, #0284c7); font-weight: 600; text-decoration: none; display: block;">2. Bölüm 2 — Kademeli Eğitim ve Ders Grupları</a></li>
+          <li style="padding: 0.65rem 0.85rem; border-radius: 8px; background: var(--bg-card, #ffffff); border: 1px solid var(--bizce-primary, #0284c7); display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+            <span style="font-weight: 700; color: var(--text-main, #0f172a);">3. Bölüm 3 — Öğrenci Sınavı, Dinamik Puanlama ve Kota Sistemi</span>
+            <span style="font-size: 0.78rem; font-weight: 600; color: var(--bizce-primary, #0284c7); background: rgba(2, 132, 199, 0.1); padding: 0.2rem 0.6rem; border-radius: 999px; white-space: nowrap;">(Şu an bu yazıyı okuyorsunuz)</span>
+          </li>
+          <li style="padding: 0.6rem 0.85rem; border-radius: 8px;"><a href="/blog/meb-projesi-04-sinav-merkezleri" style="color: var(--bizce-primary, #0284c7); font-weight: 600; text-decoration: none; display: block;">4. Bölüm 4 — Bağımsız Sınav Merkezleri</a></li>
+          <li style="padding: 0.6rem 0.85rem; border-radius: 8px;"><a href="/blog/meb-projesi-05-universite-gecis" style="color: var(--bizce-primary, #0284c7); font-weight: 600; text-decoration: none; display: block;">5. Bölüm 5 — Üniversiteye Geçiş, Puanlama ve 4 Aşamalı Averaj Sistemi</a></li>
+          <li style="padding: 0.6rem 0.85rem; border-radius: 8px;"><a href="/blog/meb-projesi-06-ogretmen-ve-denetleme" style="color: var(--bizce-primary, #0284c7); font-weight: 600; text-decoration: none; display: block;">6. Bölüm 6 — Öğretmenin Rolü, Uzmanlık Basamakları ve Denetleme</a></li>
+        </ul>
+      </nav>
+
+      <nav id="postPrevNextBox" class="post-prev-next-box" aria-label="Yazı Gezintisi">
+        <a href="/blog/meb-projesi-02-kademeli-egitim" class="post-prev-next-card">
+          <span class="post-prev-next-label">← Önceki Yazı</span>
+          <span class="post-prev-next-title">Bölüm 2 — Kademeli Eğitim ve Ders Grupları</span>
+        </a>
+        <a href="/blog/meb-projesi-04-sinav-merkezleri" class="post-prev-next-card is-next">
+          <span class="post-prev-next-label">Sonraki Yazı →</span>
+          <span class="post-prev-next-title">Bölüm 4 — Bağımsız Sınav Merkezleri</span>
+        </a>
+      </nav>
+    </article>
+
+  </main>
+</div>
+
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/index.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Ana Sayfa</a> |
+    <a href="/blog" class="active-nav-link" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
+    <a href="/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Uygulamalarımız</a> |
+    <a href="/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Hakkımızda</a> |
+    <a href="/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Biz Kimiz</a> |
+    <a href="/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">İletişim</a>
+  </div>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Vitrin</a> |
+    <a href="/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Destek &amp; Talep</a> |
+    <a href="/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">SSS</a> |
+    <a href="/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Gizlilik Politikası</a> |
+    <a href="/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Çerez Politikası</a> |
+    <a href="/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">KVKK</a> |
+    <a href="/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Kullanım Koşulları</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. Tüm hakları saklıdır.
+  </p>
+</footer>
+
+<script src="/assets/js/layout.js?v=20261208_01" defer></script>
+</body>
+</html>

@@ -121,6 +121,7 @@
   // Centralized Header Renderer (Sticky Header Bar + Nav Links + Mobile Drawer)
   function renderHeader() {
     var headerEl = document.querySelector('header.site-header-sticky') || document.querySelector('header.site-header') || document.getElementById('site-header');
+    if (headerEl && headerEl.getAttribute('data-static') === 'true') return;
     
     // If no header container exists, create and inject one at top of body or layout-wrapper
     if (!headerEl) {
@@ -248,6 +249,7 @@
   // 2. Safe 2-Row Footer Injector (Autonomous & Self-Healing)
   function renderFooter() {
     var footerEl = document.querySelector('footer.site-footer') || document.getElementById('site-footer');
+    if (footerEl && footerEl.getAttribute('data-static') === 'true') return;
     if (!footerEl) {
       footerEl = document.createElement('footer');
       footerEl.className = 'site-footer';
@@ -339,8 +341,9 @@
       }
     });
 
+    var headerEl = document.querySelector('header.site-header-sticky') || document.querySelector('header.site-header') || document.getElementById('site-header');
     var titleEl = document.getElementById('stickyHeaderTitle');
-    if (titleEl) {
+    if (titleEl && (!headerEl || headerEl.getAttribute('data-static') !== 'true')) {
       titleEl.innerHTML = getPageTitleHTML();
     }
   }

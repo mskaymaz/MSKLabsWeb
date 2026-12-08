@@ -3,7 +3,6 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import path from 'path';
 import fs from 'fs';
-import { buildI18nAndSitemap } from './scripts/build_i18n_seo';
 
 function getHtmlInputs() {
   const inputs: Record<string, string> = {};
@@ -76,13 +75,10 @@ function copyStaticAssetsPlugin(): Plugin {
       }
 
       // 4. Root static metadata files
-      const rootFiles = ['announcements.json', 'CNAME', 'robots.txt', 'manifest.json', 'favicon.ico'];
+      const rootFiles = ['announcements.json', 'CNAME', 'robots.txt', 'manifest.json', 'favicon.ico', 'ads.txt', 'sitemap.xml'];
       for (const f of rootFiles) {
         copyFile(path.resolve(__dirname, f), path.resolve(outDir, f));
       }
-
-      // 5. Generate /en/ and /ar/ pre-rendered pages + clean sitemap.xml
-      buildI18nAndSitemap(outDir);
     }
   };
 }
@@ -114,10 +110,14 @@ function blogRewritePlugin(): Plugin {
       server.middlewares.use((req, _res, next) => {
         if (req.url) {
           const urlPath = req.url.split('?')[0];
-          const isBlogRoute = /^\/(?:(en|ar)\/)?blog(?:\/|$)/.test(urlPath) && !urlPath.includes('.');
+          const isBlogRoute = /^\/blog(?:\/|$)/.test(urlPath) && !urlPath.includes('.');
           if (isBlogRoute) {
             const query = req.url.includes('?') ? '?' + req.url.split('?')[1] : '';
-            const target = '/blog/blog.html' + query;
+            const slug = urlPath.replace(/^\/blog\/?/, '').replace(/\/$/, '');
+            const candidate = slug ? path.resolve(__dirname, 'blog', `${slug}.html`) : '';
+            const target = (candidate && fs.existsSync(candidate))
+              ? `/blog/${slug}.html${query}`
+              : `/blog/blog.html${query}`;
             req.url = target;
             (req as any).originalUrl = target;
           }

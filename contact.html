@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://msklabs.org/contact">
   <meta property="og:title" content="İletişim &amp; Destek Kanalları | MSK Labs">
   <meta property="og:description" content="MSK Labs bilet takip numaralı destek masası, kurumsal e-posta kanalları ve resmi irtibat bilgileri.">
-  <meta property="og:url" content="https://msklabs.org/contact.html">
+  <meta property="og:url" content="https://msklabs.org/contact">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://msklabs.org/img/MSKLabsLogo.svg">
   <meta name="twitter:card" content="summary_large_image">
@@ -17,21 +17,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/global.css?v=31">
+  <link rel="stylesheet" href="/assets/css/global.css?v=31">
 
-  <link rel="icon" type="image/png" href="img/favicon-96x96.png" sizes="96x96">
-  <link rel="shortcut icon" href="img/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
+  <link rel="shortcut icon" href="/img/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
 
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/analytics.js"></script>
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/analytics.js" defer></script>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     "name": "İletişim & Destek Kanalları | MSK Labs",
-    "url": "https://msklabs.org/contact.html",
+    "url": "https://msklabs.org/contact",
     "description": "MSK Labs destek, geri bildirim ve kurumsal iş birliği iletişim kanalları.",
     "mainEntity": {
       "@type": "Organization",
@@ -43,19 +43,19 @@
           "@type": "ContactPoint",
           "email": "destek@msklabs.org",
           "contactType": "technical support",
-          "availableLanguage": ["Turkish", "English", "Arabic"]
+          "availableLanguage": ["Turkish"]
         },
         {
           "@type": "ContactPoint",
           "email": "iletisim@msklabs.org",
           "contactType": "general inquiries",
-          "availableLanguage": ["Turkish", "English", "Arabic"]
+          "availableLanguage": ["Turkish"]
         },
         {
           "@type": "ContactPoint",
           "email": "iletisim@msklabs.org",
           "contactType": "data protection",
-          "availableLanguage": ["Turkish", "English", "Arabic"]
+          "availableLanguage": ["Turkish"]
         }
       ]
     }
@@ -63,7 +63,6 @@
   </script>
 
   <style>
-    /* 2pt Küçültülmüş Tipografi ve Kurumsal Kart Düzeni */
     .contact-intro-card {
       background: var(--bg-card, #ffffff);
       border: 1px solid var(--border-color, #cbd5e1);
@@ -183,44 +182,74 @@
       color: var(--text-main, #0f172a);
     }
   </style>
-    <!-- Google tag (gtag.js) - Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WZES84LTL3"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-WZES84LTL3');
-    </script>
+  <!-- Google tag (gtag.js) - Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WZES84LTL3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WZES84LTL3');
+  </script>
 </head>
 <body class="lang-tr">
 
-<header class="site-header-sticky"></header>
+<header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle">
+        <span>📞 İLETİŞİM</span>
+      </div>
+      <div class="header-logo-center">
+        <a href="/index.html" title="MSK Labs Ana Sayfa">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher">
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Tema Değiştir">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Menüyü Aç/Kapat" onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/index.html">Ana Sayfa</a>
+        <span class="nav-divider">|</span>
+        <a href="/blog">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/apps.html">Uygulamalarımız</a>
+        <span class="nav-divider">|</span>
+        <a href="/about.html">Hakkımızda</a>
+        <span class="nav-divider">|</span>
+        <a href="/destek.html">Destek &amp; Talep</a>
+        <span class="nav-divider">|</span>
+        <a href="/contact.html" class="active-nav-link">İletişim</a>
+      </nav>
+    </div>
+  </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/index.html">🏠 Ana Sayfa</a>
+    <a href="/blog">✍️ Blog</a>
+    <a href="/apps.html">📱 Uygulamalarımız</a>
+    <a href="/about.html">ℹ️ Hakkımızda</a>
+    <a href="/destek.html">🎫 Destek &amp; Talep</a>
+    <a href="/contact.html" class="active-nav-link">📞 İletişim</a>
+  </div>
+</header>
 
 <div class="layout-wrapper">
-
-  <aside class="desktop-ad desktop-ad-left">
-    <div class="ad-placeholder">Masaüstü Sol Reklam<br>(120x300)</div>
-  </aside>
-
   <main class="portfolio-container">
 
-    <h1 class="page-title">
-      <span class="lang-tr">İletişim &amp; Destek Kanalları</span>
-      <span class="lang-en">Contact &amp; Support Channels</span>
-      <span class="lang-ar">قنوات الاتصال والدعم</span>
-    </h1>
+    <h1 class="page-title">İletişim &amp; Destek Kanalları</h1>
 
     <!-- KURUMSAL GİRİŞ BİLGİLENDİRMESİ -->
     <div class="contact-intro-card" data-static-locked="true">
-      <div class="lang-tr">
-        MSK Labs; masaüstü, mobil ve web platformlarında bağımsız, güvenli ve kullanıcı odaklı yazılım çözümleri üretir. İletişim süreçlerimizin omurgasını; şeffaf, kayıt altına alınabilir ve bilet takip numaralı <strong>Destek &amp; Talep Masamız</strong> oluşturmaktadır. Uygulama desteği, hata bildirimi, kurumsal iş birliği veya veri gizliliği talepleriniz için aşağıdaki doğrudan kanallarımızdan bize ulaşabilirsiniz.
-      </div>
-      <div class="lang-en">
-        MSK Labs engineers independent, focused software solutions across desktop, mobile, and web. The backbone of our communications is our transparent and ticketed <strong>Support &amp; Feedback Desk</strong>. For application assistance, bug reports, corporate inquiries, or data privacy requests, you can reach us via our official direct channels below.
-      </div>
-      <div class="lang-ar">
-        تقوم MSK Labs بهندسة منظومة برمجية مستقلة عبر المنصات المكتبية والهواتف والويب. يشكل <strong>مكتب الدعم والطلبات المعتمد على التذاكر</strong> الركيزة الأساسية لاتصالاتنا. للحصول على الدعم الفني أو الاستفسارات المؤسسية، يمكنك التواصل معنا عبر قنواتنا المباشرة أدناه.
-      </div>
+      MSK Labs; masaüstü, mobil ve web platformlarında bağımsız, güvenli ve kullanıcı odaklı yazılım çözümleri üretir. İletişim süreçlerimizin omurgasını; şeffaf, kayıt altına alınabilir ve bilet takip numaralı <strong>Destek &amp; Talep Masamız</strong> oluşturmaktadır. Uygulama desteği, hata bildirimi, kurumsal iş birliği veya veri gizliliği talepleriniz için aşağıdaki doğrudan kanallarımızdan bize ulaşabilirsiniz.
     </div>
 
     <!-- 6 KURUMSAL İLETİŞİM KARTI -->
@@ -229,36 +258,22 @@
       <!-- 1. Canlı Destek Masası & Bilet Sistemi -->
       <div class="contact-card">
         <div class="contact-card-icon">🎫</div>
-        <h2 class="contact-card-title">
-          <span class="lang-tr">Destek &amp; Talep Masası</span>
-          <span class="lang-en">Support &amp; Feedback Desk</span>
-          <span class="lang-ar">مكتب الدعم الفني والطلبات</span>
-        </h2>
+        <h2 class="contact-card-title">Destek &amp; Talep Masası</h2>
         <p class="contact-card-desc">
-          <span class="lang-tr">Uygulamalarımızla ilgili hata bildirimi veya özellik talebi oluşturup takip numarasıyla durumunu anlık sorgulayabilirsiniz.</span>
-          <span class="lang-en">Submit bug reports or feature requests and monitor progress with your unique ticket tracking number.</span>
-          <span class="lang-ar">إرسال تقارير الأخطاء أو طلبات الميزات ومتابعة الحالة عبر رقم التذكرة الخاص بك.</span>
+          Uygulamalarımızla ilgili hata bildirimi veya özellik talebi oluşturup takip numarasıyla durumunu anlık sorgulayabilirsiniz.
         </p>
-        <a href="destek.html" class="contact-card-btn">
+        <a href="/destek.html" class="contact-card-btn">
           <span>🎫</span>
-          <span class="lang-tr">Destek Masasına Git</span>
-          <span class="lang-en">Go to Support Desk</span>
-          <span class="lang-ar">الذهاب لمكتب الدعم</span>
+          <span>Destek Masasına Git</span>
         </a>
       </div>
 
       <!-- 2. Yetkili Kurumsal E-Posta Kanalları -->
       <div class="contact-card">
         <div class="contact-card-icon">✉️</div>
-        <h2 class="contact-card-title">
-          <span class="lang-tr">Kurumsal E-Posta</span>
-          <span class="lang-en">Official Email Desks</span>
-          <span class="lang-ar">البريد الإلكتروني الرسمي</span>
-        </h2>
+        <h2 class="contact-card-title">Kurumsal E-Posta</h2>
         <p class="contact-card-desc">
-          <span class="lang-tr">Konusuna göre özelleştirilmiş doğrudan kurumsal masalarımız üzerinden bizimle yazışabilirsiniz.</span>
-          <span class="lang-en">Direct corporate desks designated for specialized correspondence and inquiries.</span>
-          <span class="lang-ar">مكاتبنا المخصصة للمراسلات الرسمية حسب موضوع الاستفسار.</span>
+          Konusuna göre özelleştirilmiş doğrudan kurumsal masalarımız üzerinden bizimle yazışabilirsiniz.
         </p>
         <div style="display:flex; flex-direction:column; gap:6px;">
           <a href="mailto:destek@msklabs.org" class="contact-card-action">
@@ -273,36 +288,22 @@
       <!-- 3. SSS ve Bilgi Bankası -->
       <div class="contact-card">
         <div class="contact-card-icon">❓</div>
-        <h2 class="contact-card-title">
-          <span class="lang-tr">Sıkça Sorulan Sorular</span>
-          <span class="lang-en">Knowledge Base &amp; FAQ</span>
-          <span class="lang-ar">الأسئلة الشائعة</span>
-        </h2>
+        <h2 class="contact-card-title">Sıkça Sorulan Sorular</h2>
         <p class="contact-card-desc">
-          <span class="lang-tr">Uygulama kurulumları, çevrimdışı kullanım, yerel veri saklama ve güvenlik konularında hazır yanıt arşivi.</span>
-          <span class="lang-en">Instant answers covering installations, offline execution, local storage, and security.</span>
-          <span class="lang-ar">إجابات فورية حول إعداد التطبيقات والعمل دون اتصال وأمان البيانات المحلية.</span>
+          Uygulama kurulumları, çevrimdışı kullanım, yerel veri saklama ve güvenlik konularında hazır yanıt arşivi.
         </p>
-        <a href="faq.html" class="contact-card-btn" style="background: transparent; color: var(--text-main, #0f172a) !important; border: 1px solid var(--border-color, #cbd5e1);">
+        <a href="/faq.html" class="contact-card-btn" style="background: transparent; color: var(--text-main, #0f172a) !important; border: 1px solid var(--border-color, #cbd5e1);">
           <span>🔍</span>
-          <span class="lang-tr">Soruları İncele</span>
-          <span class="lang-en">Browse FAQ</span>
-          <span class="lang-ar">استعراض الأسئلة</span>
+          <span>Soruları İncele</span>
         </a>
       </div>
 
       <!-- 4. Açık Kaynak & GitHub -->
       <div class="contact-card">
         <div class="contact-card-icon">🐙</div>
-        <h2 class="contact-card-title">
-          <span class="lang-tr">Geliştirici &amp; GitHub</span>
-          <span class="lang-en">Developer &amp; GitHub</span>
-          <span class="lang-ar">المطور و GitHub</span>
-        </h2>
+        <h2 class="contact-card-title">Geliştirici &amp; GitHub</h2>
         <p class="contact-card-desc">
-          <span class="lang-tr">Açık kaynak depolarımız, sürüm değişiklikleri ve teknik hata takibi (Issue Tracker) için GitHub merkezimiz.</span>
-          <span class="lang-en">GitHub hub for open-source repositories, release logs, and public issue tracking.</span>
-          <span class="lang-ar">مركز GitHub للمستودعات مفتوحة المصدر وسجلات الإصدارات وتتبع المشكلات.</span>
+          Açık kaynak depolarımız, sürüm değişiklikleri ve teknik hata takibi (Issue Tracker) için GitHub merkezimiz.
         </p>
         <a href="https://github.com/mskaymaz" target="_blank" rel="noopener noreferrer" class="contact-card-action" style="margin-top:auto;">
           <span>🔗</span> <span>GitHub</span>
@@ -312,40 +313,24 @@
       <!-- 5. Çalışma Esasları & Yanıt Süreci -->
       <div class="contact-card">
         <div class="contact-card-icon">⏱️</div>
-        <h2 class="contact-card-title">
-          <span class="lang-tr">Çalışma Esasları</span>
-          <span class="lang-en">Operating Hours</span>
-          <span class="lang-ar">ساعات العمل الرسمية</span>
-        </h2>
+        <h2 class="contact-card-title">Çalışma Esasları</h2>
         <p class="contact-card-desc">
-          <span class="lang-tr">İletilen tüm destek talepleri ve bildirimler titizlikle incelenir; çözüm ve bilgilendirme en kısa sürede kullanıcının belirttiği e-posta adresi üzerinden doğrudan ulaştırılır.</span>
-          <span class="lang-en">All support inquiries and feedback are thoroughly evaluated; resolutions and updates are promptly delivered to the user's provided email address.</span>
-          <span class="lang-ar">تتم دراسة جميع طلبات الدعم والملاحظات بعناية؛ وتُرسل الحلول والإشعارات في أقرب وقت عبر البريد الإلكتروني الذي حدده المستخدم.</span>
+          İletilen tüm destek talepleri ve bildirimler titizlikle incelenir; çözüm ve bilgilendirme en kısa sürede kullanıcının belirttiği e-posta adresi üzerinden doğrudan ulaştırılır.
         </p>
         <div style="font-size:0.82rem; color:var(--text-muted, #64748b); margin-top:auto;">
-          <span class="lang-tr">⚖️ Nesnel ve şeffaf çözüm süreci.</span>
-          <span class="lang-en">⚖️ Objective &amp; transparent resolutions.</span>
-          <span class="lang-ar">⚖️ عملية حل موضوعية وشفافة.</span>
+          ⚖️ Nesnel ve şeffaf çözüm süreci.
         </div>
       </div>
 
       <!-- 6. Güvenlik & Doğrulama -->
       <div class="contact-card">
         <div class="contact-card-icon">🛡️</div>
-        <h2 class="contact-card-title">
-          <span class="lang-tr">Güvenlik Doğrulaması</span>
-          <span class="lang-en">Security Verification</span>
-          <span class="lang-ar">التحقق الأمني المعتمد</span>
-        </h2>
+        <h2 class="contact-card-title">Güvenlik Doğrulaması</h2>
         <p class="contact-card-desc">
-          <span class="lang-tr">MSK Labs adına tüm resmi yazışmalar yalnızca <code>iletisim@msklabs.org</code> adresinden yapılır. Asla telefonla veya e-postayla şifre veya kart bilgisi istenmez.</span>
-          <span class="lang-en">Official correspondence occurs strictly via <code>iletisim@msklabs.org</code>. We never solicit passwords or payment cards.</span>
-          <span class="lang-ar">تتم المراسلات حصرياً عبر <code>iletisim@msklabs.org</code>. لا نطلب أبداً كلمات مرور أو بيانات بطاقات بنكية.</span>
+          MSK Labs adına tüm resmi yazışmalar yalnızca <code>iletisim@msklabs.org</code> adresinden yapılır. Asla telefonla veya e-postayla şifre veya kart bilgisi istenmez.
         </p>
         <div style="font-size:0.82rem; color:var(--text-muted, #64748b); margin-top:auto;">
-          <span class="lang-tr">🔒 TLS 1.3 Şifreli İletişim Güvencesi</span>
-          <span class="lang-en">🔒 TLS 1.3 Encrypted Communications</span>
-          <span class="lang-ar">🔒 اتصالات مشفرة ببروتوكول TLS 1.3</span>
+          🔒 TLS 1.3 Şifreli İletişim Güvencesi
         </div>
       </div>
 
@@ -354,42 +339,47 @@
     <!-- HIZLI DESTEK BİLETİ ÇAĞRI KUTUSU (CTA) -->
     <div class="contact-cta-box">
       <div class="contact-cta-text">
-        <h3 class="lang-tr">Bir Hata mı Bildirmek İstiyorsunuz?</h3>
-        <h3 class="lang-en">Encountered an Issue or Need Help?</h3>
-        <h3 class="lang-ar">هل واجهت مشكلة أو تحتاج إلى مساعدة؟</h3>
-        <p class="lang-tr">Uygulamalarımızla ilgili hata bildirimi, öneri veya teknik destek için canlı destek biletinizi anında oluşturabilirsiniz.</p>
-        <p class="lang-en">Submit a technical ticket or feature request directly through our support desk to receive a live tracking ID.</p>
-        <p class="lang-ar">يمكنك إنشاء تذكرة دعم فني مباشرة عبر مكتب الدعم لدينا للحصول على معرف تتبع فوري.</p>
+        <h3>Bir Hata mı Bildirmek İstiyorsunuz?</h3>
+        <p>Uygulamalarımızla ilgili hata bildirimi, öneri veya teknik destek için canlı destek biletinizi anında oluşturabilirsiniz.</p>
       </div>
-      <a href="destek.html" class="contact-card-btn" style="padding: 10px 18px; font-size: 0.88rem; margin: 0;">
+      <a href="/destek.html" class="contact-card-btn" style="padding: 10px 18px; font-size: 0.88rem; margin: 0;">
         <span>🎫</span>
-        <span class="lang-tr">Canlı Destek Masasına Git</span>
-        <span class="lang-en">Open Support Ticket</span>
-        <span class="lang-ar">فتح تذكرة دعم الآن</span>
+        <span>Canlı Destek Masasına Git</span>
       </a>
     </div>
 
-    <!-- KULLANICI KURALI: GÜNCELLEME VE KAPSAM BİLGİSİ EN ALTTA -->
+    <!-- GÜNCELLEME VE KAPSAM BİLGİSİ EN ALTTA -->
     <div class="legal-footer-meta">
       <div>📅 <strong>Son Güncelleme ve Yürürlük Tarihi:</strong> 30 Ekim 2026</div>
       <div style="margin-top:4px;">🌐 <strong>Uygulama Kapsamı:</strong> <code>msklabs.org</code> Web Platformu, Tüm Alt Alan Adları ve Bağımsız Yazılım Ekosistemi.</div>
     </div>
 
-    <!-- SAYFA ALTI REKLAM ALANI -->
-    <div class="infeed-ad-container">
-      <div class="ad-placeholder">Sayfa Sonu Reklamı (Bottom Banner)</div>
-    </div>
-
   </main>
-
-  <aside class="desktop-ad desktop-ad-right">
-    <div class="ad-placeholder">Masaüstü Sağ Reklam<br>(120x300)</div>
-  </aside>
-
 </div>
 
-<footer class="site-footer"></footer>
-<script src="assets/js/layout.js"></script>
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/index.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Ana Sayfa</a> |
+    <a href="/blog" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
+    <a href="/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Uygulamalarımız</a> |
+    <a href="/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Hakkımızda</a> |
+    <a href="/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Biz Kimiz</a> |
+    <a href="/contact.html" class="active-nav-link" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">İletişim</a>
+  </div>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Vitrin</a> |
+    <a href="/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Destek &amp; Talep</a> |
+    <a href="/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">SSS</a> |
+    <a href="/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Gizlilik Politikası</a> |
+    <a href="/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Çerez Politikası</a> |
+    <a href="/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">KVKK</a> |
+    <a href="/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Kullanım Koşulları</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. Tüm hakları saklıdır.
+  </p>
+</footer>
+
+<script src="/assets/js/layout.js?v=20261208_01" defer></script>
 </body>
 </html>
-

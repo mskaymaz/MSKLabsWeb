@@ -7,26 +7,26 @@
     <meta name="description" content="MSK Labs tarafından geliştirilen ücretsiz mobil ve masaüstü yazılım çözümleri portföyü.">
     <meta name="theme-color" content="#0f172a">
     <link rel="canonical" href="https://msklabs.org/apps">
-  <meta property="og:title" content="Uygulamalarımız | MSK Labs Portföyü">
-  <meta property="og:description" content="MSK Labs bağımsız yazılım ekosistemi. Mobil ve masaüstü için geliştirilen modern, odaklı uygulamalar.">
-  <meta property="og:url" content="https://msklabs.org/apps.html">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://msklabs.org/img/MSKLabsLogo.svg">
-  <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:title" content="Uygulamalarımız | MSK Labs Portföyü">
+    <meta property="og:description" content="MSK Labs bağımsız yazılım ekosistemi. Mobil ve masaüstü için geliştirilen modern, odaklı uygulamalar.">
+    <meta property="og:url" content="https://msklabs.org/apps">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://msklabs.org/img/MSKLabsLogo.svg">
+    <meta name="twitter:card" content="summary_large_image">
     <script>!function(){var t=localStorage.getItem("user_theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"===t&&document.documentElement.setAttribute("data-theme","dark")}()</script>
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/global.css?v=20261028_1145">
+    <link rel="stylesheet" href="/assets/css/global.css?v=20261028_1145">
     <!-- MSK Labs Favicon -->
-    <link rel="icon" type="image/png" href="img/favicon-96x96.png" sizes="96x96">
-    <link rel="shortcut icon" href="img/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
-    <script src="assets/js/config.js" defer></script>
-    <script src="assets/js/analytics.js" defer></script>
+    <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
+    <link rel="shortcut icon" href="/img/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+    <script src="/assets/js/config.js" defer></script>
+    <script src="/assets/js/analytics.js" defer></script>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"CollectionPage","name":"Uygulamalarımız | MSK Labs","url":"https://msklabs.org/apps.html","description":"MSK Labs bağımsız mobil ve masaüstü yazılım portföyü.","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"HaydiNamaza","url":"https://msklabs.org/apps/haydinamaza.html"},{"@type":"ListItem","position":2,"name":"RekatSay","url":"https://msklabs.org/apps/rekatsay.html"},{"@type":"ListItem","position":3,"name":"Date Counter","url":"https://msklabs.org/apps/date_counter.html"},{"@type":"ListItem","position":4,"name":"DeskPilot Pro","url":"https://msklabs.org/apps/deskpilot.html"},{"@type":"ListItem","position":5,"name":"En Yakın","url":"https://msklabs.org/apps/enyakin.html"}]}}
+    {"@context":"https://schema.org","@type":"CollectionPage","name":"Uygulamalarımız | MSK Labs","url":"https://msklabs.org/apps","description":"MSK Labs bağımsız mobil ve masaüstü yazılım portföyü.","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"HaydiNamaza","url":"https://msklabs.org/apps/haydinamaza.html"},{"@type":"ListItem","position":2,"name":"RekatSay","url":"https://msklabs.org/apps/rekatsay.html"},{"@type":"ListItem","position":3,"name":"Date Counter","url":"https://msklabs.org/apps/date_counter.html"}]}}
     </script>
     <!-- Google tag (gtag.js) - Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-WZES84LTL3"></script>
@@ -38,222 +38,175 @@
     </script>
 </head>
 <body class="lang-tr">
-<header class="site-header-sticky"></header>
+
+<header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle">
+        <span>📱 UYGULAMALARIMIZ</span>
+      </div>
+      <div class="header-logo-center">
+        <a href="/index.html" title="MSK Labs Ana Sayfa">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher">
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Tema Değiştir">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Menüyü Aç/Kapat" onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/index.html">Ana Sayfa</a>
+        <span class="nav-divider">|</span>
+        <a href="/blog">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/apps.html" class="active-nav-link">Uygulamalarımız</a>
+        <span class="nav-divider">|</span>
+        <a href="/about.html">Hakkımızda</a>
+        <span class="nav-divider">|</span>
+        <a href="/destek.html">Destek &amp; Talep</a>
+        <span class="nav-divider">|</span>
+        <a href="/contact.html">İletişim</a>
+      </nav>
+    </div>
+  </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/index.html">🏠 Ana Sayfa</a>
+    <a href="/blog">✍️ Blog</a>
+    <a href="/apps.html" class="active-nav-link">📱 Uygulamalarımız</a>
+    <a href="/about.html">ℹ️ Hakkımızda</a>
+    <a href="/destek.html">🎫 Destek &amp; Talep</a>
+    <a href="/contact.html">📞 İletişim</a>
+  </div>
+</header>
+
 <div class="layout-wrapper">
+  <main class="portfolio-container">
 
-  <!-- Masaüstü Sol Reklam (1280px üzerinde görünür) -->
-  <aside class="desktop-ad desktop-ad-left">
-    <div class="ad-placeholder">Masaüstü Sol Reklam<br>(120x600)</div>
-  </aside>
+    <h1 class="page-title">Uygulamalarımız</h1>
 
-  <!-- Ana İçerik Portföy Alanı -->
-  <div class="portfolio-container">
-  
-  <h1 class="page-title">
-    <span class="lang-tr">Uygulamalarımız</span>
-    <span class="lang-en">Our Applications</span>
-    <span class="lang-ar">تطبيقاتنا</span>
-  </h1>
-
-  <div class="subtitle-notice">
-    <p class="notice-line-1">
-      <span class="lang-tr">Bu portföydeki uygulamalarımızın temel sürümleri ücretsiz sunulur; ücretli veya kurumsal çözümler ayrı bir kategoride yayınlanır.</span>
-      <span class="lang-en">The core versions of our applications in this portfolio are offered free of charge; paid or enterprise solutions are published under a separate category.</span>
-      <span class="lang-ar">تُقدَّم الإصدارات الأساسية من تطبيقاتنا في هذه المحفظة مجانًا؛ وتُنشر الحلول المدفوعة أو المؤسسية في فئة منفصلة.</span>
-    </p>
-  </div>
-  
-  <!-- KATEGORİ VE PLATFORM FİLTRELEME ÇUBUĞU -->
-  <div class="app-filter-bar" id="appFilterBar" style="display: flex !important; justify-content: center !important; align-items: center !important; text-align: center !important; gap: 8px !important; margin: 16px auto 16px auto !important; flex-wrap: wrap !important; width: 100% !important; box-sizing: border-box !important;">
-    <button type="button" class="app-filter-pill active" data-filter="all">
-      <span class="lang-tr">Tümü</span><span class="lang-en">All</span><span class="lang-ar">الكل</span>
-    </button>
-    <button type="button" class="app-filter-pill" data-filter="mobile">
-      <span class="lang-tr">Mobil</span><span class="lang-en">Mobile</span><span class="lang-ar">الهاتف</span>
-    </button>
-    <button type="button" class="app-filter-pill" data-filter="desktop">
-      <span class="lang-tr">Masaüstü</span><span class="lang-en">Desktop</span><span class="lang-ar">سطح المكتب</span>
-    </button>
-    <button type="button" class="app-filter-pill" data-filter="web">
-      <span class="lang-tr">Web</span><span class="lang-en">Web</span><span class="lang-ar">الويب</span>
-    </button>
-  </div>
-
-  <!-- 1. YAYINDAKİ AKTİF UYGULAMALAR -->
-  <h2 class="category-title" id="apps">
-    <span class="lang-tr">Yayındaki Uygulamalarımız</span>
-    <span class="lang-en">Active Applications</span>
-    <span class="lang-ar">التطبيقات المباشرة</span>
-  </h2>
-  <div class="app-grid" id="activeAppsGrid">
-    <a href="/apps/haydinamaza" class="app-card" data-platform="mobile">
-      <div class="app-icon"><img src="media/haydinamaza/icon.png" alt="HaydiNamaza"></div>
-      <h3 class="app-name">HaydiNamaza</h3>
-      <p class="app-vision">
-        <span class="lang-tr">Lokasyon bazlı ibadet planlaması ve zaman yönetimi otomasyonu.</span>
-        <span class="lang-en">Location-based worship planning and time management automation.</span>
-        <span class="lang-ar">تخطيط العبادة القائم على الموقع وأتمتة إدارة الوقت.</span>
+    <div class="subtitle-notice">
+      <p class="notice-line-1">
+        Bu portföydeki uygulamalarımızın temel sürümleri ücretsiz sunulur; ücretli veya kurumsal çözümler ayrı bir kategoride yayınlanır.
       </p>
-      <span class="app-status-badge active">
-        <span class="lang-tr">Yayında</span><span class="lang-en">Active</span><span class="lang-ar">مباشر</span>
-      </span>
-    </a>
-    <a href="/apps/rekatsay" class="app-card" data-platform="mobile">
-      <div class="app-icon"><img src="media/rekatsay/icon.png" alt="RekatSay"></div>
-      <h3 class="app-name">RekatSay</h3>
-      <p class="app-vision">
-        <span class="lang-tr">Odaklanmayı artıran, minimalist ve etkileşimli takip aracı.</span>
-        <span class="lang-en">A minimalist and interactive tracking tool that increases focus.</span>
-        <span class="lang-ar">أداة تتبع تفاعلية وبسيطة تزيد من التركيز.</span>
-      </p>
-      <span class="app-status-badge active">
-        <span class="lang-tr">Yayında</span><span class="lang-en">Active</span><span class="lang-ar">مباشر</span>
-      </span>
-    </a>
-    <a href="/apps/date_counter" class="app-card" data-platform="desktop">
-      <div class="app-icon"><img src="media/date-counter/icon.png" alt="Date Counter"></div>
-      <h3 class="app-name">
-        <span class="lang-tr">Date Counter<span class="app-name-sub" style="display:block; font-size:0.70em; font-weight:400; opacity:0.85; margin-top:2px;">(Tarih &amp; Hedef Sayacı)</span></span>
-        <span class="lang-en">Date Counter<span class="app-name-sub" style="display:block; font-size:0.70em; font-weight:400; opacity:0.85; margin-top:2px;">(Date &amp; Goal Tracker)</span></span>
-        <span class="lang-ar">Date Counter<span class="app-name-sub" style="display:block; font-size:0.70em; font-weight:400; opacity:0.85; margin-top:2px;">(عداد التاريخ والأهداف)</span></span>
-      </h3>
-      <p class="app-vision">
-        <span class="lang-tr">Emeklilik, sınav ve özel hedeflerinizi masaüstünüzde ve görev çubuğunuzda canlı takip eden gelişmiş zaman sayacı.</span>
-        <span class="lang-en">Desktop &amp; taskbar timer tracking retirement, exams, and milestones in real-time.</span>
-        <span class="lang-ar">مؤقت سطح المكتب وشريط المهام لمتابعة التقاعد والامتحانات والتواريخ الهامة.</span>
-      </p>
-      <span class="app-status-badge active">
-        <span class="lang-tr">Yayında (v1.1.0)</span><span class="lang-en">Active (v1.1.0)</span><span class="lang-ar">نشط (v1.1.0)</span>
-      </span>
-    </a>
-  </div>
-
-  <!-- KATEGORİLER ARASI REKLAM ALANI -->
-  <div class="infeed-ad-container">
-    <div class="ad-placeholder">Kategoriler Arası Reklam Alanı (In-Feed Banner 728x90)</div>
-  </div>
-
-  <!-- 2. YAPIM AŞAMASINDAKİ UYGULAMALAR -->
-  <h2 class="category-title">
-    <span class="lang-tr">Yapım Aşamasındaki Uygulamalar</span>
-    <span class="lang-en">Apps in Development</span>
-    <span class="lang-ar">تطبيقات قيد التطوير</span>
-  </h2>
-  <div class="app-grid">
-    <a href="apps/gcpiluyari.html" class="app-card">
-      <div class="app-icon">🔋</div>
-      <h3 class="app-name">
-        <span class="lang-tr">GÇ Pil Uyarı</span>
-        <span class="lang-en">GC Battery Alert</span>
-        <span class="lang-ar">تنبيه بطارية GC</span>
-      </h3>
-      <p class="app-vision">
-        <span class="lang-tr">Görev çubuğu üzerinde donanım sağlığını koruyan pil izleme ve bildirim servisi.</span>
-        <span class="lang-en">Taskbar battery monitoring and hardware protection service.</span>
-        <span class="lang-ar">خدمة مراقبة البطارية وحماية الأجهزة على شريط المهام.</span>
-      </p>
-      <span class="app-status-badge dev">
-        <span class="lang-tr">Yapım Aşamasında</span><span class="lang-en">In Development</span><span class="lang-ar">قيد التطوير</span>
-      </span>
-    </a>
-    <a href="apps/deskpilot.html" class="app-card">
-      <div class="app-icon"><img src="media/deskpilot/icon.png" alt="DeskPilot"></div>
-      <h3 class="app-name">DeskPilot</h3>
-      <p class="app-vision">
-        <span class="lang-tr">Operasyonel hızı artıran, eklenti tabanlı modüler masaüstü verimlilik asistanı.</span>
-        <span class="lang-en">Plugin-based modular desktop productivity assistant.</span>
-        <span class="lang-ar">مساعد إنتاجية معياري لسطح المكتب.</span>
-      </p>
-      <span class="app-status-badge dev">
-        <span class="lang-tr">Yapım Aşamasında</span><span class="lang-en">In Development</span><span class="lang-ar">قيد التطوير</span>
-      </span>
-    </a>
-    <a href="apps/enyakin.html" class="app-card">
-      <div class="app-icon"><img src="media/enyakin/icon.png" alt="En Yakın"></div>
-      <h3 class="app-name">
-        <span class="lang-tr">En Yakın</span>
-        <span class="lang-en">Nearest</span>
-        <span class="lang-ar">الأقرب</span>
-      </h3>
-      <p class="app-vision">
-        <span class="lang-tr">Kritik hizmet noktalarını anında tespit eden mobil lokasyon motoru.</span>
-        <span class="lang-en">Location engine that instantly detects critical service points.</span>
-        <span class="lang-ar">محرك الموقع الذي يكتشف نقاط الخدمة الحرجة.</span>
-      </p>
-      <span class="app-status-badge dev">
-        <span class="lang-tr">Yapım Aşamasında</span><span class="lang-en">In Development</span><span class="lang-ar">قيد التطوير</span>
-      </span>
-    </a>
-  </div>
-
-  <!-- KATEGORİLER ARASI REKLAM ALANI (PLANLAMA ÖNCESİ) -->
-  <div class="infeed-ad-container">
-    <div class="ad-placeholder">Kategoriler Arası Reklam Alanı (In-Feed Banner 728x90)</div>
-  </div>
-
-  <!-- 3. PLANLAMA AŞAMASINDAKİ GELECEK PROJELER -->
-  <h2 class="category-title" id="upcoming">
-    <span class="lang-tr">Planlama Aşamasındaki Projeler</span>
-    <span class="lang-en">Projects in Pipeline</span>
-    <span class="lang-ar">مشاريع قيد التخطيط</span>
-  </h2>
-  <div class="app-grid">
-    <div class="app-card">
-      <div class="app-icon" style="font-size:2.2rem;">📝</div>
-      <h3 class="app-name">Notes</h3>
-      <p class="app-vision">
-        <span class="lang-tr">Fotoğraf, ses kaydı, el çizimi ve metin gibi tüm formatları bünyesinde barındıran gelişmiş not alma sistemi.</span>
-        <span class="lang-en">Advanced note-taking system combining photo, audio, drawing, and text notes.</span>
-        <span class="lang-ar">نظام تدوين ملاحظات متقدم يجمع بين الصور والصوت والرسم والنصوص.</span>
-      </p>
-      <span class="app-status-badge planning">
-        <span class="lang-tr">Planlama</span><span class="lang-en">Planning</span><span class="lang-ar">تخطيط</span>
-      </span>
     </div>
 
-    <div class="app-card">
-      <div class="app-icon" style="font-size:2.2rem;">📄</div>
-      <h3 class="app-name">DocuEdit</h3>
-      <p class="app-vision">
-        <span class="lang-tr">Word, Excel, PowerPoint ve PDF dokümanlarını görüntüleme, düzenleme ve üzerine yazma asistanı.</span>
-        <span class="lang-en">Document viewer and annotation assistant for Word, Excel, PPT and PDF.</span>
-        <span class="lang-ar">مساعد عرض وتحرير المستندات لـ Word و Excel و PPT و PDF.</span>
-      </p>
-      <span class="app-status-badge planning">
-        <span class="lang-tr">Planlama</span><span class="lang-en">Planning</span><span class="lang-ar">تخطيط</span>
-      </span>
+    <!-- KATEGORİ VE PLATFORM FİLTRELEME ÇUBUĞU -->
+    <div class="app-filter-bar" id="appFilterBar">
+      <button type="button" class="app-filter-pill active" data-filter="all">Tümü</button>
+      <button type="button" class="app-filter-pill" data-filter="mobile">Mobil</button>
+      <button type="button" class="app-filter-pill" data-filter="desktop">Masaüstü</button>
+      <button type="button" class="app-filter-pill" data-filter="web">Web</button>
     </div>
 
-    <div class="app-card">
-      <div class="app-icon" style="font-size:2.2rem;">🖨️</div>
-      <h3 class="app-name">PDF Layout</h3>
-      <p class="app-vision">
-        <span class="lang-tr">PDF sayfalarını özel boyutlarda, 2 sayfayı 1 sayfaya basma ve gelişmiş ölçeklendirme ile çıktıya gönderme yöneticisi.</span>
-        <span class="lang-en">PDF print manager for custom multi-page layouts, scaling and crop printing.</span>
-        <span class="lang-ar">مدير طباعة PDF للتخطيطات المخصصة متعددة الصفحات.</span>
-      </p>
-      <span class="app-status-badge planning">
-        <span class="lang-tr">Planlama</span><span class="lang-en">Planning</span><span class="lang-ar">تخطيط</span>
-      </span>
+    <!-- 1. YAYINDAKİ AKTİF UYGULAMALAR -->
+    <h2 class="category-title" id="apps">Yayındaki Uygulamalarımız</h2>
+    <div class="app-grid" id="activeAppsGrid">
+      <a href="/apps/haydinamaza.html" class="app-card" data-platform="mobile">
+        <div class="app-icon"><img src="/media/haydinamaza/icon.png" alt="HaydiNamaza"></div>
+        <h3 class="app-name">HaydiNamaza</h3>
+        <p class="app-vision">Lokasyon bazlı ibadet planlaması ve zaman yönetimi otomasyonu.</p>
+        <span class="app-status-badge active">Yayında</span>
+      </a>
+      <a href="/apps/rekatsay.html" class="app-card" data-platform="mobile">
+        <div class="app-icon"><img src="/media/rekatsay/icon.png" alt="RekatSay"></div>
+        <h3 class="app-name">RekatSay</h3>
+        <p class="app-vision">Odaklanmayı artıran, minimalist ve etkileşimli takip aracı.</p>
+        <span class="app-status-badge active">Yayında</span>
+      </a>
+      <a href="/apps/date_counter.html" class="app-card" data-platform="desktop">
+        <div class="app-icon"><img src="/media/date-counter/icon.png" alt="Date Counter"></div>
+        <h3 class="app-name">
+          Date Counter<span class="app-name-sub" style="display:block; font-size:0.70em; font-weight:400; opacity:0.85; margin-top:2px;">(Tarih &amp; Hedef Sayacı)</span>
+        </h3>
+        <p class="app-vision">Emeklilik, sınav ve özel hedeflerinizi masaüstünüzde ve görev çubuğunuzda canlı takip eden gelişmiş zaman sayacı.</p>
+        <span class="app-status-badge active">Yayında (v1.1.2)</span>
+      </a>
     </div>
-  </div>
 
-  <!-- SAYFA ALTI REKLAM ALANI -->
-  <div class="infeed-ad-container">
-    <div class="ad-placeholder">Sayfa Altı Reklam Alanı (Bottom Banner 728x90)</div>
-  </div>
+    <!-- 2. YAPIM AŞAMASINDAKİ UYGULAMALAR -->
+    <h2 class="category-title">Yapım Aşamasındaki Uygulamalar</h2>
+    <div class="app-grid">
+      <a href="/apps/gcpiluyari.html" class="app-card">
+        <div class="app-icon">🔋</div>
+        <h3 class="app-name">GÇ Pil Uyarı</h3>
+        <p class="app-vision">Görev çubuğu üzerinde donanım sağlığını koruyan pil izleme ve bildirim servisi.</p>
+        <span class="app-status-badge dev">Yapım Aşamasında</span>
+      </a>
+      <a href="/apps/deskpilot.html" class="app-card">
+        <div class="app-icon"><img src="/media/deskpilot/icon.png" alt="DeskPilot"></div>
+        <h3 class="app-name">DeskPilot</h3>
+        <p class="app-vision">Operasyonel hızı artıran, eklenti tabanlı modüler masaüstü verimlilik asistanı.</p>
+        <span class="app-status-badge dev">Yapım Aşamasında</span>
+      </a>
+      <a href="/apps/enyakin.html" class="app-card">
+        <div class="app-icon"><img src="/media/enyakin/icon.png" alt="En Yakın"></div>
+        <h3 class="app-name">En Yakın</h3>
+        <p class="app-vision">Kritik hizmet noktalarını anında tespit eden mobil lokasyon motoru.</p>
+        <span class="app-status-badge dev">Yapım Aşamasında</span>
+      </a>
+    </div>
 
- </div> <!-- .portfolio-container Bitişi -->
+    <!-- 3. PLANLAMA AŞAMASINDAKİ GELECEK PROJELER -->
+    <h2 class="category-title" id="upcoming">Planlama Aşamasındaki Projeler</h2>
+    <div class="app-grid">
+      <div class="app-card">
+        <div class="app-icon" style="font-size:2.2rem;">📝</div>
+        <h3 class="app-name">Notes</h3>
+        <p class="app-vision">Fotoğraf, ses kaydı, el çizimi ve metin gibi tüm formatları bünyesinde barındıran gelişmiş not alma sistemi.</p>
+        <span class="app-status-badge planning">Planlama</span>
+      </div>
 
-  <!-- Masaüstü Sağ Reklam (1280px üzerinde görünür) -->
-  <aside class="desktop-ad desktop-ad-right">
-    <div class="ad-placeholder">Masaüstü Sağ Reklam<br>(120x600)</div>
-  </aside>
+      <div class="app-card">
+        <div class="app-icon" style="font-size:2.2rem;">📄</div>
+        <h3 class="app-name">DocuEdit</h3>
+        <p class="app-vision">Word, Excel, PowerPoint ve PDF dokümanlarını görüntüleme, düzenleme ve üzerine yazma asistanı.</p>
+        <span class="app-status-badge planning">Planlama</span>
+      </div>
 
+      <div class="app-card">
+        <div class="app-icon" style="font-size:2.2rem;">🖨️</div>
+        <h3 class="app-name">PDF Layout</h3>
+        <p class="app-vision">PDF sayfalarını özel boyutlarda, 2 sayfayı 1 sayfaya basma ve gelişmiş ölçeklendirme ile çıktıya gönderme yöneticisi.</p>
+        <span class="app-status-badge planning">Planlama</span>
+      </div>
+    </div>
+
+  </main> <!-- .portfolio-container Bitişi -->
 </div> <!-- .layout-wrapper Bitişi -->
 
-<footer class="site-footer"></footer>
-<script src="assets/js/layout.js"></script>
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/index.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Ana Sayfa</a> |
+    <a href="/blog" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
+    <a href="/apps.html" class="active-nav-link" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Uygulamalarımız</a> |
+    <a href="/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Hakkımızda</a> |
+    <a href="/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Biz Kimiz</a> |
+    <a href="/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">İletişim</a>
+  </div>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Vitrin</a> |
+    <a href="/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Destek &amp; Talep</a> |
+    <a href="/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">SSS</a> |
+    <a href="/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Gizlilik Politikası</a> |
+    <a href="/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Çerez Politikası</a> |
+    <a href="/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">KVKK</a> |
+    <a href="/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Kullanım Koşulları</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. Tüm hakları saklıdır.
+  </p>
+</footer>
+
+<script src="/assets/js/layout.js?v=20261208_01" defer></script>
 
 <style>
   .page-title {
@@ -326,88 +279,7 @@
     var activeGrid = document.getElementById('activeAppsGrid');
     if (!activeGrid) return;
 
-    var apiUrl = (window.SITE_CONFIG && window.SITE_CONFIG.apiUrl) || 'https://msklabsdesk-backend.msklabs-org.workers.dev/api';
-    var appsEndpoint = apiUrl + '/v1/apps';
-    var allFetchedApps = [];
-    var currentFilter = 'all';
-
-    function formatAppTitleHtml(rawName) {
-      if (!rawName) return '';
-      var trimmed = String(rawName).trim();
-      var match = trimmed.match(/^(.+?)\s*[\(（](.+?)[\)）]$/);
-      if (match) {
-        var main = match[1].trim();
-        var sub = match[2].trim();
-        return main + '<span class="app-name-sub" style="display:block; font-size:0.70em; font-weight:400; opacity:0.85; margin-top:2px;">(' + sub + ')</span>';
-      }
-      return trimmed;
-    }
-
-    function renderApps(apps, filter) {
-      if (!apps || !apps.length) return;
-
-      var filtered = apps.filter(function(app) {
-        if (!filter || filter === 'all') return true;
-        var p = (app.platform || '').toLowerCase();
-        if (filter === 'mobile') return p === 'mobile' || p === 'android' || p === 'ios' || p === 'all';
-        if (filter === 'desktop') return p === 'desktop' || p === 'windows' || p === 'macos' || p === 'all';
-        if (filter === 'web') return p === 'web' || p === 'pwa' || p === 'all';
-        return true;
-      });
-
-      if (!filtered.length) {
-        activeGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 24px;">Bu filtreye uyan bir uygulama bulunamadı.</p>';
-        return;
-      }
-
-      var html = filtered.map(function(app) {
-        var rawIcon = (app.icon_url || '').trim();
-        var iconHtml = '📱';
-        if (rawIcon) {
-          if (rawIcon.length <= 8 && !rawIcon.includes('/') && !rawIcon.includes('.')) {
-            iconHtml = rawIcon;
-          } else {
-            var iconSrc = rawIcon.startsWith('http') ? rawIcon : ('/' + rawIcon.replace(/^\/+/, ''));
-            iconHtml = '<img src="' + iconSrc + '" alt="' + (app.name_tr || '') + '" onerror="this.onerror=null;this.parentNode.innerHTML=\'📱\';">';
-          }
-        }
-
-        var verText = app.latest_version ? 'v' + app.latest_version : 'v1.0.0';
-        var dlCountText = (app.downloads_count ? app.downloads_count + ' indirme' : '');
-
-        return `
-          <a href="${(typeof window.MSK_BUILD_LANG_PATH === 'function') ? window.MSK_BUILD_LANG_PATH(((window.location.pathname || '').match(/^\/(en|ar)(\/|$)/i) || [,'tr'])[1].toLowerCase(), '/apps/' + encodeURIComponent(app.app_id)) : ('/apps/' + encodeURIComponent(app.app_id))}" class="app-card" data-platform="${app.platform || 'all'}">
-            <div class="app-icon">${iconHtml}</div>
-            <h3 class="app-name">
-              <span class="lang-tr">${formatAppTitleHtml(app.name_tr || '')}</span>
-              <span class="lang-en">${formatAppTitleHtml(app.name_en || app.name_tr || '')}</span>
-              <span class="lang-ar">${formatAppTitleHtml(app.name_ar || app.name_tr || '')}</span>
-            </h3>
-            <p class="app-vision">
-              <span class="lang-tr">${app.summary_tr || app.description_tr || ''}</span>
-              <span class="lang-en">${app.summary_en || app.description_en || app.summary_tr || app.description_tr || ''}</span>
-              <span class="lang-ar">${app.summary_ar || app.description_ar || app.summary_tr || app.description_tr || ''}</span>
-            </p>
-            <div class="app-card-footer" style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px;">
-              <span class="app-status-badge active">
-                <span class="lang-tr">Yayında</span>
-                <span class="lang-en">Active</span>
-                <span class="lang-ar">مباشر</span>
-              </span>
-              ${dlCountText ? '<span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 500;">' + dlCountText + '</span>' : ''}
-            </div>
-          </a>
-        `;
-      }).join('');
-
-      activeGrid.innerHTML = html;
-    }
-
     function filterCards(filter) {
-      if (allFetchedApps && allFetchedApps.length > 0) {
-        renderApps(allFetchedApps, filter);
-        return;
-      }
       var cards = activeGrid.querySelectorAll('.app-card');
       cards.forEach(function(card) {
         if (!filter || filter === 'all') {
@@ -428,29 +300,10 @@
       btn.addEventListener('click', function() {
         filterBtns.forEach(function(b) { b.classList.remove('active'); });
         btn.classList.add('active');
-        currentFilter = btn.getAttribute('data-filter') || 'all';
-        filterCards(currentFilter);
+        filterCards(btn.getAttribute('data-filter') || 'all');
       });
     });
-
-    fetch(appsEndpoint)
-      .then(function(res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .then(function(data) {
-        if (data && Array.isArray(data.apps) && data.apps.length > 0) {
-          allFetchedApps = data.apps.sort(function(a, b) {
-            return (a.display_order || 0) - (b.display_order || 0);
-          });
-          renderApps(allFetchedApps, currentFilter);
-        }
-      })
-      .catch(function(err) {
-        console.warn('[MSK Apps] Canlı veri yüklenemedi, varsayılan statik kartlar korundu:', err.message);
-      });
   })();
 </script>
 </body>
 </html>
-

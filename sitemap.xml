@@ -1,283 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://msklabs.org/</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/bizkimiz</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/bizkimiz"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/bizkimiz?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/bizkimiz?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/bizkimiz"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/about</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/about"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/about?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/about?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/about"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/apps</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/apps"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/apps?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/apps?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/apps"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/vitrin</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/vitrin"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/vitrin?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/vitrin?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/vitrin"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/promo</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/promo"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/promo?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/promo?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/promo"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/contact</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/contact"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/contact?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/contact?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/contact"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/destek</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/destek"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/destek?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/destek?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/destek"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/faq</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/faq"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/faq?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/faq?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/faq"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/changelog</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/changelog"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/changelog?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/changelog?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/changelog"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/roadmap</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/roadmap"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/roadmap?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/roadmap?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/roadmap"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/status</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/status"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/status?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/status?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/status"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/download</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/download"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/download?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/download?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/download"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/privacy</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/privacy"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/privacy?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/privacy?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/privacy"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/terms</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/terms"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/terms?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/terms?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/terms"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/cookies</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/cookies"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/cookies?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/cookies?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/cookies"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/kvkk</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/kvkk"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/kvkk?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/kvkk?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/kvkk"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/app</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/app"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/app?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/app?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/app"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/blog/</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/blog/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/blog/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/blog/?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/blog/"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/blog/bizce</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/blog/bizce"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/blog/bizce?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/blog/bizce?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/blog/bizce"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/blog/anilts</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/blog/anilts"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/blog/anilts?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/blog/anilts?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/blog/anilts"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/blog/guncel</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/blog/guncel"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/blog/guncel?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/blog/guncel?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/blog/guncel"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/apps/haydinamaza</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/apps/haydinamaza"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/apps/haydinamaza?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/apps/haydinamaza?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/apps/haydinamaza"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/apps/rekatsay</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/apps/rekatsay"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/apps/rekatsay?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/apps/rekatsay?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/apps/rekatsay"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/apps/date_counter</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/apps/date_counter"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/apps/date_counter?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/apps/date_counter?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/apps/date_counter"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/apps/enyakin</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/apps/enyakin"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/apps/enyakin?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/apps/enyakin?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/apps/enyakin"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/apps/deskpilot</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/apps/deskpilot"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/apps/deskpilot?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/apps/deskpilot?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/apps/deskpilot"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/apps/gcpiluyari</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/apps/gcpiluyari"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/apps/gcpiluyari?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/apps/gcpiluyari?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/apps/gcpiluyari"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/apps/notes</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/apps/notes"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/apps/notes?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/apps/notes?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/apps/notes"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/apps/docuedit</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/apps/docuedit"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/apps/docuedit?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/apps/docuedit?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/apps/docuedit"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://msklabs.org/apps/pdflayout</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://msklabs.org/apps/pdflayout"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://msklabs.org/apps/pdflayout?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://msklabs.org/apps/pdflayout?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://msklabs.org/apps/pdflayout"/>
-    <lastmod>2026-11-16</lastmod>
-    <priority>0.8</priority>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://msklabs.org/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://msklabs.org/apps</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://msklabs.org/vitrin</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://msklabs.org/blog</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://msklabs.org/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://msklabs.org/bizkimiz</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://msklabs.org/contact</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://msklabs.org/destek</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://msklabs.org/faq</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://msklabs.org/privacy</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://msklabs.org/cookies</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://msklabs.org/kvkk</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://msklabs.org/terms</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://msklabs.org/apps/haydinamaza</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://msklabs.org/apps/rekatsay</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://msklabs.org/apps/date_counter</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://msklabs.org/blog/doc-fati-dans-dersinde</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://msklabs.org/blog/lavaboda-abdest-israf-haramdir</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://msklabs.org/blog/tavuk-cevirme</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://msklabs.org/blog/meslekci-mehmet-amca</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://msklabs.org/blog/hulusi-bey</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://msklabs.org/blog/meb-projesi-06-ogretmen-ve-denetleme</loc><lastmod>2026-10-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://msklabs.org/blog/meb-projesi-05-universite-gecis</loc><lastmod>2026-10-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://msklabs.org/blog/meb-projesi-04-sinav-merkezleri</loc><lastmod>2026-10-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://msklabs.org/blog/meb-projesi-03-sinav-ve-kota</loc><lastmod>2026-10-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://msklabs.org/blog/meb-projesi-02-kademeli-egitim</loc><lastmod>2026-10-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://msklabs.org/blog/meb-projesi-01-giris</loc><lastmod>2026-10-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://msklabs.org/blog/macin-ertelenme-dudugu-calar</loc><lastmod>2026-10-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://msklabs.org/blog/neden-ucretsiz</loc><lastmod>2026-09-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://msklabs.org/blog/blog-nedir</loc><lastmod>2026-09-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

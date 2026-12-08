@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://msklabs.org/status">
   <meta property="og:title" content="Sistem Durumu | MSK Labs">
   <meta property="og:description" content="MSK Labs servisleri ve canlı sistem durum göstergesi.">
-  <meta property="og:url" content="https://msklabs.org/status.html">
+  <meta property="og:url" content="https://msklabs.org/status">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://msklabs.org/img/MSKLabsLogo.svg">
-  <link rel="stylesheet" href="assets/css/global.css?v=26">
+  <link rel="stylesheet" href="/assets/css/global.css?v=26">
   <style>
     .status-banner-card {
       background: #ecfdf5;
@@ -47,8 +47,8 @@
     }
 
     .service-list-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
+      background: var(--bg-card, #ffffff);
+      border: 1px solid var(--border-color, #e2e8f0);
       border-radius: 16px;
       padding: 1.5rem;
       margin-bottom: 2rem;
@@ -59,7 +59,9 @@
       justify-content: space-between;
       align-items: center;
       padding: 1rem 0;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid var(--border-color, #f1f5f9);
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .service-item:last-child {
       border-bottom: none;
@@ -67,7 +69,7 @@
     .service-name {
       font-size: 1rem;
       font-weight: 600;
-      color: #0f172a;
+      color: var(--text-main, #0f172a);
       display: flex;
       align-items: center;
       gap: 0.75rem;
@@ -91,119 +93,131 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <!-- MSK Labs Favicon -->
-  <link rel="icon" type="image/png" href="img/favicon-96x96.png" sizes="96x96">
-  <link rel="shortcut icon" href="img/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/analytics.js"></script>
-    <!-- Google tag (gtag.js) - Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WZES84LTL3"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-WZES84LTL3');
-    </script>
+  <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
+  <link rel="shortcut icon" href="/img/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/analytics.js" defer></script>
+  <!-- Google tag (gtag.js) - Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WZES84LTL3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WZES84LTL3');
+  </script>
 </head>
 <body class="lang-tr">
 
-<header class="site-header-sticky"></header>
+<header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle">
+        <span>🟢 SİSTEM DURUMU</span>
+      </div>
+      <div class="header-logo-center">
+        <a href="/index.html" title="MSK Labs Ana Sayfa">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher">
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Tema Değiştir">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Menüyü Aç/Kapat" onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/index.html">Ana Sayfa</a>
+        <span class="nav-divider">|</span>
+        <a href="/blog">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/apps.html">Uygulamalarımız</a>
+        <span class="nav-divider">|</span>
+        <a href="/about.html">Hakkımızda</a>
+        <span class="nav-divider">|</span>
+        <a href="/destek.html">Destek &amp; Talep</a>
+        <span class="nav-divider">|</span>
+        <a href="/contact.html">İletişim</a>
+      </nav>
+    </div>
+  </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/index.html">🏠 Ana Sayfa</a>
+    <a href="/blog">✍️ Blog</a>
+    <a href="/apps.html">📱 Uygulamalarımız</a>
+    <a href="/about.html">ℹ️ Hakkımızda</a>
+    <a href="/destek.html">🎫 Destek &amp; Talep</a>
+    <a href="/contact.html">📞 İletişim</a>
+  </div>
+</header>
 
 <div class="layout-wrapper">
+  <main class="portfolio-container">
 
-  <aside class="desktop-ad desktop-ad-left">
-    <div class="ad-placeholder">Masaüstü Sol Reklam<br>(120x300)</div>
-  </aside>
-
-  <div class="portfolio-container">
-
-    <h1 class="page-title">
-      <span class="lang-tr">Sistem ve Servis Durumları</span>
-      <span class="lang-en">System Status</span>
-      <span class="lang-ar">حالة النظام</span>
-    </h1>
+    <h1 class="page-title">Sistem ve Servis Durumları</h1>
 
     <!-- Global Health Status Banner -->
     <div class="status-banner-card" id="statusBanner">
       <div class="status-icon-big">🟢</div>
-      <h2 id="statusBannerTitle">
-        <span class="lang-tr">Tüm Sistemler Çalışıyor</span>
-        <span class="lang-en">All Systems Operational</span>
-        <span class="lang-ar">جميع الأنظمة تعمل بنجاح</span>
-      </h2>
+      <h2 id="statusBannerTitle">Tüm Sistemler Çalışıyor</h2>
       <p id="statusBannerDesc">
-        <span class="lang-tr">MSK Labs bünyesindeki tüm mobil, web ve backend servisleri kesintisiz hizmet vermektedir.</span>
-        <span class="lang-en">All mobile, web, and backend services within MSK Labs are operating continuously.</span>
-        <span class="lang-ar">جميع خدمات الهاتف والويب والخوادم في MSK Labs تعمل دون انقطاع.</span>
+        MSK Labs bünyesindeki tüm mobil, web ve backend servisleri kesintisiz hizmet vermektedir.
       </p>
     </div>
 
     <!-- Service Health List -->
     <div class="service-list-card">
       <div class="service-item">
-        <span class="service-name">
-          <span class="lang-tr">🕌 Namaz Vakitleri &amp; Pusula API</span>
-          <span class="lang-en">🕌 Prayer Times &amp; Compass API</span>
-          <span class="lang-ar">🕌 مواقيت الصلاة والبوصلة API</span>
-        </span>
-        <span class="service-status-pill status-online">● <span class="lang-tr">%100 Aktif</span><span class="lang-en">100% Operational</span><span class="lang-ar">100% نشط</span></span>
+        <span class="service-name">🕌 Namaz Vakitleri &amp; Pusula API</span>
+        <span class="service-status-pill status-online">● %100 Aktif</span>
       </div>
       <div class="service-item">
-        <span class="service-name">
-          <span class="lang-tr">📍 Konum ve Harita Servisleri</span>
-          <span class="lang-en">📍 Location &amp; Map Services</span>
-          <span class="lang-ar">📍 خدمات الموقع والخرائط</span>
-        </span>
-        <span class="service-status-pill status-online">● <span class="lang-tr">%100 Aktif</span><span class="lang-en">100% Operational</span><span class="lang-ar">100% نشط</span></span>
+        <span class="service-name">📍 Konum ve Harita Servisleri</span>
+        <span class="service-status-pill status-online">● %100 Aktif</span>
       </div>
       <div class="service-item">
-        <span class="service-name">
-          <span class="lang-tr">📩 Canlı Destek &amp; Telegram Botu</span>
-          <span class="lang-en">📩 Live Support &amp; Telegram Bot</span>
-          <span class="lang-ar">📩 الدعم المباشر وبوت تليجرام</span>
-        </span>
-        <span class="service-status-pill status-online">● <span class="lang-tr">%100 Aktif</span><span class="lang-en">100% Operational</span><span class="lang-ar">100% نشط</span></span>
+        <span class="service-name">📩 Canlı Destek &amp; Bildirim Servisi</span>
+        <span class="service-status-pill status-online">● %100 Aktif</span>
       </div>
       <div class="service-item">
-        <span class="service-name">
-          <span class="lang-tr">🖥️ Masaüstü İndirme Sunucuları</span>
-          <span class="lang-en">🖥️ Desktop Download Servers</span>
-          <span class="lang-ar">🖥️ خوادم تحميل تطبيقات المكتب</span>
-        </span>
-        <span class="service-status-pill status-online">● <span class="lang-tr">%100 Aktif</span><span class="lang-en">100% Operational</span><span class="lang-ar">100% نشط</span></span>
+        <span class="service-name">🖥️ Masaüstü İndirme Sunucuları</span>
+        <span class="service-status-pill status-online">● %100 Aktif</span>
       </div>
     </div>
 
-    <!-- Footer -->
-    
-
-  </div>
-
-  <aside class="desktop-ad desktop-ad-right">
-    <div class="ad-placeholder">Masaüstü Sağ Reklam<br>(120x300)</div>
-  </aside>
-
+  </main>
 </div>
 
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/index.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Ana Sayfa</a> |
+    <a href="/blog" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
+    <a href="/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Uygulamalarımız</a> |
+    <a href="/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Hakkımızda</a> |
+    <a href="/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Biz Kimiz</a> |
+    <a href="/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">İletişim</a>
+  </div>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Vitrin</a> |
+    <a href="/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Destek &amp; Talep</a> |
+    <a href="/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">SSS</a> |
+    <a href="/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Gizlilik Politikası</a> |
+    <a href="/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Çerez Politikası</a> |
+    <a href="/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">KVKK</a> |
+    <a href="/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Kullanım Koşulları</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. Tüm hakları saklıdır.
+  </p>
+</footer>
 
-
-
-  <!-- Standart Alt Footer Menusu -->
-  <footer class="site-footer" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem; font-size: 0.85rem; color: #64748b;">
-    <div class="footer-links" style="margin-bottom: 0.75rem; font-weight: 600;">
-      <a href="index.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Ana Sayfa</span><span class="lang-en">Home</span><span class="lang-ar">الرئيسية</span></a> |
-      <a href="blog/blog.html?type=bizce" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Bizce</span><span class="lang-en">Bizce</span><span class="lang-ar">بيزجه</span></a> |
-      <a href="blog/blog.html?type=anilts" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Anıltılar</span><span class="lang-en">Anıltılar</span><span class="lang-ar">Anıltılar</span></a> |
-      <a href="about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Hakkımızda</span><span class="lang-en">About Us</span><span class="lang-ar">عن الشركة</span></a> |
-      <a href="destek.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Destek &amp; Talep</span><span class="lang-en">Support &amp; Feedback</span><span class="lang-ar">الدعم والطلبات</span></a> |
-      <a href="contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">İletişim</span><span class="lang-en">Contact</span><span class="lang-ar">اتصل بنا</span></a> |
-      <a href="who-we-are.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Biz Kimiz</span><span class="lang-en">Who We Are</span><span class="lang-ar">من نحن</span></a> |
-      <a href="faq.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">SSS</span><span class="lang-en">FAQ</span><span class="lang-ar">الأسئلة الشائعة</span></a> |
-      <a href="privacy.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Gizlilik Politikası</span><span class="lang-en">Privacy Policy</span><span class="lang-ar">سياسة الخصوصية</span></a> |
-      <a href="terms.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Kullanım Koşulları</span><span class="lang-en">Terms of Service</span><span class="lang-ar">شروط الخدمة</span></a>
-    </div>
-    <p class="copyright-line" style="margin: 0;">© 2026 MSK Labs. Tüm hakları saklıdır.</p>
-  </footer>
-  <script src="assets/js/layout.js"></script>
+<script src="/assets/js/layout.js?v=20261208_01" defer></script>
 </body>
 </html>

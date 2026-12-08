@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/global.css?v=31">
-  <link rel="icon" type="image/png" href="img/favicon-96x96.png" sizes="96x96">
+  <link rel="stylesheet" href="/assets/css/global.css?v=31">
+  <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
 
   <style>
     .maintenance-wrapper {
@@ -29,6 +29,7 @@
       align-items: center;
       justify-content: center;
       padding: 40px 20px;
+      width: 100%;
     }
     .maintenance-card {
       background: var(--bg-card, #ffffff);
@@ -145,133 +146,173 @@
       text-decoration: none;
       border: 1px solid var(--border-color, #cbd5e1);
       transition: all 0.2s ease;
+      cursor: pointer;
     }
     .btn-secondary:hover {
       background: var(--bg-surface-hover, #e2e8f0);
       transform: translateY(-2px);
     }
   </style>
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/analytics.js"></script>
-    <!-- Google tag (gtag.js) - Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WZES84LTL3"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-WZES84LTL3');
-    </script>
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/analytics.js" defer></script>
+  <!-- Google tag (gtag.js) - Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WZES84LTL3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WZES84LTL3');
+  </script>
 </head>
 <body class="lang-tr">
 
-  <header class="site-header-sticky"></header>
-
-  <div class="layout-wrapper">
-    <main class="maintenance-wrapper">
-      <div class="maintenance-card">
-        <div class="maintenance-icon-wrap" aria-hidden="true">
-          ⚙️
+<header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle">
+        <span>⚙️ BAKIM MODU</span>
+      </div>
+      <div class="header-logo-center">
+        <a href="/index.html" title="MSK Labs Ana Sayfa">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher">
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Tema Değiştir">🌙</button>
         </div>
-
-        <div class="maintenance-badge">
-          <span class="lang-tr">Planlı Bakım Modu</span>
-          <span class="lang-en">Scheduled Maintenance</span>
-          <span class="lang-ar">أعمال صيانة مجدولة</span>
-        </div>
-
-        <h1 class="maintenance-title" id="m-title">
-          <span class="lang-tr">Sistemimiz Geçici Olarak Bakımdadır</span>
-          <span class="lang-en">System is Temporarily Under Maintenance</span>
-          <span class="lang-ar">النظام قيد الصيانة مؤقتاً</span>
-        </h1>
-
-        <p class="maintenance-desc" id="m-desc">
-          <span class="lang-tr">Daha iyi ve kesintisiz bir deneyim sunabilmek için altyapımızda planlı güncellemeler yapıyoruz. Sayfamız kısa bir süre sonra tekrar yayında olacaktır.</span>
-          <span class="lang-en">We are performing scheduled updates to improve our services and user experience. This page will be back online shortly.</span>
-          <span class="lang-ar">نجري تحديثات مجدولة لتحسين بنيتنا التحتية وتوفير تجربة أفضل. ستعود الصفحة للعمل قريباً.</span>
-        </p>
-
-        <div class="eta-box" id="m-eta-box" style="display: none;">
-          <span>⏱️</span>
-          <span class="lang-tr">Tahmini Tamamlanma: <strong id="m-eta-val">--:--</strong></span>
-          <span class="lang-en">Estimated Return: <strong id="m-eta-val-en">--:--</strong></span>
-          <span class="lang-ar">الوقت المقدر للانتهاء: <strong id="m-eta-val-ar">--:--</strong></span>
-        </div>
-
-        <div class="maintenance-actions">
-          <a href="index.html" class="btn-primary">
-            🏠 <span class="lang-tr">Ana Sayfaya Dön</span><span class="lang-en">Go to Home</span><span class="lang-ar">الرئيسية</span>
-          </a>
-          <a href="status.html" class="btn-secondary">
-            📊 <span class="lang-tr">Sistem Durumu</span><span class="lang-en">System Status</span><span class="lang-ar">حالة النظام</span>
-          </a>
-          <button type="button" onclick="location.reload()" class="btn-secondary">
-            🔄 <span class="lang-tr">Yenile</span><span class="lang-en">Refresh</span><span class="lang-ar">تحديث</span>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Menüyü Aç/Kapat" onclick="toggleMobileMenu()">
+            ☰
           </button>
         </div>
       </div>
-    </main>
-
-    <footer class="site-footer"></footer>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/index.html">Ana Sayfa</a>
+        <span class="nav-divider">|</span>
+        <a href="/blog">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/apps.html">Uygulamalarımız</a>
+        <span class="nav-divider">|</span>
+        <a href="/about.html">Hakkımızda</a>
+        <span class="nav-divider">|</span>
+        <a href="/destek.html">Destek &amp; Talep</a>
+        <span class="nav-divider">|</span>
+        <a href="/contact.html">İletişim</a>
+      </nav>
+    </div>
   </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/index.html">🏠 Ana Sayfa</a>
+    <a href="/blog">✍️ Blog</a>
+    <a href="/apps.html">📱 Uygulamalarımız</a>
+    <a href="/about.html">ℹ️ Hakkımızda</a>
+    <a href="/destek.html">🎫 Destek &amp; Talep</a>
+    <a href="/contact.html">📞 İletişim</a>
+  </div>
+</header>
 
-  <script src="assets/js/layout.js"></script>
-  <script>
-    (function(){
-      // URL Parametreleri Desteği (?title=...&msg=...&eta=...)
-      try {
-        var params = new URLSearchParams(window.location.search);
-        var customTitle = params.get('title') || params.get('section');
-        var customMsg = params.get('msg');
-        var customEta = params.get('eta');
+<div class="layout-wrapper">
+  <main class="maintenance-wrapper">
+    <div class="maintenance-card">
+      <div class="maintenance-icon-wrap" aria-hidden="true">
+        ⚙️
+      </div>
 
-        if (customTitle) {
-          var tElem = document.getElementById('m-title');
-          if (tElem) {
-            tElem.innerHTML = '<span>' + decodeURIComponent(customTitle) + ' — Bakımda</span>';
-          }
-        }
+      <div class="maintenance-badge">Planlı Bakım Modu</div>
 
-        if (customMsg) {
-          var dElem = document.getElementById('m-desc');
-          if (dElem) {
-            dElem.innerHTML = '<span>' + decodeURIComponent(customMsg) + '</span>';
-          }
-        }
+      <h1 class="maintenance-title" id="m-title">Sistemimiz Geçici Olarak Bakımdadır</h1>
 
-        if (customEta) {
-          showEta(decodeURIComponent(customEta));
-        } else {
-          // Parametre yoksa canlı API'den sorgula
-          fetch('/api/v1/maintenance')
-            .then(function(res){ return res.json(); })
-            .then(function(data){
-              if (data && data.maintenance) {
-                var m = data.maintenance;
-                if (m.eta) showEta(m.eta);
-                if (m.message && !customMsg) {
-                  var desc = document.getElementById('m-desc');
-                  if (desc) desc.innerHTML = '<span>' + m.message + '</span>';
-                }
-              }
-            })
-            .catch(function(){});
-        }
-      } catch (e) {}
+      <p class="maintenance-desc" id="m-desc">
+        Daha iyi ve kesintisiz bir deneyim sunabilmek için altyapımızda planlı güncellemeler yapıyoruz. Sayfamız kısa bir süre sonra tekrar yayında olacaktır.
+      </p>
 
-      function showEta(val) {
-        if (!val || val.trim() === '') return;
-        var box = document.getElementById('m-eta-box');
-        var vTr = document.getElementById('m-eta-val');
-        var vEn = document.getElementById('m-eta-val-en');
-        var vAr = document.getElementById('m-eta-val-ar');
-        if (box) box.style.display = 'inline-flex';
-        if (vTr) vTr.textContent = val;
-        if (vEn) vEn.textContent = val;
-        if (vAr) vAr.textContent = val;
+      <div class="eta-box" id="m-eta-box" style="display: none;">
+        <span>⏱️</span>
+        <span>Tahmini Tamamlanma: <strong id="m-eta-val">--:--</strong></span>
+      </div>
+
+      <div class="maintenance-actions">
+        <a href="/index.html" class="btn-primary">🏠 Ana Sayfaya Dön</a>
+        <a href="/status.html" class="btn-secondary">📊 Sistem Durumu</a>
+        <button type="button" onclick="location.reload()" class="btn-secondary">🔄 Yenile</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/index.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Ana Sayfa</a> |
+    <a href="/blog" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
+    <a href="/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Uygulamalarımız</a> |
+    <a href="/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Hakkımızda</a> |
+    <a href="/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Biz Kimiz</a> |
+    <a href="/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">İletişim</a>
+  </div>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Vitrin</a> |
+    <a href="/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Destek &amp; Talep</a> |
+    <a href="/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">SSS</a> |
+    <a href="/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Gizlilik Politikası</a> |
+    <a href="/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Çerez Politikası</a> |
+    <a href="/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">KVKK</a> |
+    <a href="/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Kullanım Koşulları</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. Tüm hakları saklıdır.
+  </p>
+</footer>
+
+<script src="/assets/js/layout.js?v=20261208_01" defer></script>
+<script>
+  (function(){
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var customTitle = params.get('title') || params.get('section');
+      var customMsg = params.get('msg');
+      var customEta = params.get('eta');
+
+      if (customTitle) {
+        var tElem = document.getElementById('m-title');
+        if (tElem) tElem.textContent = decodeURIComponent(customTitle) + ' — Bakımda';
       }
-    })();
-  </script>
+
+      if (customMsg) {
+        var dElem = document.getElementById('m-desc');
+        if (dElem) dElem.textContent = decodeURIComponent(customMsg);
+      }
+
+      if (customEta) {
+        showEta(decodeURIComponent(customEta));
+      } else {
+        fetch('/api/v1/maintenance')
+          .then(function(res){ return res.json(); })
+          .then(function(data){
+            if (data && data.maintenance) {
+              var m = data.maintenance;
+              if (m.eta) showEta(m.eta);
+              if (m.message && !customMsg) {
+                var desc = document.getElementById('m-desc');
+                if (desc) desc.textContent = m.message;
+              }
+            }
+          })
+          .catch(function(){});
+      }
+    } catch (e) {}
+
+    function showEta(val) {
+      if (!val || val.trim() === '') return;
+      var box = document.getElementById('m-eta-box');
+      var vTr = document.getElementById('m-eta-val');
+      if (box) box.style.display = 'inline-flex';
+      if (vTr) vTr.textContent = val;
+    }
+  })();
+</script>
 </body>
 </html>
-

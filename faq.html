@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://msklabs.org/faq">
   <meta property="og:title" content="Sıkça Sorulan Sorular (SSS) | MSK Labs">
   <meta property="og:description" content="MSK Labs uygulamaları hakkında sıkça sorulan soruların yanıtları.">
-  <meta property="og:url" content="https://msklabs.org/faq.html">
+  <meta property="og:url" content="https://msklabs.org/faq">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://msklabs.org/img/MSKLabsLogo.svg">
   <link rel="stylesheet" href="assets/css/global.css?v=26">
@@ -255,20 +255,65 @@
 </head>
 <body class="lang-tr">
 
-<header class="site-header-sticky"></header>
+<header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle">
+        <span>❓ SSS</span>
+      </div>
+      <div class="header-logo-center">
+        <a href="/index.html" title="MSK Labs Ana Sayfa">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher">
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Tema Değiştir">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Menüyü Aç/Kapat" onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/index.html">Ana Sayfa</a>
+        <span class="nav-divider">|</span>
+        <a href="/blog">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/apps.html">Uygulamalarımız</a>
+        <span class="nav-divider">|</span>
+        <a href="/about.html">Hakkımızda</a>
+        <span class="nav-divider">|</span>
+        <a href="/destek.html">Destek &amp; Talep</a>
+        <span class="nav-divider">|</span>
+        <a href="/contact.html">İletişim</a>
+      </nav>
+    </div>
+  </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/index.html">🏠 Ana Sayfa</a>
+    <a href="/blog">✍️ Blog</a>
+    <a href="/apps.html">📱 Uygulamalarımız</a>
+    <a href="/about.html">ℹ️ Hakkımızda</a>
+    <a href="/destek.html">🎫 Destek &amp; Talep</a>
+    <a href="/contact.html">📞 İletişim</a>
+  </div>
+</header>
 
 <div class="layout-wrapper">
 
-  <aside class="desktop-ad desktop-ad-left">
-    <div class="ad-placeholder">Masaüstü Sol Reklam<br>(120x300)</div>
-  </aside>
+  
 
   <div class="portfolio-container">
 
     <h1 class="page-title">
       <span class="lang-tr">Sıkça Sorulan Sorular (SSS)</span>
-      <span class="lang-en">Frequently Asked Questions (FAQ)</span>
-      <span class="lang-ar">الأسئلة الشائعة</span>
+      
+      
     </h1>
 
     <!-- Bilgilendirme ve Arama Kartı -->
@@ -278,13 +323,13 @@
         <div class="app-meta-info">
           <h2 id="appNameText">
             <span class="lang-tr">MSK Labs – Sıkça Sorulan Sorular</span>
-            <span class="lang-en">MSK Labs – Frequently Asked Questions</span>
-            <span class="lang-ar">MSK Labs – الأسئلة الشائعة</span>
+            
+            
           </h2>
           <p id="appMetaSub">
             <span class="lang-tr">MSK Labs, ücretsiz ve kullanıcı odaklı yazılımlar geliştiren bağımsız bir teknoloji projesidir. Uygulamalar; gizlilik, kullanım kolaylığı, performans ve mümkün olduğunca yerel çalışma prensipleri dikkate alınarak geliştirilmektedir. Aşağıda MSK Labs, uygulamalar, indirme, gizlilik, destek ve kullanıcı talepleri hakkında en sık sorulabilecek soruların yanıtlarını bulabilirsiniz.</span>
-            <span class="lang-en">MSK Labs is an independent technology project developing free, user-centric software. Applications are designed prioritizing privacy, usability, performance, and offline-first principles. Below you can find answers to the most frequently asked questions about MSK Labs, applications, downloads, privacy, support, and requests.</span>
-            <span class="lang-ar">مشروع MSK Labs هو مشروع تكنولوجي مستقل يطور برمجيات مجانية ومحورية حول المستخدم. يتم تصميم التطبيقات بالتركيز على الخصوصية، سهولة الاستخدام، الأداء، والعمل المحلي قدر الإمكان. تجدون أدناه إجابات على الأسئلة الأكثر شيوعًا حول MSK Labs والتطبيقات والتحميل والخصوصية والدعم والطلبات.</span>
+            
+            
           </p>
         </div>
       </div>
@@ -294,9 +339,6 @@
     <div class="faq-search-box">
       <span class="faq-search-icon">🔍</span>
       <input type="text" id="faqSearchInput" class="faq-search-input"
-        data-lang-tr-placeholder="Soru veya anahtar kelime yazın... (örn: gizlilik, reklam, izinler, indirme)"
-        data-lang-en-placeholder="Type a question or keyword... (e.g. privacy, ads, permissions, download)"
-        data-lang-ar-placeholder="اكتب سؤالاً أو كلمة رئيسية... (مثال: الخصوصية، الإعلانات، الأذونات، التحميل)"
         placeholder="Soru veya anahtar kelime yazın... (örn: gizlilik, reklam, izinler, indirme)" oninput="filterFaq()">
     </div>
 
@@ -309,29 +351,22 @@
     <div class="support-cta-card">
       <h3>
         <span class="lang-tr">Aradığınız cevabı bulamadınız mı?</span>
-        <span class="lang-en">Didn't find your answer?</span>
-        <span class="lang-ar">لم تجد إجابتك؟</span>
+        
+        
       </h3>
       <p>
         <span class="lang-tr">Destek &amp; Talep Merkezimiz üzerinden hata bildirimi, yeni özellik veya uygulama fikri iletebilirsiniz.</span>
-        <span class="lang-en">Submit bug reports, feature requests or new app ideas via our Support Center.</span>
-        <span class="lang-ar">يمكنك تقديم تقارير الأخطاء أو طلبات الميزات أو أفكار التطبيقات الجديدة عبر مركز الدعم والطلبات.</span>
+        
+        
       </p>
       <a href="destek.html" id="supportCtaBtn" class="support-cta-btn">
-        📩 <span class="lang-tr">Destek &amp; Talep Merkezi'ne Git</span><span class="lang-en">Go to Support Center</span><span class="lang-ar">الانتقال إلى مركز الدعم والطلبات</span>
+        📩 <span class="lang-tr">Destek &amp; Talep Merkezi'ne Git</span>
       </a>
     </div>
 
-    <!-- Sayfa Altı Reklam Alanı -->
-    <div class="infeed-ad-container">
-      <div class="ad-placeholder">Sayfa Altı Reklam Alanı (Bottom Banner)</div>
     </div>
 
-  </div>
-
-  <aside class="desktop-ad desktop-ad-right">
-    <div class="ad-placeholder">Masaüstü Sağ Reklam<br>(120x300)</div>
-  </aside>
+  
 
 </div>
 
@@ -636,8 +671,8 @@
       const appName = APPS_CONFIG[appId].name;
       document.getElementById('appNameText').innerHTML = `
         <span class="lang-tr">${appName} – Sıkça Sorulan Sorular</span>
-        <span class="lang-en">${appName} – Frequently Asked Questions</span>
-        <span class="lang-ar">${appName} – الأسئلة الشائعة</span>
+        
+        
       `;
       document.getElementById('appIconBox').innerHTML = APPS_CONFIG[appId].icon;
     }
@@ -763,21 +798,28 @@
 </script>
 
 <!-- Standart Alt Footer Menusu -->
-<footer class="site-footer" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem; font-size: 0.85rem; color: #64748b;">
-  <div class="footer-links" style="margin-bottom: 0.75rem; font-weight: 600;">
-    <a href="index.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Ana Sayfa</span><span class="lang-en">Home</span><span class="lang-ar">الرئيسية</span></a> |
-    <a href="blog/blog.html?type=bizce" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Bizce</span><span class="lang-en">Bizce</span><span class="lang-ar">بيزجه</span></a> |
-    <a href="blog/blog.html?type=anilts" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Anıltılar</span><span class="lang-en">Anıltılar</span><span class="lang-ar">Anıltılar</span></a> |
-    <a href="about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Hakkımızda</span><span class="lang-en">About Us</span><span class="lang-ar">عن الشركة</span></a> |
-    <a href="destek.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Destek &amp; Talep</span><span class="lang-en">Support &amp; Feedback</span><span class="lang-ar">الدعم والطلبات</span></a> |
-    <a href="contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">İletişim</span><span class="lang-en">Contact</span><span class="lang-ar">اتصل بنا</span></a> |
-    <a href="who-we-are.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Biz Kimiz</span><span class="lang-en">Who We Are</span><span class="lang-ar">من نحن</span></a> |
-    <a href="faq.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">SSS</span><span class="lang-en">FAQ</span><span class="lang-ar">الأسئلة الشائعة</span></a> |
-    <a href="privacy.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Gizlilik Politikası</span><span class="lang-en">Privacy Policy</span><span class="lang-ar">سياسة الخصوصية</span></a> |
-    <a href="terms.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Kullanım Koşulları</span><span class="lang-en">Terms of Service</span><span class="lang-ar">شروط الخدمة</span></a>
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/index.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Ana Sayfa</a> |
+    <a href="/blog" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
+    <a href="/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Uygulamalarımız</a> |
+    <a href="/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Hakkımızda</a> |
+    <a href="/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Biz Kimiz</a> |
+    <a href="/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">İletişim</a>
   </div>
-  <p class="copyright-line" style="margin: 0;">© 2026 MSK Labs. Tüm hakları saklıdır.</p>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Vitrin</a> |
+    <a href="/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Destek &amp; Talep</a> |
+    <a href="/faq.html" class="active-nav-link" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">SSS</a> |
+    <a href="/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Gizlilik Politikası</a> |
+    <a href="/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Çerez Politikası</a> |
+    <a href="/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">KVKK</a> |
+    <a href="/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Kullanım Koşulları</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. Tüm hakları saklıdır.
+  </p>
 </footer>
-<script src="assets/js/layout.js"></script>
+<script src="/assets/js/layout.js?v=20261208_01"></script>
 </body>
 </html>
