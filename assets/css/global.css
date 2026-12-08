@@ -8,10 +8,13 @@
   --bg-page: #f8fafc;
   --bg-card: #ffffff;
   --bg-surface: #f1f5f9;
+  --bg-surface-alt: #f1f5f9;
   --bg-surface-hover: #e2e8f0;
+  --bg-input: #ffffff;
   --border-color: #cbd5e1;
   --border-subtle: #e2e8f0;
   --text-main: #0f172a;   /* Slate 900 - Crisp black contrast */
+  --text-primary: #0f172a;
   --text-muted: #334155;  /* Slate 700 - High contrast dark gray */
   --text-subtle: #475569; /* Slate 600 - Readable subtle text */
   --primary-color: #2563eb;
@@ -40,10 +43,13 @@
   --bg-page: #0f172a;      /* Slate 900 */
   --bg-card: #1e293b;      /* Slate 800 */
   --bg-surface: #334155;   /* Slate 700 */
+  --bg-surface-alt: #334155;
   --bg-surface-hover: #475569;
+  --bg-input: #1e293b;
   --border-color: #334155;
   --border-subtle: #1e293b;
   --text-main: #f8fafc;    /* Slate 50 - High contrast crisp white */
+  --text-primary: #f8fafc;
   --text-muted: #e2e8f0;   /* Slate 200 - High contrast light off-white */
   --text-subtle: #cbd5e1;  /* Slate 300 - High contrast light gray */
   --primary-color: #3b82f6;

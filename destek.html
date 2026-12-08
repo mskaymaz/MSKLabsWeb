@@ -173,8 +173,8 @@
             <span>🛡️ <span class="lang-tr">Güvenlik Doğrulaması:</span><span class="lang-en">Security Verification:</span><span class="lang-ar">التحقق الأمني:</span></span>
           </label>
           <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-            <span id="supportCaptchaQuestion" style="font-size: 0.95rem; font-weight: 700; background: var(--bg-surface-alt, #f1f5f9); padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px dashed var(--border-color, #cbd5e1); color: var(--text-main, #0f172a); min-width: 70px; text-align: center;">4 + 3 = ?</span>
-            <input type="number" id="supportCaptchaAnswer" required placeholder="?" style="width: 80px; padding: 0.55rem; text-align: center; border: 1px solid var(--border-color, #cbd5e1); border-radius: 8px; font-size: 0.95rem; background: var(--bg-input, #ffffff); color: var(--text-main, #0f172a);">
+            <span id="supportCaptchaQuestion" style="font-size: 0.95rem; font-weight: 700; background: var(--bg-surface, #f1f5f9); padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px dashed var(--border-color, #cbd5e1); color: var(--text-main, #0f172a); min-width: 70px; text-align: center;">4 + 3 = ?</span>
+            <input type="number" id="supportCaptchaAnswer" required placeholder="?" style="width: 80px; padding: 0.55rem; text-align: center; border: 1px solid var(--border-color, #cbd5e1); border-radius: 8px; font-size: 0.95rem; background: var(--bg-input, var(--bg-surface, #ffffff)); color: var(--text-main, #0f172a);">
             <button type="button" onclick="generateSupportCaptcha()" style="background: transparent; border: none; cursor: pointer; color: var(--text-muted, #64748b); padding: 4px; font-size: 1.1rem;" title="Yeni Soru Üret">🔄</button>
           </div>
         </div>

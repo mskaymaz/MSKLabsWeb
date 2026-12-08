@@ -57,6 +57,22 @@ async function handleFetch(request: Request, env: Env, _ctx: ExecutionContext): 
       return Response.redirect(new URL('/', url.origin).toString(), 301);
     }
 
+    // E-posta onay bağlantıları (msklabs.org üzerinden workers.dev lookalike uyarısını önlemek için)
+    const isVerifyProxyPath =
+      pathname === '/api/support/verify' ||
+      pathname === '/api/v1/support/verify' ||
+      pathname === '/api/comments/verify' ||
+      pathname === '/api/v1/comments/verify';
+    if (isVerifyProxyPath && (request.method === 'GET' || request.method === 'HEAD')) {
+      const targetUrl = `https://msklabsdesk-backend.msklabs-org.workers.dev${pathname}${url.search}`;
+      const fwdHeaders = new Headers();
+      for (const h of ['Sec-Purpose', 'Purpose', 'X-Purpose']) {
+        const v = request.headers.get(h);
+        if (v) fwdHeaders.set(h, v);
+      }
+      return fetch(targetUrl, { method: request.method, headers: fwdHeaders });
+    }
+
     // 0. Bakım Modu Kalkanı (Maintenance Shield Interceptor - HTTP 503 & Admin Bypass)
     const isStaticAsset = /\.(js|css|png|jpg|jpeg|gif|svg|ico|webp|woff|woff2|ttf|eot|webmanifest|json|map)$/i.test(pathname);
     const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/') || pathname.startsWith('/api/admin') || pathname.startsWith('/api/v1/admin');
