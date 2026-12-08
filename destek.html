@@ -69,31 +69,14 @@
       <form id="feedbackForm" onsubmit="handleFormSubmit(event)">
         <!-- Kategori Seçimi -->
         <div class="form-group">
-          <label class="form-label"><span class="lang-tr">Talep Türü Seçiniz</span><span class="lang-en">Select Request Type</span><span class="lang-ar">اختر نوع الطلب</span></label>
-          
-          <div class="category-grid">
-            <div class="category-option selected" onclick="selectCategory('hata', this)">
-              <span class="category-option-icon">🐛</span>
-              <span class="category-option-title lang-tr">Hata Bildirimi</span><span class="category-option-title lang-en">Bug Report</span><span class="category-option-title lang-ar">إبلاغ عن خطأ</span>
-            </div>
-            <div class="category-option" onclick="selectCategory('istek', this)">
-              <span class="category-option-icon">✨</span>
-              <span class="category-option-title lang-tr">Özellik Talebi</span><span class="category-option-title lang-en">Feature Request</span><span class="category-option-title lang-ar">طلب ميزة جديدة</span>
-            </div>
-            <div class="category-option" onclick="selectCategory('tesekkur', this)">
-              <span class="category-option-icon">❤️</span>
-              <span class="category-option-title lang-tr">Teşekkür / Övgü</span><span class="category-option-title lang-en">Feedback</span><span class="category-option-title lang-ar">شكر وتقييم</span>
-            </div>
-            <div class="category-option" onclick="selectCategory('fikir', this)">
-              <span class="category-option-icon">💡</span>
-              <span class="category-option-title lang-tr">Yeni Fikir</span><span class="category-option-title lang-en">New App Idea</span><span class="category-option-title lang-ar">فكرة تطبيق جديد</span>
-            </div>
-            <div class="category-option" onclick="selectCategory('muhtelif', this)">
-              <span class="category-option-icon">📦</span>
-              <span class="category-option-title lang-tr">Muhtelif / Diğer</span><span class="category-option-title lang-en">Other / General</span><span class="category-option-title lang-ar">متنوع / عام</span>
-            </div>
-          </div>
-          <input type="hidden" id="categoryInput" value="hata">
+          <label class="form-label" for="categoryInput"><span class="lang-tr">Talep Türü Seçiniz</span><span class="lang-en">Select Request Type</span><span class="lang-ar">اختر نوع الطلب</span></label>
+          <select id="categoryInput" class="custom-input" onchange="saveDraft()">
+            <option value="tesekkur" selected>❤️ Teşekkür / Övgü</option>
+            <option value="hata">🐛 Hata Bildirimi</option>
+            <option value="istek">✨ Özellik Talebi</option>
+            <option value="fikir">💡 Yeni Fikir</option>
+            <option value="muhtelif">📦 Muhtelif / Diğer</option>
+          </select>
         </div>
 
         <!-- İlgili Uygulama (İsteğe Bağlı) -->
@@ -296,18 +279,25 @@
     const sEl = document.getElementById('subjectInput'); if (sEl) sEl.placeholder = phs.sub[lang] || phs.sub.tr;
     const mEl = document.getElementById('messageInput'); if (mEl) mEl.placeholder = phs.msg[lang] || phs.msg.tr;
     const eEl = document.getElementById('emailInput'); if (eEl) eEl.placeholder = phs.em[lang] || phs.em.tr;
+
+    const catLabels = {
+      tesekkur: { tr: '❤️ Teşekkür / Övgü', en: '❤️ Feedback', ar: '❤️ شكر وتقييم' },
+      hata:     { tr: '🐛 Hata Bildirimi', en: '🐛 Bug Report', ar: '🐛 إبلاغ عن خطأ' },
+      istek:    { tr: '✨ Özellik Talebi', en: '✨ Feature Request', ar: '✨ طلب ميزة جديدة' },
+      fikir:    { tr: '💡 Yeni Fikir', en: '💡 New App Idea', ar: '💡 فكرة تطبيق جديد' },
+      muhtelif: { tr: '📦 Muhtelif / Diğer', en: '📦 Other / General', ar: '📦 متنوع / عام' }
+    };
+    const catEl = document.getElementById('categoryInput');
+    if (catEl && catEl.options) {
+      Array.from(catEl.options).forEach(function(opt) {
+        if (catLabels[opt.value]) opt.textContent = catLabels[opt.value][lang] || catLabels[opt.value].tr;
+      });
+    }
   }
 
   window.addEventListener('languageChanged', function(e) {
     if (e.detail && e.detail.lang) applySupportLang(e.detail.lang, false);
   });
-
-  function selectCategory(cat, element) {
-    document.querySelectorAll('.category-option').forEach(el => el.classList.remove('selected'));
-    element.classList.add('selected');
-    document.getElementById('categoryInput').value = cat;
-    saveDraft();
-  }
 
   function handleMessageInput() {
     const txt = document.getElementById('messageInput').value;
@@ -333,6 +323,7 @@
     if (saved) {
       try {
         const draft = JSON.parse(saved);
+        if (draft.category) document.getElementById('categoryInput').value = draft.category;
         if (draft.subject) document.getElementById('subjectInput').value = draft.subject;
         if (draft.message) {
           document.getElementById('messageInput').value = draft.message;
