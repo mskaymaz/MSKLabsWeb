@@ -150,7 +150,8 @@
       color: var(--primary-color, #2563eb);
       border: 1px solid var(--border-color, #cbd5e1);
     }
-    .badge-status {
+    .badge-status,
+    .badge-free {
       background: var(--bg-surface, #fffbeb);
       color: var(--text-main, #b45309);
       border: 1px solid var(--border-color, #fef3c7);
@@ -1266,6 +1267,7 @@
                   <span class="badge badge-platform">${platInfo.icon} ${platInfo.label}</span>
                   <span class="badge badge-category" style="background: var(--bg-surface); color: var(--text-main); border: 1px solid var(--border-color);">${catInfo.icon} ${catInfo.label}</span>
                   <span class="badge badge-status">${statusInfo.icon} ${statusInfo.label}</span>
+                  <span class="badge badge-free">${activeLang === 'ar' ? '🆓 مجاني.' : (activeLang === 'en' ? '🆓 Free.' : '🆓 Ücretsizdir.')}</span>
                   <span class="badge" style="background: var(--bg-surface); color: var(--accent-primary, #2563eb); border: 1px solid var(--border-color);">v${currentApp.version}</span>
                 </div>
               </div>

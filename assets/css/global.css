@@ -1046,6 +1046,12 @@ body.dark-theme .arabic-btn-icon {
   border-top: 2px dashed #f0f0f0;
 }
 
+.badge-status,
+.badge-free {
+  background: var(--bg-surface, #fffbeb);
+  color: var(--text-main, #b45309);
+  border: 1px solid var(--border-color, #fef3c7);
+}
 .download-section-title {
   font-size: 1.2rem;
   font-weight: 700;
