@@ -485,7 +485,19 @@
       margin-bottom: 1.25rem;
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
+    }
+    .download-version-badge {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-color, #2563eb);
+      background: var(--bg-surface, #f1f5f9);
+      border: 1px solid var(--border-color, #cbd5e1);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
     .download-grid {
       display: grid;
@@ -896,7 +908,7 @@
 
         var featTitle = (activeLang === 'ar' ? 'الميزات البارزة' : (activeLang === 'en' ? 'Highlighted Features' : 'Öne Çıkan Özellikler'));
         var changelogTitle = (activeLang === 'ar' ? 'سجل التحديثات والإصدارات' : (activeLang === 'en' ? 'Version History & Changelog' : 'Sürüm Günlüğü ve Değişiklikler'));
-        var dlSectionTitle = (activeLang === 'ar' ? 'خيارات التنزيل وقنوات الإصدار' : (activeLang === 'en' ? 'Download Options & Release Channels' : 'İndirme Seçenekleri ve Yayın Kanalları'));
+        var dlSectionTitle = (activeLang === 'ar' ? 'خيارات التنزيل' : (activeLang === 'en' ? 'Download Options' : 'İndirme Seçenekleri'));
 
         // 1. Öne Çıkan Özellikler (Standart Kutu Kartlar ve Açılır Balon/Popover Desteği)
         var featuresSectionHTML = '';
@@ -1109,7 +1121,7 @@
         var cdnUrl = relInfo.cdn || (isDirectBinary ? apiGh : '');
         if (cdnUrl) {
           var statusDesc = isDesktopApp
-            ? (activeLang === 'ar' ? 'تنزيل إصدار Windows (v' + currentApp.version + ')' : (activeLang === 'en' ? 'Download Windows Version (v' + currentApp.version + ')' : 'Windows Sürümünü İndir'))
+            ? (activeLang === 'ar' ? 'تنزيل إصدار Windows' : (activeLang === 'en' ? 'Download Windows Version' : 'Windows Sürümünü İndir'))
             : (activeLang === 'ar' ? 'تنزيل إصدار أندرويد (APK)' : (activeLang === 'en' ? 'Download Android Version (APK)' : 'Android Sürümünü İndir (APK)'));
           downloadCards.push(`
             <a href="${cdnUrl}" ${relInfo.filename ? 'download="' + relInfo.filename + '"' : 'download'} target="_blank" rel="noopener noreferrer" class="download-card">
@@ -1268,6 +1280,7 @@
           <div id="download-section" class="download-section">
             <div class="download-section-title">
               <span>📥 ${dlSectionTitle}</span>
+              ${currentApp.version ? `<span class="download-version-badge">${activeLang === 'ar' ? 'إصدار التطبيق: ' : (activeLang === 'en' ? 'App Version: ' : 'Uygulama Versiyonu: ')}<strong>v${currentApp.version}</strong></span>` : ''}
             </div>
             <div class="download-grid">
               ${downloadCards.join('')}

@@ -244,8 +244,24 @@
     .download-section-title {
       font-size: 1.2rem;
       font-weight: 800;
-      color: #0f172a;
+      color: var(--text-main, #0f172a);
       margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .download-version-badge {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-color, #2563eb);
+      background: var(--bg-surface, #f1f5f9);
+      border: 1px solid var(--border-color, #cbd5e1);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .download-grid {
@@ -534,9 +550,16 @@
         <!-- İndirme Seçenekleri Alanı -->
         <div id="download-section" class="download-section">
           <div class="download-section-title">
-            <span class="lang-tr">📥 İndirme Seçenekleri</span>
-            <span class="lang-en">📥 Download Options</span>
-            <span class="lang-ar">📥 خيارات التنزيل</span>
+            <span>
+              <span class="lang-tr">📥 İndirme Seçenekleri</span>
+              <span class="lang-en">📥 Download Options</span>
+              <span class="lang-ar">📥 خيارات التنزيل</span>
+            </span>
+            <span class="download-version-badge">
+              <span class="lang-tr">Uygulama Versiyonu: <strong>v1.1.2</strong></span>
+              <span class="lang-en">App Version: <strong>v1.1.2</strong></span>
+              <span class="lang-ar">إصدار التطبيق: <strong>v1.1.2</strong></span>
+            </span>
           </div>
 
           <div class="download-grid">
@@ -549,9 +572,9 @@
                 <div class="download-card-title">Hızlı CDN</div>
               </div>
               <div class="download-card-status">
-                <span class="lang-tr">Doğrudan İndir (v1.1.2)</span>
-                <span class="lang-en">Direct Download (v1.1.2)</span>
-                <span class="lang-ar">تنزيل مباشر (v1.1.2)</span>
+                <span class="lang-tr">Doğrudan İndir</span>
+                <span class="lang-en">Direct Download</span>
+                <span class="lang-ar">تنزيل مباشر</span>
               </div>
               <span class="download-tag tag-active">
                 <span class="lang-tr">⚡ Doğrudan Otomatik İndir (Tavsiye Edilen)</span>
