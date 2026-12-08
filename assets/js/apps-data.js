@@ -18,7 +18,7 @@ window.MSK_APPS_DATA = {
       en: "Prayer Times, Azan Alerts & Qibla Compass",
       ar: "مواقيت الصلاة، تنبيهات الأذان البوصلة القبلة"
     },
-    version: "2.1.0",
+    version: "1.0.5",
     platform: "Android / iOS",
     rating: "4.9 ⭐",
     summary: {
@@ -63,7 +63,7 @@ window.MSK_APPS_DATA = {
       en: "Desktop Automation & Productivity Assistant",
       ar: "مساعد الأتمتة المكتبي والكفاءة"
     },
-    version: "1.4.2",
+    version: "0.1.0",
     platform: "Windows / macOS",
     rating: "4.8 ⭐",
     summary: {
