@@ -209,6 +209,7 @@
       if (!anchor) return;
       var href = anchor.getAttribute('href') || '';
       if (!href || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) return;
+      var currentPath = window.location.pathname || '';
 
       var isDownloadLink =
         href.indexOf('play.google.com/store/apps') !== -1 ||
@@ -218,12 +219,12 @@
 
       if (isDownloadLink) {
         var slugMatch = href.match(/\/dl\/([^\/?#]+)|id=org\.msklabs\.([^&]+)|\/apps\/([^\/?#]+)/i);
-        var appId = (slugMatch && (slugMatch[1] || slugMatch[2] || slugMatch[3])) || path.split('/').pop().replace('.html', '') || 'app';
+        var appId = (slugMatch && (slugMatch[1] || slugMatch[2] || slugMatch[3])) || currentPath.split('/').pop().replace('.html', '') || 'app';
         trackEvent('download_click', appId, { link_domain: anchor.hostname || window.location.hostname });
         return;
       }
 
-      if (href.indexOf('/apps/') !== -1 && href !== path) {
+      if (href.indexOf('/apps/') !== -1 && href !== currentPath) {
         var targetApp = href.split('/').pop().replace('.html', '') || 'apps';
         trackEvent('app_page_click', targetApp, { target_path: href.split('?')[0] });
       }

@@ -238,7 +238,7 @@
         
       </div>
       <div style="display:flex; gap:8px;">
-        <button type="button" onclick="if(window.MSKCookieConsent){window.MSKCookieConsent.openPreferences();}else{alert('Çerez ayar paneli yükleniyor...');}" class="open-pref-btn" aria-label="Çerez Ayarları">
+        <button type="button" onclick="if(typeof window.mskOpenCookieSettings==='function'){window.mskOpenCookieSettings();}else{alert('Çerez ayar paneli yükleniyor...');}" class="open-pref-btn" aria-label="Çerez Ayarları">
           ⚙️ <span class="lang-tr">Çerez Ayarları</span>
         </button>
         <button type="button" onclick="window.print()" class="print-btn" aria-label="Yazdır">

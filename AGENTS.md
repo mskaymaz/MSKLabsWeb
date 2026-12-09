@@ -25,6 +25,7 @@
 * **Kabul Kriteri (DoD):** Görevler ancak kod uygulandığında, arayüz-API-veritabanı entegrasyonu gerçek veriyle doğrulandığında ve derleme/regresyon testleri hatasız geçtiğinde `DoD` kriterini sağlar. Mock veri veya yüzeysel PASS yeterli kabul edilmez.
 
 ## 5. Dil ve Arayüz Kuralı
+* **Güncel kapsam (09.12.2026 - 10:49):** Web arayüzü ve blog şu anda yalnızca Türkçe kullanılmaktadır; uzun süre böyle kalması planlanmaktadır. İnceleme ve geliştirmelerde etkin kapsam TR'dir; EN/AR çalışmaları kullanıcı ayrıca istemedikçe önceliklendirilmez. Aşağıdaki çoklu dil kuralları ileride yeniden etkinleştirilirse uygulanır.
 * Yönetici arayüzü tamamen Türkçe, web kamusal içerikleri çoklu dil (TR, EN, AR) desteğini korur.
 
 ## 6. Nesnel Mühendislik ve Dürüst İstişare İlkesi (Övgü ve Pohpohlama Yasağı)

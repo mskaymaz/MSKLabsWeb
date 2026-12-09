@@ -311,8 +311,20 @@
 
     // Yer tutucu veya Google AdSense içeriği (onay/slot yoksa boş kutu gösterme, gizle)
     if (ad.ad_client && ad.ad_slot) {
+      var targetW = dim.isResponsive ? '100%' : dim.w + 'px';
+      var targetH = dim.h + 'px';
+      var existingIns = el.querySelector('ins.adsbygoogle');
+      if (
+        existingIns &&
+        existingIns.getAttribute('data-ad-client') === String(ad.ad_client) &&
+        existingIns.getAttribute('data-ad-slot') === String(ad.ad_slot)
+      ) {
+        existingIns.style.width = targetW;
+        existingIns.style.height = targetH;
+        return;
+      }
       el.innerHTML = '<ins class="adsbygoogle" style="display:inline-block;width:' +
-        (dim.isResponsive ? '100%' : dim.w + 'px') + ';height:' + dim.h + 'px" data-ad-client="' +
+        targetW + ';height:' + targetH + '" data-ad-client="' +
         ad.ad_client + '" data-ad-slot="' + ad.ad_slot + '"></ins>';
       try {
         (window.adsbygoogle = window.adsbygoogle || []).push({});
@@ -381,6 +393,10 @@
         return res.json();
       })
       .then(function (data) {
+        if (!isMarketingConsented()) {
+          collapseAllAdContainers();
+          return;
+        }
         var ads = data.ads || [];
         var adsMap = {};
         for (var i = 0; i < ads.length; i++) {

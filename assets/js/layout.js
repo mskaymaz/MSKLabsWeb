@@ -724,12 +724,12 @@
     }
   }
 
-  // Dynamic AdSense Loader Injection (only with explicit marketing consent)
+  // Dynamic AdSense Loader Injection (loads with NPA when marketing consent is not granted)
   function injectAdSenseHeadScript() {
     try {
-      if (!isMarketingConsented()) return;
       var page = (window.location.pathname || '').toLowerCase();
       if (AD_EXCLUDED_PATH_RE.test(page)) return;
+      (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = isMarketingConsented() ? 0 : 1;
       if (document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) return;
       var clientId = window.SITE_CONFIG && window.SITE_CONFIG.adsenseClientId;
       if (!clientId) return;
@@ -745,9 +745,7 @@
     try {
       var page = (window.location.pathname || '').toLowerCase();
       if (!AD_EXCLUDED_PATH_RE.test(page)) {
-        if (isMarketingConsented()) {
-          injectAdSenseHeadScript();
-        }
+        injectAdSenseHeadScript();
         if (!document.querySelector('script[data-msk-ads]')) {
           var s = document.createElement('script');
           s.src = basePath + 'assets/js/ads-loader.js';
@@ -760,9 +758,8 @@
         window.__mskAdConsentListenerBound = true;
         window.addEventListener('msk_cookie_consent_updated', function (e) {
           var detail = e && e.detail;
-          if (detail && detail.marketing === true) {
-            injectAdSenseHeadScript();
-          }
+          (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = (detail && detail.marketing === true) ? 0 : 1;
+          injectAdSenseHeadScript();
         });
       }
       if (!document.querySelector('script[data-msk-pages]')) {

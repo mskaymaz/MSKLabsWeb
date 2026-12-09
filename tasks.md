@@ -1,5 +1,7 @@
 # MSKLabsWeb — Görev Listesi (Tasks)
 
+> 09.12.2026 - 10:49: Kullanıcının mevcut ve uzun dönemli TR kullanım kapsamı AGENTS.md dosyasına kaydedildi; Analytics ve AdSense değerlendirmesi bu kapsamda ele alındı.
+
 > **AI Kod Ajanı Talimatı:** Her görevde yalnızca ilgili dosyalara cerrahi müdahale yapın, mevcut çalışan yapıları bozmayın ve doğrulamadan `[x]` işaretlemeyin. Zorunlu çoklu dil: **TR / EN / AR (RTL)** korunmalıdır.
 
 ---
