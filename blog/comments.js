@@ -85,6 +85,10 @@
   };
 
   function getLang() {
+    var m = /^\/(en|ar)(\/|$)/i.exec(window.location.pathname || '');
+    if (m && I18N[m[1].toLowerCase()]) return m[1].toLowerCase();
+    var htmlLang = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+    if (I18N[htmlLang]) return htmlLang;
     var lang = localStorage.getItem('user_lang') || 'tr';
     return (I18N[lang]) ? lang : 'tr';
   }
@@ -328,6 +332,7 @@
       postSlug: postSlug,
       post_slug: postSlug,
       post_type: postType,
+      lang: getLang(),
       authorName: author,
       author_name: author,
       authorEmail: email,

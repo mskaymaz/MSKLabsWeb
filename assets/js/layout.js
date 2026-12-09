@@ -711,7 +711,7 @@
   var preTheme = getSavedTheme();
   document.documentElement.setAttribute('data-theme', preTheme);
 
-  var AD_EXCLUDED_PATH_RE = /\/(ist|pages|dl|404|maintenance|who-we-are|review-route|destek|contact|iletisim|privacy|terms|kvkk|cookies|status|app)(\.html)?$/;
+  var AD_EXCLUDED_PATH_RE = /\/(ist|pages|dl|404|maintenance|who-we-are|review-route|destek|support|contact|iletisim|privacy|terms|kvkk|cookies|status|app)(\.html)?$/;
 
   function isMarketingConsented() {
     try {

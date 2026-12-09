@@ -332,12 +332,16 @@
     const categoryVal = document.getElementById('categoryInput').value;
 
     let ticketId = generateTicketId();
+    const detectedLang = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+    const pathLang = /^\/(en|ar)(\/|$)/i.exec(window.location.pathname || '');
+    const activeLang = pathLang ? pathLang[1].toLowerCase() : (detectedLang === 'en' || detectedLang === 'ar' ? detectedLang : 'tr');
     const payload = {
       sender_name: appName ? (appName + ' Kullanıcısı') : 'Web Ziyaretçisi',
       sender_email: emailVal || 'destek@msklabs.org',
       subject: subjectVal,
       content: messageVal,
       category: categoryVal,
+      lang: activeLang,
       app: appName,
       app_version: appVer,
       ver: appVer,
@@ -361,18 +365,32 @@
         headers: { 'Content-Type': 'application/json; charset=utf-8' },
         body: JSON.stringify(payload)
       });
+      const json = await res.json().catch(function() { return null; });
+      if (!res.ok || (json && json.error)) {
+        alert((json && json.error) || 'Talebiniz iletilemedi. Lütfen bilgilerinizi kontrol edip tekrar deneyiniz.');
+        submitBtn.innerHTML = '🚀 <span>Talebi Gönder</span>';
+        submitBtn.disabled = false;
+        generateSupportCaptcha();
+        return;
+      }
       let isEmailValid = true;
-      if (res.ok) {
-        const json = await res.json().catch(function() { return null; });
-        if (json) {
-          if (json.ticketId || json.ticket_id) ticketId = json.ticketId || json.ticket_id;
-          if (json.email_valid === false || json.email_status === 'invalid') isEmailValid = false;
-        }
+      if (json) {
+        if (json.ticketId || json.ticket_id) ticketId = json.ticketId || json.ticket_id;
+        if (json.email_valid === false || json.email_status === 'invalid') isEmailValid = false;
       }
       const warnBanner = document.getElementById('emailWarningBanner');
       if (warnBanner) warnBanner.style.display = isEmailValid ? 'none' : 'block';
     } catch (err) {
-      console.warn('Edge API iletimi fallback moduna geçti:', err);
+      console.error('Destek API iletim hatası:', err);
+      alert('Sunucuya bağlanılamadı. Lütfen internet bağlantınızı kontrol edip tekrar deneyiniz.');
+      submitBtn.innerHTML = '🚀 <span>Talebi Gönder</span>';
+      submitBtn.disabled = false;
+      generateSupportCaptcha();
+      return;
+    }
+
+    if (window.MSK_Analytics && typeof window.MSK_Analytics.trackEvent === 'function') {
+      window.MSK_Analytics.trackEvent('ticket', appName || 'web', { category: categoryVal });
     }
 
     try {
