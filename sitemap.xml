@@ -3,7 +3,7 @@
   <url><loc>https://msklabs.org/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://msklabs.org/apps</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://msklabs.org/vitrin</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://msklabs.org/blog</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://msklabs.org/blog/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://msklabs.org/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://msklabs.org/bizkimiz</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://msklabs.org/contact</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>

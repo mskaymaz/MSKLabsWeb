@@ -52,7 +52,8 @@
   var CORPORATE_PAGES = [
     'contact.html', 'about.html', 'destek.html', 'bizkimiz.html',
     'who-we-are.html', 'faq.html', 'privacy.html', 'terms.html',
-    'iletisim.html', 'hakkimizda.html'
+    'iletisim.html', 'hakkimizda.html', 'kvkk.html', 'cookies.html',
+    'status.html', '404.html', 'maintenance.html', 'app.html'
   ];
 
   function collapseElement(el) {

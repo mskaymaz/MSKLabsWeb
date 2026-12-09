@@ -18,9 +18,9 @@ window.SITE_CONFIG = {
   apps: {
     haydi_namaza: { name: "HaydiNamaza", storeUrlAndroid: "https://play.google.com/store/apps/details?id=org.msklabs.haydinamaza" },
     rekatsay: { name: "RekatSay", storeUrlAndroid: "https://play.google.com/store/apps/details?id=org.msklabs.rekatsay" },
-    date_counter: { name: "Date Counter", storeUrlWindows: "https://msklabs.org/apps/date_counter.html" },
+    date_counter: { name: "Date Counter", storeUrlWindows: "https://msklabs.org/apps/date_counter" },
     en_yakin: { name: "En Yakın Hizmet", storeUrlAndroid: "https://play.google.com/store/apps/details?id=org.msklabs.enyakin" },
-    deskpilot: { name: "DeskPilot Pro", storeUrlWindows: "https://msklabs.org/dl.html?app=deskpilot" },
+    deskpilot: { name: "DeskPilot Pro", storeUrlWindows: "https://msklabs.org/apps/deskpilot" },
     gc_pil_uyari: { name: "GC Pil Uyarı", storeUrlAndroid: "https://play.google.com/store/apps/details?id=org.msklabs.gcpiluyari" }
   },
   catalogUrl: "https://raw.githubusercontent.com/mskaymaz/MSKLabsApps/main/app_catalog.json",

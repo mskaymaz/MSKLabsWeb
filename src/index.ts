@@ -143,7 +143,8 @@ async function handleFetch(request: Request, env: Env, _ctx: ExecutionContext): 
     // SEO & Eski Rota 301 Kalıcı Yönlendirmeleri (Saf TR Statik Mimari)
     const normalizedPath = (pathname.endsWith('/') && pathname.length > 1) ? pathname.slice(0, -1) : pathname;
     if (normalizedPath === '/en' || normalizedPath === '/ar' || pathname.startsWith('/en/') || pathname.startsWith('/ar/')) {
-      const stripped = pathname.replace(/^\/(?:en|ar)(?:\/|$)/, '/');
+      var stripped = pathname.replace(/^\/(?:en|ar)(?:\/|$)/, '/');
+      if (stripped === '/blog') stripped = '/blog/';
       return Response.redirect(`https://msklabs.org${stripped}`, 301);
     }
     if (url.searchParams.has('lang')) {
@@ -161,12 +162,12 @@ async function handleFetch(request: Request, env: Env, _ctx: ExecutionContext): 
       normalizedPath === '/blog/guncel' || normalizedPath === '/blog/guncel.html' || pathname.startsWith('/blog/guncel/') ||
       normalizedPath === '/blog/blog.html' || normalizedPath === '/blog/blog' || pathname.startsWith('/blog/blog/')
     ) {
-      return Response.redirect('https://msklabs.org/blog', 301);
+      return Response.redirect('https://msklabs.org/blog/', 301);
     }
     if (normalizedPath === '/who-we-are' || normalizedPath === '/who-we-are.html') {
       return Response.redirect('https://msklabs.org/bizkimiz', 301);
     }
-    if (normalizedPath === '/dl' || normalizedPath === '/dl.html' || normalizedPath === '/download' || normalizedPath === '/download.html' || normalizedPath === '/v1/apps' || pathname.startsWith('/v1/apps')) {
+    if (normalizedPath === '/app' || normalizedPath === '/app.html' || normalizedPath === '/dl' || normalizedPath === '/dl.html' || normalizedPath === '/download' || normalizedPath === '/download.html' || normalizedPath === '/v1/apps' || pathname.startsWith('/v1/apps')) {
       return Response.redirect('https://msklabs.org/apps', 301);
     }
     if (normalizedPath === '/apps/date-counter' || normalizedPath === '/apps/date-counter.html' || normalizedPath === '/apps/emekli' || normalizedPath === '/apps/emekli.html') {

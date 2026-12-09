@@ -7,9 +7,15 @@
   'use strict';
 
   var STORAGE_KEY = 'msk_cookie_consent';
-  // Kullanıcı önceden tercih yapmışsa banner'ı gösterme
-  var savedConsent = localStorage.getItem(STORAGE_KEY);
-  if (savedConsent) return;
+  function getSavedConsent() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+  var savedConsent = getSavedConsent();
 
   function getLang() {
     try {
@@ -85,8 +91,22 @@
     }
   };
 
-  function initConsentCenter() {
-    if (document.getElementById('mskConsentBanner')) return;
+  function initConsentCenter(forceOpenModal) {
+    var existingOverlay = document.getElementById('mskConsentModalOverlay');
+    if (existingOverlay) {
+      if (forceOpenModal) {
+        var cur = getSavedConsent();
+        var tA = document.getElementById('mskToggleAnalytics');
+        var tM = document.getElementById('mskToggleMarketing');
+        if (tA) tA.checked = !!(cur && cur.analytics === true);
+        if (tM) tM.checked = !!(cur && cur.marketing === true);
+        existingOverlay.classList.add('msk-modal-open');
+      }
+      return;
+    }
+
+    var currentConsent = getSavedConsent();
+    var showBanner = !currentConsent && !forceOpenModal;
 
     var lang = getLang();
     var t = i18n[lang] || i18n.tr;
@@ -513,52 +533,77 @@
       '</div>'
     ].join('');
 
-    document.body.appendChild(banner);
+    if (showBanner) {
+      document.body.appendChild(banner);
+    }
     document.body.appendChild(modalOverlay);
+
+    var toggleAnalytics = modalOverlay.querySelector('#mskToggleAnalytics');
+    var toggleMarketing = modalOverlay.querySelector('#mskToggleMarketing');
+    if (toggleAnalytics) toggleAnalytics.checked = !!(currentConsent && currentConsent.analytics === true);
+    if (toggleMarketing) toggleMarketing.checked = !!(currentConsent && currentConsent.marketing === true);
 
     // Kapatma ve Kaydetme Fonksiyonu
     function finalizeConsent(consentObj) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(consentObj));
-      banner.classList.add('msk-closing');
+      if (banner.parentNode) {
+        banner.classList.add('msk-closing');
+        setTimeout(function() {
+          if (banner.parentNode) banner.parentNode.removeChild(banner);
+        }, 260);
+      }
       modalOverlay.classList.remove('msk-modal-open');
-      setTimeout(function() {
-        if (banner.parentNode) banner.parentNode.removeChild(banner);
-        if (modalOverlay.parentNode) modalOverlay.parentNode.removeChild(modalOverlay);
-      }, 260);
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', {
+          analytics_storage: consentObj.analytics ? 'granted' : 'denied',
+          ad_storage: consentObj.marketing ? 'granted' : 'denied',
+          ad_user_data: consentObj.marketing ? 'granted' : 'denied',
+          ad_personalization: consentObj.marketing ? 'granted' : 'denied'
+        });
+      }
       try {
         window.dispatchEvent(new CustomEvent('msk_cookie_consent_updated', { detail: consentObj }));
       } catch (_) {}
     }
 
     // Buton Dinleyicileri
-    document.getElementById('mskBtnAcceptAll').addEventListener('click', function() {
-      finalizeConsent({ essential: true, analytics: true, marketing: true, timestamp: Date.now() });
-    });
-
-    document.getElementById('mskBtnRejectAll').addEventListener('click', function() {
-      finalizeConsent({ essential: true, analytics: false, marketing: false, timestamp: Date.now() });
-    });
+    var btnAcceptAll = banner.querySelector('#mskBtnAcceptAll');
+    var btnRejectAll = banner.querySelector('#mskBtnRejectAll');
+    var btnOpenSettings = banner.querySelector('#mskBtnOpenSettings');
+    if (btnAcceptAll) {
+      btnAcceptAll.addEventListener('click', function() {
+        finalizeConsent({ essential: true, analytics: true, marketing: true, timestamp: Date.now() });
+      });
+    }
+    if (btnRejectAll) {
+      btnRejectAll.addEventListener('click', function() {
+        finalizeConsent({ essential: true, analytics: false, marketing: false, timestamp: Date.now() });
+      });
+    }
 
     // Modal Aç / Kapat
     function openModal() {
+      var cur = getSavedConsent();
+      if (toggleAnalytics) toggleAnalytics.checked = !!(cur && cur.analytics === true);
+      if (toggleMarketing) toggleMarketing.checked = !!(cur && cur.marketing === true);
       modalOverlay.classList.add('msk-modal-open');
     }
     function closeModal() {
       modalOverlay.classList.remove('msk-modal-open');
     }
 
-    document.getElementById('mskBtnOpenSettings').addEventListener('click', openModal);
-    document.getElementById('mskModalCloseBtn').addEventListener('click', closeModal);
-    document.getElementById('mskModalCancelBtn').addEventListener('click', closeModal);
+    if (btnOpenSettings) btnOpenSettings.addEventListener('click', openModal);
+    modalOverlay.querySelector('#mskModalCloseBtn').addEventListener('click', closeModal);
+    modalOverlay.querySelector('#mskModalCancelBtn').addEventListener('click', closeModal);
 
     modalOverlay.addEventListener('click', function(e) {
       if (e.target === modalOverlay) closeModal();
     });
 
     // Modaldan Tercihleri Kaydetme
-    document.getElementById('mskModalSaveBtn').addEventListener('click', function() {
-      var isAnalytics = document.getElementById('mskToggleAnalytics').checked;
-      var isMarketing = document.getElementById('mskToggleMarketing').checked;
+    modalOverlay.querySelector('#mskModalSaveBtn').addEventListener('click', function() {
+      var isAnalytics = toggleAnalytics.checked;
+      var isMarketing = toggleMarketing.checked;
       finalizeConsent({
         essential: true,
         analytics: isAnalytics,
@@ -566,11 +611,43 @@
         timestamp: Date.now()
       });
     });
+
+    if (forceOpenModal) {
+      openModal();
+    }
+  }
+
+  function injectFooterCookieTrigger() {
+    try {
+      if (document.getElementById('mskCookiePrefsBtn')) return;
+      var footerLinks = document.querySelector('.footer-links-row2') || document.querySelector('.footer-links');
+      if (!footerLinks) return;
+      var sep = document.createTextNode(' | ');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'mskCookiePrefsBtn';
+      btn.textContent = 'Çerez Tercihleri';
+      btn.style.cssText = 'background:none;border:none;padding:0;margin:0 0.35rem;color:#64748b;font:inherit;font-size:0.8rem;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px;';
+      btn.addEventListener('click', function() {
+        window.mskOpenCookieSettings();
+      });
+      footerLinks.appendChild(sep);
+      footerLinks.appendChild(btn);
+    } catch (_) {}
+  }
+
+  window.mskOpenCookieSettings = function() {
+    initConsentCenter(true);
+  };
+
+  function bootConsentCenter() {
+    injectFooterCookieTrigger();
+    initConsentCenter(false);
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initConsentCenter);
+    document.addEventListener('DOMContentLoaded', bootConsentCenter);
   } else {
-    initConsentCenter();
+    bootConsentCenter();
   }
 })();
