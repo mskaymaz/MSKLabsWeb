@@ -168,17 +168,34 @@
     return [];
   }
 
-  function isSlotActiveForCurrentPage(key, adConfig, matrix) {
-    if (!adConfig || adConfig.is_deleted) return false;
-    var pageKey = getCurrentPageKey();
+  function isMarketingConsented() {
+    try {
+      var raw = localStorage.getItem('msk_cookie_consent');
+      if (!raw) return false;
+      var parsed = JSON.parse(raw);
+      return !!(parsed && parsed.marketing === true);
+    } catch (_) {
+      return false;
+    }
+  }
 
-    // 1. Sayfa-Reklam Dağılım Matrisi Kontrolü (Öncelikli ve doğrudan bağlayıcı)
+  function collapseAllAdContainers() {
+    var nodes = document.querySelectorAll('.desktop-ad, .top-ad-banner, .in-content-ad, .infeed-ad-container, .ad-placeholder');
+    for (var k = 0; k < nodes.length; k++) {
+      collapseElement(nodes[k]);
+    }
+  }
+
+  function isSlotActiveForCurrentPage(key, adConfig, matrix) {
+    if (!adConfig || adConfig.is_deleted || !adConfig.is_enabled) return false;
+    if (!isAdAllowedOnCurrentPage(adConfig)) return false;
+
+    var pageKey = getCurrentPageKey();
     if (matrix && matrix[pageKey] && typeof matrix[pageKey][key] === 'boolean') {
       return matrix[pageKey][key];
     }
 
-    // 2. Matriste bu sayfa/yuva tanımlı değilse adConfig genel ayarını kullan
-    return Boolean(adConfig.is_enabled) && isAdAllowedOnCurrentPage(adConfig);
+    return true;
   }
 
   function isAdAllowedOnCurrentPage(ad) {
@@ -346,6 +363,11 @@
   }
 
   function initAdsLoader() {
+    if (!isMarketingConsented()) {
+      collapseAllAdContainers();
+      return;
+    }
+
     var apiUrl = (window.SITE_CONFIG && window.SITE_CONFIG.apiUrl)
       ? window.SITE_CONFIG.apiUrl
       : ((window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
@@ -414,6 +436,11 @@
   } else {
     initAdsLoader();
   }
+
+  // Rıza güncellendiğinde reklamları anlık başlat veya gizle
+  window.addEventListener('msk_cookie_consent_updated', function () {
+    initAdsLoader();
+  });
 
   // Ekran boyutu değiştiğinde marj ve gizleme kurallarını tazele
   var resizeTimeout;

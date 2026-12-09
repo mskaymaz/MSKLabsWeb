@@ -98,13 +98,6 @@
   }
 
   function trackPageView(isSpaTransition) {
-    const data = getStats();
-    const today = getTodayKey();
-    if (!data[today]) {
-      data[today] = { views: 0, unique: 0, downloads: 0, tickets: 0, apps: {} };
-    }
-    data[today].views = (data[today].views || 0) + 1;
-
     // Initial page_view is sent by gtag('config', GA_ID). Only manual SPA transitions emit page_view.
     if (isSpaTransition && typeof window.gtag === 'function') {
       window.gtag('event', 'page_view', {
@@ -113,6 +106,19 @@
         page_path: window.location.pathname
       });
     }
+
+    if (isSpaTransition) {
+      bindBlogReadObserver(window.location.pathname || '');
+    }
+
+    if (!isAnalyticsConsented()) return;
+
+    const data = getStats();
+    const today = getTodayKey();
+    if (!data[today]) {
+      data[today] = { views: 0, unique: 0, downloads: 0, tickets: 0, apps: {} };
+    }
+    data[today].views = (data[today].views || 0) + 1;
 
     if (!sessionStorage.getItem('msklabs_session_tracked')) {
       data[today].unique = (data[today].unique || 0) + 1;
@@ -123,12 +129,6 @@
   }
 
   function trackEvent(eventName, appId, extraParams) {
-    const data = getStats();
-    const today = getTodayKey();
-    if (!data[today]) {
-      data[today] = { views: 0, unique: 0, downloads: 0, tickets: 0, apps: {} };
-    }
-
     if (typeof window.gtag === 'function') {
       var payload = {
         app_id: appId || 'web',
@@ -145,6 +145,14 @@
       window.gtag('event', eventName, payload);
     }
 
+    if (!isAnalyticsConsented()) return;
+
+    const data = getStats();
+    const today = getTodayKey();
+    if (!data[today]) {
+      data[today] = { views: 0, unique: 0, downloads: 0, tickets: 0, apps: {} };
+    }
+
     if (eventName === 'download_click' || eventName === 'download') {
       data[today].downloads = (data[today].downloads || 0) + 1;
       if (appId) {
@@ -157,27 +165,43 @@
     saveStats(data);
   }
 
-  function bindInteractionTracking() {
-    // 1. Blog yazısı sonuna ulaşma ölçümü (sayfa başına tek kez)
-    var path = window.location.pathname || '';
-    var isBlogArticle = path.indexOf('/blog/') === 0 && path !== '/blog/' && path !== '/blog/index.html';
-    if (isBlogArticle) {
-      var sentReadComplete = false;
-      var targetEl = document.getElementById('postPrevNextBox') || document.querySelector('.blog-post-content') || document.getElementById('readContent');
-      if (targetEl && 'IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function(entries) {
-          for (var i = 0; i < entries.length; i++) {
-            if (entries[i].isIntersecting && !sentReadComplete) {
-              sentReadComplete = true;
-              trackEvent('blog_read_complete', 'blog', { article_path: path });
-              io.disconnect();
-              break;
-            }
-          }
-        }, { threshold: 0.25 });
-        io.observe(targetEl);
-      }
+  var blogReadObserver = null;
+  var completedReadPaths = {};
+
+  function isBlogArticlePath(p) {
+    return /^\/(?:(?:en|ar)\/)?blog\/.+/i.test(p) && !/^\/(?:(?:en|ar)\/)?blog\/(?:index\.html)?$/i.test(p);
+  }
+
+  function bindBlogReadObserver(rawPath) {
+    if (blogReadObserver) {
+      blogReadObserver.disconnect();
+      blogReadObserver = null;
     }
+    var path = rawPath || window.location.pathname || '';
+    if (!isBlogArticlePath(path) || completedReadPaths[path]) return;
+
+    var targetEl = document.getElementById('postPrevNextBox') || document.querySelector('.blog-post-content') || document.getElementById('readContent');
+    if (targetEl && 'IntersectionObserver' in window) {
+      blogReadObserver = new IntersectionObserver(function(entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting && !completedReadPaths[path]) {
+            completedReadPaths[path] = true;
+            trackEvent('blog_read_complete', 'blog', { article_path: path });
+            if (blogReadObserver) {
+              blogReadObserver.disconnect();
+              blogReadObserver = null;
+            }
+            break;
+          }
+        }
+      }, { threshold: 0.25 });
+      blogReadObserver.observe(targetEl);
+    }
+  }
+
+  function bindInteractionTracking() {
+    // 1. Blog yazısı sonuna ulaşma ölçümü (TR/EN/AR ve SPA geçişleri dahil)
+    bindBlogReadObserver(window.location.pathname || '');
 
     // 2. Uygulama sayfası geçişi ve indirme bağlantısı tıklamaları
     document.addEventListener('click', function(e) {

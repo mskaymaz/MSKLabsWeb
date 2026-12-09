@@ -713,13 +713,26 @@
 
   var AD_EXCLUDED_PATH_RE = /\/(ist|pages|dl|404|maintenance|who-we-are|review-route|destek|contact|iletisim|privacy|terms|kvkk|cookies|status|app)(\.html)?$/;
 
-  // Dynamic AdSense Loader Injection
+  function isMarketingConsented() {
+    try {
+      var raw = localStorage.getItem('msk_cookie_consent');
+      if (!raw) return false;
+      var parsed = JSON.parse(raw);
+      return !!(parsed && parsed.marketing === true);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  // Dynamic AdSense Loader Injection (only with explicit marketing consent)
   function injectAdSenseHeadScript() {
     try {
+      if (!isMarketingConsented()) return;
       var page = (window.location.pathname || '').toLowerCase();
       if (AD_EXCLUDED_PATH_RE.test(page)) return;
       if (document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) return;
-      var clientId = (window.SITE_CONFIG && window.SITE_CONFIG.adsenseClientId) || 'ca-pub-2352990136419931';
+      var clientId = window.SITE_CONFIG && window.SITE_CONFIG.adsenseClientId;
+      if (!clientId) return;
       var adScript = document.createElement('script');
       adScript.async = true;
       adScript.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(clientId);
@@ -732,7 +745,9 @@
     try {
       var page = (window.location.pathname || '').toLowerCase();
       if (!AD_EXCLUDED_PATH_RE.test(page)) {
-        injectAdSenseHeadScript();
+        if (isMarketingConsented()) {
+          injectAdSenseHeadScript();
+        }
         if (!document.querySelector('script[data-msk-ads]')) {
           var s = document.createElement('script');
           s.src = basePath + 'assets/js/ads-loader.js';
@@ -740,6 +755,15 @@
           s.setAttribute('data-msk-ads', 'true');
           (document.head || document.documentElement).appendChild(s);
         }
+      }
+      if (!window.__mskAdConsentListenerBound) {
+        window.__mskAdConsentListenerBound = true;
+        window.addEventListener('msk_cookie_consent_updated', function (e) {
+          var detail = e && e.detail;
+          if (detail && detail.marketing === true) {
+            injectAdSenseHeadScript();
+          }
+        });
       }
       if (!document.querySelector('script[data-msk-pages]')) {
         var p = document.createElement('script');
