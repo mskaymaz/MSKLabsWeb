@@ -180,6 +180,23 @@ async function handleFetch(request: Request, env: Env, _ctx: ExecutionContext): 
       return Response.redirect('https://msklabs.org/', 301);
     }
 
+    // Temiz URL 301 Kalıcı Yönlendirmeleri (Cloudflare Assets 307 yerine 301)
+    if (!pathname.startsWith('/admin/') && !pathname.startsWith('/assets/')) {
+      const qs = url.search || '';
+      if (pathname === '/index.html') {
+        return Response.redirect(`https://msklabs.org/${qs}`, 301);
+      }
+      if (pathname === '/blog' || pathname === '/blog/index.html') {
+        return Response.redirect(`https://msklabs.org/blog/${qs}`, 301);
+      }
+      if (pathname.endsWith('.html')) {
+        return Response.redirect(`https://msklabs.org${pathname.slice(0, -5)}${qs}`, 301);
+      }
+      if (pathname.length > 1 && pathname.endsWith('/') && pathname !== '/blog/') {
+        return Response.redirect(`https://msklabs.org${pathname.slice(0, -1)}${qs}`, 301);
+      }
+    }
+
     // 2. Statik Varlıklar ve SPA Yönlendirmesi (Cloudflare Worker Assets)
     if (env.ASSETS) {
       try {

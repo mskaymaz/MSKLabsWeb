@@ -50,7 +50,7 @@ window.MSK_APPS_DATA = {
     ],
     storeUrl: "/apps/haydinamaza",
     downloadPage: "dl.html?app=haydinamaza",
-    supportPage: "destek.html?app=haydinamaza"
+    supportPage: "/destek?app=haydinamaza"
   },
   "deskpilot": {
     id: "deskpilot",
@@ -88,7 +88,7 @@ window.MSK_APPS_DATA = {
     ],
     storeUrl: "dl.html?app=deskpilot",
     downloadPage: "dl.html?app=deskpilot",
-    supportPage: "destek.html?app=deskpilot"
+    supportPage: "/destek?app=deskpilot"
   },
   "en_yakin": {
     id: "en_yakin",
@@ -125,7 +125,7 @@ window.MSK_APPS_DATA = {
     ],
     storeUrl: "dl.html?app=enyakin",
     downloadPage: "dl.html?app=enyakin",
-    supportPage: "destek.html?app=enyakin"
+    supportPage: "/destek?app=enyakin"
   },
   "date_counter": {
     id: "date_counter",
@@ -164,9 +164,9 @@ window.MSK_APPS_DATA = {
       { tr: "3 Farklı Hesaplama Modu & 3 Dil", en: "3 Target Modes & 3 Languages", ar: "3 أنماط أهداف و 3 لغات" }
     ],
     guide_url: "",
-    storeUrl: "apps/date_counter.html",
-    downloadPage: "apps/date_counter.html",
-    supportPage: "destek.html?app=date-counter"
+    storeUrl: "/apps/date_counter",
+    downloadPage: "/apps/date_counter",
+    supportPage: "/destek?app=date-counter"
   },
   "gc_pil_uyari": {
     id: "gc_pil_uyari",
@@ -203,7 +203,7 @@ window.MSK_APPS_DATA = {
     ],
     storeUrl: "dl.html?app=gcpiluyari",
     downloadPage: "dl.html?app=gcpiluyari",
-    supportPage: "destek.html?app=gcpiluyari"
+    supportPage: "/destek?app=gcpiluyari"
   },
   "rekatsay": {
     id: "rekatsay",
@@ -243,7 +243,7 @@ window.MSK_APPS_DATA = {
     ],
     storeUrl: "dl.html?app=rekatsay",
     downloadPage: "dl.html?app=rekatsay",
-    supportPage: "destek.html?app=rekatsay"
+    supportPage: "/destek?app=rekatsay"
   }
 };
 

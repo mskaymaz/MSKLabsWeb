@@ -138,7 +138,7 @@
     }
 
     var navLinksHTML = `
-      <a href="${basePath}index.html">
+      <a href="${basePath}">
         <span class="lang-tr">Ana Sayfa</span><span class="lang-en">Home</span><span class="lang-ar">الرئيسية</span>
       </a>
       <span class="nav-divider">|</span>
@@ -154,32 +154,32 @@
         <span class="lang-tr">Güncel</span><span class="lang-en">News</span><span class="lang-ar">الأخبار</span>
       </a>
       <span class="nav-divider">|</span>
-      <a href="${basePath}apps.html">
+      <a href="${basePath}apps">
         <span class="lang-tr">Uygulamalarımız</span><span class="lang-en">Our Apps</span><span class="lang-ar">تطبيقاتنا</span>
       </a>
       <span class="nav-divider">|</span>
-      <a href="${basePath}about.html">
+      <a href="${basePath}about">
         <span class="lang-tr">Hakkımızda</span><span class="lang-en">About Us</span><span class="lang-ar">عن الشركة</span>
       </a>
       <span class="nav-divider">|</span>
-      <a href="${basePath}destek.html">
+      <a href="${basePath}destek">
         <span class="lang-tr">Destek &amp; Talep</span><span class="lang-en">Support &amp; Feedback</span><span class="lang-ar">الدعم والطلبات</span>
       </a>
       <span class="nav-divider">|</span>
-      <a href="${basePath}contact.html">
+      <a href="${basePath}contact">
         <span class="lang-tr">İletişim</span><span class="lang-en">Contact</span><span class="lang-ar">اتصل بنا</span>
       </a>
     `;
 
     var mobileLinksHTML = `
-      <a href="${basePath}index.html"><span class="lang-tr">🏠 Ana Sayfa</span><span class="lang-en">🏠 Home</span><span class="lang-ar">🏠 الرئيسية</span></a>
+      <a href="${basePath}"><span class="lang-tr">🏠 Ana Sayfa</span><span class="lang-en">🏠 Home</span><span class="lang-ar">🏠 الرئيسية</span></a>
       <a href="${basePath}blog/bizce" data-nav="bizce"><span class="lang-tr">✍️ Bizce</span><span class="lang-en">✍️ Bizce</span><span class="lang-ar">✍️ بيزجه</span></a>
       <a href="${basePath}blog/anilts" data-nav="anilts"><span class="lang-tr">📖 Anıltılar</span><span class="lang-en">📖 Memoirs</span><span class="lang-ar">📖 ذكريات</span></a>
       <a href="${basePath}blog/guncel" data-nav="guncel"><span class="lang-tr">📰 Güncel</span><span class="lang-en">📰 News</span><span class="lang-ar">📰 الأخبار</span></a>
-      <a href="${basePath}apps.html"><span class="lang-tr">📱 Uygulamalarımız</span><span class="lang-en">📱 Our Apps</span><span class="lang-ar">📱 تطبيقاتنا</span></a>
-      <a href="${basePath}about.html"><span class="lang-tr">ℹ️ Hakkımızda</span><span class="lang-en">ℹ️ About Us</span><span class="lang-ar">ℹ️ عن الشركة</span></a>
-      <a href="${basePath}destek.html"><span class="lang-tr">🎫 Destek &amp; Talep</span><span class="lang-en">🎫 Support</span><span class="lang-ar">🎫 الدعم والطلبات</span></a>
-      <a href="${basePath}contact.html"><span class="lang-tr">📞 İletişim</span><span class="lang-en">📞 Contact</span><span class="lang-ar">📞 اتصل بنا</span></a>
+      <a href="${basePath}apps"><span class="lang-tr">📱 Uygulamalarımız</span><span class="lang-en">📱 Our Apps</span><span class="lang-ar">📱 تطبيقاتنا</span></a>
+      <a href="${basePath}about"><span class="lang-tr">ℹ️ Hakkımızda</span><span class="lang-en">ℹ️ About Us</span><span class="lang-ar">ℹ️ عن الشركة</span></a>
+      <a href="${basePath}destek"><span class="lang-tr">🎫 Destek &amp; Talep</span><span class="lang-en">🎫 Support</span><span class="lang-ar">🎫 الدعم والطلبات</span></a>
+      <a href="${basePath}contact"><span class="lang-tr">📞 İletişim</span><span class="lang-en">📞 Contact</span><span class="lang-ar">📞 اتصل بنا</span></a>
     `;
 
     headerEl.innerHTML = `
@@ -189,7 +189,7 @@
             ${getPageTitleHTML()}
           </div>
           <div class="header-logo-center">
-            <a href="${basePath}index.html" title="MSK Labs Ana Sayfa">
+            <a href="${basePath}" title="MSK Labs Ana Sayfa">
               <img src="${basePath}img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
               <img src="${basePath}img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
             </a>
@@ -275,23 +275,23 @@
 
     var footerHTML = `
       <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
-        <a href="${basePath}index.html" class="${getLinkClass('index')}" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Ana Sayfa</span><span class="lang-en">Home</span><span class="lang-ar">الرئيسية</span></a> |
+        <a href="${basePath}" class="${getLinkClass('index')}" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Ana Sayfa</span><span class="lang-en">Home</span><span class="lang-ar">الرئيسية</span></a> |
         <a href="${basePath}blog/bizce" class="${getLinkClass('bizce')}" data-nav="bizce" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Bizce</span><span class="lang-en">Bizce</span><span class="lang-ar">بيزجه</span></a> |
         <a href="${basePath}blog/anilts" class="${getLinkClass('anilts')}" data-nav="anilts" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Anıltılar</span><span class="lang-en">Memoirs</span><span class="lang-ar">ذكريات</span></a> |
         <a href="${basePath}blog/guncel" class="${getLinkClass('guncel')}" data-nav="guncel" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Güncel</span><span class="lang-en">News</span><span class="lang-ar">الأخبار</span></a> |
-        <a href="${basePath}apps.html" class="${getLinkClass('apps')}" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Uygulamalarımız</span><span class="lang-en">Our Apps</span><span class="lang-ar">تطبيقاتنا</span></a> |
-        <a href="${basePath}about.html" class="${getLinkClass('about')}" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Hakkımızda</span><span class="lang-en">About Us</span><span class="lang-ar">عن الشركة</span></a> |
-        <a href="${basePath}bizkimiz.html" class="${getLinkClass('bizkimiz')}" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Biz Kimiz</span><span class="lang-en">Who We Are</span><span class="lang-ar">من نحن</span></a> |
-        <a href="${basePath}contact.html" class="${getLinkClass('contact')}" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">İletişim</span><span class="lang-en">Contact</span><span class="lang-ar">اتصل بنا</span></a>
+        <a href="${basePath}apps" class="${getLinkClass('apps')}" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Uygulamalarımız</span><span class="lang-en">Our Apps</span><span class="lang-ar">تطبيقاتنا</span></a> |
+        <a href="${basePath}about" class="${getLinkClass('about')}" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Hakkımızda</span><span class="lang-en">About Us</span><span class="lang-ar">عن الشركة</span></a> |
+        <a href="${basePath}bizkimiz" class="${getLinkClass('bizkimiz')}" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Biz Kimiz</span><span class="lang-en">Who We Are</span><span class="lang-ar">من نحن</span></a> |
+        <a href="${basePath}contact" class="${getLinkClass('contact')}" style="color: #475569; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">İletişim</span><span class="lang-en">Contact</span><span class="lang-ar">اتصل بنا</span></a>
       </div>
       <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
-        <a href="${basePath}vitrin.html" class="${getLinkClass('vitrin')}" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Vitrin</span><span class="lang-en">Showcase</span><span class="lang-ar">المعرض</span></a> |
-        <a href="${basePath}destek.html" class="${getLinkClass('destek')}" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Destek &amp; Talep</span><span class="lang-en">Support &amp; Feedback</span><span class="lang-ar">الدعم والطلبات</span></a> |
-        <a href="${basePath}faq.html" class="${getLinkClass('faq')}" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">SSS</span><span class="lang-en">FAQ</span><span class="lang-ar">الأسئلة الشائعة</span></a> |
-        <a href="${basePath}privacy.html" class="${getLinkClass('privacy')}" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Gizlilik Politikası</span><span class="lang-en">Privacy Policy</span><span class="lang-ar">سياسة الخصوصية</span></a> |
-        <a href="${basePath}cookies.html" class="${getLinkClass('cookies')}" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Çerez Politikası</span><span class="lang-en">Cookie Policy</span><span class="lang-ar">سياسة الكوكيز</span></a> |
-        <a href="${basePath}kvkk.html" class="${getLinkClass('kvkk')}" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">KVKK</span><span class="lang-en">KVKK</span><span class="lang-ar">حماية البيانات</span></a> |
-        <a href="${basePath}terms.html" class="${getLinkClass('terms')}" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Kullanım Koşulları</span><span class="lang-en">Terms of Service</span><span class="lang-ar">شروط الخدمة</span></a>
+        <a href="${basePath}vitrin" class="${getLinkClass('vitrin')}" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Vitrin</span><span class="lang-en">Showcase</span><span class="lang-ar">المعرض</span></a> |
+        <a href="${basePath}destek" class="${getLinkClass('destek')}" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Destek &amp; Talep</span><span class="lang-en">Support &amp; Feedback</span><span class="lang-ar">الدعم والطلبات</span></a> |
+        <a href="${basePath}faq" class="${getLinkClass('faq')}" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">SSS</span><span class="lang-en">FAQ</span><span class="lang-ar">الأسئلة الشائعة</span></a> |
+        <a href="${basePath}privacy" class="${getLinkClass('privacy')}" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Gizlilik Politikası</span><span class="lang-en">Privacy Policy</span><span class="lang-ar">سياسة الخصوصية</span></a> |
+        <a href="${basePath}cookies" class="${getLinkClass('cookies')}" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Çerez Politikası</span><span class="lang-en">Cookie Policy</span><span class="lang-ar">سياسة الكوكيز</span></a> |
+        <a href="${basePath}kvkk" class="${getLinkClass('kvkk')}" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">KVKK</span><span class="lang-en">KVKK</span><span class="lang-ar">حماية البيانات</span></a> |
+        <a href="${basePath}terms" class="${getLinkClass('terms')}" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;"><span class="lang-tr">Kullanım Koşulları</span><span class="lang-en">Terms of Service</span><span class="lang-ar">شروط الخدمة</span></a>
       </div>
       <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
         <span class="lang-tr">© 2026 MSK Labs. Tüm hakları saklıdır.</span>
