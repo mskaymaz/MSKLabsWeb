@@ -203,8 +203,11 @@ async function handleFetch(request: Request, env: Env, _ctx: ExecutionContext): 
         const lastSegment = pathname.split('/').pop() || '';
         const hasExtension = lastSegment.includes('.');
 
-        // SPA Rota Yönlendirmesi: /admin ve /blog dizini
+        // SPA & Statik Kök Rota Yönlendirmesi: /, /admin ve /blog dizini
         if (!hasExtension) {
+          if (pathname === '/') {
+            return await env.ASSETS.fetch(new Request(new URL('/index.html', request.url), request));
+          }
           if (pathname === '/admin' || pathname.startsWith('/admin/')) {
             return await env.ASSETS.fetch(new Request(new URL('/admin/index.html', request.url), request));
           }

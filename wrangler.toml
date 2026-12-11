@@ -11,6 +11,8 @@ command = "npm run build"
 [assets]
 directory = "./dist"
 binding = "ASSETS"
+html_handling = "none"
+run_worker_first = true
 
 [[d1_databases]]
 binding = "DB"
