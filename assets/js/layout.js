@@ -724,20 +724,12 @@
     }
   }
 
-  // Dynamic AdSense Loader Injection (loads with NPA when marketing consent is not granted)
-  function injectAdSenseHeadScript() {
+  // Sync AdSense NPA consent flag (adsbygoogle.js is loaded statically in <head>)
+  function syncAdSenseConsentFlag() {
     try {
       var page = (window.location.pathname || '').toLowerCase();
       if (AD_EXCLUDED_PATH_RE.test(page)) return;
       (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = isMarketingConsented() ? 0 : 1;
-      if (document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) return;
-      var clientId = window.SITE_CONFIG && window.SITE_CONFIG.adsenseClientId;
-      if (!clientId) return;
-      var adScript = document.createElement('script');
-      adScript.async = true;
-      adScript.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(clientId);
-      adScript.crossOrigin = 'anonymous';
-      (document.head || document.documentElement).appendChild(adScript);
     } catch (_) {}
   }
 
@@ -745,7 +737,7 @@
     try {
       var page = (window.location.pathname || '').toLowerCase();
       if (!AD_EXCLUDED_PATH_RE.test(page)) {
-        injectAdSenseHeadScript();
+        syncAdSenseConsentFlag();
         if (!document.querySelector('script[data-msk-ads]')) {
           var s = document.createElement('script');
           s.src = basePath + 'assets/js/ads-loader.js';
@@ -759,7 +751,6 @@
         window.addEventListener('msk_cookie_consent_updated', function (e) {
           var detail = e && e.detail;
           (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = (detail && detail.marketing === true) ? 0 : 1;
-          injectAdSenseHeadScript();
         });
       }
       if (!document.querySelector('script[data-msk-pages]')) {
