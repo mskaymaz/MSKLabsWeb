@@ -244,6 +244,48 @@ window.MSK_APPS_DATA = {
     storeUrl: "dl.html?app=rekatsay",
     downloadPage: "dl.html?app=rekatsay",
     supportPage: "/destek?app=rekatsay"
+  },
+  "librarya": {
+    id: "librarya",
+    icon: '<img src="media/librarya/icon.svg" alt="Librarya">',
+    logoImg: "media/librarya/icon.svg",
+    icon_url: "media/librarya/icon.svg",
+    name: { tr: "Librarya", en: "Librarya", ar: "Librarya" },
+    tagline: {
+      tr: "Kapsamlı Web Kütüphane Yazılımı",
+      en: "Comprehensive Web Library Software",
+      ar: "نظام إدارة المكتبات عبر الويب"
+    },
+    version: "0.1.0",
+    platform: "Web",
+    rating: "5.0 ⭐",
+    summary: {
+      tr: "Üniversiteler, kurumlar, tüm kütüphane sahibi birimler ve kişiler için geliştirilmiş modern ve kapsamlı web kütüphane yazılımı.",
+      en: "Modern and comprehensive web library software for universities, institutions, library units, and individuals.",
+      ar: "برنامج مكتبات ويب حديث وشامل للجامعات والمؤسسات والوحدات المكتبية والأفراد."
+    },
+    description: {
+      tr: "Librarya; üniversiteler, kurumlar, tüm kütüphane sahibi birimler ve kişiler için geliştirilmiş modern ve kapsamlı bir web kütüphane yazılımıdır. Kitap ve kaynak kataloglama, hızlı arama, raf ve konum düzenleme, ödünç-iade takibi, üye yönetimi, raporlama ve veri aktarımı süreçlerini tek bir sade web arayüzünde bir araya getirir.",
+      en: "Librarya is a modern and comprehensive web library software developed for universities, institutions, library units, and individuals. It brings together cataloging, fast search, shelf organization, circulation tracking, member management, reporting, and data import in one clean web interface.",
+      ar: "Librarya هو برنامج مكتبات ويب حديث وشامل للجامعات والمؤسسات والأفراد، يجمع بين الفهرسة والبحث وإدارة الأرفف والإعارة والأعضاء والتقارير."
+    },
+    features: [
+      { tr: "Kaynak Arama & Katalog Yönetimi", en: "Resource Search & Catalog Management", ar: "البحث وإدارة الفهرس" },
+      { tr: "Dolaşım Bankosu & Rezervasyon", en: "Circulation Desk & Reservations", ar: "مكتب الإعارة والحجوزات" },
+      { tr: "Üye Yönetimi & Fiziksel Onay", en: "Member Management & Identity Verify", ar: "إدارة الأعضاء والتحقق" },
+      { tr: "Raporlar, Veri Aktarımı & Demo Modu", en: "Reports, Data Import & Demo Mode", ar: "التقارير واستيراد البيانات" }
+    ],
+    feature_cards: [
+      { id: "lib_1", icon: "🔍", title_tr: "Kaynak Ara (OPAC) & Tüm Kaynaklar", title_en: "Resource Search & All Resources", title_ar: "البحث عن المصادر", description_tr: "Kütüphane koleksiyonunda kitap, yazar ve konu bazlı hızlı arama, filtreleme ve eserlerin rafta/ödünçte durumunu anlık görüntüleme.", description_en: "Fast search and filtering by book, author, and subject with live shelf availability status.", description_ar: "بحث سريع وتصفية حسب الكتاب والمؤلف والموضوع مع عرض حالة التوفر." },
+      { id: "lib_2", icon: "📚", title_tr: "Katalog Ekleme & Raf Düzeni", title_en: "Catalog Entry & Shelf Layout", title_ar: "إضافة الفهرس وترتيب الأرفف", description_tr: "Yeni kitap ve kaynak kayıtlarını kolayca oluşturma, ISBN ile kitap bilgilerini otomatik getirme ve raf/konum bilgilerini düzenleme.", description_en: "Easily create resource records, fetch book details via ISBN, and organize shelf locations.", description_ar: "إنشاء سجلات الكتب وجلب البيانات عبر ISBN وتنظيم مواقع الأرفف." },
+      { id: "lib_3", icon: "🔄", title_tr: "Dolaşım Bankosu & Rezervasyon", title_en: "Circulation Desk & Holds", title_ar: "مكتب الإعارة والحجوزات", description_tr: "Ödünç verme, iade alma, süre uzatma ve ayırtma (rezervasyon) işlemlerini tek ekrandan hızlı ve düzenli biçimde yönetme.", description_en: "Manage check-out, check-in, renewals, and reservations cleanly from one screen.", description_ar: "إدارة الإعارة والإرجاع والتمديد والحجوزات من شاشة واحدة." },
+      { id: "lib_4", icon: "👥", title_tr: "Üye Yönetimi & Fiziksel Onay", title_en: "Member Management & Verification", title_ar: "إدارة الأعضاء والتحقق", description_tr: "Üye kayıtlarını yönetme, görevli üzerinden fiziksel kimlik onayı yapma ve üyelerin kendi ödünç/rezervasyonlarını takip edebilmesi.", description_en: "Manage member records, perform staff identity verification, and let members track their loans.", description_ar: "إدارة سجلات الأعضاء والتحقق من الهوية ومتابعة الاستعارات." },
+      { id: "lib_5", icon: "📊", title_tr: "Raporlar & Veri Aktarımı", title_en: "Reports & Data Import", title_ar: "التقارير ونقل البيانات", description_tr: "Kütüphane kullanım ve envanter raporlarını inceleme; mevcut kitap ve üye listelerini toplu olarak sisteme aktarma.", description_en: "Inspect library usage and inventory reports, and import existing book and member lists.", description_ar: "استعراض تقارير الاستخدام والمخزون واستيراد قوائم الكتب والأعضاء." },
+      { id: "lib_6", icon: "⚙️", title_tr: "Alan Yönetimi, Ayarlar & Demo Modu", title_en: "Field Settings & Demo Mode", title_ar: "إدارة الحقول والإعدادات", description_tr: "Kütüphane yapısına göre kaynak ve üye form alanlarını özelleştirme, sistem ayarlarını yönetme ve demo moduyla tüm akışları hemen deneme.", description_en: "Customize resource and member fields, manage settings, and try all flows with demo mode.", description_ar: "تخصيص حقول الموارد والأعضاء وإدارة الإعدادات وتجربة النظام عبر الوضع التجريبي." }
+    ],
+    storeUrl: "https://librarya.msklabs.org",
+    downloadPage: "https://librarya.msklabs.org",
+    supportPage: "/destek?app=librarya"
   }
 };
 

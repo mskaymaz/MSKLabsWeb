@@ -190,6 +190,10 @@ export const PAGE_META_MAP: Record<string, Record<'en' | 'ar', { title: string; 
     en: { title: 'DateCounter – Smart Event & Countdown Tracker | MSK Labs', desc: 'Track important dates, anniversaries, and countdowns with clean offline privacy.' },
     ar: { title: 'DateCounter – عداد التواريخ والمناسبات | MSK Labs', desc: 'تتبع التواريخ المهمة والعد التنازلي بخصوصية كاملة وبدون إنترنت.' },
   },
+  '/apps/librarya': {
+    en: { title: 'Librarya – Institutional & Academic Web ILS | MSK Labs', desc: 'Multi-tenant BYOC library automation with OPAC FTS5 search, MARC21/LCC/Dewey cataloging, and circulation.' },
+    ar: { title: 'Librarya – نظام إدارة المكتبات الأكاديمية والمؤسسية | MSK Labs', desc: 'نظام أتمتة مكتبات ويب متعدد المستأجرين مع بحث OPAC FTS5 وفهرسة MARC21/LCC/Dewey.' },
+  },
   '/apps/deskpilot': {
     en: { title: 'DeskPilot – Workspace & Window Automation | MSK Labs', desc: 'Organize desktop workspaces and automate daily window layouts effortlessly.' },
     ar: { title: 'DeskPilot – أتمتة مساحة العمل | MSK Labs', desc: 'نظّم نوافذ سطح المكتب وأتمت بيئة عملك اليومية بسهولة.' },

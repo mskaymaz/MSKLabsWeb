@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Librarya — Özet Tanıtım ve Kullanım Kılavuzu</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    @page { size: A4; margin: 15mm 15mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #0f172a;
+      line-height: 1.55;
+      font-size: 9.8pt;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a5f 0%, #0f2540 100%);
+      color: #ffffff;
+      padding: 16px 20px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 12px; }
+    .brand-left img {
+      width: 44px;
+      height: 44px;
+      background: #ffffff;
+      padding: 5px;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+    header h1 { margin: 0 0 3px 0; font-size: 17pt; }
+    header p { margin: 0; font-size: 8.8pt; opacity: 0.92; }
+    .meta-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .ver-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 8pt;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .intro {
+      background: #f8f5ef;
+      border: 1px solid #e5dfd3;
+      border-left: 4px solid #1e3a5f;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    section {
+      margin-bottom: 10px;
+      padding: 12px 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      break-inside: avoid;
+    }
+    section h2 {
+      margin: 0 0 6px 0;
+      font-size: 10.8pt;
+      color: #1e3a5f;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+    }
+    ul, ol { margin: 4px 0 0 0; padding-left: 18px; }
+    li { margin-bottom: 4px; }
+    footer {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 8.2pt;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-left">
+      <img src="../icon.svg" alt="Librarya Logo" />
+      <div>
+        <h1>Librarya — Kütüphane Yönetim Sistemi</h1>
+        <p>Üniversiteler, kurumlar, tüm kütüphane sahibi birimler ve kişiler için kapsamlı web kütüphane yazılımı</p>
+      </div>
+    </div>
+    <div class="meta-badges">
+      <span class="ver-badge">Sürüm: v0.1.0 (Web)</span>
+      <span class="ver-badge">librarya.msklabs.org</span>
+    </div>
+  </header>
+
+  <div class="intro">
+    <strong>Genel Bakış:</strong> <strong>Librarya</strong>; üniversiteler, kurumlar, tüm kütüphane sahibi birimler ve kişiler için geliştirilmiş modern ve kapsamlı bir web kütüphane yazılımıdır. Kitap ve kaynak kataloglamadan ödünç-iade takibine, üye yönetiminden raporlamaya kadar kütüphane süreçlerini tek bir sade web arayüzünde toplar.
+  </div>
+
+  <div class="grid-2">
+    <section>
+      <h2>1. Kaynak Arama &amp; Tüm Kaynaklar</h2>
+      <ul>
+        <li>Kitap, yazar, kategori ve konu başlıklarına göre hızlı arama ve filtreleme.</li>
+        <li>Koleksiyondaki tüm eserleri listeleme ve rafta/ödünçte durumunu anlık görme.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Katalog Ekleme &amp; Raf Düzeni</h2>
+      <ul>
+        <li>Yeni kitap ve kaynak kayıtlarını kolayca oluşturma ve güncelleme.</li>
+        <li>ISBN numarası ile kitap bilgilerini otomatik getirme ve raf/konum bilgilerini düzenleme.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Dolaşım Bankosu &amp; Rezervasyon</h2>
+      <ul>
+        <li>Ödünç verme, iade alma ve süre uzatma işlemlerini tek ekrandan yönetme.</li>
+        <li>Ödünçteki kaynaklar için ayırtma (rezervasyon) ve üye bazlı takip.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Üye Yönetimi &amp; Fiziksel Onay</h2>
+      <ul>
+        <li>Üye kayıtlarını yönetme ve rol bazlı yetkilendirme.</li>
+        <li>Görevli üzerinden fiziksel kimlik onayı ve üyelerin kendi ödünç/rezervasyonlarını görmesi.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="grid-2">
+    <section>
+      <h2>5. Raporlar &amp; Veri Aktarımı</h2>
+      <ul>
+        <li>Kütüphane kullanım ve envanter raporlarını görüntüleme.</li>
+        <li>Mevcut kitap ve üye listelerini toplu olarak sisteme aktarma.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. Alan Yönetimi, Ayarlar &amp; Demo Modu</h2>
+      <ul>
+        <li>Kütüphane yapısına göre kaynak ve üye form alanlarını özelleştirme.</li>
+        <li>Sistem ayarlarını yönetme ve demo modu sayesinde tüm ekranları anında deneme.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section>
+    <h2>7. Hızlı Başlangıç</h2>
+    <ol>
+      <li>Tarayıcınızdan <strong>https://librarya.msklabs.org</strong> adresini açın.</li>
+      <li>İsterseniz demo moduyla giriş yaparak tüm modülleri hemen inceleyin, isterseniz kendi kütüphane kurulumunuz için MSK Labs destek sayfasından iletişime geçin.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>MSK Labs — Kullanıcı Odaklı, Güvenli ve Gizlilik Odaklı Yazılım</span>
+    <span>https://msklabs.org/apps/librarya</span>
+  </footer>
+</body>
+</html>

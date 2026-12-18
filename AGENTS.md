@@ -24,9 +24,10 @@
 * **Yerel Öncelikli Doğrulama (Local-First Verification):** Değişiklikler doğrudan ana dalda geliştirilse dahi önce yerel sunucuda (`localhost`) derlenip test edilir; kullanıcıdan yerel görünüm ve işlevsellik için açık onay alınmadan uzak sunucuya (Cloudflare Pages / GitHub) push/dağıtım yapılmaz.
 * **Kabul Kriteri (DoD):** Görevler ancak kod uygulandığında, arayüz-API-veritabanı entegrasyonu gerçek veriyle doğrulandığında ve derleme/regresyon testleri hatasız geçtiğinde `DoD` kriterini sağlar. Mock veri veya yüzeysel PASS yeterli kabul edilmez.
 
-## 5. Dil ve Arayüz Kuralı
-* **Güncel kapsam (09.12.2026 - 10:49):** Web arayüzü ve blog şu anda yalnızca Türkçe kullanılmaktadır; uzun süre böyle kalması planlanmaktadır. İnceleme ve geliştirmelerde etkin kapsam TR'dir; EN/AR çalışmaları kullanıcı ayrıca istemedikçe önceliklendirilmez. Aşağıdaki çoklu dil kuralları ileride yeniden etkinleştirilirse uygulanır.
-* Yönetici arayüzü tamamen Türkçe, web kamusal içerikleri çoklu dil (TR, EN, AR) desteğini korur.
+## 5. Statik HTML Mimarisi, Dil ve Arayüz Kuralı (`IST-001` Bölüm 11)
+* **Saf Statik HTML & JS'siz İçerik (`main` Dalı):** `MSKLabsWeb` `main` dalında tüm sayfalar ve blog yazıları metni doğrudan HTML içine gömülü, içerik renderı için JavaScript kullanmayan **saf statik HTML5/CSS3** yapısındadır (eski `TR+EN+AR+JS` dinamik yapısı `js` dalında yedeklidir). Yalnızca `destek.html` gibi form/API zorunluluğu olan alanlarda minimal JS kullanılır.
+* **İkinci Bir Karara Kadar Yalnızca Türkçe (`TR`) Yayın (09.12.2026):** Web arayüzü ve `/blog` şu anda yalnızca Türkçe kullanılmaktadır. İnceleme, yeni uygulama/sayfa ve blog eklemelerinde etkin kapsam `TR`'dir; `EN`/`AR` çalışmaları kullanıcı ayrıca istemedikçe yapılmaz.
+* **Çoklu Dil Yedek Kuralı:** Aşağıdaki Bölüm 7 (`EN/AR` alt klasör & `vite build` SEO) kuralları yalnızca ileride çoklu dil yeniden etkinleştirilirse uygulanır; yönetici paneli (`MSKLabsDesk`) arayüzü ise daima Türkçe'dir.
 
 ## 6. Nesnel Mühendislik ve Dürüst İstişare İlkesi (Övgü ve Pohpohlama Yasağı)
 * Kullanıcıya yönelik yapay övgüler, pohpohlama veya abartılı ifadeler ("harika, süper, mühendislik harikası" vb.) kesinlikle kullanılmaz.

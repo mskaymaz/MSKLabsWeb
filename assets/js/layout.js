@@ -196,9 +196,6 @@
           </div>
           <div class="header-actions-right">
             <div class="lang-switcher">
-              <button onclick="setLang('tr')" data-lang="tr" class="active" title="Türkçe">TR</button>
-              <button onclick="setLang('en')" data-lang="en" title="English">EN</button>
-              <button onclick="setLang('ar')" data-lang="ar" title="العربية" class="lang-btn-arabic"><img src="${basePath}img/ElArabiye.svg" alt="العربية" class="arabic-btn-icon"></button>
               <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Gece Modu / Light Mode">🌙</button>
             </div>
             <div class="header-action-toggles">
@@ -642,68 +639,41 @@
       window.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang: lang } }));
     } catch(e) {}
 
-    // Link URL Sync for Language Continuity (Subpath /en/ & /ar/)
-    var links = document.querySelectorAll('a.app-card, a.back-btn, .top-main-nav a, .site-footer a, a.hub-card-link, .app-carousel a, .biz-kimiz-intro-card a, a.bizce-center-logo-link');
-    links.forEach(function(a) {
-      var href = a.getAttribute('href');
-      if (href && !href.startsWith('javascript:') && !href.startsWith('#') && !/^https?:\/\//i.test(href)) {
-        var hashParts = href.split('#');
-        var urlPathAndQuery = hashParts[0];
-        var hash = hashParts[1] ? '#' + hashParts[1] : '';
-        var queryParts = urlPathAndQuery.split('?');
-        var rawPath = queryParts[0];
-        var params = new URLSearchParams(queryParts[1] || '');
-        params.delete('lang');
-        var newQuery = params.toString();
-        var normalized = rawPath.startsWith('/') ? rawPath : '/' + rawPath;
-        var localizedPath = buildLangPath(lang, normalized);
-        a.setAttribute('href', localizedPath + (newQuery ? '?' + newQuery : '') + hash);
-      }
-    });
+    // TR-only mode: keep internal links as clean root paths (do not rewrite to /en/ or /ar/)
+    if (lang !== 'tr') {
+      var links = document.querySelectorAll('a.app-card, a.back-btn, .top-main-nav a, .site-footer a, a.hub-card-link, .app-carousel a, .biz-kimiz-intro-card a, a.bizce-center-logo-link');
+      links.forEach(function(a) {
+        var href = a.getAttribute('href');
+        if (href && !href.startsWith('javascript:') && !href.startsWith('#') && !/^https?:\/\//i.test(href)) {
+          var hashParts = href.split('#');
+          var urlPathAndQuery = hashParts[0];
+          var hash = hashParts[1] ? '#' + hashParts[1] : '';
+          var queryParts = urlPathAndQuery.split('?');
+          var rawPath = queryParts[0];
+          var params = new URLSearchParams(queryParts[1] || '');
+          params.delete('lang');
+          var newQuery = params.toString();
+          var normalized = rawPath.startsWith('/') ? rawPath : '/' + rawPath;
+          var localizedPath = buildLangPath(lang, normalized);
+          a.setAttribute('href', localizedPath + (newQuery ? '?' + newQuery : '') + hash);
+        }
+      });
+    }
 
     if (typeof window.syncAnnouncementPosition === 'function') {
       window.syncAnnouncementPosition();
     }
   };
 
-  // Dynamic HTML lang and RTL attribute sync (Path Prefix -> ?lang= redirect -> localStorage -> navigator -> fallback)
+  // Dynamic HTML lang sync (TR-only active scope; ignore stale localStorage/navigator EN/AR)
   function syncLangAttributes() {
     var config = window.MSK_I18N_CONFIG;
-    var activeLang = getLangFromPath(window.location.pathname);
-    var saveToStorage = false;
+    var activeLang = getLangFromPath(window.location.pathname) || config.defaultLang;
     try {
-      var urlParams = new URLSearchParams(window.location.search);
-      var langParam = (urlParams.get('lang') || '').toLowerCase();
-      if (!activeLang && langParam && config.supportedLangs[langParam]) {
-        urlParams.delete('lang');
-        var q = urlParams.toString();
-        var target = buildLangPath(langParam, window.location.pathname) + (q ? '?' + q : '') + window.location.hash;
-        window.location.replace(target);
-        return;
-      }
-      if (!activeLang) {
-        activeLang = localStorage.getItem('user_lang');
+      if (activeLang === 'tr') {
+        localStorage.setItem('user_lang', 'tr');
       }
     } catch(e) {}
-
-    if (!activeLang) {
-      try {
-        var sysLang = (navigator.language || (navigator.languages && navigator.languages[0]) || '').toLowerCase();
-        var supportedCodes = Object.keys(config.supportedLangs);
-        for (var i = 0; i < supportedCodes.length; i++) {
-          var code = supportedCodes[i];
-          if (sysLang.indexOf(code) === 0) {
-            activeLang = code;
-            break;
-          }
-        }
-      } catch(e) {}
-    }
-
-    if (!activeLang || !config.supportedLangs[activeLang]) {
-      activeLang = config.defaultLang;
-    }
-
     window.setLang(activeLang, false);
   }
 
