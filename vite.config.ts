@@ -16,8 +16,8 @@ function getHtmlInputs() {
     }
   }
 
-  // 2. Subdirectories with HTML: admin, blog, apps
-  const subdirs = ['admin', 'blog', 'apps'];
+  // 2. Subdirectories with HTML: admin, blog, apps, ramazan
+  const subdirs = ['admin', 'blog', 'apps', 'ramazan'];
   for (const dir of subdirs) {
     const dirPath = path.resolve(__dirname, dir);
     if (fs.existsSync(dirPath)) {
@@ -58,6 +58,11 @@ function copyStaticAssetsPlugin(): Plugin {
       // 2. Top-level img and media directories
       copyDir(path.resolve(__dirname, 'img'), path.resolve(outDir, 'img'));
       copyDir(path.resolve(__dirname, 'media'), path.resolve(outDir, 'media'));
+
+      // 2b. Ramazan Ajandası static books, assets, and location data (untouched verbatim copy)
+      copyDir(path.resolve(__dirname, 'ramazan', 'assets'), path.resolve(outDir, 'ramazan', 'assets'));
+      copyDir(path.resolve(__dirname, 'ramazan', 'data'), path.resolve(outDir, 'ramazan', 'data'));
+      copyDir(path.resolve(__dirname, 'ramazan', 'kitap'), path.resolve(outDir, 'ramazan', 'kitap'));
 
       // 3. Blog auxiliary scripts and assets (blog.js, comments.js, etc.)
       const blogDir = path.resolve(__dirname, 'blog');
@@ -128,6 +133,33 @@ function blogRewritePlugin(): Plugin {
   };
 }
 
+function ramazanRewritePlugin(): Plugin {
+  return {
+    name: 'ramazan-rewrite-plugin',
+    configureServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        if (req.url) {
+          const urlPath = req.url.split('?')[0];
+          const query = req.url.includes('?') ? '?' + req.url.split('?')[1] : '';
+          if (urlPath === '/imsakiye' || urlPath === '/imsakiye/') {
+            req.url = '/ramazan/imsakiye.html' + query;
+            (req as any).originalUrl = req.url;
+          } else if (/^\/ramazan(?:\/|$)/.test(urlPath) && !urlPath.includes('.')) {
+            const slug = urlPath.replace(/^\/ramazan\/?/, '').replace(/\/$/, '');
+            const candidate = slug ? path.resolve(__dirname, 'ramazan', `${slug}.html`) : '';
+            const target = (candidate && fs.existsSync(candidate))
+              ? `/ramazan/${slug}.html${query}`
+              : `/ramazan/index.html${query}`;
+            req.url = target;
+            (req as any).originalUrl = target;
+          }
+        }
+        next();
+      });
+    }
+  };
+}
+
 export default defineConfig({
   server: {
     port: 5174,
@@ -143,6 +175,7 @@ export default defineConfig({
     react(),
     adminRewritePlugin(),
     blogRewritePlugin(),
+    ramazanRewritePlugin(),
     copyStaticAssetsPlugin(),
     VitePWA({
       registerType: 'autoUpdate',

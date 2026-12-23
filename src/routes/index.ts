@@ -7,6 +7,7 @@ import { applySecurityHeaders } from '../middleware/securityHeaders.js';
 import { healthRouter } from './health.js';
 import { publicRouter } from './publicRoutes.js';
 import { publicCmsRouter } from './publicCmsRoutes.js';
+import { ramazanRouter } from './ramazanRoutes.js';
 import { authRouter } from './admin/authRoutes.js';
 import { supportRouter } from './admin/supportRoutes.js';
 import { commentRouter } from './admin/commentRoutes.js';
@@ -21,6 +22,7 @@ export const mainRouter = new Router();
 mainRouter.use('', healthRouter);
 mainRouter.use('', publicRouter);
 mainRouter.use('', publicCmsRouter);
+mainRouter.use('', ramazanRouter);
 
 // 2. Mount Canonical v1 Admin Sub-Routers (/api/v1/admin/...)
 mainRouter.use('/api/v1/admin', authRouter);

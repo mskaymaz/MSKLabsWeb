@@ -1,0 +1,576 @@
+/* Ramazan Ajandası — Ortak Web Stili (Açık/Koyu Tema + TR/EN/AR RTL + Baskı) */
+.rmz-shell [hidden] {
+  display: none !important;
+}
+:root {
+  --rmz-bg: #f8fafc;
+  --rmz-surface: #ffffff;
+  --rmz-surface-soft: #f1f5f9;
+  --rmz-text: #0f172a;
+  --rmz-muted: #475569;
+  --rmz-border: #cbd5e1;
+  --rmz-accent: #0f766e;
+  --rmz-accent-soft: #ccfbf1;
+  --rmz-accent-text: #ffffff;
+  --rmz-warn-bg: #fef3c7;
+  --rmz-warn-border: #f59e0b;
+  --rmz-warn-text: #78350f;
+  --rmz-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="dark"] {
+  --rmz-bg: #0f172a;
+  --rmz-surface: #1e293b;
+  --rmz-surface-soft: #0f172a;
+  --rmz-text: #f1f5f9;
+  --rmz-muted: #94a3b8;
+  --rmz-border: #334155;
+  --rmz-accent: #2dd4bf;
+  --rmz-accent-soft: rgba(45, 212, 191, 0.14);
+  --rmz-accent-text: #0f172a;
+  --rmz-warn-bg: rgba(245, 158, 11, 0.14);
+  --rmz-warn-border: #d97706;
+  --rmz-warn-text: #fde68a;
+  --rmz-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+.rmz-shell {
+  max-width: 900px;
+  width: 100%;
+  margin: 136px auto 0 auto;
+  padding: 12px 0 40px;
+  color: var(--rmz-text);
+  box-sizing: border-box;
+}
+
+@media (max-width: 940px) {
+  .rmz-shell {
+    padding: 12px 16px 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .rmz-shell {
+    margin-top: 96px;
+  }
+}
+
+.rmz-topbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  direction: ltr;
+}
+
+.rmz-heading {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--rmz-text);
+}
+
+.rmz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Dil Seçici — Bayraksız, AR için ElArabiye.svg */
+.rmz-lang-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  background: var(--rmz-surface);
+  border: 1px solid var(--rmz-border);
+  border-radius: 10px;
+}
+
+.rmz-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 26px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--rmz-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.rmz-lang-btn:hover,
+.rmz-lang-btn:focus-visible {
+  background: var(--rmz-surface-soft);
+  outline: 2px solid var(--rmz-accent);
+  outline-offset: 1px;
+}
+
+.rmz-lang-btn.is-active {
+  background: var(--rmz-accent);
+  color: var(--rmz-accent-text);
+}
+
+.rmz-lang-btn.lang-btn-arabic img.arabic-btn-icon {
+  height: 20px;
+  width: auto;
+  display: block;
+}
+
+.rmz-lang-btn.lang-btn-arabic.is-active img.arabic-btn-icon,
+[data-theme="dark"] .rmz-lang-btn.lang-btn-arabic img.arabic-btn-icon {
+  filter: brightness(0) invert(1);
+}
+
+[data-theme="dark"] .rmz-lang-btn.lang-btn-arabic.is-active img.arabic-btn-icon {
+  filter: brightness(0);
+}
+
+/* 4 Gerçek Sekme */
+.rmz-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rmz-border);
+}
+
+.rmz-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--rmz-border);
+  border-radius: 7px;
+  background: var(--rmz-surface);
+  color: var(--rmz-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.rmz-tab:hover,
+.rmz-tab:focus-visible {
+  border-color: var(--rmz-accent);
+  background: var(--rmz-accent-soft);
+  outline: 2px solid var(--rmz-accent);
+  outline-offset: 1px;
+}
+
+.rmz-tab[aria-current="page"] {
+  background: var(--rmz-accent);
+  border-color: var(--rmz-accent);
+  color: var(--rmz-accent-text);
+}
+
+/* Sosyal Paylaşım Satırı + En Sağda TR/EN/AR Dil Seçici (Tema ikonuyla sağdan hizalı) */
+.rmz-share-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 14px;
+  direction: ltr;
+}
+
+.rmz-share-bar {
+  order: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--rmz-surface);
+  border: 1px solid var(--rmz-border);
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+
+.rmz-share-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rmz-lang-flush {
+  order: 2;
+  margin-left: auto;
+  flex-shrink: 0;
+  direction: ltr;
+}
+
+@media (max-width: 720px) {
+  .rmz-share-row {
+    flex-wrap: wrap;
+  }
+}
+
+.rmz-share-label {
+  font-weight: 700;
+  color: var(--rmz-muted);
+  margin-inline-end: 4px;
+}
+
+.rmz-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--rmz-border);
+  border-radius: 7px;
+  background: var(--rmz-surface-soft);
+  color: var(--rmz-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.rmz-share-btn:hover,
+.rmz-share-btn:focus-visible {
+  border-color: var(--rmz-accent);
+  color: var(--rmz-accent);
+  outline: 2px solid var(--rmz-accent);
+  outline-offset: 1px;
+}
+
+.rmz-share-status {
+  font-size: 0.8rem;
+  color: var(--rmz-accent);
+  font-weight: 600;
+}
+
+/* ? Bilgi Balonu (Sarı Büyük Açılır Pencere) */
+.rmz-help-btn {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.rmz-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 9999;
+}
+
+.rmz-help-dialog {
+  max-width: 440px;
+  width: 100%;
+  background: var(--rmz-warn-bg);
+  border: 2px solid var(--rmz-warn-border);
+  color: var(--rmz-warn-text);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.rmz-help-dialog p {
+  margin: 0 0 14px;
+}
+
+/* Misafir Uyarısı & Kartlar */
+.rmz-notice {
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: var(--rmz-warn-bg);
+  border: 1px solid var(--rmz-warn-border);
+  color: var(--rmz-warn-text);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.rmz-card {
+  background: var(--rmz-surface);
+  border: 1px solid var(--rmz-border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--rmz-shadow);
+  margin-bottom: 16px;
+}
+
+.rmz-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+  color: var(--rmz-text);
+}
+
+.rmz-card p,
+.rmz-card li {
+  color: var(--rmz-text);
+  line-height: 1.55;
+}
+
+.rmz-muted {
+  color: var(--rmz-muted);
+  font-size: 0.88rem;
+}
+
+/* Kitap Çerçevesi (52 sayfalık statik HTML doğrudan yüklenir) */
+.rmz-reader-wrap {
+  background: var(--rmz-surface);
+  border: 1px solid var(--rmz-border);
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: var(--rmz-shadow);
+}
+
+.rmz-reader-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.rmz-reader-frame {
+  width: 100%;
+  height: 78vh;
+  min-height: 540px;
+  border: 1px solid var(--rmz-border);
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+/* Butonlar & Formlar (kitaptaki Önceki/Sonraki/Yazdır gibi kibar ölçü) */
+.rmz-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--rmz-border);
+  background: var(--rmz-surface);
+  color: var(--rmz-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.rmz-btn-primary {
+  background: var(--rmz-accent);
+  border-color: var(--rmz-accent);
+  color: var(--rmz-accent-text);
+}
+
+.rmz-btn:hover,
+.rmz-btn:focus-visible {
+  opacity: 0.92;
+  outline: 2px solid var(--rmz-accent);
+  outline-offset: 1px;
+}
+
+.rmz-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.rmz-field label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--rmz-muted);
+  margin-bottom: 4px;
+}
+
+.rmz-field select,
+.rmz-input {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--rmz-border);
+  background: var(--rmz-surface-soft);
+  color: var(--rmz-text);
+  font-size: 0.92rem;
+  box-sizing: border-box;
+}
+
+/* İmsakiye 3. Sayfa Baskı Standardı (Beyaz Kağıt + 4 Renkli Çerçeve) */
+.rmz-sheet {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.rmz-sheet-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.rmz-meta-box {
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 7px 10px;
+  text-align: center;
+  background: #ffffff;
+}
+
+.rmz-meta-box .lbl {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.rmz-meta-box .val {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+  min-height: 1.25em;
+}
+
+.rmz-cal-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-size: 0.85rem;
+}
+
+.rmz-cal-table th {
+  padding: 6px 4px;
+  border: 1.5px solid #94a3b8;
+  border-radius: 7px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 700;
+  text-align: center;
+}
+
+.rmz-cal-table td {
+  padding: 4px 5px;
+  border: 1.5px solid var(--row-color, #dfa0af);
+  border-radius: 7px;
+  text-align: center;
+  background: transparent;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rmz-cal-table tr[data-c="0"] { --row-color: #dfa0af; }
+.rmz-cal-table tr[data-c="1"] { --row-color: #90c6a5; }
+.rmz-cal-table tr[data-c="2"] { --row-color: #bda6db; }
+.rmz-cal-table tr[data-c="3"] { --row-color: #92bddb; }
+
+.rmz-cal-table td.is-tint {
+  background: color-mix(in srgb, var(--row-color) 18%, #ffffff 82%);
+  font-weight: 700;
+}
+
+.rmz-cal-guide {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  text-align: center;
+  color: #1f2937;
+}
+
+.rmz-cal-gift {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  text-align: center;
+  color: #000000;
+}
+
+.rmz-cal-gift a {
+  color: #000000;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.rmz-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+}
+
+.rmz-step-list {
+  margin: 0;
+  padding-inline-start: 20px;
+}
+
+.rmz-step-list li {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 640px) {
+  .rmz-sheet-meta {
+    grid-template-columns: 1fr;
+  }
+  .rmz-reader-frame {
+    height: 72vh;
+    min-height: 460px;
+  }
+}
+
+/* Baskı Modu (A4 / A5) */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  body.rmz-print-a5 {
+    zoom: 0.707;
+  }
+  header.site-header-sticky,
+  footer.site-footer,
+  .rmz-topbar,
+  .rmz-tabs,
+  .rmz-share-bar,
+  .rmz-notice,
+  .rmz-no-print {
+    display: none !important;
+  }
+  body,
+  .rmz-shell,
+  .rmz-sheet {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 4mm !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    max-width: none !important;
+  }
+  .rmz-cal-table td.is-tint {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

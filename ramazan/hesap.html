@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giriş Yap — Ramazan Ajandası | MSK Labs</title>
+  <meta name="robots" content="noindex, nofollow">
+  <script>!function(){var t=localStorage.getItem("user_theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"===t&&document.documentElement.setAttribute("data-theme","dark")}()</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/global.css?v=55">
+  <link rel="stylesheet" href="/ramazan/assets/ramazan.css?v=5">
+  <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
+</head>
+<body class="lang-tr">
+<header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle"><span>🌙 HESAP</span></div>
+      <div class="header-logo-center">
+        <a href="/" title="MSK Labs Ana Sayfa">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher">
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Tema Değiştir">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Menüyü Aç/Kapat" onclick="toggleMobileMenu()">☰</button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/">Ana Sayfa</a>
+        <span class="nav-divider">|</span>
+        <a href="/ramazan/" class="active-nav-link">Ramazan Ajandası</a>
+        <span class="nav-divider">|</span>
+        <a href="/blog/">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/apps">Uygulamalarımız</a>
+        <span class="nav-divider">|</span>
+        <a href="/about">Hakkımızda</a>
+        <span class="nav-divider">|</span>
+        <a href="/destek">Destek &amp; Talep</a>
+        <span class="nav-divider">|</span>
+        <a href="/contact">İletişim</a>
+      </nav>
+    </div>
+  </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/">🏠 Ana Sayfa</a>
+    <a href="/ramazan/" class="active-nav-link">🌙 Ramazan Ajandası</a>
+    <a href="/blog/">✍️ Blog</a>
+    <a href="/apps">📱 Uygulamalarımız</a>
+    <a href="/about">ℹ️ Hakkımızda</a>
+    <a href="/destek">🎫 Destek &amp; Talep</a>
+    <a href="/contact">📞 İletişim</a>
+  </div>
+</header>
+
+<main class="rmz-shell" data-lang="tr" dir="ltr">
+  <div class="rmz-topbar">
+    <h1 class="rmz-heading" data-i18n-tr="Ramazan Ajandası" data-i18n-en="Ramadan Journal" data-i18n-ar="مفكرة رمضان">Ramazan Ajandası</h1>
+    <div class="rmz-controls">
+      <div class="rmz-lang-bar" role="group" aria-label="Dil Seçimi">
+        <button type="button" class="rmz-lang-btn is-active" data-lang-choice="tr" aria-pressed="true">TR</button>
+        <button type="button" class="rmz-lang-btn" data-lang-choice="en" aria-pressed="false">EN</button>
+        <button type="button" class="rmz-lang-btn lang-btn-arabic" data-lang-choice="ar" aria-pressed="false" aria-label="العربية" title="العربية">
+          <img src="/img/ElArabiye.svg" alt="العربية" class="arabic-btn-icon">
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="rmz-tabs" aria-label="Ramazan Ajandası Sekmeleri">
+    <a class="rmz-tab" href="/ramazan/" data-i18n-tr="Online Ramazan Ajandası" data-i18n-en="Online Journal" data-i18n-ar="المفكرة الرقمية">Online Ramazan Ajandası</a>
+    <a class="rmz-tab" href="/ramazan/imsakiye.html" data-i18n-tr="İmsakiye" data-i18n-en="Timetable" data-i18n-ar="الإمساكية">İmsakiye</a>
+    <a class="rmz-tab" href="/ramazan/indir.html" data-i18n-tr="Ajanda İndir" data-i18n-en="Download" data-i18n-ar="تحميل المفكرة">Ajanda İndir</a>
+    <a class="rmz-tab" href="/ramazan/nasil-kullanilir.html" data-i18n-tr="Nasıl Kullanılır" data-i18n-en="How to Use" data-i18n-ar="طريقة الاستخدام">Nasıl Kullanılır</a>
+    <a class="rmz-tab" href="/ramazan/hesap.html" aria-current="page" data-i18n-tr="Hesap" data-i18n-en="Account" data-i18n-ar="الحساب">Hesap</a>
+  </nav>
+
+  <div style="max-width: 420px; margin: 34px auto 0;">
+    <div id="rmzAuthStatus" class="rmz-notice" role="status" aria-live="polite" hidden></div>
+
+    <!-- Tek kullanımlık kurtarma kodu -->
+    <section id="rmzRecoveryBox" class="rmz-card" hidden>
+      <h2 data-i18n-tr="Kurtarma Kodunuz" data-i18n-en="Your Recovery Code" data-i18n-ar="رمز الاسترداد">Kurtarma Kodunuz</h2>
+      <p class="rmz-notice" data-i18n-tr="Bu kodu güvenli bir yerde saklayınız. Şifrenizi ve kodu kaybederseniz hesabınıza tekrar erişemezsiniz."
+         data-i18n-en="Save this code safely. If you lose both your password and code, access cannot be restored."
+         data-i18n-ar="احفظ هذا الرمز في مكان آمن. عند فقدان كلمة المرور والرمز معًا لا يمكن استعادة الحساب.">
+        Bu kodu güvenli bir yerde saklayınız. Şifrenizi ve kodu kaybederseniz hesabınıza tekrar erişemezsiniz.
+      </p>
+      <p style="text-align:center;"><code id="rmzRecoveryValue" style="font-size:1.15rem; font-weight:800; letter-spacing:2px; padding:8px 12px; display:inline-block; border:1px dashed var(--rmz-accent); border-radius:8px;"></code></p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+        <button type="button" id="rmzCopyRecovery" class="rmz-btn rmz-btn-primary" data-i18n-tr="Kopyala" data-i18n-en="Copy" data-i18n-ar="نسخ">Kopyala</button>
+        <button type="button" id="rmzDownloadRecovery" class="rmz-btn" data-i18n-tr="İndir" data-i18n-en="Download" data-i18n-ar="تحميل">İndir</button>
+        <a class="rmz-btn" href="/ramazan/" data-i18n-tr="Ajandaya Git" data-i18n-en="Open Journal" data-i18n-ar="فتح المفكرة">Ajandaya Git</a>
+      </div>
+    </section>
+
+    <!-- Oturum açık -->
+    <section id="rmzSignedInBox" class="rmz-card" hidden>
+      <h2 data-i18n-tr="Oturum Açık" data-i18n-en="Signed In" data-i18n-ar="تم تسجيل الدخول">Oturum Açık</h2>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
+        <a class="rmz-btn rmz-btn-primary" href="/ramazan/" data-i18n-tr="Ajandaya Git" data-i18n-en="Go to Journal" data-i18n-ar="الانتقال إلى المفكرة">Ajandaya Git</a>
+        <button type="button" id="rmzExportBtn" class="rmz-btn" data-i18n-tr="Veriyi İndir (JSON)" data-i18n-en="Export Data (JSON)" data-i18n-ar="تصدير البيانات (JSON)">Veriyi İndir (JSON)</button>
+        <button type="button" id="rmzLogoutBtn" class="rmz-btn" data-i18n-tr="Çıkış Yap" data-i18n-en="Sign Out" data-i18n-ar="تسجيل الخروج">Çıkış Yap</button>
+        <button type="button" id="rmzDeleteAccountBtn" class="rmz-btn" style="border-color:#dc2626; color:#dc2626;" data-i18n-tr="Hesabı Sil" data-i18n-en="Delete Account" data-i18n-ar="حذف الحساب">Hesabı Sil</button>
+      </div>
+    </section>
+
+    <!-- Tek Kart: Varsayılan sadece Giriş Yap -->
+    <div id="rmzGuestForms">
+      <form id="rmzLoginForm" class="rmz-card" autocomplete="on">
+        <h2 style="text-align:center;" data-i18n-tr="Giriş Yap" data-i18n-en="Sign In" data-i18n-ar="تسجيل الدخول">Giriş Yap</h2>
+        <div class="rmz-field" style="margin-bottom:12px;">
+          <label for="loginUser" data-i18n-tr="E-posta" data-i18n-en="Email" data-i18n-ar="البريد الإلكتروني">E-posta</label>
+          <input id="loginUser" name="username" type="email" autocomplete="username" required class="rmz-input">
+        </div>
+        <div class="rmz-field" style="margin-bottom:16px;">
+          <label for="loginPass" data-i18n-tr="Şifre" data-i18n-en="Password" data-i18n-ar="كلمة المرور">Şifre</label>
+          <input id="loginPass" name="password" type="password" autocomplete="current-password" minlength="4" required class="rmz-input">
+        </div>
+        <button type="submit" class="rmz-btn rmz-btn-primary" style="width:100%;" data-i18n-tr="Giriş Yap" data-i18n-en="Sign In" data-i18n-ar="تسجيل الدخول">Giriş Yap</button>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:16px; padding-top:14px; border-top:1px solid var(--rmz-border); font-size:0.9rem;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <span class="rmz-muted" data-i18n-tr="Hesabın yoksa," data-i18n-en="No account?" data-i18n-ar="ليس لديك حساب؟">Hesabın yoksa,</span>
+            <button type="button" class="rmz-btn" data-auth-view="register" style="padding:6px 14px; font-weight:700;" data-i18n-tr="KAYIT OL" data-i18n-en="SIGN UP" data-i18n-ar="سجّل الآن">KAYIT OL</button>
+          </div>
+          <button type="button" data-auth-view="recover" style="background:none; border:none; color:var(--rmz-muted); cursor:pointer; padding:0; font-size:0.84rem;" data-i18n-tr="Şifremi unuttum" data-i18n-en="Forgot password?" data-i18n-ar="نسيت كلمة المرور؟">Şifremi unuttum</button>
+        </div>
+      </form>
+
+      <form id="rmzRegisterForm" class="rmz-card" autocomplete="on" hidden>
+        <h2 style="text-align:center;" data-i18n-tr="Kayıt Ol" data-i18n-en="Create Account" data-i18n-ar="إنشاء حساب">Kayıt Ol</h2>
+        <div class="rmz-field" style="margin-bottom:12px;">
+          <label for="regUser" data-i18n-tr="E-posta" data-i18n-en="Email" data-i18n-ar="البريد الإلكتروني">E-posta</label>
+          <input id="regUser" name="username" type="email" autocomplete="username" required class="rmz-input">
+        </div>
+        <div class="rmz-field" style="margin-bottom:8px;">
+          <label for="regPass" data-i18n-tr="Şifre" data-i18n-en="Password" data-i18n-ar="كلمة المرور">Şifre</label>
+          <input id="regPass" name="password" type="password" autocomplete="new-password" minlength="4" required class="rmz-input">
+        </div>
+        <p class="rmz-muted" style="font-size:0.78rem; margin:0 0 14px;"
+           data-i18n-tr="En az 4 karakter. Unutmayacağınız, güçlü bir şifre önerilir."
+           data-i18n-en="At least 4 characters. A longer password is recommended."
+           data-i18n-ar="4 أحرف على الأقل. يُنصح بكلمة مرور أطول.">
+          En az 4 karakter. Unutmayacağınız, güçlü bir şifre önerilir.
+        </p>
+        <button type="submit" class="rmz-btn rmz-btn-primary" style="width:100%;" data-i18n-tr="Kayıt Ol" data-i18n-en="Sign Up" data-i18n-ar="تسجيل">Kayıt Ol</button>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:16px; padding-top:14px; border-top:1px solid var(--rmz-border); font-size:0.9rem;">
+          <span class="rmz-muted" data-i18n-tr="Zaten hesabın varsa," data-i18n-en="Already have an account?" data-i18n-ar="لديك حساب بالفعل؟">Zaten hesabın varsa,</span>
+          <button type="button" class="rmz-btn" data-auth-view="login" style="padding:6px 14px; font-weight:700;" data-i18n-tr="GİRİŞ YAP" data-i18n-en="SIGN IN" data-i18n-ar="تسجيل الدخول">GİRİŞ YAP</button>
+        </div>
+      </form>
+
+      <form id="rmzRecoverForm" class="rmz-card" autocomplete="on" hidden>
+        <h2 style="text-align:center;" data-i18n-tr="Şifre Yenile" data-i18n-en="Reset Password" data-i18n-ar="إعادة تعيين كلمة المرور">Şifre Yenile</h2>
+        <div class="rmz-field" style="margin-bottom:12px;">
+          <label for="recUser" data-i18n-tr="E-posta" data-i18n-en="Email" data-i18n-ar="البريد الإلكتروني">E-posta</label>
+          <input id="recUser" name="username" type="email" autocomplete="username" required class="rmz-input">
+        </div>
+        <div class="rmz-field" style="margin-bottom:12px;">
+          <label for="recCode" data-i18n-tr="Kurtarma Kodu" data-i18n-en="Recovery Code" data-i18n-ar="رمز الاسترداد">Kurtarma Kodu</label>
+          <input id="recCode" name="recovery_code" type="text" autocomplete="off" placeholder="XXXX-XXXX-XXXX-XXXX" required class="rmz-input">
+        </div>
+        <div class="rmz-field" style="margin-bottom:16px;">
+          <label for="recPass" data-i18n-tr="Yeni Şifre" data-i18n-en="New Password" data-i18n-ar="كلمة المرور الجديدة">Yeni Şifre</label>
+          <input id="recPass" name="new_password" type="password" autocomplete="new-password" minlength="4" required class="rmz-input">
+        </div>
+        <button type="submit" class="rmz-btn rmz-btn-primary" style="width:100%;" data-i18n-tr="Şifreyi Yenile" data-i18n-en="Reset Password" data-i18n-ar="إعادة تعيين">Şifreyi Yenile</button>
+        <div style="text-align:center; margin-top:14px; font-size:0.88rem;">
+          <button type="button" data-auth-view="login" style="background:none; border:none; color:var(--rmz-accent); font-weight:700; cursor:pointer; padding:0;" data-i18n-tr="Giriş ekranına dön" data-i18n-en="Back to sign in" data-i18n-ar="العودة لتسجيل الدخول">Giriş ekranına dön</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<script src="/ramazan/assets/ramazan-ui.js?v=2"></script>
+<script src="/ramazan/assets/ramazan-auth.js?v=2"></script>
+<script>
+  function toggleTheme(){
+    var root=document.documentElement;
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    if(next==='dark') root.setAttribute('data-theme','dark'); else root.removeAttribute('data-theme');
+    localStorage.setItem('user_theme',next);
+  }
+  function toggleMobileMenu(){
+    var d=document.getElementById('mobileDrawerMenu');
+    if(d) d.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
