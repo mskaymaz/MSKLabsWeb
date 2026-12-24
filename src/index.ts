@@ -147,7 +147,7 @@ async function handleFetch(request: Request, env: Env, _ctx: ExecutionContext): 
       if (stripped === '/blog') stripped = '/blog/';
       return Response.redirect(`https://msklabs.org${stripped}`, 301);
     }
-    if (url.searchParams.has('lang')) {
+    if (url.searchParams.has('lang') && !pathname.startsWith('/ramazan')) {
       url.searchParams.delete('lang');
       const cleanPath = normalizedPath === '' ? '/' : normalizedPath;
       const qs = url.searchParams.toString();
@@ -181,7 +181,7 @@ async function handleFetch(request: Request, env: Env, _ctx: ExecutionContext): 
     }
 
     // Temiz URL 301 Kalıcı Yönlendirmeleri (Cloudflare Assets 307 yerine 301)
-    if (!pathname.startsWith('/admin/') && !pathname.startsWith('/assets/')) {
+    if (!pathname.startsWith('/admin/') && !pathname.startsWith('/assets/') && !pathname.startsWith('/ramazan/') && pathname !== '/ramazan') {
       const qs = url.search || '';
       if (pathname === '/index.html') {
         return Response.redirect(`https://msklabs.org/${qs}`, 301);
@@ -213,6 +213,9 @@ async function handleFetch(request: Request, env: Env, _ctx: ExecutionContext): 
           }
           if (pathname === '/blog' || pathname === '/blog/') {
             return await env.ASSETS.fetch(new Request(new URL('/blog/index.html', request.url), request));
+          }
+          if (pathname === '/ramazan' || pathname === '/ramazan/') {
+            return await env.ASSETS.fetch(new Request(new URL('/ramazan/index.html', request.url), request));
           }
         }
 
