@@ -1,5 +1,7 @@
 # MSKLabsWeb — Görev Listesi (Tasks)
 
+> 24.12.2026 - 15:14: Genel ajanda yapısı tamamlandı, imsakiye ekleme yapısı ve eposta ile login olma yapısı kontrol edilecek. (Ayrıca canlıda `/ramazan/` klasör kök 404 yönlendirmesi de kontrol edilecek.)
+
 > 09.12.2026 - 10:49: Kullanıcının mevcut ve uzun dönemli TR kullanım kapsamı AGENTS.md dosyasına kaydedildi; Analytics ve AdSense değerlendirmesi bu kapsamda ele alındı.
 
 > **AI Kod Ajanı Talimatı:** Her görevde yalnızca ilgili dosyalara cerrahi müdahale yapın, mevcut çalışan yapıları bozmayın ve doğrulamadan `[x]` işaretlemeyin. Zorunlu çoklu dil: **TR / EN / AR (RTL)** korunmalıdır.

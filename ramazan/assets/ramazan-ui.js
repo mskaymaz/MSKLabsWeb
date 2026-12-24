@@ -43,6 +43,8 @@
       }
       var fullBtn = document.getElementById('rmzOpenFullBook');
       if (fullBtn) fullBtn.setAttribute('href', target);
+      var printBtn = document.getElementById('rmzPrintBook');
+      if (printBtn) printBtn.setAttribute('href', target + '?mode=print');
     }
 
     // URL'de dili koru (sayfa yenilenmeden)
