@@ -86,7 +86,7 @@
       };
       setField('calendar.place', saved.label || '');
       setField('calendar.year', saved.year || '2027 / 1448');
-      setField('calendar.source', saved.source || 'Haydi Namaza R2');
+      setField('calendar.source', 'Diyanet Namaz Vakitleri Yapısı');
       var cols = ['date', 'imsak', 'sunrise', 'dhuhr', 'asr', 'iftar', 'isha'];
       saved.days.forEach(function (row, idx) {
         var day = String(idx + 1).padStart(2, '0');

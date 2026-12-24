@@ -1,9 +1,6 @@
 // Ramazan Ajandası — İmsakiye Seçici, 3 Kademeli Önbellek ve R2 Entegrasyonu
 (function () {
-  var COUNTRIES = [
-    { code: 'TR', name: 'Türkiye', indexUrl: '/ramazan/data/tr-2027-index.json' }
-  ];
-  var INDEX_URL = COUNTRIES[0].indexUrl;
+  var GLOBAL_INDEX_URL = '/ramazan/data/global-2027-index.json';
   var R2_BASE = 'https://media.msklabs.org/prayer/2027/cities/';
   var RAMAZAN_START = '2027-02-08';
   var RAMAZAN_END = '2027-03-08'; // 29 gün (9 Mart bayram dahil edilmez)
@@ -11,6 +8,7 @@
   var SELECTED_KEY = 'rmz_selected_city_2027';
   var CACHE_NAME = 'rmz-imsakiye-2027-v1';
 
+  var countries = [];
   var provinces = [];
   var selectedDistrict = null;
 
@@ -79,7 +77,7 @@
         tds[cIdx].textContent = cells[cIdx] || '';
       }
     });
-    setMeta(locLabel, '2027 / 1448', 'Haydi Namaza R2 (Europe/Istanbul)');
+    setMeta(locLabel, '2027 / 1448', 'Diyanet Namaz Vakitleri Yapısı');
   }
 
   function readLocalCache(cityId) {
@@ -144,7 +142,7 @@
           id: distObj.id,
           label: label,
           year: '2027 / 1448',
-          source: 'Haydi Namaza R2 (Europe/Istanbul)',
+          source: 'Diyanet Namaz Vakitleri Yapısı',
           days: days
         }));
       } catch (_e) {}
@@ -188,14 +186,19 @@
     });
   }
 
-  async function loadCountryIndex(countryCode, pSel) {
-    var country = COUNTRIES.find(function (c) { return c.code === countryCode; }) || COUNTRIES[0];
-    INDEX_URL = country.indexUrl;
-    pSel.innerHTML = '<option value="">İl seçiniz</option>';
+  function applyCountryToSelect(countryIdx, pSel) {
+    var c = countries[countryIdx] || countries[0];
+    pSel.innerHTML = '<option value="">İl / Bölge seçiniz</option>';
     populateDistricts('');
-    var res = await fetch(INDEX_URL);
-    var idx = await res.json();
-    provinces = idx.provinces || [];
+    provinces = ((c && c.s) || []).map(function (st) {
+      return {
+        id: st.n,
+        name: st.n,
+        districts: (st.d || []).map(function (pair) {
+          return { id: String(pair[0]), name: String(pair[1]) };
+        })
+      };
+    });
     provinces.forEach(function (p) {
       var o = document.createElement('option');
       o.value = p.id;
@@ -214,28 +217,31 @@
     var printA4 = document.getElementById('rmzPrintA4');
     var printA5 = document.getElementById('rmzPrintA5');
 
-    if (cSel) {
-      cSel.innerHTML = '';
-      COUNTRIES.forEach(function (c) {
-        var o = document.createElement('option');
-        o.value = c.code;
-        o.textContent = c.name;
-        cSel.appendChild(o);
-      });
-      cSel.value = 'TR';
-      cSel.addEventListener('change', function () {
-        loadCountryIndex(cSel.value, pSel).catch(function () {
-          setStatus('Yerleşim listesi yüklenemedi.');
-        });
-      });
-    }
-
     try {
-      await loadCountryIndex(cSel ? cSel.value : 'TR', pSel);
+      var res = await fetch(GLOBAL_INDEX_URL);
+      var idx = await res.json();
+      countries = idx.c || [];
     } catch (_e) {
       setStatus('Yerleşim listesi yüklenemedi.');
       return;
     }
+
+    if (cSel) {
+      cSel.innerHTML = '';
+      var isEn = (document.querySelector('.rmz-shell') && document.querySelector('.rmz-shell').getAttribute('data-lang') === 'en');
+      countries.forEach(function (c, i) {
+        var o = document.createElement('option');
+        o.value = String(i);
+        o.textContent = isEn ? (c.e || c.n) : c.n;
+        cSel.appendChild(o);
+      });
+      cSel.value = '0';
+      cSel.addEventListener('change', function () {
+        applyCountryToSelect(Number(cSel.value || 0), pSel);
+      });
+    }
+
+    applyCountryToSelect(cSel ? Number(cSel.value || 0) : 0, pSel);
 
     pSel.addEventListener('change', function () {
       populateDistricts(pSel.value);
@@ -284,16 +290,24 @@
       });
     }
 
-    // URL'de ?city= varsa otomatik yerleştir
+    // URL'de ?city= varsa tüm ülkelerde ara ve otomatik yerleştir
     var cityParam = new URLSearchParams(window.location.search).get('city');
     if (cityParam) {
-      for (var i = 0; i < provinces.length; i++) {
-        var found = provinces[i].districts.find(function (d) { return String(d.id) === String(cityParam); });
-        if (found) {
-          pSel.value = provinces[i].id;
-          populateDistricts(provinces[i].id, found.id);
-          applyCity(provinces[i].name, found);
-          break;
+      var targetId = String(cityParam);
+      outer: for (var ci = 0; ci < countries.length; ci++) {
+        var states = countries[ci].s || [];
+        for (var si = 0; si < states.length; si++) {
+          var dists = states[si].d || [];
+          for (var di = 0; di < dists.length; di++) {
+            if (String(dists[di][0]) === targetId) {
+              if (cSel) cSel.value = String(ci);
+              applyCountryToSelect(ci, pSel);
+              pSel.value = states[si].n;
+              populateDistricts(states[si].n, targetId);
+              applyCity(states[si].n, { id: String(dists[di][0]), name: String(dists[di][1]) });
+              break outer;
+            }
+          }
         }
       }
     }
