@@ -655,6 +655,36 @@ html[dir="rtl"] .arrow-icon-directional {
   background: var(--bg-surface, #f1f5f9);
 }
 
+.top-main-nav a[href="/ramazan/"] {
+  background: #dcfce7;
+  color: var(--text-main, #334155);
+  padding: 0.3rem 0.65rem;
+  margin: -0.1rem -0.3rem;
+}
+
+.mobile-drawer-menu a[href="/ramazan/"] {
+  background: #dcfce7;
+  color: var(--text-main, #334155);
+}
+
+.top-main-nav a[href="/ramazan/"]:hover,
+.top-main-nav a[href="/ramazan/"].active-nav-link {
+  background: #bbf7d0;
+  color: var(--text-main, #334155);
+}
+
+[data-theme="dark"] .top-main-nav a[href="/ramazan/"],
+[data-theme="dark"] .mobile-drawer-menu a[href="/ramazan/"] {
+  background: rgba(74, 222, 128, 0.2);
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .top-main-nav a[href="/ramazan/"]:hover,
+[data-theme="dark"] .top-main-nav a[href="/ramazan/"].active-nav-link {
+  background: rgba(74, 222, 128, 0.3);
+  color: #f8fafc;
+}
+
 .top-main-nav .nav-divider,
 .top-main-nav span:not([class]) {
   color: var(--border-color, #cbd5e1);

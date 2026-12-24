@@ -1,6 +1,9 @@
 // Ramazan Ajandası — İmsakiye Seçici, 3 Kademeli Önbellek ve R2 Entegrasyonu
 (function () {
-  var INDEX_URL = '/ramazan/data/tr-2027-index.json';
+  var COUNTRIES = [
+    { code: 'TR', name: 'Türkiye', indexUrl: '/ramazan/data/tr-2027-index.json' }
+  ];
+  var INDEX_URL = COUNTRIES[0].indexUrl;
   var R2_BASE = 'https://media.msklabs.org/prayer/2027/cities/';
   var RAMAZAN_START = '2027-02-08';
   var RAMAZAN_END = '2027-03-08'; // 29 gün (9 Mart bayram dahil edilmez)
@@ -11,6 +14,7 @@
   var provinces = [];
   var selectedDistrict = null;
 
+  var $country = function () { return document.getElementById('rmzCountry'); };
   var $prov = function () { return document.getElementById('rmzProvince'); };
   var $dist = function () { return document.getElementById('rmzDistrict'); };
   var $status = function () { return document.getElementById('rmzImsStatus'); };
@@ -184,8 +188,25 @@
     });
   }
 
+  async function loadCountryIndex(countryCode, pSel) {
+    var country = COUNTRIES.find(function (c) { return c.code === countryCode; }) || COUNTRIES[0];
+    INDEX_URL = country.indexUrl;
+    pSel.innerHTML = '<option value="">İl seçiniz</option>';
+    populateDistricts('');
+    var res = await fetch(INDEX_URL);
+    var idx = await res.json();
+    provinces = idx.provinces || [];
+    provinces.forEach(function (p) {
+      var o = document.createElement('option');
+      o.value = p.id;
+      o.textContent = p.name;
+      pSel.appendChild(o);
+    });
+  }
+
   async function init() {
     renderEmptyRows();
+    var cSel = $country();
     var pSel = $prov();
     var dSel = $dist();
     var applyBtn = document.getElementById('rmzApplyCity');
@@ -193,16 +214,24 @@
     var printA4 = document.getElementById('rmzPrintA4');
     var printA5 = document.getElementById('rmzPrintA5');
 
-    try {
-      var res = await fetch(INDEX_URL);
-      var idx = await res.json();
-      provinces = idx.provinces || [];
-      provinces.forEach(function (p) {
+    if (cSel) {
+      cSel.innerHTML = '';
+      COUNTRIES.forEach(function (c) {
         var o = document.createElement('option');
-        o.value = p.id;
-        o.textContent = p.name;
-        pSel.appendChild(o);
+        o.value = c.code;
+        o.textContent = c.name;
+        cSel.appendChild(o);
       });
+      cSel.value = 'TR';
+      cSel.addEventListener('change', function () {
+        loadCountryIndex(cSel.value, pSel).catch(function () {
+          setStatus('Yerleşim listesi yüklenemedi.');
+        });
+      });
+    }
+
+    try {
+      await loadCountryIndex(cSel ? cSel.value : 'TR', pSel);
     } catch (_e) {
       setStatus('Yerleşim listesi yüklenemedi.');
       return;
