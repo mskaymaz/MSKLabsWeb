@@ -3,16 +3,78 @@
 (function () {
   var SEASON = '2027-1448';
   var GUEST_STORE_KEY = 'guest:' + SEASON;
+  var SELECTED_CITY_KEY = 'rmz_selected_city_2027';
   var DB_NAME = 'rmz_personal_store_v1';
   var STORE_NAME = 'agendas';
 
   var isAuthenticated = false;
   var accountRevision = 0;
+  var accountLocationId = '';
   var memFields = {};       // Aktif alan değerleri (misafirde cihazda IndexedDB'de saklanır)
   var pendingDelta = {};    // Üye: sunucuya gönderilmemiş farklar (false / '' silme anlamına gelir)
   var baseValues = {};      // Çatışma denetimi için son sunucu değerleri
   var isRestoring = false;
   var syncInFlight = false;
+  var autoSyncTimer = null;
+
+  function getLocalCityId() {
+    try {
+      var raw = localStorage.getItem(SELECTED_CITY_KEY);
+      if (!raw) return '';
+      var parsed = JSON.parse(raw);
+      return (parsed && parsed.id) ? String(parsed.id) : '';
+    } catch (_e) { return ''; }
+  }
+
+  function scheduleAutoSync(frame) {
+    if (!isAuthenticated) return;
+    if (autoSyncTimer) window.clearTimeout(autoSyncTimer);
+    autoSyncTimer = window.setTimeout(function () {
+      autoSyncTimer = null;
+      flushSync(frame);
+    }, 2000);
+  }
+
+  async function restoreLocationFromAccount(locId, frame) {
+    if (!locId) return;
+    if (getLocalCityId() === String(locId)) return;
+    try {
+      var idxRes = await fetch('/ramazan/data/global-2027-index.json');
+      var idx = await idxRes.json();
+      var label = '';
+      var list = idx.c || [];
+      outer: for (var ci = 0; ci < list.length; ci++) {
+        var states = list[ci].s || [];
+        for (var si = 0; si < states.length; si++) {
+          var dists = states[si].d || [];
+          for (var di = 0; di < dists.length; di++) {
+            if (String(dists[di][0]) === String(locId)) {
+              label = states[si].n + ' / ' + dists[di][1];
+              break outer;
+            }
+          }
+        }
+      }
+      var cityRes = await fetch('https://media.msklabs.org/prayer/2027/cities/' + encodeURIComponent(locId) + '.json');
+      if (!cityRes.ok) return;
+      var cityData = await cityRes.json();
+      var days = (cityData.days || []).filter(function (row) {
+        var d = Array.isArray(row) ? row[0] : (row && row.date);
+        return typeof d === 'string' && d >= '2027-02-08' && d <= '2027-03-08';
+      });
+      if (days.length !== 29) return;
+      localStorage.setItem(SELECTED_CITY_KEY, JSON.stringify({
+        id: String(locId),
+        label: label || String(locId),
+        year: '2027 / 1448',
+        source: 'Diyanet Namaz Vakitleri Yapısı',
+        days: days
+      }));
+      if (frame && frame.contentWindow) {
+        frame.dispatchEvent(new Event('load'));
+      }
+    } catch (_e) {}
+  }
 
   function setStatusBadge(text) {
     var el = document.getElementById('rmzSyncState');
@@ -137,7 +199,8 @@
         }
         pendingDelta[key] = (val === false || val === '') ? null : val;
         saveLocal({ revision: accountRevision, fields: memFields, pending: pendingDelta }, SEASON);
-        setStatusBadge('Yerelde kaydedildi (eşitleme bekliyor)');
+        setStatusBadge('Kaydediliyor...');
+        scheduleAutoSync(frame);
       } else {
         saveLocal({ fields: memFields, updated_at: Date.now() }, GUEST_STORE_KEY);
         setStatusBadge('Bu cihazda kaydedildi');
@@ -169,6 +232,10 @@
       var data = await res.json();
       var serverFields = data.fields || {};
       accountRevision = Number(data.revision || 0);
+      accountLocationId = String(data.location_id || '');
+      if (accountLocationId) {
+        restoreLocationFromAccount(accountLocationId, frame);
+      }
 
       var guestKeys = Object.keys(memFields);
       if (guestKeys.length > 0 && Object.keys(pendingDelta).length === 0) {
@@ -208,6 +275,7 @@
     setStatusBadge('Eşitleniyor...');
     var deltaCopy = Object.assign({}, pendingDelta);
     var opId = 'op_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+    var effectiveLocId = getLocalCityId() || accountLocationId || '';
     try {
       var res = await fetch('/api/agenda', {
         method: 'PUT',
@@ -216,6 +284,7 @@
         body: JSON.stringify({
           season: SEASON,
           revision: accountRevision,
+          location_id: effectiveLocId,
           client_op_id: opId,
           fields: deltaCopy,
           base_values: baseValues,
@@ -254,7 +323,10 @@
     });
 
     var syncBtn = document.getElementById('rmzSyncNowBtn');
-    if (syncBtn) syncBtn.addEventListener('click', function () { flushSync(frame); });
+    if (syncBtn) syncBtn.addEventListener('click', function () {
+      if (autoSyncTimer) { window.clearTimeout(autoSyncTimer); autoSyncTimer = null; }
+      flushSync(frame);
+    });
 
     var clearBtn = document.getElementById('rmzClearLocalBtn');
     if (clearBtn) {

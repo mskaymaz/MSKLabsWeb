@@ -127,7 +127,23 @@
     return { data: json, source: 'r2' };
   }
 
-  async function applyCity(provName, distObj) {
+  async function syncLocationToAccount(cityId) {
+    try {
+      await fetch('/api/agenda', {
+        method: 'PUT',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          season: '2027-1448',
+          location_id: cityId ? String(cityId) : '',
+          client_op_id: 'loc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          fields: {}
+        })
+      });
+    } catch (_e) {}
+  }
+
+  async function applyCity(provName, distObj, skipAccountSync) {
     if (!distObj) return;
     selectedDistrict = distObj;
     setStatus('Vakitler yükleniyor...');
@@ -146,6 +162,7 @@
           days: days
         }));
       } catch (_e) {}
+      if (!skipAccountSync) syncLocationToAccount(distObj.id);
       var openBtn = document.getElementById('rmzOpenInBook');
       if (openBtn) {
         var lang = (window.rmzGetLang && window.rmzGetLang()) || 'tr';
@@ -266,6 +283,7 @@
         renderEmptyRows();
         selectedDistrict = null;
         try { localStorage.removeItem(SELECTED_KEY); } catch (_e) {}
+        syncLocationToAccount('');
         var openBtn = document.getElementById('rmzOpenInBook');
         if (openBtn) openBtn.href = '/ramazan/';
         var url = new URL(window.location.href);
@@ -290,8 +308,23 @@
       });
     }
 
-    // URL'de ?city= varsa tüm ülkelerde ara ve otomatik yerleştir
+    // URL'de ?city= varsa onu, yoksa giriş yapılmış hesaptaki location_id'yi, yoksa localStorage kaydını yükle
     var cityParam = new URLSearchParams(window.location.search).get('city');
+    if (!cityParam) {
+      try {
+        var accRes = await fetch('/api/agenda?season=2027-1448', { method: 'GET', credentials: 'same-origin', cache: 'no-store' });
+        if (accRes.ok) {
+          var accData = await accRes.json();
+          if (accData && accData.location_id) cityParam = String(accData.location_id);
+        }
+      } catch (_e) {}
+    }
+    if (!cityParam) {
+      try {
+        var localSaved = JSON.parse(localStorage.getItem(SELECTED_KEY) || 'null');
+        if (localSaved && localSaved.id) cityParam = String(localSaved.id);
+      } catch (_e) {}
+    }
     if (cityParam) {
       var targetId = String(cityParam);
       outer: for (var ci = 0; ci < countries.length; ci++) {
@@ -304,7 +337,7 @@
               applyCountryToSelect(ci, pSel);
               pSel.value = states[si].n;
               populateDistricts(states[si].n, targetId);
-              applyCity(states[si].n, { id: String(dists[di][0]), name: String(dists[di][1]) });
+              applyCity(states[si].n, { id: String(dists[di][0]), name: String(dists[di][1]) }, true);
               break outer;
             }
           }

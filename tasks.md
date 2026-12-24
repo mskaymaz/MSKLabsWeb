@@ -1,5 +1,7 @@
 # MSKLabsWeb — Görev Listesi (Tasks)
 
+> 24.12.2026 - 16:41: Üye hesaplarında `location_id` (imsakiye) kayıt/geri yükleme ve 2 sn gecikmeli otomatik not eşitlemesi eklendi (`ramazan-sync.js?v=5`, `imsakiye.js?v=4`).
+
 > 24.12.2026 - 16:20: Ramazan Ajandası canlıda (`/ramazan/`, `Diyanet Namaz Vakitleri Yapısı`, 208 ülke / 8.608 konum R2 imsakiye) doğrulandı. Sonraki aşama: kullanıcıların login yapıları ile imsakiye ve not kaydı senkronizasyonunun doğrulanması.
 
 > 24.12.2026 - 15:14: Genel ajanda yapısı tamamlandı, imsakiye ekleme yapısı ve eposta ile login olma yapısı kontrol edilecek. (Ayrıca canlıda `/ramazan/` klasör kök 404 yönlendirmesi de kontrol edilecek.)
