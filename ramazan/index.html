@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/global.css?v=55">
-  <link rel="stylesheet" href="/ramazan/assets/ramazan.css?v=6">
+  <link rel="stylesheet" href="/ramazan/assets/ramazan.css?v=11">
   <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
   <link rel="shortcut icon" href="/img/favicon.ico">
   <script src="/assets/js/config.js?v=20261027_01" defer></script>
@@ -117,15 +117,17 @@
   </div>
 
   <div class="rmz-reader-toolbar rmz-no-print">
-    <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-      <a id="rmzPickCityBtn" class="rmz-btn" href="/ramazan/imsakiye.html" data-i18n-tr="Ülke / İl / İlçe Seç" data-i18n-en="Select Country / City" data-i18n-ar="اختر الدولة / المدينة">Ülke / İl / İlçe Seç</a>
+    <div class="rmz-toolbar-left">
       <a id="rmzAccountBtn" class="rmz-btn" href="/ramazan/hesap.html" data-i18n-tr="Giriş Yap" data-i18n-en="Sign In" data-i18n-ar="تسجيل الدخول">Giriş Yap</a>
-      <button id="rmzClearLocalBtn" type="button" class="rmz-btn" data-i18n-tr="Kayıtları Sil" data-i18n-en="Clear Notes" data-i18n-ar="مسح السجلات">Kayıtları Sil</button>
       <button id="rmzHelpBtn" type="button" class="rmz-btn rmz-help-btn" aria-label="Bilgi" aria-haspopup="dialog" aria-expanded="false">?</button>
+      <button id="rmzClearLocalBtn" type="button" class="rmz-btn" data-i18n-tr="Kayıtları Sil" data-i18n-en="Clear Notes" data-i18n-ar="مسح السجلات">Kayıtları Sil</button>
+      <span id="rmzSyncState" class="rmz-muted" aria-live="polite" style="font-size:0.78rem; font-weight:600;" data-i18n-tr="Misafir" data-i18n-en="Guest" data-i18n-ar="ضيف">Misafir</span>
       <button id="rmzSyncNowBtn" type="button" class="rmz-btn" hidden data-i18n-tr="Eşitle" data-i18n-en="Sync" data-i18n-ar="مزامنة">Eşitle</button>
     </div>
-    <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-inline-start:auto;">
-      <span id="rmzSyncState" class="rmz-muted" aria-live="polite" style="font-size:0.78rem; font-weight:600;" data-i18n-tr="Misafir" data-i18n-en="Guest" data-i18n-ar="ضيف">Misafir</span>
+    <div class="rmz-toolbar-center">
+      <a id="rmzPickCityBtn" class="rmz-btn" href="/ramazan/imsakiye.html" data-i18n-tr="Ülke / İl / İlçe Seç" data-i18n-en="Select Country / City" data-i18n-ar="اختر الدولة / المدينة">Ülke / İl / İlçe Seç</a>
+    </div>
+    <div class="rmz-toolbar-right">
       <a id="rmzOpenFullBook" class="rmz-btn rmz-btn-primary" href="/ramazan/kitap/tr.html" target="_blank" rel="noopener" data-i18n-tr="Tam Ekran Aç / Yazdır" data-i18n-en="Open Fullscreen / Print" data-i18n-ar="فتح ملء الشاشة / طباعة">Tam Ekran Aç / Yazdır</a>
     </div>
   </div>
@@ -133,10 +135,10 @@
   <section class="rmz-reader-wrap" aria-label="Ramazan Ajandası Okuyucu">
     <div id="rmzHelpModal" class="rmz-modal-backdrop" hidden>
       <div class="rmz-help-dialog" role="dialog" aria-modal="true" aria-label="Kayıt Bilgisi">
-        <p data-i18n-tr="Giriş yapmadan da notlarınız ve işaretleriniz bu cihazdaki tarayıcıda anında saklanır. Ortak cihaz kullanıyorsanız işiniz bitince 'Kayıtları Sil' butonuna basınız. Notlarınızı farklı telefon ve bilgisayarlarda da görmek için 'Giriş Yap' ile hesabınızı kullanabilirsiniz."
-           data-i18n-en="Your notes and checkmarks are saved immediately in this browser without signing in. On shared devices, click 'Clear Notes' when finished. To access your notes across multiple devices, sign in with your account."
-           data-i18n-ar="تُحفظ ملاحظاتك وعلاماتك فورًا في هذا المتصفح دون تسجيل الدخول. على الأجهزة المشتركة اضغط 'مسح السجلات' عند الانتهاء. وللوصول إلى ملاحظاتك عبر أكثر من جهاز استخدم 'تسجيل الدخول'.">
-          Giriş yapmadan da notlarınız ve işaretleriniz bu cihazdaki tarayıcıda anında saklanır. Ortak cihaz kullanıyorsanız işiniz bitince 'Kayıtları Sil' butonuna basınız. Notlarınızı farklı telefon ve bilgisayarlarda da görmek için 'Giriş Yap' ile hesabınızı kullanabilirsiniz.
+        <p data-i18n-tr="Giriş yapmadan da notlarınız ve işaretleriniz kendi cihazınızdaki tarayıcıda anında saklanır. Ortak cihaz kullanıyorsanız işiniz bitince 'Kayıtları Sil' butonuna basınız. Buna bastığınızda bulunduğunuz bilgisayardaki işaretlemeleriniz ve notlarınız silinecektir. Notlarınızı farklı telefon ve bilgisayarlarda da görmek için 'Giriş Yap' ile login olarak tüm platformlarda notlarınızı ve işaretlemelerinizi kullanabilirsiniz."
+           data-i18n-en="Your notes and checkmarks are saved immediately in the browser on your own device without signing in. If you are using a shared device, click 'Clear Notes' when you are done. When you click it, your checkmarks and notes on this computer will be deleted. To view your notes on different phones and computers, sign in with 'Sign In' to use your notes and checkmarks across all platforms."
+           data-i18n-ar="تُحفظ ملاحظاتك وعلاماتك فورًا في متصفح جهازك دون تسجيل الدخول. إذا كنت تستخدم جهازًا مشتركًا فاضغط 'مسح السجلات' عند الانتهاء. عند الضغط عليه سيتم حذف علاماتك وملاحظاتك على هذا الجهاز. ولرؤية ملاحظاتك على هواتف وأجهزة حاسوب مختلفة سجّل الدخول عبر 'تسجيل الدخول' لاستخدام ملاحظاتك وعلاماتك عبر جميع المنصات.">
+          Giriş yapmadan da notlarınız ve işaretleriniz kendi cihazınızdaki tarayıcıda anında saklanır. Ortak cihaz kullanıyorsanız işiniz bitince 'Kayıtları Sil' butonuna basınız. Buna bastığınızda bulunduğunuz bilgisayardaki işaretlemeleriniz ve notlarınız silinecektir. Notlarınızı farklı telefon ve bilgisayarlarda da görmek için 'Giriş Yap' ile login olarak tüm platformlarda notlarınızı ve işaretlemelerinizi kullanabilirsiniz.
         </p>
         <div style="text-align:right;">
           <button id="rmzHelpClose" type="button" class="rmz-btn" data-i18n-tr="Kapat" data-i18n-en="Close" data-i18n-ar="إغلاق">Kapat</button>
@@ -146,26 +148,39 @@
     <iframe id="rmzReaderFrame" class="rmz-reader-frame" src="/ramazan/kitap/tr.html" title="Ramazan Ajandası 2027"></iframe>
   </section>
 
-  <p id="rmzBottomGuestNote" class="rmz-muted" style="text-align:center; margin:12px 0 0; font-size:0.8rem;"
+  <p id="rmzBottomGuestNote" class="rmz-muted" style="text-align:center; margin:6px 0 0; font-size:0.78rem;"
      data-i18n-tr="Misafir modunda notlarınız ve işaretlemeleriniz bu cihazda siz 'Kayıtları Sil' diyene kadar saklanır."
      data-i18n-en="In guest mode, your notes and checkmarks stay on this device until you click 'Clear Notes'."
      data-i18n-ar="في وضع الضيف تُحفظ ملاحظاتك وعلاماتك على هذا الجهاز حتى تضغط 'مسح السجلات'.">
     Misafir modunda notlarınız ve işaretlemeleriniz bu cihazda siz 'Kayıtları Sil' diyene kadar saklanır.
   </p>
 
-  <p class="rmz-cal-gift" style="margin-top: 8px; color: var(--rmz-muted);">
+  <p class="rmz-cal-gift" style="margin:3px 0 0; color: var(--rmz-muted); font-size:0.78rem;">
     Bu Ajanda <a href="https://www.msklabs.org/" style="color: inherit;">www.msklabs.org</a> ekibinin mübarek <strong>Üç Aylar</strong> hediyesidir.
   </p>
 </main>
 
-<footer class="site-footer" id="site-footer" data-static="true">
-  <div class="footer-row footer-row-1">
-    <a href="/" style="color: #475569; text-decoration: none; margin: 0 8px;">Ana Sayfa</a>
-    <a href="/ramazan/" style="color: #475569; text-decoration: none; margin: 0 8px;">Ramazan Ajandası</a>
-    <a href="/apps" style="color: #475569; text-decoration: none; margin: 0 8px;">Uygulamalarımız</a>
-    <a href="/privacy" style="color: #475569; text-decoration: none; margin: 0 8px;">Gizlilik</a>
-    <a href="/contact" style="color: #475569; text-decoration: none; margin: 0 8px;">İletişim</a>
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.1rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 0.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Ana Sayfa</a> |
+    <a href="/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
+    <a href="/apps" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Uygulamalarımız</a> |
+    <a href="/about" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Hakkımızda</a> |
+    <a href="/bizkimiz" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Biz Kimiz</a> |
+    <a href="/contact" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">İletişim</a>
   </div>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/vitrin" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Vitrin</a> |
+    <a href="/destek" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Destek &amp; Talep</a> |
+    <a href="/faq" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">SSS</a> |
+    <a href="/privacy" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Gizlilik Politikası</a> |
+    <a href="/cookies" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Çerez Politikası</a> |
+    <a href="/kvkk" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">KVKK</a> |
+    <a href="/terms" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Kullanım Koşulları</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. Tüm hakları saklıdır.
+  </p>
 </footer>
 
 <script src="/ramazan/assets/ramazan-ui.js?v=3"></script>
@@ -182,6 +197,12 @@
     var d=document.getElementById('mobileDrawerMenu');
     if(d) d.classList.toggle('open');
   }
+  window.addEventListener('message', function(e){
+    if(e && e.data && e.data.type === 'rmz-reader-mode'){
+      var f = document.getElementById('rmzReaderFrame');
+      if(f) f.classList.toggle('is-single-page', !!e.data.single);
+    }
+  });
 </script>
 </body>
 </html>
