@@ -26,13 +26,12 @@
     var style = document.createElement('style');
     style.id = 'msk-yandex-ads-style';
     style.textContent = [
-      '.msk-ya-rail{display:none;position:fixed;top:110px;width:120px;min-height:600px;z-index:20;overflow:hidden}',
-      '.msk-ya-rail-left{left:8px}',
-      '.msk-ya-rail-right{right:8px}',
+      '.msk-ya-rail{display:none;position:fixed;top:160px;width:120px;min-height:480px;max-height:calc(100vh - 176px);z-index:20;overflow:hidden}',
+      '.msk-ya-rail-left{left:12px}',
+      '.msk-ya-rail-right{right:12px}',
       '.msk-ya-bottom{width:100%;max-width:900px;margin:28px auto 16px;padding:0 12px;text-align:center;box-sizing:border-box}',
       '.msk-ya-middle{width:100%;max-width:728px;margin:24px auto;padding:0 12px;text-align:center;box-sizing:border-box}',
       '@media (min-width:1081px){.msk-ya-rail{display:block}}',
-      '@media (min-width:1280px){.msk-ya-rail{width:160px}.msk-ya-rail-left{left:12px}.msk-ya-rail-right{right:12px}}',
       '@media print{.msk-ya-rail,.msk-ya-bottom,.msk-ya-middle{display:none!important}}'
     ].join('');
     document.head.appendChild(style);
@@ -57,11 +56,22 @@
     });
   }
 
+  function positionRails() {
+    var header = document.querySelector('header.site-header-sticky, header');
+    var headerH = header ? Math.ceil(header.getBoundingClientRect().height) : 130;
+    var topPx = headerH + 30;
+    var rails = document.querySelectorAll('.msk-ya-rail');
+    for (var i = 0; i < rails.length; i++) {
+      rails[i].style.top = topPx + 'px';
+      rails[i].style.maxHeight = 'calc(100vh - ' + (topPx + 16) + 'px)';
+    }
+  }
+
   function mount() {
     injectStyles();
     loadContextScript();
 
-    // Yan dikey reklamlar (site breakpoint'i ile uyumlu: >= 1081px)
+    // Yan dikey reklamlar (site breakpoint'i ile uyumlu: >= 1081px, 120px)
     if (window.matchMedia && window.matchMedia('(min-width: 1081px)').matches) {
       var leftWrap = document.createElement('aside');
       leftWrap.className = 'msk-ya-rail msk-ya-rail-left';
@@ -76,6 +86,10 @@
       rightWrap.innerHTML = '<div id="yandex_rtb_' + BLOCKS.right + '"></div>';
       document.body.appendChild(rightWrap);
       renderBlock(BLOCKS.right, 'yandex_rtb_' + BLOCKS.right);
+
+      positionRails();
+      window.addEventListener('resize', positionRails);
+      window.addEventListener('load', positionRails);
     }
 
     // Alt yatay reklam (footer ustu)
