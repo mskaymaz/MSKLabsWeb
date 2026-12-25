@@ -6,6 +6,7 @@ Disallow: /dl.html
 Disallow: /who-we-are.html
 Disallow: /review-route.html
 Disallow: /maintenance.html
+Disallow: /ramazan/hesap.html
 
 User-agent: Mediapartners-Google
 Allow: /
