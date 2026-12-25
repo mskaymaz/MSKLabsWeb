@@ -1,0 +1,107 @@
+/**
+ * MSK Labs - Yandex Advertising Network (RTB) Loader
+ * - Sol Dikey  : R-A-20739662-1 (desktop >= 1400px)
+ * - Sag Dikey  : R-A-20739662-2 (desktop >= 1400px)
+ * - Alt Yatay  : R-A-20739662-3 (footer ustu)
+ * - Orta Yatay : R-A-20739662-4 ([data-yandex-slot="middle"] varsa veya uzun icerikte)
+ * Not: hesap.html ve baski/PDF sayfalari (kitap/*.html) haric tutulur.
+ */
+(function () {
+  'use strict';
+
+  var path = (window.location.pathname || '').toLowerCase();
+  if (path.indexOf('/ramazan/kitap/') !== -1 || path.indexOf('/ramazan/hesap') !== -1) {
+    return;
+  }
+
+  var BLOCKS = {
+    left: 'R-A-20739662-1',
+    right: 'R-A-20739662-2',
+    bottom: 'R-A-20739662-3',
+    middle: 'R-A-20739662-4'
+  };
+
+  function injectStyles() {
+    if (document.getElementById('msk-yandex-ads-style')) return;
+    var style = document.createElement('style');
+    style.id = 'msk-yandex-ads-style';
+    style.textContent = [
+      '.msk-ya-rail{display:none;position:fixed;top:110px;width:160px;min-height:600px;z-index:20;overflow:hidden}',
+      '.msk-ya-rail-left{left:12px}',
+      '.msk-ya-rail-right{right:12px}',
+      '.msk-ya-bottom{width:100%;max-width:970px;margin:28px auto 16px;padding:0 12px;text-align:center;box-sizing:border-box}',
+      '.msk-ya-middle{width:100%;max-width:728px;margin:24px auto;padding:0 12px;text-align:center;box-sizing:border-box}',
+      '@media (min-width:1400px){.msk-ya-rail{display:block}}',
+      '@media print{.msk-ya-rail,.msk-ya-bottom,.msk-ya-middle{display:none!important}}'
+    ].join('');
+    document.head.appendChild(style);
+  }
+
+  function loadContextScript() {
+    window.yaContextCb = window.yaContextCb || [];
+    if (document.querySelector('script[src*="yandex.ru/ads/system/context.js"]')) return;
+    var s = document.createElement('script');
+    s.src = 'https://yandex.ru/ads/system/context.js';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+
+  function renderBlock(blockId, containerId) {
+    window.yaContextCb.push(function () {
+      if (!window.Ya || !window.Ya.Context || !window.Ya.Context.AdvManager) return;
+      window.Ya.Context.AdvManager.render({
+        blockId: blockId,
+        renderTo: containerId
+      });
+    });
+  }
+
+  function mount() {
+    injectStyles();
+    loadContextScript();
+
+    // Yan dikey reklamlar (sadece genis masaustu >= 1400px)
+    if (window.matchMedia && window.matchMedia('(min-width: 1400px)').matches) {
+      var leftWrap = document.createElement('aside');
+      leftWrap.className = 'msk-ya-rail msk-ya-rail-left';
+      leftWrap.setAttribute('aria-label', 'Sponsorlu');
+      leftWrap.innerHTML = '<div id="yandex_rtb_' + BLOCKS.left + '"></div>';
+      document.body.appendChild(leftWrap);
+      renderBlock(BLOCKS.left, 'yandex_rtb_' + BLOCKS.left);
+
+      var rightWrap = document.createElement('aside');
+      rightWrap.className = 'msk-ya-rail msk-ya-rail-right';
+      rightWrap.setAttribute('aria-label', 'Sponsorlu');
+      rightWrap.innerHTML = '<div id="yandex_rtb_' + BLOCKS.right + '"></div>';
+      document.body.appendChild(rightWrap);
+      renderBlock(BLOCKS.right, 'yandex_rtb_' + BLOCKS.right);
+    }
+
+    // Alt yatay reklam (footer ustu)
+    var bottomWrap = document.createElement('div');
+    bottomWrap.className = 'msk-ya-bottom';
+    bottomWrap.setAttribute('aria-label', 'Sponsorlu');
+    bottomWrap.innerHTML = '<div id="yandex_rtb_' + BLOCKS.bottom + '"></div>';
+    var footer = document.querySelector('footer');
+    if (footer && footer.parentNode) {
+      footer.parentNode.insertBefore(bottomWrap, footer);
+    } else {
+      document.body.appendChild(bottomWrap);
+    }
+    renderBlock(BLOCKS.bottom, 'yandex_rtb_' + BLOCKS.bottom);
+
+    // Orta yatay reklam (yalnizca acik yuva varsa: [data-yandex-slot="middle"])
+    var middleSlot = document.querySelector('[data-yandex-slot="middle"]');
+    if (middleSlot) {
+      middleSlot.className = (middleSlot.className ? middleSlot.className + ' ' : '') + 'msk-ya-middle';
+      middleSlot.innerHTML = '<div id="yandex_rtb_' + BLOCKS.middle + '"></div>';
+      renderBlock(BLOCKS.middle, 'yandex_rtb_' + BLOCKS.middle);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount);
+  } else {
+    mount();
+  }
+})();
