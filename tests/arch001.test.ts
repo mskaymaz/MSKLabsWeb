@@ -66,21 +66,21 @@ describe('ARCH-001 — Serverless Edge Backend & Env Architecture Tests', () => 
     expect(json.error.code).toBe('NOT_FOUND');
   });
 
-  it('6. should 301 redirect /aniltilar variations to canonical /blog/anilts', async () => {
+  it('6. should 301 redirect /aniltilar variations to canonical /blog/', async () => {
     const paths = ['/aniltilar', '/aniltilar/', '/aniltilar.html', '/aniltilar/extra'];
     for (const p of paths) {
       const req = new Request(`https://msklabs.org${p}`, { method: 'GET' });
       const res = await worker.fetch(req, mockEnv, {} as ExecutionContext);
       expect(res.status).toBe(301);
-      expect(res.headers.get('Location')).toBe('https://msklabs.org/blog/anilts');
+      expect(res.headers.get('Location')).toBe('https://msklabs.org/blog/');
     }
   });
 
-  it('7. should 301 redirect /blog/blog.html to /blog', async () => {
+  it('7. should 301 redirect /blog/blog.html to /blog/', async () => {
     const req = new Request('https://msklabs.org/blog/blog.html', { method: 'GET' });
     const res = await worker.fetch(req, mockEnv, {} as ExecutionContext);
     expect(res.status).toBe(301);
-    expect(res.headers.get('Location')).toBe('https://msklabs.org/blog');
+    expect(res.headers.get('Location')).toBe('https://msklabs.org/blog/');
   });
 
   it('8. should 301 redirect /v1/apps variations to canonical /apps', async () => {

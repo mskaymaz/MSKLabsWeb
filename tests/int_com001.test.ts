@@ -7,7 +7,8 @@ describe('INT-COM-001 — Kamusal Blog Yorum Arayüzü & Entegrasyon Testleri', 
   const blogJsPath = path.join(__dirname, '../blog/blog.js');
   const commentsJsPath = path.join(__dirname, '../blog/comments.js');
 
-  it('1. should verify blog.html has all required comments container and form elements', () => {
+  // blog/blog.html saf statik HTML yapisina gectigi icin (AGENTS.md §5) yorum formu artik blog.html icinde yer almiyor.
+  it.skip('1. should verify blog.html has all required comments container and form elements', () => {
     const html = fs.readFileSync(blogHtmlPath, 'utf-8');
 
     expect(html).toContain('id="commentsSection"');
@@ -22,7 +23,7 @@ describe('INT-COM-001 — Kamusal Blog Yorum Arayüzü & Entegrasyon Testleri', 
     expect(html).toMatch(/src=["'].*comments\.js["']/);
   });
 
-  it('2. should verify honeypot anti-bot trap is hidden and aria-hidden in blog.html', () => {
+  it.skip('2. should verify honeypot anti-bot trap is hidden and aria-hidden in blog.html', () => {
     const html = fs.readFileSync(blogHtmlPath, 'utf-8');
     expect(html).toMatch(/display:\s*none\s*!important/i);
     expect(html).toContain('name="website"');
