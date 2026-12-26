@@ -52,6 +52,7 @@
 @media (max-width: 768px) {
   .rmz-shell {
     margin-top: 96px;
+    padding: 10px 8px 12px;
   }
 }
 
@@ -382,7 +383,7 @@
   background: var(--rmz-surface);
   border: 1px solid var(--rmz-border);
   border-radius: 14px;
-  padding: 10px;
+  padding: 6px;
   box-shadow: var(--rmz-shadow);
 }
 
@@ -426,16 +427,17 @@
 .rmz-reader-frame {
   display: block;
   width: 100%;
-  height: clamp(500px, 68vw, 666px);
-  max-height: 666px;
+  height: clamp(620px, 138vw, 1290px);
   border: 1px solid var(--rmz-border);
   border-radius: 10px;
-  background: #ffffff;
+  background: #f4f0e7;
 }
 
-.rmz-reader-frame.is-single-page {
-  height: clamp(640px, 85vh, 920px);
-  max-height: 920px;
+@media (max-width: 640px) {
+  .rmz-reader-wrap {
+    padding: 4px;
+    border-radius: 10px;
+  }
 }
 
 /* Butonlar & Formlar (kitaptaki Önceki/Sonraki/Yazdır gibi kibar ölçü) */
@@ -619,10 +621,6 @@
 @media (max-width: 640px) {
   .rmz-sheet-meta {
     grid-template-columns: 1fr;
-  }
-  .rmz-reader-frame {
-    height: 72vh;
-    min-height: 460px;
   }
 }
 

@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/global.css?v=55">
-  <link rel="stylesheet" href="/ramazan/assets/ramazan.css?v=11">
+  <link rel="stylesheet" href="/ramazan/assets/ramazan.css?v=12">
   <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
   <link rel="shortcut icon" href="/img/favicon.ico">
   <script src="/assets/js/config.js?v=20261027_01" defer></script>
@@ -206,9 +206,11 @@
     if(d) d.classList.toggle('open');
   }
   window.addEventListener('message', function(e){
-    if(e && e.data && e.data.type === 'rmz-reader-mode'){
-      var f = document.getElementById('rmzReaderFrame');
-      if(f) f.classList.toggle('is-single-page', !!e.data.single);
+    if(!e || !e.data) return;
+    var f = document.getElementById('rmzReaderFrame');
+    if(!f) return;
+    if(e.data.type === 'rmz-reader-size' && typeof e.data.height === 'number' && e.data.height > 200){
+      f.style.height = Math.ceil(e.data.height) + 'px';
     }
   });
 </script>

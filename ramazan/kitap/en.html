@@ -415,6 +415,42 @@ nav {display:none}
   nav label {display:inline-flex;align-items:center;gap:4px}
   nav label.single-toggle {cursor:pointer;font-size:12px;gap:5px;user-select:none}
   nav label.single-toggle input {width:14px;height:14px;margin:0;accent-color:#154c46;cursor:pointer}
+  .zoom-controls {display:none;align-items:center;gap:5px}
+  .zoom-btn {width:26px;height:26px;padding:0;border-radius:50%;border:1px solid #b6b1a0;background:#fffdf7;color:#154c46;font:700 15px/1 Calibri,sans-serif;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+  .zoom-btn:enabled:is(:hover,:focus-visible) {background:#18564f;color:#fff;border-color:#18564f}
+  .zoom-btn:disabled {opacity:.4;cursor:default}
+  .zoom-level {min-width:34px;text-align:center;font-size:11.5px;font-variant-numeric:tabular-nums;color:#154c46}
+  .zoom-reset-btn {margin-inline-start:10px;height:26px;padding:0 9px;border-radius:7px;border:1px solid #b6b1a0;background:#fffdf7;color:#154c46;font:600 11.5px/1 Calibri,sans-serif;cursor:pointer;white-space:nowrap}
+  .zoom-reset-btn:enabled:is(:hover,:focus-visible) {background:#18564f;color:#fff;border-color:#18564f}
+  .zoom-reset-btn:disabled {opacity:.45;cursor:default}
+  body.reader.in-iframe .nav-right {margin-inline-start:40px}
+  body.reader.in-iframe {overflow:auto;position:relative;min-height:100%;margin:0}
+  body.reader.in-iframe nav {position:sticky;top:0;z-index:20;background:rgba(244,240,231,.96);backdrop-filter:blur(4px);border-bottom:1px solid #d5cec0;padding:5px 10px}
+  body.reader.in-iframe nav label.single-toggle {display:none}
+  body.reader.in-iframe .zoom-controls {display:inline-flex}
+  body.reader.in-iframe .iframe-spacer {display:block;pointer-events:none}
+  body.reader.in-iframe section,
+  [dir=rtl] body.reader.in-iframe section {
+    position:absolute;inset-block-start:auto;inset-inline-start:auto;
+    top:calc(var(--nav-h, 40px) + 12px);left:var(--sheet-left, 12px);right:auto;bottom:auto;
+    transform:scale(var(--scale));transform-origin:top left;
+    touch-action:pan-x pan-y pinch-zoom;
+    cursor:grab;
+  }
+  body.reader.in-iframe section :is(input[type=text],textarea,[contenteditable]) {cursor:text}
+  body.reader.in-iframe section :is(input[type=checkbox],button,a,select,label) {cursor:pointer}
+  body.reader.in-iframe.is-panning,
+  body.reader.in-iframe.is-panning section,
+  body.reader.in-iframe.is-panning section * {cursor:grabbing !important;user-select:none !important}
+  @media (max-width:600px) {
+    body.reader.in-iframe nav {gap:4px;padding:4px 6px;font-size:11.5px}
+    body.reader.in-iframe .nav-right {margin-inline-start:0}
+    body.reader.in-iframe nav button,body.reader.in-iframe nav select {padding:2px 7px;height:26px}
+    body.reader.in-iframe .zoom-btn {width:26px;height:26px;padding:0;font-size:15px}
+    body.reader.in-iframe .zoom-reset-btn {margin-inline-start:4px;padding:0 7px;font-size:11px}
+    body.reader.in-iframe .nav-center {gap:4px}
+    body.reader.in-iframe .zoom-level {min-width:30px;font-size:11px}
+  }
   nav button.btn-print-accent {background:#b45309;border-color:#92400e;color:#fff}
   nav button.btn-print-accent:enabled:is(:hover,:focus-visible) {background:#92400e;color:#fff}
   @media (max-width:720px) {
@@ -525,6 +561,12 @@ label:has(input[data-field][type=checkbox]) {cursor:pointer}
         <button id="next" type="button">Next</button>
       </div>
       <div class="nav-right">
+        <div class="zoom-controls" aria-label="Zoom">
+          <button id="zoom-out" type="button" class="zoom-btn" title="Zoom out" aria-label="Zoom out">&minus;</button>
+          <span id="zoom-level" class="zoom-level">100%</span>
+          <button id="zoom-in" type="button" class="zoom-btn" title="Zoom in" aria-label="Zoom in">+</button>
+          <button id="zoom-reset" type="button" class="zoom-reset-btn" title="Reset Zoom" aria-label="Reset Zoom">Reset</button>
+        </div>
         <button id="print" type="button" class="btn-print-accent" hidden>Print</button>
         <button id="close-reader" type="button" hidden>Close</button>
       </div>
@@ -747,12 +789,16 @@ function contentHeight(card) {
     return [...card.children].reduce((sum, node) => sum + node.offsetHeight, 0);
 }
 
-function layout() {
-    document.querySelectorAll('[data-trim]').forEach(node => delete node.dataset.trim);
-    document.querySelectorAll('.daily.compact').forEach(node => node.classList.remove('compact'));
-    fitArabic(document);
-    for (const main of document.querySelectorAll('.daily main, .prayers main')) {
-        const overflow = () => main.lastElementChild.getBoundingClientRect().bottom > main.getBoundingClientRect().bottom + .5;
+function layoutSheet(sheet) {
+    if (!sheet) return;
+    sheet.querySelectorAll('[data-trim]').forEach(node => delete node.dataset.trim);
+    sheet.classList.remove('compact');
+    fitArabic(sheet);
+    for (const main of sheet.querySelectorAll('main')) {
+        if (!sheet.matches('.daily, .prayers')) continue;
+        const lastEl = main.lastElementChild;
+        if (!lastEl) continue;
+        const overflow = () => lastEl.getBoundingClientRect().bottom > main.getBoundingClientRect().bottom + .5;
         const cards = [...main.querySelectorAll('.reading, .names, .kind, .block')];
         const dense = card => card.matches('.reading') && contentHeight(card) > 146;
         for (const step of ['half', 'one']) {
@@ -772,26 +818,82 @@ function layout() {
             }
             if (!overflow()) break;
         }
-        if (overflow() && main.closest('.daily')) main.parentElement.classList.add('compact');
+        if (overflow() && sheet.matches('.daily')) sheet.classList.add('compact');
     }
 }
 
-layout();
-document.fonts.ready.then(layout);
-window.addEventListener('beforeprint', layout);
+let __layoutGen = 0;
+function scheduleIdle(cb) {
+    return typeof window.requestIdleCallback === 'function'
+        ? window.requestIdleCallback(cb, { timeout: 120 })
+        : window.setTimeout(() => cb({ timeRemaining: () => 8 }), 16);
+}
+
+function layout(priorityPage) {
+    const sheets = [...document.querySelectorAll('section[data-page]')];
+    if (!sheets.length) return;
+    const isPrintSync = priorityPage === 'all';
+    if (isPrintSync) {
+        __layoutGen++;
+        for (const sheet of sheets) layoutSheet(sheet);
+        return;
+    }
+    const gen = ++__layoutGen;
+    const active = Number(priorityPage || (document.querySelector('section.open')?.dataset.page) || 1);
+    const activeSheets = sheets.filter(s => s.classList.contains('open'));
+    if (activeSheets.length) activeSheets.forEach(layoutSheet);
+    else {
+        const first = sheets.find(s => Number(s.dataset.page) === active) || sheets[0];
+        layoutSheet(first);
+    }
+    const after = sheets.filter(s => !s.classList.contains('open') && Number(s.dataset.page) > active);
+    const before = sheets.filter(s => !s.classList.contains('open') && Number(s.dataset.page) < active).reverse();
+    const queue = after.concat(before);
+    const pump = deadline => {
+        if (gen !== __layoutGen) return;
+        let processed = 0;
+        while (queue.length && (processed === 0 || (deadline && deadline.timeRemaining() > 4))) {
+            layoutSheet(queue.shift());
+            processed++;
+        }
+        if (queue.length) scheduleIdle(pump);
+    };
+    if (queue.length) scheduleIdle(pump);
+}
+
+layout(1);
+document.fonts.ready.then(() => layout());
+window.addEventListener('beforeprint', () => layout('all'));
 </script><script>(() => {
   const pages = [...document.querySelectorAll('section[data-page]')];
   const nav = document.querySelector('nav');
   const select = nav.querySelector('select');
   const prev = nav.querySelector('#prev');
   const next = nav.querySelector('#next');
+  const inIframe = window.self !== window.top;
   const singleToggle = nav.querySelector('#single-page');
-  if (singleToggle) {
+  const zoomOutBtn = nav.querySelector('#zoom-out');
+  const zoomInBtn = nav.querySelector('#zoom-in');
+  const zoomResetBtn = nav.querySelector('#zoom-reset');
+  const zoomLevelEl = nav.querySelector('#zoom-level');
+  let userZoom = 1;
+  let pan = null;
+  const MIN_ZOOM = 0.55;
+  const MAX_ZOOM = 2.5;
+  const ZOOM_STEP = 0.05;
+  let spacer = null;
+  if (inIframe) {
+    document.body.classList.add('in-iframe');
+    spacer = document.createElement('div');
+    spacer.className = 'iframe-spacer';
+    spacer.setAttribute('aria-hidden', 'true');
+    nav.insertAdjacentElement('afterend', spacer);
+  } else if (singleToggle) {
     try { singleToggle.checked = localStorage.getItem('rmz_single_page') === '1'; } catch (_) {}
   }
   function notifyMode() {
-    if (window.self !== window.top && singleToggle) {
-      try { parent.postMessage({ type: 'rmz-reader-mode', single: singleToggle.checked }, '*'); } catch (_) {}
+    if (inIframe && singleToggle) {
+      try { parent.postMessage({ type: 'rmz-reader-mode', single: true }, '*'); } catch (_) {}
     }
   }
   const rtl = document.documentElement.dir === 'rtl';
@@ -799,21 +901,53 @@ window.addEventListener('beforeprint', layout);
   let page = 1, first = 1, last = 1, start;
   body.classList.add('reader');
 
+  function updateZoomUi() {
+    if (!inIframe) return;
+    if (zoomLevelEl) zoomLevelEl.textContent = Math.round(userZoom * 100) + '%';
+    if (zoomOutBtn) zoomOutBtn.disabled = userZoom <= MIN_ZOOM + 0.001;
+    if (zoomInBtn) zoomInBtn.disabled = userZoom >= MAX_ZOOM - 0.001;
+    if (zoomResetBtn) zoomResetBtn.disabled = Math.abs(userZoom - 1) < 0.001;
+  }
+
   function show(number, turn = 0) {
     const top = nav.offsetHeight;
-    const height = Math.max(1, innerHeight - top - 12);
-    const spread = innerWidth >= 800 && !(singleToggle && singleToggle.checked);
+    const width = 210 * 96 / 25.4;
+    const sheetH = 297 * 96 / 25.4;
+    const spread = !inIframe && innerWidth >= 800 && !(singleToggle && singleToggle.checked);
     page = Math.max(1, Math.min(number, pages.length));
     const pair = spread && page > 1 && page < pages.length;
     first = pair ? page - page % 2 : page;
     last = pair ? first + 1 : first;
-    const width = 210 * 96 / 25.4;
-    const sheetH = 297 * 96 / 25.4;
-    const scale = Math.min((innerWidth - 12) / (spread ? 2 : 1) / width, height / sheetH);
-    const gapTop = 4;
-    body.style.setProperty('--scale', scale);
-    body.style.setProperty('--half', width * scale / 2 + 'px');
-    body.style.setProperty('--middle', (window.self !== window.top ? top + gapTop + sheetH * scale / 2 : top + height / 2 + 5) + 'px');
+    let scale;
+    if (inIframe) {
+      const sidePad = innerWidth <= 520 ? 10 : 12;
+      const docW = document.documentElement.clientWidth;
+      const availW = Math.max(200, docW - sidePad * 2 - 2);
+      const fitScale = availW / width;
+      scale = fitScale * userZoom;
+      const scaledW = width * scale;
+      const scaledH = sheetH * scale;
+      const sheetLeft = Math.max(sidePad, (docW - scaledW) / 2);
+      body.style.setProperty('--nav-h', top + 'px');
+      body.style.setProperty('--scale', scale);
+      body.style.setProperty('--sheet-left', Math.floor(sheetLeft) + 'px');
+      if (spacer) {
+        spacer.style.width = scaledW + sidePad * 2 > docW + 1
+          ? Math.ceil(scaledW + sidePad * 2) + 'px'
+          : '100%';
+        spacer.style.height = Math.ceil(scaledH + 24) + 'px';
+      }
+      updateZoomUi();
+      try {
+        parent.postMessage({ type: 'rmz-reader-size', height: Math.ceil(top + sheetH * fitScale + 26) }, '*');
+      } catch (_) {}
+    } else {
+      const height = Math.max(1, innerHeight - top - 12);
+      scale = Math.min((innerWidth - 12) / (spread ? 2 : 1) / width, height / sheetH);
+      body.style.setProperty('--scale', scale);
+      body.style.setProperty('--half', width * scale / 2 + 'px');
+      body.style.setProperty('--middle', (top + height / 2 + 5) + 'px');
+    }
     for (const sheet of pages) {
       const n = Number(sheet.dataset.page);
       sheet.classList.toggle('open', n >= first && n <= last);
@@ -823,6 +957,7 @@ window.addEventListener('beforeprint', layout);
     select.value = page;
     prev.disabled = first === 1;
     next.disabled = last === pages.length;
+    layout(page);
     if (!turn || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const sheet = pages[(turn > 0 ? first : last) - 1];
     const sign = rtl ? -turn : turn;
@@ -851,16 +986,27 @@ window.addEventListener('beforeprint', layout);
     };
     notifyMode();
   }
+  if (zoomOutBtn) zoomOutBtn.onclick = () => {
+    userZoom = Math.max(MIN_ZOOM, Math.round((userZoom - ZOOM_STEP) * 100) / 100);
+    show(page);
+  };
+  if (zoomInBtn) zoomInBtn.onclick = () => {
+    userZoom = Math.min(MAX_ZOOM, Math.round((userZoom + ZOOM_STEP) * 100) / 100);
+    show(page);
+  };
+  if (zoomResetBtn) zoomResetBtn.onclick = () => {
+    userZoom = 1;
+    show(page);
+    window.scrollTo({ left: 0, top: 0 });
+  };
   prev.onclick = () => step(-1);
   next.onclick = () => step(1);
   select.onchange = () => show(Number(select.value));
   addEventListener('resize', () => {
     show(page);
-    layout();
   });
   addEventListener('afterprint', () => {
     show(page);
-    layout();
   });
   addEventListener('hashchange', follow);
   addEventListener('click', e => {
@@ -875,11 +1021,42 @@ window.addEventListener('beforeprint', layout);
     }
   });
   addEventListener('pointerdown', e => {
-    start = e.isPrimary && e.button === 0 && e.target.closest('section') &&
-      !e.target.closest('a,input,button,select,label,textarea,[contenteditable]') ? e : null;
+    const canGrab = e.isPrimary && e.button === 0 && e.target.closest('section') &&
+      !e.target.closest('a,input,button,select,label,textarea,[contenteditable]');
+    if (!canGrab) { start = null; return; }
+    const scrollable = inIframe && (
+      userZoom > 1.001 ||
+      document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 ||
+      document.documentElement.scrollHeight > document.documentElement.clientHeight + 1
+    );
+    if (scrollable) {
+      start = null;
+      pan = {
+        pointerId: e.pointerId,
+        x: e.clientX,
+        y: e.clientY,
+        left: window.scrollX || document.documentElement.scrollLeft,
+        top: window.scrollY || document.documentElement.scrollTop
+      };
+      body.classList.add('is-panning');
+      return;
+    }
+    start = e;
   });
-  addEventListener('pointercancel', () => start = null);
+  addEventListener('pointermove', e => {
+    if (!pan || pan.pointerId !== e.pointerId) return;
+    window.scrollTo(pan.left - (e.clientX - pan.x), pan.top - (e.clientY - pan.y));
+  });
+  addEventListener('pointercancel', () => {
+    start = null;
+    if (pan) { pan = null; body.classList.remove('is-panning'); }
+  });
   addEventListener('pointerup', e => {
+    if (pan && pan.pointerId === e.pointerId) {
+      pan = null;
+      body.classList.remove('is-panning');
+      return;
+    }
     if (!start || start.pointerId !== e.pointerId) return;
     const dx = e.clientX - start.clientX;
     const dy = e.clientY - start.clientY;
