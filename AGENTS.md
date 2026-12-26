@@ -28,6 +28,17 @@
 * **Saf Statik HTML & JS'siz İçerik (`main` Dalı):** `MSKLabsWeb` `main` dalında tüm sayfalar ve blog yazıları metni doğrudan HTML içine gömülü, içerik renderı için JavaScript kullanmayan **saf statik HTML5/CSS3** yapısındadır (eski `TR+EN+AR+JS` dinamik yapısı `js` dalında yedeklidir). Yalnızca `destek.html` gibi form/API zorunluluğu olan alanlarda minimal JS kullanılır.
 * **İkinci Bir Karara Kadar Yalnızca Türkçe (`TR`) Yayın (09.12.2026):** Web arayüzü ve `/blog` şu anda yalnızca Türkçe kullanılmaktadır. İnceleme, yeni uygulama/sayfa ve blog eklemelerinde etkin kapsam `TR`'dir; `EN`/`AR` çalışmaları kullanıcı ayrıca istemedikçe yapılmaz.
 * **Çoklu Dil Yedek Kuralı:** Aşağıdaki Bölüm 7 (`EN/AR` alt klasör & `vite build` SEO) kuralları yalnızca ileride çoklu dil yeniden etkinleştirilirse uygulanır; yönetici paneli (`MSKLabsDesk`) arayüzü ise daima Türkçe'dir.
+* **Web Arayüzü Sıralı Ek Dil Listesi (26.12.2026 Kararı — Detay: `docs/web-ve-mobil-dil-reklam-geliri-analizi.md` §4):**
+  Gerektiğinde web arayüzüne aşağıdaki sırayla eklenecektir:
+  1. Fransızca (`fr`) — 71
+  2. Almanca (`de`) — 68
+  3. Endonezce (`id`) — 67
+  4. Malayca (`ms`) — 64
+  5. İspanyolca (`es`) — 62
+  6. Urduca (`ur`) — 61
+  7. Rusça (`ru`) — 60–80
+  8. Felemenkçe (`nl`) — 56
+  9. Portekizce (`pt`) — 51
 
 ## 6. Nesnel Mühendislik ve Dürüst İstişare İlkesi (Övgü ve Pohpohlama Yasağı)
 * Kullanıcıya yönelik yapay övgüler, pohpohlama veya abartılı ifadeler ("harika, süper, mühendislik harikası" vb.) kesinlikle kullanılmaz.
