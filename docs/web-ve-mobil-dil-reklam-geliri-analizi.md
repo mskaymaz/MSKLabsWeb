@@ -106,6 +106,154 @@
 
 *\*`ASO Kolaylığı`: Yüksek puan = mağazada daha düşük rekabet.*
 
+### 3.5. Mobil Uygulama: Finansal Sürdürülebilirlik ve Ücretli Uygulama Stratejisi (2026-12-26)
+
+*Tekrar araştırma gerektirmemesi için 12 gündem maddesinin doğrulanmış verileri, tahmin/varsayım ayrımları ve mühendislik değerlendirmeleri aşağıda tek çatı altında toplanmıştır.*
+
+#### 3.5.1. Yıllık Gerçek ve Muhtemel Giderler (USD, KDV/kur farkı hariç)
+
+| Kalem | Tür | Yıllık | Kaynak / Durum |
+| --- | --- | --- | --- |
+| GPT + Gemini (`$40/ay`) | Sabit | `$480` | Kullanıcı beyanı |
+| Claude Pro (`$20/ay`; yıllık `$200`) | Planlanan | `$200–$240` | Doğrulandı (`claude.com`) |
+| Apple Developer Program | Sabit (iOS) | `$99` | Doğrulandı (`apple.com`) |
+| Google Play (ayrı 2. hesap açılırsa) | Tek sefer | `$25` | Doğrulandı (`google.com`) |
+| Domain / DNS / Cloudflare R2 / Sunucu | Altyapı | `$15–$100` | Tahmin (ücretsiz kota aşımı dahil) |
+| **Toplam (Mac donanım hariç)** | **Baz → Tam** | **`$480` → `$794–$944`** | **Mac yoksa bulut CI `+$100–200/yıl` (tahmin)** |
+
+- **Not:** Claude ve Apple eklenmeden bile yıllık **`$480`** sabit gider mevcuttur; Türkiye'de dijital aboneliklerde KDV/banka kur makası **+%10–20** ekler (tahmin).
+
+#### 3.5.2. Platform Ücret, Komisyon ve Gizli Maliyetler (Doğrulandı: 2026)
+
+| Platform | Üyelik Ücreti | Komisyon (Küçük Geliştirici) | Gizli / Kritik Maliyet |
+| --- | --- | --- | --- |
+| Google Play | `$25` (tek sefer) | **%15** (ilk `$1M`, manuel başvuru şartlı; 2026 US/UK/EEA'da %10 servis + %5 ödeme) | Yeni bireysel hesapta kapalı test/onay yükü, KDV sonrası pay |
+| Apple App Store | `$99/yıl` | **%15** (Small Business Program, `$1M` altı, manuel başvuru şartlı) | Her yıl sabit `$99` + Mac/CI build ihtiyacı |
+| Microsoft Store | `$0` (bireysel ve şirket ücretsiz) | **%15** uygulama / %12 oyun (**%0** kendi ödemenle) | Düşük mobil/keşif trafiği, masaüstü odaklı |
+| Huawei AppGallery | `$0` | %30 (teşvikle %10–15) | Sınırlı cihaz tabanı, HMS uyum maliyeti |
+| Lemon Squeezy / Paddle (MoR) | `$0` | **%5 + `$0,50`** (+%1,5 yurt dışı kart, +%0,5 abonelik) | **`$0,50–$1` fiyatta sabit kesinti geliri sıfırlar** |
+| Gumroad | `$0` | %10 sabit | Ödeme altyapısı kesintileri eklenebilir |
+
+- **Kritik uyarı:** `$0,50` sabit kesintili web MoR sistemleri sembolik fiyatlandırmada çalışmaz. Mağazalarda KDV/vergi payı komisyondan önce düşer; döviz kur makası, ödeme eşiği ve iade kesintileri net geliri ayrıca aşındırır.
+
+#### 3.5.3. Android vs iOS Kullanıcı Harcama ve Ücretli Uygulama Alışkanlıkları
+
+*Önemli metodoloji kuralı: Toplam tüketici harcaması (**IAP + abonelik + peşin**) ile **peşin ücretli uygulama indirme** oranları birbirine karıştırılmamıştır.*
+
+| Metrik | Google Play (Android) | Apple App Store (iOS) | Kapsam / Kaynak |
+| --- | --- | --- | --- |
+| Toplam indirme payı (~150B global) | **~%73–75** | **~%25–27** | Tüm uygulamalar (Sensor Tower / data.ai) |
+| Toplam tüketici harcaması (`$167B` global)* | **~%30–35** | **~%65–70** | **IAP + abonelik + peşin** (Sensor Tower) |
+| Peşin ücretli uygulama oranı (katalog) | **~%3** (ücretsiz ~%97) | **~%5** (ücretsiz ~%95) | Katalog dağılımı (42matters) |
+| Peşin satışın toplam gelirdeki payı | Çok düşük (tek hane, <%2–5) | Düşük (tek hane, <%2–5) | Genel sektör eğilimi; ana gelir IAP/abonelik |
+
+- **Çıkarım:** iOS'un "~2× daha fazla kazandırması" ağırlıkla **abonelik ve IAP** kaynaklıdır. "İndirirken para öde" (peşin ücretli) modeli her iki mağazada da marjinalleşmiştir.
+
+#### 3.5.4. Ödeme Modellerinin Karşılaştırması ve IAP Tanımı
+
+- **IAP (In-App Purchase / Uygulama İçi Satın Alma):** Kullanıcının uygulamayı ücretsiz indirip içeride dijital özellik/ürün için mağaza üzerinden ödeme yapmasıdır:
+  1. *Tek seferlik (Non-consumable):* Bir kez alınır, ömür boyu açılır (ör. filigransız PDF dışa aktarma, reklamsız Pro kilit).
+  2. *Tüketilebilir (Consumable):* Kullanıldıkça biter, tekrar alınır (ör. AI özet kredisi, destek/bahşiş).
+  3. *Abonelik (Subscription):* Aylık/yıllık otomatik yenilenir (ör. bulut senkronizasyon, düzenli AI maliyeti).
+
+| Model | Dönüşüm / Erişim | Gelir Öngörülebilirliği | Kullanıcı Tepkisi | MSK Labs Uygunluğu |
+| --- | --- | --- | --- | --- |
+| Peşin ücretli | Çok düşük (deneme yok) | Düşük (tek sefer) | Yüksek duvar, iade/korsan APK riski | **Zayıf** (ücretsiz alternatif çok) |
+| Tek seferlik IAP (Lifetime) | Orta (önce ücretsiz dene) | Düşük–Orta | Düşük (en sevilen) | **Güçlü** (Office/PDF araçları) |
+| Tüketilebilir IAP / Destek | Çok düşük (%0,5–2) | Düzensiz | Çok olumlu | **Tamamlayıcı** ("kahve/destek") |
+| Abonelik | Düşük–Orta | **Yüksek (tekrarlayan)** | Yüksek ("abonelik yorgunluğu") | **Yalnızca sunucu/AI maliyetli araçta** |
+
+#### 3.5.5. Ülke, Dil ve Kategoriye Göre Satın Alma Eğilimleri (Adapty / RevenueCat)
+
+| Segment | Satın Alma / ARPU | Fiyat Duyarlılığı | Öne Çıkan Dinamik |
+| --- | --- | --- | --- |
+| ABD / UK / Almanya / BAE | **Yüksek** | Düşük | BAE'de bazı kategorilerde ABD üstü LTV ve düşük iade |
+| Suudi Arabistan (Körfez) | **Orta–Yüksek** | Orta | ABD paritesine yakın fiyatlandırma potansiyeli |
+| Türkiye | **Düşük** (hacim yüksek) | Çok yüksek | Yerel/düşük fiyat olmadan dönüşüm zayıf |
+| Office / PDF / Utilities | **Yüksek** | Düşük–Orta | Somut iş çözer; Utilities'de indirim oranı yalnızca ~%1,2 |
+| İslami Uygulamalar | **Çok düşük** (tahmin) | Çok yüksek | "Ücretsiz olmalı" beklentisi ve etik tepki riski |
+
+- **Dönüşüm benchmarkı (RevenueCat):** Freemium medyan dönüşüm **~%2,1**, hard paywall **~%10,7–12,1** (35. gün). Satın alma/deneme kararının **%50–80'i ilk gün (Day 0)** verilir. Üretkenlik uygulamalarında aylık (~%38) ve yıllık (~%43) planlar baskındır; araçlarda (Utilities) haftalık (%36) ve yıllık (%39) dengelidir.
+- **Dil gerçeği:** Yalnızca Türkçe (`TR`) odağıyla yüksek gelir hedefleri çok zorlaşır; ödeme gücü İngilizce (global) ve Arapça (Körfez) pazarındadır.
+
+#### 3.5.6. Ücretsiz/Ücretli Kalite Algısı ve Fiyat Psikolojisi
+
+| Fiyat Bandı | Algılanan Kalite | Satın Alma Sürtünmesi | Risk / Eleştirel Gerçek |
+| --- | --- | --- | --- |
+| Ücretsiz (`$0`) | Nötr (yorum/UI belirler) | Sıfır | "Sıfır fiyat etkisi" ile indirme hacmi patlar |
+| **3–5 TL / `$0,50–$1`** | **En düşük ("ucuz/acemi")** | Yüksek (kart girme eşiği) | **İki dünyanın da kötüsü:** ne kitle gelir ne ciddiyet |
+| `$2,99–$4,99` (yerel dengeli) | Orta / "Ciddi araç" | Orta (makul) | Güven ve net gelir dengesi en sağlıklı bant |
+| `$9,99+` (Pro / Tek sefer) | Yüksek / "Profesyonel" | Yüksek (deneme şart) | Peşin değil, ücretsiz dene → Pro aç şeklinde çalışır |
+
+- **Kritik çelişki:** Asıl psikolojik eşik **0 TL'den 1 kuruşa geçmektir** (kart doğrulama/güven duvarı). `$0,50` ile `$2,99` arasındaki dönüşüm farkı çoğu zaman sanılandan küçüktür (tahmin). Kullanıcı kaliteyi fiyattan önce **ekran görüntüsü, sade UI, reklamsızlık, puan/yorum ve geliştirici güveninden** okur.
+
+#### 3.5.7. Mağaza Politikaları: Farklı Marka/Hesapla Benzer Uygulama Riski (Doğrulandı)
+
+| Platform / Kural | İhlal Kriteri | Yaptırım / Risk |
+| --- | --- | --- |
+| Google Play — *Repetitive Content* | Benzer kod, arayüz ve işlevin farklı isim/tasarımla yüklenmesi | Uygulama kaldırma + **tekrarda hesap kapatma** |
+| Google Play — *Associated Accounts* | Aynı kimlik, kart, IP, cihaz veya imza anahtarıyla 2. hesap bağı | **Zincirleme ban:** MSK Labs ana hesabı da kapanır |
+| Apple — *Guideline 4.3(a) Spam* | Aynı/yeniden paketlenmiş binary veya çoklu marka klonu | Doğrudan ret, tekrarında hesap incelemesi |
+| Apple — *Guideline 4.3(b)* | Doymuş kategoride özgün değer üretmeyen benzer araç | Mağazaya kabul edilmeme |
+
+- **Net mühendislik uyarısı:** Mevcut ücretsiz uygulamayı isim/tasarım değiştirip ayrı hesapta ücretli yayınlamak **en yüksek riskli** senaryodur; tüm geliştirici kimliğini riske atar. Güvenli yol: tek uygulama içinde **Pro/IAP** sunmak veya kod tabanı, iş akışı ve özelliği gerçekten farklı yeni bir ürün geliştirmektir.
+
+#### 3.5.8. Web ve Mobil Reklam Gelirleriyle Gider Karşılanabilirliği
+
+| Kanal / Bölge | Tipik RPM / eCPM | `$480/yıl` (Mevcut) İçin | `$900/yıl` (Tam Plan) İçin | Kaynak / Durum |
+| --- | --- | --- | --- | --- |
+| Web (TR, AdSense baz) | `$0,40–$1,50` (baz `$0,80`) | ~50.000/ay (600B/yıl) | ~94.000/ay (1,13M/yıl) | Tahmin + TR piyasa |
+| Web (TR, Yandex YAN) | Çoğu zaman AdSense ≤ | ~50–100B+/ay | ~100–190B+/ay | Tahmin (daha dar havuz) |
+| Mobil Banner (TR Android) | `$0,15–$0,35` (baz `$0,25`) | ~160B/ay (1,92M/yıl) | ~300B/ay (3,6M/yıl) | AdMob benchmark |
+| Mobil Banner (ABD iOS) | `$0,70–$1,20+` (baz `$0,95`) | ~42B/ay (505B/yıl) | ~79B/ay (947B/yıl) | AdMob benchmark |
+
+- **Eleştirel gerçek:** Yalnızca TR web/Yandex trafiğiyle `$480–$900/yıl` çıkarmak ciddi ve sürekli SEO trafiği ister; teknoloji/araç kullanıcılarında reklam engelleyici oranı bu rakamı daha da aşağı çeker.
+
+#### 3.5.9. Satış Adedi ve Fiyat Bazlı Net Gelir Tablosu (USD, %15 komisyon sonrası %85 net)
+
+| Fiyat (Brüt) | 10 | 50 | 100 | 500 | 1.000 | 5.000 | 10.000 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **`$0,10` (~4–5 TL)** | `$0,85` | `$4,25` | `$8,50` | `$42,50` | `$85` | `$425` | `$850` |
+| **`$0,50`** | `$4,25` | `$21,25` | `$42,50` | `$212,50` | `$425` | `$2.125` | `$4.250` |
+| **`$1,00`** | `$8,50` | `$42,50` | `$85` | `$425` | `$850` | `$4.250` | `$8.500` |
+| **`$2,99`** | `$25` | `$127` | `$254` | `$1.271` | `$2.542` | `$12.708` | `$25.415` |
+| **`$4,99`** | `$42` | `$212` | `$424` | `$2.121` | `$4.242` | `$21.208` | `$42.415` |
+
+- **Vergi uyarısı:** Tablo **KDV/gelir vergisi/iade öncesi** mağaza netidir; KDV dahil yerel fiyatlamada ve TR vergisiyle ele geçen tutar ~%20–30 daha düşük olabilir (varsayım). 3–5 TL (`$0,10`) fiyatında **yıllık 5.650 satış** bile sadece `$480`'i karşılar; `$2,99`'da **189 satış** aynı noktaya ulaşır.
+
+#### 3.5.10. Yıllık Net Hedef İçin Gerekli Satış / Reklam Gösterimi (%15 komisyon sonrası)
+
+| Yıllık Hedef | `$0,50` Satış | `$1,00` Satış | `$2,99` Satış | `$4,99` Satış | TR Web (`$0,80` RPM) | TR Banner (`$0,25` eCPM) |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| **`$500`** | 1.177 | 589 | 197 | 118 | 625B (52B/ay) | 2,0M (167B/ay) |
+| **`$750`** | 1.765 | 883 | 296 | 177 | 938B (78B/ay) | 3,0M (250B/ay) |
+| **`$1.000`** | 2.353 | 1.177 | 394 | 236 | 1,25M (104B/ay) | 4,0M (333B/ay) |
+| **`$1.500`** | 3.530 | 1.765 | 591 | 354 | 1,88M (156B/ay) | 6,0M (500B/ay) |
+| **`$2.000`** | 4.706 | 2.353 | 787 | 472 | 2,50M (208B/ay) | 8,0M (667B/ay) |
+
+- **Kıyas:** `$1.000/yıl` için TR web'de ~104B/ay sayfa görüntüleme veya 1.177 adet `$1` satış gerekir; `$4,99`'da ise günde 1'den az (**0,65 satış/gün**, %2 dönüşümde ~11.800 indirme/yıl) yeterlidir.
+
+#### 3.5.11. Ücretsiz Felsefeyi Koruyan Alternatif Modeller
+
+| Model | Felsefeye Uyum | Gerçekçi Gelir | Avantaj / Dezavantaj |
+| --- | --- | --- | --- |
+| **Açık Çekirdek (Freemium Pro)** | **Yüksek** | **En güçlü** | Temel iş %100 ücretsiz; toplu PDF/otomasyon tek seferlik IAP |
+| **Gönüllü Destek / Sponsor** | Çok yüksek | Düşük (ek katkı) | Tek başına `$500–1.000` sabit gideri nadiren karşılar |
+| **B2B / Kurumsal Lisans** | **Çok yüksek** | **Yüksek (az müşteri)** | Masaüstü Office/PDF araçlarında 2–5 firma bile `$500–1.500` verir |
+| **BYOK (Kendi API Anahtarını Gir)** | Yüksek | Doğrudan tasarruf | AI kullanan araçlarda sunucu/token maliyetini sıfırlar |
+| **Satış Ortaklığı / Rehber Web** | Orta | Orta | İlgili yazılım/donanım incelemelerinde reklamdan yüksek getirir |
+
+#### 3.5.12. Riskler ve Gerekçeli Nihai Strateji Özeti
+
+| Strateji | Risk | Beklenen Sürdürülebilirlik | Karar |
+| --- | --- | --- | --- |
+| Ayrı hesap/marka + klon ücretli | **Çok yüksek** (zincirleme hesap banı) | Düşük (çift bakım + zayıf dönüşüm) | **Önerilmiyor** |
+| Yalnızca TR web/Yandex reklamı | Orta (düşük RPM, adblock) | Yavaş (yüksek trafik şartı) | **Tek başına yetersiz** |
+| 3–5 TL / `$0,50` sembolik fiyat | Yüksek (algı + sürümden düşme) | Çok düşük (binlerce satış şart) | **Önerilmiyor** |
+| **Tek marka + Hibrit (Ücretsiz + Pro IAP)** | **Düşük** (politika uyumlu) | **En gerçekçi (`$500–1.500/yıl`)** | **Önerilen ana yol** |
+
+- **Önerilen 4 adım:** (1) İslami uygulamaları tamamen ücretsiz ve reklamsız tut. (2) Office/PDF/masaüstü araçlarında temel işi ücretsiz bırakıp ileri özellikleri **tek seferlik `$2,99–$4,99` IAP** ile aç (ayrı hesap yok). (3) Yeni gelir gelmeden Claude + Apple (`$99/yıl`) sabit giderini artırma. (4) Satın alma gücü için bu ücretli araçlara `EN`/`AR` desteği ekle.
+
 ## 4. Alınan Karar ve Gerekçesi
 
 ### Kesinleşen Web Yayın Öncelik Kararı (`IST-020` ile uyumlu)
@@ -148,13 +296,14 @@
   - **PDF / Office / Utility / DeskPilot ağırlıklı uygulamalarda:** **`ja` (Japonca)** IAP ve eCPM açısından önceliklidir.
   - **Dini uygulamalarda:** **`bn` (Bengalce)** hedef kitle ve dinî içerik uyumu açısından uygundur *(çok düşük eCPM + Bengal alfabe bakım yükü)*.
 
-- **Açık konu:** Masaüstü (`D_*`) uygulamalar için ayrı platform/dil araştırması henüz yapılmadı.
+- **Açık konu:** (1) Masaüstü (`D_*`) uygulamalar için ayrı platform/dil araştırması henüz yapılmadı. (2) Finansal sürdürülebilirlik istişaresinde önerilen 3 ek madde (**TR vergi/tahsilat**, **çift marka bakım/zaman maliyeti**, **İslami içerik etik/itibar riski**) ilerleyen turda incelenebilir.
 - **Değişiklik günlüğü:**
   - `2026-12-26`: Web/mobil 20 dil analizi, 17 yeni dil `/1000` sıralaması, TR reklam gelir tablosu, 9 dilli Web yayın puanı (`/100`) ve 3-model ortak **11 aday mobil dil sıralaması** (`hi` elendi; `ja` + `bn` birlikte eklendi) kaydedildi (MSK Labs ekibi; gerçek RPM/trafik sapması halinde güncellenir).
+  - `2026-12-26 (17:08)`: **§3.5 Mobil Uygulama Finansal Sürdürülebilirlik ve Ücretli Uygulama Stratejisi** (12 gündem maddesi: giderler, komisyonlar, Android/iOS ayrımı, IAP modelleri, fiyat psikolojisi, mağaza politikaları, gelir/hedef tabloları ve nihai öneri) eksiksiz eklendi.
 
 ## 5. Nerede Kaldık?
 - **Web ilk adım:** `/ramazan/` ve `/apps/` sayfalarında `en` + `ar` ile birlikte ilk 3 aday (`fr`, `de`, `id`) için alt klasör yayın testini planlamak.
-- **Mobil sonraki adım:** Yeni sohbette **masaüstü (`D_*`) platformlar** için aynı dil/gelir analizini yapmak.
+- **Mobil sonraki adım:** (1) İstenirse ek 3 finansal maddeyi (vergi/tahsilat, bakım maliyeti, etik/itibar) tamamlamak. (2) Yeni sohbette **masaüstü (`D_*`) platformlar** için aynı dil/gelir analizini yapmak.
 
 ## 6. Önemli Riskler ve Öğrenilen Dersler
 - **Eşit ağırlık riski:** Yüksek nüfuslu ama düşük RPM'li dillerin (`hi`, `bn`, `ur`) reklam geliri beklentisi şişirilmemelidir; *hacim* ile *birim gelir* ayrı okunmalıdır.
