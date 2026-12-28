@@ -35,7 +35,7 @@
 
 > 09.12.2026 - 10:49: Kullanıcının mevcut ve uzun dönemli TR kullanım kapsamı AGENTS.md dosyasına kaydedildi; Analytics ve AdSense değerlendirmesi bu kapsamda ele alındı.
 
-> **AI Kod Ajanı Talimatı:** Her görevde yalnızca ilgili dosyalara cerrahi müdahale yapın, mevcut çalışan yapıları bozmayın ve doğrulamadan `[x]` işaretlemeyin. Zorunlu çoklu dil: **TR / EN / AR (RTL)** korunmalıdır.
+> **AI Kod Ajanı Talimatı (28.12.2026 - 15:48 Güncel):** Her görevde yalnızca ilgili dosyalara cerrahi müdahale yapın, mevcut çalışan yapıları bozmayın ve doğrulamadan `[x]` işaretlemeyin. `ml` dalında hedef çoklu dil kapsamı: **9 eşit alt klasör (`ar` [RTL], `de`, `en`, `es`, `fr`, `id`, `ms`, `ru`, `tr`)** (`AGENTS.md` §7).
 
 ---
 

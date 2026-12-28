@@ -33,8 +33,7 @@
 
 ## 5. Statik HTML Mimarisi, Dil ve Arayüz Kuralı (`IST-001` Bölüm 11)
 * **Saf Statik HTML & JS'siz İçerik (`main` Dalı):** `MSKLabsWeb` `main` dalında tüm sayfalar ve blog yazıları metni doğrudan HTML içine gömülü, içerik renderı için JavaScript kullanmayan **saf statik HTML5/CSS3** yapısındadır (eski `TR+EN+AR+JS` dinamik yapısı `js` dalında yedeklidir). Yalnızca `destek.html` gibi form/API zorunluluğu olan alanlarda minimal JS kullanılır.
-* **İkinci Bir Karara Kadar Yalnızca Türkçe (`TR`) Yayın (09.12.2026):** Web arayüzü ve `/blog` şu anda yalnızca Türkçe kullanılmaktadır. İnceleme, yeni uygulama/sayfa ve blog eklemelerinde etkin kapsam `TR`'dir; `EN`/`AR` çalışmaları kullanıcı ayrıca istemedikçe yapılmaz.
-* **Çoklu Dil Yedek Kuralı:** Aşağıdaki Bölüm 7 (`EN/AR` alt klasör & `vite build` SEO) kuralları yalnızca ileride çoklu dil yeniden etkinleştirilirse uygulanır; yönetici paneli (`MSKLabsDesk`) arayüzü ise daima Türkçe'dir.
+* **Aktif Yayın ve Çoklu Dil Geçişi (28.12.2026 - 15:48 Güncel):** Canlı `main` dalı şu an yalnızca Türkçe (`TR`) saf statik olarak yayındadır (`tr` dalında yedekli). Yeni **9 dilli eşit alt klasör** mimarisi (`ar, de, en, es, fr, id, ms, ru, tr`) `ml` dalında Bölüm 7 kurallarına göre hazırlanmakta olup yerelde doğrulandıktan sonra `main`'e alınacaktır. Yönetici paneli (`MSKLabsDesk`) arayüzü daima Türkçe'dir.
 * **Web Arayüzü Sıralı Ek Dil Listesi (26.12.2026 Kararı — Detay: `docs/web-ve-mobil-dil-reklam-geliri-analizi.md` §4):**
   Gerektiğinde web arayüzüne aşağıdaki sırayla eklenecektir:
   1. Fransızca (`fr`) — 71
