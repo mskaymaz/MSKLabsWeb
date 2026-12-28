@@ -26,12 +26,12 @@
     var style = document.createElement('style');
     style.id = 'msk-yandex-ads-style';
     style.textContent = [
-      '.msk-ya-rail{display:none;position:fixed;top:160px;width:120px;min-height:480px;max-height:calc(100vh - 176px);z-index:20;overflow:hidden}',
+      '.msk-ya-rail{display:none;position:fixed;top:160px;width:160px;min-height:480px;max-height:calc(100vh - 176px);z-index:20;overflow:hidden}',
       '.msk-ya-rail-left{right:calc(50% + 465px)}',
       '.msk-ya-rail-right{left:calc(50% + 465px)}',
-      '.msk-ya-bottom{width:100%;max-width:900px;margin:28px auto 16px;padding:0 12px;text-align:center;box-sizing:border-box}',
+      '.msk-ya-bottom{width:100%;max-width:994px;max-height:90px;margin:28px auto 16px;padding:0 12px;text-align:center;box-sizing:border-box;overflow:hidden}',
       '.msk-ya-middle{width:100%;max-width:728px;margin:24px auto;padding:0 12px;text-align:center;box-sizing:border-box}',
-      '@media (min-width:1170px){.msk-ya-rail{display:block}}',
+      '@media (min-width:1250px){.msk-ya-rail{display:block}}',
       '@media print{.msk-ya-rail,.msk-ya-bottom,.msk-ya-middle{display:none!important}}'
     ].join('');
     document.head.appendChild(style);
@@ -71,8 +71,8 @@
     injectStyles();
     loadContextScript();
 
-    // Yan dikey reklamlar (900px orta panel + 15px bosluk + 120px reklam = 1170px)
-    if (window.matchMedia && window.matchMedia('(min-width: 1170px)').matches) {
+    // Yan dikey reklamlar (900px orta panel + 15px bosluk + 160px reklam = 1250px)
+    if (window.matchMedia && window.matchMedia('(min-width: 1250px)').matches) {
       var leftWrap = document.createElement('aside');
       leftWrap.className = 'msk-ya-rail msk-ya-rail-left';
       leftWrap.setAttribute('aria-label', 'Sponsorlu');
