@@ -27,7 +27,7 @@
   | `js` | Yedek / Arşiv | Eski dinamik `TR+EN+AR+JS` çoklu dil sürümünün yedeğidir; JS ile içerik renderı terk edilip statik HTML'e dönüldüğünde koruma amaçlı ayrıldı. Silinmez. |
   | `OldMain` | Yedek / Arşiv | Canlıya geçiş öncesi eski ana dal yedeği. Silinmez. |
   | `DevAdmin` | Yedek / Arşiv | Eski yönetim paneli geliştirme dalı yedeği. Silinmez. |
-* **Push ve Dağıtım Protokolü (Kullanıcı Onay Zorunluluğu):** Her geliştirme adımında yerel commit serbestçe atılabilir; ancak kullanıcı açıkça "push yapalım" / "commit ve push yapalım" demeden uzak depoya (`git push`) veya canlı yayına dağıtım yapılmaz.
+* **Push ve Dağıtım Protokolü (Kullanıcı Onay Zorunluluğu):** Her geliştirme adımında yerel commit serbestçe atılabilir; ancak kullanıcı açıkça "push yapalım", "commit ve push yapalım" veya kısaltma olarak `cp` demeden uzak depoya (`git push`) veya canlı yayına dağıtım yapılmaz. (Not: Güvenlik filtresi yanlış pozitiflerini önlemek için ajan yanıtlarında bu kısaltma yerine "commit ve push" açık ifadesi kullanılır.)
 * **Yerel Öncelikli Doğrulama (Local-First Verification):** Değişiklikler doğrudan ana dalda geliştirilse dahi önce yerel sunucuda (`localhost`) derlenip test edilir; kullanıcıdan yerel görünüm ve işlevsellik için açık onay alınmadan uzak sunucuya (Cloudflare Pages / GitHub) push/dağıtım yapılmaz.
 * **Kabul Kriteri (DoD):** Görevler ancak kod uygulandığında, arayüz-API-veritabanı entegrasyonu gerçek veriyle doğrulandığında ve derleme/regresyon testleri hatasız geçtiğinde `DoD` kriterini sağlar. Mock veri veya yüzeysel PASS yeterli kabul edilmez.
 
