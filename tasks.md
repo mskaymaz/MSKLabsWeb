@@ -1,8 +1,10 @@
 # MSKLabsWeb — Görev Listesi (Tasks)
 
+> 28.12.2026 - 14:01: Yandex RTB reklam boyutları sabitlendi ve `yandex-ads.js?v=5` olarak 35 aktif HTML sayfasında güncellendi (`3cc0667`).
+> - **Yandex Advertising Network / RTB (public):** Site ID `20739662` — `assets/js/yandex-ads.js?v=5` ile 4 blok: `R-A-20739662-1` (Sol Dikey `160×600`, `width:160px`, `>=1250px`), `R-A-20739662-2` (Sağ Dikey `160×600`, `width:160px`, `>=1250px`), `R-A-20739662-3` (Alt Yatay `970×90`, CSS: `max-width:994px; max-height:90px; overflow:hidden`), `R-A-20739662-4` (Orta Yatay hedef `90px` yükseklik / CSS: `max-width:728px`; şu an aktif sayfalarda kullanılmıyor, ekleneceği zaman `max-height:90px; overflow:hidden` uygulanacak). `hesap.html` ve `kitap/{tr,en,ar}.html` hariç; `@media print` ile yazdırmada gizli. *(Şifre, telefon ve kişisel veriler repo içine yazılmaz.)*
+
 > 25.12.2026 - 11:35: SEO (`sitemap.xml` 38 URL + `TR/EN/AR` `hreflang`, `Book`/`CollectionPage` JSON-LD, `robots.txt` `/ramazan/hesap.html`), arama motoru kayıtları (Google Search Console yeniden gönderildi, Bing Webmaster GSC'den içe aktarıldı, Yandex Webmaster `yandex_307358a4bc9d2785.html` ile doğrulandı) ve reklam entegrasyonları tamamlandı.
 > - **Google AdSense (public):** `pub-2352990136419931` (`ads.txt` aktif, `index.html` + `ramazan/index.html` doğrulama script'i eklendi). 22.12.2026 red sebebi: yetersiz içerik / kalite; yeni sayfaların indekslenmesi ve içerik artışı sonrası yeniden başvurulacak.
-> - **Yandex Advertising Network / RTB (public):** Site ID `20739662` — `assets/js/yandex-ads.js` ile 4 blok bağlandı: `R-A-20739662-1` (Sol Dikey `160×600`, `>=1400px`), `R-A-20739662-2` (Sağ Dikey `160×600`, `>=1400px`), `R-A-20739662-3` (Alt Yatay `max 970px`), `R-A-20739662-4` (Orta Yatay `max 728px`, şimdilik bloglara eklenmedi). `hesap.html` ve `kitap/{tr,en,ar}.html` hariç; `@media print` ile yazdırmada gizli. *(Şifre, telefon ve kişisel veriler repo içine yazılmaz.)*
 
 > 24.12.2026 - 16:41: Üye hesaplarında `location_id` (imsakiye) kayıt/geri yükleme ve 2 sn gecikmeli otomatik not eşitlemesi eklendi (`ramazan-sync.js?v=5`, `imsakiye.js?v=4`).
 
