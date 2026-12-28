@@ -17,10 +17,17 @@
 * **Türkçe & Tarih-Saat Formatı:** Tüm commit mesajları ve dokümantasyon notları anlaşılır **Türkçe açıklamalarla ve tam tarih-saat damgasıyla** (Örn: 01.10.2026 - 16:30) yazılır.
 * Kullanıcı süreçle ilgili genel/özel bir kural ifade ettiğinde fark edilir ve AGENTS.md dosyasına eklenerek kayıt altına alınır.
 
-## 4. Ana Dal (Main) ve Canlı Yayın Protokolü
-* **Ana Dal Çalışma Standardı:** Hem panel yapısı (`MSKLabsDesk`) hem de web arayüzü (`MSKLabsWeb`) tamamen normal yayına geçmiş olup, tüm geliştirmeler ve güncellemeler doğrudan ana dal (`main`) üzerinde yürütülür. Şimdilik doğrudan `main` dalında çalışıyoruz; kullanıcı açıkça yeni bir dala geçilmesini belirtmediği sürece doğrudan ana dalda kalınır, commit ve push işlemleri doğrudan `main` dalına yapılır.
-* **Yedek Dal Güvencesi:** Canlıya geçiş öncesindeki durumlar (`OldMain`, `OldMaster` ve `DevAdmin`) yedek ve arşiv amaçlı olarak hem yerelde hem uzak repoda korunur; silinmez.
-* **Push ve Dağıtım Protokolü (Kullanıcı Onay Zorunluluğu):** Her geliştirme adımında yerel commit serbestçe atılabilir; ancak kullanıcı açıkça "push yapalım" (veya kısaca **"CP yapalım"** = commit + push) demeden kesinlikle uzak depoya (`git push`) push veya canlı yayın dağıtımı yapılamaz.
+## 4. Ana Dal (Main) ve Dal Stratejisi (28.12.2026 Güncel)
+* **Aktif Dallar & Arşiv Tablosu:**
+  | Dal | Durum | İçerik ve Oluşturulma Nedeni |
+  |---|---|---|
+  | `main` | Canlı Yayın (CF Pages) | Şu an saf statik TR sürümü yayındadır; `ml` dalı tamamlanıp yerelde doğrulandığında temiz 9 dilli yapı buraya geçirilecektir. |
+  | `ml` | Aktif Geliştirme | **Multi-Lang (9 Dil):** `tr, en, ar, fr, de, ru, es, ms, id` dillerinde eşit alt klasör (`/tr/`, `/en/`, ...), tarafsız `/` yönlendiricisi ve build-time saf statik HTML mimarisinin temiz kurulum dalı (28.12.2026 tarihinde `main`'den açıldı). |
+  | `tr` | Yedek / Arşiv | Yalnızca Türkçe saf statik HTML yapısının dondurulmuş yedeğidir; 9 dilli `ml` çalışması öncesinde geri dönüş güvencesi için 28.12.2026 tarihinde `main`'den ayrıldı. Silinmez. |
+  | `js` | Yedek / Arşiv | Eski dinamik `TR+EN+AR+JS` çoklu dil sürümünün yedeğidir; JS ile içerik renderı terk edilip statik HTML'e dönüldüğünde koruma amaçlı ayrıldı. Silinmez. |
+  | `OldMain` | Yedek / Arşiv | Canlıya geçiş öncesi eski ana dal yedeği. Silinmez. |
+  | `DevAdmin` | Yedek / Arşiv | Eski yönetim paneli geliştirme dalı yedeği. Silinmez. |
+* **Push ve Dağıtım Protokolü (Kullanıcı Onay Zorunluluğu):** Her geliştirme adımında yerel commit serbestçe atılabilir; ancak kullanıcı açıkça "push yapalım" / "commit ve push yapalım" demeden uzak depoya (`git push`) veya canlı yayına dağıtım yapılmaz.
 * **Yerel Öncelikli Doğrulama (Local-First Verification):** Değişiklikler doğrudan ana dalda geliştirilse dahi önce yerel sunucuda (`localhost`) derlenip test edilir; kullanıcıdan yerel görünüm ve işlevsellik için açık onay alınmadan uzak sunucuya (Cloudflare Pages / GitHub) push/dağıtım yapılmaz.
 * **Kabul Kriteri (DoD):** Görevler ancak kod uygulandığında, arayüz-API-veritabanı entegrasyonu gerçek veriyle doğrulandığında ve derleme/regresyon testleri hatasız geçtiğinde `DoD` kriterini sağlar. Mock veri veya yüzeysel PASS yeterli kabul edilmez.
 
@@ -52,15 +59,17 @@
 - **<= 10 Lines Limit:** Keep ALL replies concise, bulleted, and strictly **<= 10 lines total** (1–3 lines for Yes/No, max 1–2 lines/single sentence per bullet). No unrequested elaboration unless asked.
 - **Commit Format:** On user-approved commits, summarize the change clearly in Turkish followed by `(yy/mm/dd_hh.mm)` (e.g., `Aktif hesap okuma düzeltildi (26/11/25_15.42)`).
 
-## 7. Çoklu Dil Alt Klasör & SEO Mimarisi / Multi-Language Subpath & SEO Architecture (Mandatory)
+## 7. Çoklu Dil Alt Klasör & SEO Mimarisi / Multi-Language Subpath & SEO Architecture (Mandatory — 28.12.2026)
 * **TR (Talimat):**
-  1. **Alt Klasör Standardı (`?lang=` Yasağı):** SEO ve kanonik URL bütünlüğü için `?lang=en` / `?lang=ar` kullanılmaz; TR kökte (`/`), İngilizce `/en/...`, Arapça `/ar/...` alt klasörlerinde sunulur ve `scripts/build_i18n_seo.ts` ile `vite build` sırasında otomatik üretilir (`dist/sitemap.xml` dahil).
-  2. **İngilizce/Latin Slug & Kod Kuralı:** `en/` ve `ar/` altındaki sayfalar `TR_TO_INTL_PATH` ile İngilizce/Latin slug alır (`bizkimiz` → `who-we-are`, `destek` → `support`, `blog/anilts` → `blog/memoirs`). Tekil blog yazıları `kanalKodu + 3 haneli sıra + slug` (`biz001-...`, `an001-...`, `gun001-...`) ve EN/AR'da `slug_en` ile yayınlanır; tüm yazılarda `tr`, `en`, `ar` blokları eksiksiz olmalıdır.
-  3. **Tek `setLang` Kaynağı:** Hiçbir HTML sayfasında veya alt scriptte (`blog.js`, `destek.html`, `faq.html` vb.) global `function setLang` tanımlanmaz; dil değiştirme yalnızca `assets/js/layout.js` (`window.setLang`) üzerinden yürütülür. Uygulama kartları `app.html?id=...` yerine `/apps/<app_id>` temiz rotalarına bağlanır.
+  1. **9 Dil Eşit Alt Klasör Standardı (`?lang=` Yasağı):** Tüm diller kendi alt klasöründe saf statik HTML olarak sunulur: **`/tr/`, `/en/`, `/ar/`, `/fr/`, `/de/`, `/ru/`, `/es/`, `/ms/`, `/id/`**. Kök **`/`** yalnızca tarafsız dil yönlendiricisi (`x-default`) olarak çalışır; Türkçe de diğer diller gibi **`/tr/`** altında tutulur.
+  2. **İlk Ziyaret & Arama Botu Kuralı:** Cloudflare Pages Middleware (`functions/_middleware.js`) **yalnızca kök `/`** isteğinde, **arama botlarını hariç tutarak** ve `msk_lang` çerezi yokken tarayıcı dili (`Accept-Language`) eşleşiyorsa **`302`** ile `/<lang>/`'ye yönlendirir; eşleşmiyorsa varsayılan `/tr/` açılır. Tema ikonunun **10px solundaki** açılır listede diller özgün adlarıyla (endonym) ISO sırasıyla (`AR`, `DE`, `EN`, `ES`, `FR`, `ID`, `MS`, `RU`, `TR`) statik link olarak sunulur; manuel seçimde `msk_lang` çerezi kaydedilir.
+  3. **Eski Kök URL Koruması & SEO:** Eski TR kök yolları (`/` hariç, `/assets/`, `robots.txt`, `sitemap.xml`, `ads.txt` hariç) **`301` kalıcı** yönlendirmeyle `/tr/...` karşılıklarına bağlanır. Her sayfada karşılıklı **`hreflang`** (`x-default` = `/`), **`canonical`**, `ar` için **`dir="rtl"`** ve tüm dilleri kapsayan **`sitemap.xml`** üretilir.
+  4. **Build-Time Üretim & Minimal JS:** Canlıda içerik renderı ve dil değiştirme için istemci JS kullanılmaz; tüm dil çıktıları tek kaynaktan **build-time** üretim script'i ile otomatik oluşturulur.
 * **EN (Agent Directive):**
-  1. **Subpath Standard (No `?lang=`):** Never emit `?lang=en` or `?lang=ar` in `sitemap.xml`, `hreflang`, or internal links. Serve TR at root (`/`), EN at `/en/...`, and AR at `/ar/...` via `scripts/build_i18n_seo.ts` during `vite build`.
-  2. **Localized Slugs & Blog Indexing:** Map Turkish paths to English/Latin slugs in `TR_TO_INTL_PATH` for both `/en/` and `/ar/`. Single blog posts must use `<channelPrefix><3-digit-seq>-<slug>` (`biz001-`, `an001-`, `gun001-`) with `slug_en` for EN/AR and complete `tr`/`en`/`ar` content blocks.
-  3. **Single `setLang` Authority:** Never shadow `window.setLang` from `assets/js/layout.js` in page-level scripts; use page-scoped helpers (`applyBlogLang`, `applySupportLang`, `applyPageLang`) and read URL path prefix (`/en/` or `/ar/`) first. Link app cards directly to `/apps/<app_id>` (never `app.html?id=`).
+  1. **9-Language Equal Subpath Standard (No `?lang=`):** Serve all 9 languages as pure static HTML under equal subpaths: **`/tr/`, `/en/`, `/ar/`, `/fr/`, `/de/`, `/ru/`, `/es/`, `/ms/`, `/id/`**. Root **`/`** is a neutral router (`x-default`), never TR itself.
+  2. **Edge Language Routing & Switcher:** Use Cloudflare Pages Middleware **only on bare `/`**, **excluding bots**, and only when `msk_lang` cookie is absent to `302` redirect via `Accept-Language` (fallback `/tr/`). Place the native-name dropdown (ISO-sorted) 10px left of the theme toggle using static links and persist manual choice via `msk_lang`.
+  3. **Legacy Redirects & SEO:** Keep **`301`** redirects from legacy root TR paths to `/tr/...` (excluding `/`, `/assets/`, `robots.txt`, `sitemap.xml`, `ads.txt`). Emit mutual **`hreflang`**, **`canonical`**, `dir="rtl"` for `ar`, and full **`sitemap.xml`**.
+  4. **Build-Time Generation Only:** Generate all language outputs from a single source via build-time script; keep zero client-side JS content/language rendering in production.
 
 
 ## Zorunlu Release, Tag & İkili Dosya Adlandırma Kuralı (IST-015 / IST-016)

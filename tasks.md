@@ -1,5 +1,9 @@
 # MSKLabsWeb — Görev Listesi (Tasks)
 
+> 28.12.2026 - 14:43: **9 Dilli Statik HTML (`ml`) Geçiş Kararı ve Dal Ayrımı:**
+> - **Dal düzeni:** Mevcut canlı TR sürümü **`tr`** yedek dalına donduruldu; 9 dilli temiz saf statik HTML mimarisi için **`ml`** geliştirme dalı açıldı (eski dinamik `TR+EN+AR+JS` sürümü **`js`** dalında yedekli kalmaya devam eder). Tüm dal açıklamaları `AGENTS.md` §4'e işlendi.
+> - **Hedef mimari (`AGENTS.md` §7):** 9 eşit alt klasör (`/tr/`, `/en/`, `/ar/`, `/fr/`, `/de/`, `/ru/`, `/es/`, `/ms/`, `/id/`), tarafsız `/` yönlendiricisi (`Accept-Language`, botlar hariç, `msk_lang` çerezi), eski TR kök yolları için `301` yönlendirme, tema ikonunun `10px` solunda ISO sıralı özgün-adlı açılır liste, karşılıklı `hreflang` + `canonical` + `ar` için `dir="rtl"` + `sitemap.xml` ve build-time tek kaynaklı üretim.
+
 > 28.12.2026 - 14:01: Yandex RTB reklam boyutları sabitlendi ve `yandex-ads.js?v=5` olarak 35 aktif HTML sayfasında güncellendi (`3cc0667`).
 > - **Yandex Advertising Network / RTB (public):** Site ID `20739662` — `assets/js/yandex-ads.js?v=5` ile 4 blok: `R-A-20739662-1` (Sol Dikey `160×600`, `width:160px`, `>=1250px`), `R-A-20739662-2` (Sağ Dikey `160×600`, `width:160px`, `>=1250px`), `R-A-20739662-3` (Alt Yatay `970×90`, CSS: `max-width:994px; max-height:90px; overflow:hidden`), `R-A-20739662-4` (Orta Yatay hedef `90px` yükseklik / CSS: `max-width:728px`; şu an aktif sayfalarda kullanılmıyor, ekleneceği zaman `max-height:90px; overflow:hidden` uygulanacak). `hesap.html` ve `kitap/{tr,en,ar}.html` hariç; `@media print` ile yazdırmada gizli. *(Şifre, telefon ve kişisel veriler repo içine yazılmaz.)*
 
