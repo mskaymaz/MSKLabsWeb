@@ -89,3 +89,6 @@
 - **Zorunlu Önceki / Sonraki (`#postPrevNextBox`):** Seri olsun veya olmasın **istisnasız tüm** blog yazılarının en altında (`#readContent` ve varsa `#postSeriesBox` sonrası) aynı `type` içindeki bir önceki ve bir sonraki yazıya yönlendiren `#postPrevNextBox` kartları bulunur; `seriesId` ile gizlenmez.
 - **Seri Yazılarda Ekstra Dizin (`#postSeriesBox`):** `seriesId` ve `seriesOrder` tanımlı seri yazılarda, `#postPrevNextBox`'a **ek olarak** hemen üstünde tüm seri bölümlerini listeleyen ve aktif bölümü vurgulayan `#postSeriesBox` kutusu **mutlaka** yer alır (`blog/blog.js` → `renderSeriesNavigationBox()`).
 - **Seri Linki Üretimi:** `blogPostsData` içinde `p.seriesId === currentPost.seriesId` ile filtrelenip `seriesOrder` ile sıralanır; her bölüm URL'si `buildBlogLangUrl('/blog/' + p.type + '/' + getPostCodeSlug(p, lang))` ve tıklama aksiyonu `openPost(p.id)` ile üretilir.
+
+## Commit / Push Tetikleyici (`CP yapalım`)
+- **`CP yapalım`:** Değişiklikleri `git commit` edip `git push` ile uzak depoya gönderir (commit mesajı: Türkçe özet + `(yy/mm/dd_hh.mm)`).
