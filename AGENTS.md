@@ -27,14 +27,13 @@
   | `js` | Yedek / Arşiv | Eski dinamik `TR+EN+AR+JS` çoklu dil sürümünün yedeğidir; JS ile içerik renderı terk edilip statik HTML'e dönüldüğünde koruma amaçlı ayrıldı. Silinmez. |
   | `OldMain` | Yedek / Arşiv | Canlıya geçiş öncesi eski ana dal yedeği. Silinmez. |
   | `DevAdmin` | Yedek / Arşiv | Eski yönetim paneli geliştirme dalı yedeği. Silinmez. |
-* **Push ve Dağıtım Protokolü (Kullanıcı Onay Zorunluluğu):** Her geliştirme adımında yerel commit serbestçe atılabilir; ancak kullanıcı açıkça "push yapalım" / "commit ve push yapalım" demeden uzak depoya (`git push`) veya canlı yayına dağıtım yapılmaz.
+* **Push ve Dağıtım Protokolü (Kullanıcı Onay Zorunluluğu):** Her geliştirme adımında yerel commit serbestçe atılabilir; ancak kullanıcı açıkça "push yapalım", "commit ve push yapalım" veya kısaltma olarak `cp` demeden uzak depoya (`git push`) veya canlı yayına dağıtım yapılmaz. (Not: Güvenlik filtresi yanlış pozitiflerini önlemek için ajan yanıtlarında bu kısaltma yerine "commit ve push" açık ifadesi kullanılır.)
 * **Yerel Öncelikli Doğrulama (Local-First Verification):** Değişiklikler doğrudan ana dalda geliştirilse dahi önce yerel sunucuda (`localhost`) derlenip test edilir; kullanıcıdan yerel görünüm ve işlevsellik için açık onay alınmadan uzak sunucuya (Cloudflare Pages / GitHub) push/dağıtım yapılmaz.
 * **Kabul Kriteri (DoD):** Görevler ancak kod uygulandığında, arayüz-API-veritabanı entegrasyonu gerçek veriyle doğrulandığında ve derleme/regresyon testleri hatasız geçtiğinde `DoD` kriterini sağlar. Mock veri veya yüzeysel PASS yeterli kabul edilmez.
 
 ## 5. Statik HTML Mimarisi, Dil ve Arayüz Kuralı (`IST-001` Bölüm 11)
 * **Saf Statik HTML & JS'siz İçerik (`main` Dalı):** `MSKLabsWeb` `main` dalında tüm sayfalar ve blog yazıları metni doğrudan HTML içine gömülü, içerik renderı için JavaScript kullanmayan **saf statik HTML5/CSS3** yapısındadır (eski `TR+EN+AR+JS` dinamik yapısı `js` dalında yedeklidir). Yalnızca `destek.html` gibi form/API zorunluluğu olan alanlarda minimal JS kullanılır.
-* **İkinci Bir Karara Kadar Yalnızca Türkçe (`TR`) Yayın (09.12.2026):** Web arayüzü ve `/blog` şu anda yalnızca Türkçe kullanılmaktadır. İnceleme, yeni uygulama/sayfa ve blog eklemelerinde etkin kapsam `TR`'dir; `EN`/`AR` çalışmaları kullanıcı ayrıca istemedikçe yapılmaz.
-* **Çoklu Dil Yedek Kuralı:** Aşağıdaki Bölüm 7 (`EN/AR` alt klasör & `vite build` SEO) kuralları yalnızca ileride çoklu dil yeniden etkinleştirilirse uygulanır; yönetici paneli (`MSKLabsDesk`) arayüzü ise daima Türkçe'dir.
+* **Aktif Yayın ve Çoklu Dil Geçişi (28.12.2026 - 15:48 Güncel):** Canlı `main` dalı şu an yalnızca Türkçe (`TR`) saf statik olarak yayındadır (`tr` dalında yedekli). Yeni **9 dilli eşit alt klasör** mimarisi (`ar, de, en, es, fr, id, ms, ru, tr`) `ml` dalında Bölüm 7 kurallarına göre hazırlanmakta olup yerelde doğrulandıktan sonra `main`'e alınacaktır. Yönetici paneli (`MSKLabsDesk`) arayüzü daima Türkçe'dir.
 * **Web Arayüzü Sıralı Ek Dil Listesi (26.12.2026 Kararı — Detay: `docs/web-ve-mobil-dil-reklam-geliri-analizi.md` §4):**
   Gerektiğinde web arayüzüne aşağıdaki sırayla eklenecektir:
   1. Fransızca (`fr`) — 71
@@ -90,3 +89,6 @@
 - **Zorunlu Önceki / Sonraki (`#postPrevNextBox`):** Seri olsun veya olmasın **istisnasız tüm** blog yazılarının en altında (`#readContent` ve varsa `#postSeriesBox` sonrası) aynı `type` içindeki bir önceki ve bir sonraki yazıya yönlendiren `#postPrevNextBox` kartları bulunur; `seriesId` ile gizlenmez.
 - **Seri Yazılarda Ekstra Dizin (`#postSeriesBox`):** `seriesId` ve `seriesOrder` tanımlı seri yazılarda, `#postPrevNextBox`'a **ek olarak** hemen üstünde tüm seri bölümlerini listeleyen ve aktif bölümü vurgulayan `#postSeriesBox` kutusu **mutlaka** yer alır (`blog/blog.js` → `renderSeriesNavigationBox()`).
 - **Seri Linki Üretimi:** `blogPostsData` içinde `p.seriesId === currentPost.seriesId` ile filtrelenip `seriesOrder` ile sıralanır; her bölüm URL'si `buildBlogLangUrl('/blog/' + p.type + '/' + getPostCodeSlug(p, lang))` ve tıklama aksiyonu `openPost(p.id)` ile üretilir.
+
+## Commit / Push Tetikleyici (`CP yapalım`)
+- **`CP yapalım`:** Değişiklikleri `git commit` edip `git push` ile uzak depoya gönderir (commit mesajı: Türkçe özet + `(yy/mm/dd_hh.mm)`).

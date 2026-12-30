@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Häufig gestellte Fragen (FAQ) | MSK Labs</title>
+  <meta name="description" content="Antworten auf häufig gestellte Fragen zu MSK Labs, Anwendungen, Downloads, Datenschutz, Support und Nutzeranfragen.">
+  <script>!function(){var t=localStorage.getItem("user_theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"===t&&document.documentElement.setAttribute("data-theme","dark")}()</script>
+  <link rel="canonical" href="https://msklabs.org/de/faq.html">
+  <link rel="alternate" hreflang="ar" href="https://msklabs.org/ar/faq.html">
+  <link rel="alternate" hreflang="de" href="https://msklabs.org/de/faq.html">
+  <link rel="alternate" hreflang="en" href="https://msklabs.org/en/faq.html">
+  <link rel="alternate" hreflang="es" href="https://msklabs.org/es/faq.html">
+  <link rel="alternate" hreflang="fr" href="https://msklabs.org/fr/faq.html">
+  <link rel="alternate" hreflang="id" href="https://msklabs.org/id/faq.html">
+  <link rel="alternate" hreflang="ms" href="https://msklabs.org/ms/faq.html">
+  <link rel="alternate" hreflang="ru" href="https://msklabs.org/ru/faq.html">
+  <link rel="alternate" hreflang="tr" href="https://msklabs.org/tr/faq.html">
+  <link rel="alternate" hreflang="x-default" href="https://msklabs.org/tr/faq.html">
+  <meta property="og:title" content="Häufig gestellte Fragen (FAQ) | MSK Labs">
+  <meta property="og:description" content="Antworten auf häufig gestellte Fragen zu MSK Labs, Anwendungen, Downloads, Datenschutz, Support und Nutzeranfragen.">
+  <meta property="og:url" content="https://msklabs.org/faq">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://msklabs.org/img/MSKLabsLogo.svg">
+  <link rel="stylesheet" href="/assets/css/global.css?v=57">
+  <style>
+    /* SSS Sayfası Özel Akordeon ve Kart Stilleri */
+    .faq-badge-card {
+      background: var(--bg-card, #ffffff);
+      border: 1px solid var(--border-color, #cbd5e1);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .app-meta-box {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .app-meta-icon {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+      flex-shrink: 0;
+    }
+    .app-meta-info h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main, #0f172a);
+      margin: 0;
+    }
+    .app-meta-info p {
+      font-size: 0.9rem;
+      color: var(--text-muted, #475569);
+      margin: 0.35rem 0 0 0;
+      line-height: 1.5;
+    }
+    .faq-search-box {
+      width: 100%;
+      position: relative;
+      margin-bottom: 1.75rem;
+    }
+    .faq-search-input {
+      width: 100%;
+      background: var(--bg-card, #ffffff);
+      border: 1px solid var(--border-color, #cbd5e1);
+      border-radius: 12px;
+      padding: 0.9rem 1rem 0.9rem 2.8rem;
+      color: var(--text-main, #0f172a);
+      font-size: 0.98rem;
+      outline: none;
+      transition: all 0.25s ease;
+      box-sizing: border-box;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+    .faq-search-input:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+    .faq-search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+      color: #64748b;
+      pointer-events: none;
+    }
+    .faq-accordion-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+    .faq-item-card {
+      background: var(--bg-card, #ffffff);
+      border: 1px solid var(--border-color, #e2e8f0);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+    .faq-item-card:hover {
+      border-color: #0284c7;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08);
+    }
+    .faq-question-btn {
+      width: 100%;
+      padding: 1.1rem 1.25rem;
+      background: transparent;
+      border: none;
+      color: var(--text-main, #0f172a);
+      font-size: 1.02rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      box-sizing: border-box;
+      transition: background 0.2s ease;
+    }
+    .faq-question-btn:hover {
+      background: var(--bg-surface, #f8fafc);
+    }
+    .faq-question-title {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      line-height: 1.4;
+    }
+    .faq-question-btn .arrow-icon {
+      font-size: 0.8rem;
+      color: #0284c7;
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+      display: inline-block;
+      transform: rotate(0deg);
+    }
+    .faq-item-card.open .faq-question-btn .arrow-icon {
+      transform: rotate(90deg);
+    }
+    .faq-answer-content {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 1.25rem;
+      color: var(--text-muted, #334155);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+    }
+    .faq-item-card.open .faq-answer-content {
+      max-height: 2000px;
+      padding: 0.85rem 1.25rem 1.25rem 1.25rem;
+      border-top: 1px solid var(--border-color, #f1f5f9);
+    }
+    .support-cta-card {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.06), rgba(37, 99, 235, 0.06));
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      border-radius: 16px;
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .support-cta-card h3 {
+      font-size: 1.15rem;
+      color: var(--text-main, #0f172a);
+      margin: 0 0 0.4rem 0;
+      font-weight: 700;
+    }
+    .support-cta-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted, #475569);
+      margin: 0 0 1.2rem 0;
+    }
+    .support-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff !important;
+      padding: 0.75rem 1.6rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+      transition: all 0.25s ease;
+    }
+    .support-cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.4);
+    }
+    @media (max-width: 600px) {
+      .faq-badge-card { padding: 1.2rem; }
+      .faq-question-btn { padding: 1rem; font-size: 0.95rem; }
+      .faq-answer-content { padding: 0 1rem; font-size: 0.9rem; }
+      .faq-item-card.open .faq-answer-content { padding: 0.75rem 1rem 1rem 1rem; }
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- MSK Labs Favicon -->
+  <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
+  <link rel="shortcut icon" href="/img/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/analytics.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "MSK Labs uygulamaları ücretsiz mi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Evet, tüm uygulamalarımız temel özellikleri ile birlikte ücretsizdir. Kullanıcı deneyimini bozan agresif reklamlara yer vermiyoruz."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Verilerim ve gizliliğim nasıl korunuyor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Kişisel verileriniz asla üçüncü taraflara satılmaz. Uygulamalarımızda yerel öncelikli (Local-First) veri saklama prensibi geçerlidir."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Uygulamaları nereden indirebilirim?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Mobil uygulamalarımızı Google Play Store üzerinden veya resmi web sitemizin İndir sayfasından güvenli APK olarak indirebilirsiniz."
+        }
+      }
+    ]
+  }
+  </script>
+    <meta name="google-adsense-account" content="ca-pub-2352990136419931">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2352990136419931" crossorigin="anonymous"></script>
+  <script src="/assets/js/yandex-ads.js?v=5" defer></script>
+  <link rel="stylesheet" href="/assets/css/lang-switcher.css?v=1">
+  <script src="/assets/js/lang-cookie.js?v=1" defer></script>
+  <script src="/assets/js/faq-i18n.js?v=2"></script>
+  <script src="/assets/js/faq-i18n-2.js?v=1"></script>
+</head>
+<body class="lang-de">
+
+<header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle"><span>❓ FAQ</span></div>
+      <div class="header-logo-center">
+        <a href="/de/" title="MSK Labs Ana Sayfa">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher" style="display:inline-flex;align-items:center;">
+          <details class="msk-lang-dd" aria-label="Sprache wählen">
+          <summary title="Sprache wählen">DE ▾</summary>
+          <div class="msk-lang-dd-list"><a href="/ar/faq.html" data-msk-lang="ar" hreflang="ar" lang="ar"><span>العربية</span><span class="code">AR</span></a><a href="/de/faq.html" data-msk-lang="de" hreflang="de" lang="de" aria-current="true"><span>Deutsch</span><span class="code">DE</span></a><a href="/en/faq.html" data-msk-lang="en" hreflang="en" lang="en"><span>English</span><span class="code">EN</span></a><a href="/es/faq.html" data-msk-lang="es" hreflang="es" lang="es"><span>Español</span><span class="code">ES</span></a><a href="/fr/faq.html" data-msk-lang="fr" hreflang="fr" lang="fr"><span>Français</span><span class="code">FR</span></a><a href="/id/faq.html" data-msk-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span><span class="code">ID</span></a><a href="/ms/faq.html" data-msk-lang="ms" hreflang="ms" lang="ms"><span>Bahasa Melayu</span><span class="code">MS</span></a><a href="/ru/faq.html" data-msk-lang="ru" hreflang="ru" lang="ru"><span>Русский</span><span class="code">RU</span></a><a href="/tr/faq.html" data-msk-lang="tr" hreflang="tr" lang="tr"><span>Türkçe</span><span class="code">TR</span></a></div>
+        </details>
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Design wechseln">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Menü öffnen/schließen" onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/de/">Startseite</a>
+        <span class="nav-divider">|</span>
+        <a href="/de/ramazan/">Ramadan-Tagebuch</a>
+        <span class="nav-divider">|</span>
+        <a href="/de/blog/">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/de/apps.html">Unsere Apps</a>
+        <span class="nav-divider">|</span>
+        <a href="/de/about.html">Über uns</a>
+        <span class="nav-divider">|</span>
+        <a href="/de/destek.html">Support</a>
+        <span class="nav-divider">|</span>
+        <a href="/de/contact.html">Kontakt</a>
+      </nav>
+    </div>
+  </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/de/">🏠 Startseite</a>
+    <a href="/de/ramazan/">🌙 Ramadan-Tagebuch</a>
+    <a href="/de/blog/">✍️ Blog</a>
+    <a href="/de/apps.html">📱 Unsere Apps</a>
+    <a href="/de/about.html">ℹ️ Über uns</a>
+    <a href="/de/destek.html">🎫 Support</a>
+    <a href="/de/contact.html">📞 Kontakt</a>
+  </div>
+</header>
+
+<div class="layout-wrapper">
+
+  
+
+  <div class="portfolio-container">
+
+    <h1 class="page-title">
+      <span>Häufig gestellte Fragen (FAQ)</span>
+      
+      
+    </h1>
+
+    <!-- Bilgilendirme ve Arama Kartı -->
+    <div class="faq-badge-card" id="appBadgeCard">
+      <div class="app-meta-box">
+        <div class="app-meta-icon" id="appIconBox">💡</div>
+        <div class="app-meta-info">
+          <h2 id="appNameText">
+            <span>MSK Labs – Häufig gestellte Fragen</span>
+            
+            
+          </h2>
+          <p id="appMetaSub">
+            <span>MSK Labs ist ein unabhängiges Technologieprojekt, das kostenlose und benutzerorientierte Software entwickelt. Die Anwendungen werden unter Berücksichtigung von Datenschutz, Benutzerfreundlichkeit, Leistung und möglichst lokaler Arbeitsweise entwickelt. Nachfolgend finden Sie Antworten auf die häufigsten Fragen zu MSK Labs, Anwendungen, Downloads, Datenschutz, Support und Nutzeranfragen.</span>
+            
+            
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Canlı Arama Kutusu -->
+    <div class="faq-search-box">
+      <span class="faq-search-icon">🔍</span>
+      <input type="text" id="faqSearchInput" class="faq-search-input"
+        placeholder="Frage oder Stichwort eingeben..." oninput="filterFaq()">
+    </div>
+
+    <!-- Akordeon SSS Listesi -->
+    <div class="faq-accordion-group" id="faqAccordionGroup">
+      <!-- JavaScript Tarafından Dinamik Olarak İndekslenip Oluşturulur -->
+    </div>
+
+    <!-- Canlı Destek Yönlendirme Kartı -->
+    <div class="support-cta-card">
+      <h3>
+        <span>Haben Sie die gesuchte Antwort nicht gefunden?</span>
+        
+        
+      </h3>
+      <p>
+        <span>Über unser Support- &amp; Anfragezentrum können Sie Fehlermeldungen, Vorschläge für neue Funktionen oder Anwendungsideen einreichen.</span>
+        
+        
+      </p>
+      <a href="/de/destek.html" id="supportCtaBtn" class="support-cta-btn">
+        📩 <span>Zum Support- &amp; Anfragezentrum</span>
+      </a>
+    </div>
+
+    </div>
+
+  
+
+</div>
+
+<script>
+  // Uygulama Konfigürasyonları
+  const APPS_CONFIG = {
+    'haydinamaza': { name: 'HaydiNamaza', icon: '🕌' },
+    'rekatsay': { name: 'RekatSay', icon: '📿' },
+    'date-counter': { name: 'Date Counter (Tarih & Hedef Sayacı)', icon: '⏱️' },
+    'enyakin': { name: 'En Yakın', icon: '<img src="/img/EnYakinLogo.svg" alt="En Yakın" style="height:28px; width:auto; vertical-align:middle;">' },
+    'deskpilot': { name: 'DeskPilot', icon: '🖥️' },
+    'gcpiluyari': { name: 'GC Pil Uyarı', icon: '🔋' }
+  };
+
+  // MSK Labs SSS Veri Tabanı (Türkçe, İngilizce ve Arapça Çok Dilli Destek)
+  const FAQ_DATABASE = {
+    tr: {
+      common: [
+        {
+          q: '1. MSK Labs nedir?',
+          a: 'MSK Labs; günlük yaşamı kolaylaştırmaya, belirli ihtiyaçlara pratik çözümler sunmaya ve kullanıcı deneyimini geliştirmeye yönelik yazılımlar geliştiren bağımsız bir yazılım ve teknoloji projesidir.<br><br>MSK Labs bünyesinde Android, masaüstü ve web başta olmak üzere farklı platformlara yönelik uygulamalar geliştirilmektedir. Proje; yalnızca uygulama geliştirmeyi değil, aynı zamanda sürdürülebilir, güvenilir ve kullanıcı odaklı bir yazılım ekosistemi oluşturmayı amaçlamaktadır.'
+        },
+        {
+          q: '2. MSK Labs uygulamaları ücretsiz mi?',
+          a: 'MSK Labs bünyesinde yayınlanan uygulamaların önemli bir bölümü kullanıcıların ücretsiz olarak kullanabilmesi amacıyla geliştirilmektedir.<br><br>Her uygulamanın lisans, kullanım ve dağıtım koşulları kendi ürün sayfasında belirtilir. Bir uygulama için farklı bir kullanım koşulu bulunuyorsa ilgili uygulamanın açıklaması esas alınmalıdır.<br><br>Ücretli olan uygulamalar henüz bulunmamaktadır. İleride ücretli olarak sunulacak uygulamalar ayrı bir kategoride yayınlanacaktır.'
+        },
+        {
+          q: '3. MSK Labs uygulamalarında reklam bulunuyor mu?',
+          a: 'MSK Labs\'ın temel yaklaşımı, kullanıcı deneyimini gereksiz ve uygulamayı aktif kullandığı esnada aniden ekranda beliren rahatsız edici reklamlar ile bozmadan faydalı ve kullanılabilir uygulamalar geliştirmektir.<br><br>Uygulamaların ana işlevlerinde kesinlikle reklam yer almayacak; kullanıcıyı (açılış veya modül geçişlerinde) reklam izlemeye zorlayan ve beklenmedik anda karşısına çıkan reklam modelleri kullanılmayacaktır.<br><br>Uygulamaların tüm zamanlar boyunca ücretsiz kalabilmesi için Bize Destek Olun, Biz Kimiz, Hakkımızda, Güncelleme Bilgileri vs. gibi ayarlar kısmındaki kullanıcı istediğinde baktığı kısımlarda yine kullanıcıyı rahatsız etmeyecek şekilde reklam/reklamlar bulunabilir.<br><br>Bununla birlikte <a href="http://www.msklabs.org" target="_blank" style="color:#0284c7; font-weight:600;">http://www.msklabs.org</a> adresindeki web sitesinde, hem mobil hem de masaüstü/web görünümünde reklam (tüm sürelerde ücretsiz kalabilmek için) bulunabilir.'
+        },
+        {
+          q: '4. MSK Labs uygulamalarını nereden indirebilirim?',
+          a: 'MSK Labs uygulamalarına web sitesindeki ilgili uygulama sayfalarından ulaşabilirsiniz.<br><br>Uygulamanın platformuna ve dağıtım yöntemine göre Google Play veya ilgili resmi indirme kaynağına yönlendirme yapılabilir. Güvenliğiniz için uygulamaları mümkün olduğunca MSK Labs tarafından belirtilen resmi kaynaklardan indirmeniz önerilir.'
+        },
+        {
+          q: '5. MSK Labs hangi platformlar için uygulama geliştiriyor?',
+          a: 'MSK Labs\'ın mevcut geliştirme odağında özellikle Android, Windows ve Web platformları bulunmaktadır. Bunun yanında farklı platformlarda aynı anda çalışabilen uygulama yapıları da geliştirilmektedir.<br><br>Bununla birlikte uygulamaların platform desteği ürünün teknik yapısına göre değişebilir. Bir uygulamanın desteklediği işletim sistemi ve platformlar, ilgili uygulamanın ürün sayfasında belirtilir.'
+        },
+        {
+          q: '6. MSK Labs uygulamaları internet bağlantısı olmadan çalışabilir mi?',
+          a: 'Bu durum uygulamanın çalışma modeline bağlıdır.<br><br>İnternet bağlantısına ihtiyaç duymayan özellikler mümkün olduğunca cihaz üzerinde, yerel olarak çalışacak şekilde tasarlanabilir. Ancak çevrim içi veri, harita, güncel bilgiler, üçüncü taraf servisler veya sunucu tabanlı özellikler kullanan uygulamalar internet bağlantısına ihtiyaç duyabilir.<br><br>Bir uygulamanın çevrim dışı çalışma özellikleri ürün sayfasında ayrıca belirtilir.'
+        },
+        {
+          q: '7. MSK Labs uygulamaları hangi kişisel verileri topluyor?',
+          a: 'MSK Labs\'ın yaklaşımı, uygulamanın çalışması için gerekli olmayan kişisel verilerin gereksiz şekilde toplanmaması ve kesinlikle herhangi bir amaçla, MSK Labs bünyesinde veya başka mecralarda kullanılmamasıdır.<br><br>Bununla birlikte her uygulamanın teknik yapısı ve ihtiyaç duyduğu veriler farklı olabilir. Bir uygulamanın hangi verilere eriştiği, hangi izinleri kullandığı ve verilerin nasıl işlendiği ilgili uygulamanın gizlilik açıklamalarında ve Gizlilik Politikası\'nda belirtilir.'
+        },
+        {
+          q: '8. Uygulamalar neden konum, bildirim veya başka izinler istiyor?',
+          a: 'Bir uygulamanın istediği izinler, uygulamanın sunduğu özelliklerle bağlantılıdır.<br><br>Örneğin konum tabanlı bir uygulamanın yakındaki belirli noktaları gösterebilmesi için konum bilgisine ihtiyaç duyulabilir. Bildirim kullanan bir uygulamanın ise bildirim gönderebilmek için bildirim iznine ihtiyacı olabilir.<br><br>MSK Labs uygulamalarında izinlerin mümkün olduğunca uygulamanın gerekli işlevleriyle sınırlı tutulması amaçlanmaktadır.'
+        },
+        {
+          q: '9. MSK Labs uygulamalarında verilerim nerede saklanıyor?',
+          a: 'Verilerin saklanma yöntemi uygulamaya göre değişir.<br><br>Bazı uygulamalar verileri doğrudan cihaz üzerinde yerel olarak saklayabilir. Çevrim içi hizmet kullanan uygulamalarda ise belirli veriler üçüncü taraf hizmetler veya sunucular üzerinden işlenebilir.<br><br>Üçüncü taraf hizmetler tarafından işlenmesi gereken veriler, ilgili hizmetin gerektirdiği işlem tamamlandıktan sonra MSK Labs tarafından kalıcı olarak saklanmaz ve ihtiyaç sona erdiğinde silinir.<br><br>MSK Labs\'ın kendi sunucu altyapısında kullanıcılara ait kişisel verilerin kalıcı olarak tutulması amaçlanmamaktadır.<br><br>Hangi verilerin nerede ve hangi amaçla işlendiği konusunda ilgili uygulamanın gizlilik açıklaması ve MSK Labs Gizlilik Politikası esas alınmalıdır.'
+        },
+        {
+          q: '10. Bir uygulamada hata veya sorun bulursam ne yapmalıyım?',
+          a: 'Bir uygulamada hata, teknik sorun veya beklenmeyen bir davranışla karşılaşırsanız MSK Labs Destek & Talep Merkezi üzerinden hata bildirimi oluşturabilirsiniz.<br><br>Sorunu mümkün olduğunca ayrıntılı açıklamanız; kullandığınız uygulamanın sürümünü, cihaz veya işletim sistemi bilgilerini ve sorunun nasıl tekrarlandığını belirtmeniz, problemin daha hızlı incelenmesine yardımcı olur.'
+        },
+        {
+          q: '11. Yeni özellik veya geliştirme talebinde bulunabilir miyim?',
+          a: 'Evet.<br><br>MSK Labs kullanıcılarından gelen özellik taleplerini, geliştirme önerilerini ve iyileştirme fikirlerini değerlendirmektedir.<br><br>Bir özelliğin uygulanıp uygulanmayacağı; teknik uygulanabilirlik, güvenlik, kullanıcı faydası, geliştirme maliyeti ve projenin genel yönelimi gibi kriterlere göre belirlenebilir.'
+        },
+        {
+          q: '12. MSK Labs\'a yeni bir uygulama fikri önerebilir miyim?',
+          a: 'Evet. Kullanıcılar MSK Labs\'a yeni uygulama fikirleri gönderebilir.<br><br>Önerinizin daha iyi değerlendirilebilmesi için uygulamanın hangi problemi çözdüğünü, kimlere fayda sağlayacağını ve temel olarak nasıl çalışmasını beklediğinizi açıklamanız önerilir.<br><br>Gönderilen fikirlerin değerlendirilmesi, uygulamanın mutlaka geliştirileceği veya yayınlanacağı anlamına gelmez.'
+        },
+        {
+          q: '13. Destek talebimi nasıl takip edebilirim?',
+          a: 'MSK Labs Destek & Talep Merkezi üzerinden gönderilen talepler bir destek bileti olarak değerlendirilir.<br><br>Talep oluştururken verilen bilgiler ve oluşturulan bilet numarası, ilgili başvurunun takip edilmesi ve değerlendirilmesi açısından önemlidir.'
+        },
+        {
+          q: '14. MSK Labs destek taleplerini yapay zekâ ile değerlendiriyor mu?',
+          a: 'MSK Labs destek sisteminde, gönderilen taleplerin sınıflandırılması ve ilgili kategoriye yönlendirilmesine yardımcı olmak amacıyla yapay zekâ destekli işlemler kullanılabilir.<br><br>Yapay zekâ desteğinin kullanılması, kullanıcı taleplerinin otomatik olarak sonuçlandırıldığı anlamına gelmez. Amaç, destek sürecinin daha düzenli ve verimli yürütülmesine yardımcı olmaktır.<br><br>Kişisel veya hassas bilgilerin destek talebine gereksiz şekilde eklenmemesi önerilir.'
+        },
+        {
+          q: '15. MSK Labs\'a nasıl ulaşabilirim?',
+          a: 'Uygulama hataları, özellik talepleri, yeni uygulama fikirleri ve diğer kullanıcı talepleri için öncelikle MSK Labs Destek & Talep Merkezi kullanılabilir.<br><br>Genel iletişim ve diğer konular için MSK Labs\'ın web sitesinde belirtilen iletişim kanalları kullanılabilir.<br><br>Uygulama ile ilgili teknik bir sorun bildiriyorsanız, uygulamanın adı ve sürümü ile birlikte sorunun ayrıntılarını paylaşmanız daha hızlı ve doğru değerlendirme yapılmasını sağlar.'
+        }
+      ],
+      haydinamaza: [
+        {
+          q: 'Ezan sesi arka planda neden çalmadı?',
+          a: 'Android cihazlarda pil tasarrufu kısıtlamaları ezan alarmlarını engelleyebilir. Telefonunuzun Ayarlar > Uygulamalar > HaydiNamaza > Pil bölümüne girerek "Kısıtlamasız" seçeneğini işaretleyiniz.'
+        },
+        {
+          q: 'Kıble açısı yanlış gösteriyor, ne yapmalıyım?',
+          a: 'Pusula sensörünün doğru çalışması için telefonunuzu 8 çizecek şekilde havada bir iki defa sallayarak pusulayı kalibre ediniz ve etrafınızda mıknatıs/metal nesneler olmadığından emin olunuz.'
+        }
+      ],
+      rekatsay: [
+        {
+          q: 'Secde algılama sensörü telefon kılıfıyla çalışır mı?',
+          a: 'Mesafe sensörünü kapatmayan ince ve şeffaf kılıflarla %100 uyumludur. Secde ederken alnınızı sensöre 5-10 cm yaklaştırmanız yeterlidir.'
+        }
+      ],
+      emekli: [],
+      deskpilot: [
+        {
+          q: 'Windows 11 açılışında otomatik başlatma nasıl ayarlanır?',
+          a: 'DeskPilot içi Ayarlar sekmesinden veya Windows Görev Yöneticisi > Başlangıç Uygulamaları menüsünden DeskPilot seçeneğini aktif edebilirsiniz.'
+        }
+      ]
+    },
+    en: {
+      common: [
+        {
+          q: '1. What is MSK Labs?',
+          a: 'MSK Labs is an independent software and technology project dedicated to simplifying daily life, providing practical solutions to specific needs, and enhancing user experience.<br><br>Applications for various platforms, including Android, Desktop, and Web, are developed within MSK Labs. The project aims not only to build applications, but also to establish a sustainable, reliable, and user-centric software ecosystem.'
+        },
+        {
+          q: '2. Are MSK Labs applications free?',
+          a: 'A significant portion of the applications published by MSK Labs is developed for users to use free of charge.<br><br>The license, usage, and distribution terms of each application are specified on its own product page. If different terms apply to an application, its product description shall prevail.<br><br>There are currently no paid applications. Applications offered for a fee in the future will be published in a separate category.'
+        },
+        {
+          q: '3. Are there ads in MSK Labs applications?',
+          a: 'MSK Labs\' core approach is to build useful and usable applications without disrupting user experience with unnecessary pop-up ads during active use.<br><br>Ads will never be present in the main functional core of the applications, nor will intrusive ads be used that force users to watch or unexpectedly pop up during opening and module transitions.<br><br>To keep applications free forever, non-intrusive ads may be placed in optional settings sections like Support Us, Who We Are, About Us, and Update Info.<br><br>Additionally, advertisements may be displayed on both mobile and desktop/web views of <a href="http://www.msklabs.org" target="_blank" style="color:#0284c7; font-weight:600;">http://www.msklabs.org</a> to maintain long-term free access.'
+        },
+        {
+          q: '4. Where can I download MSK Labs applications?',
+          a: 'You can access MSK Labs applications through their respective product pages on the website.<br><br>Depending on the platform and distribution method, you may be redirected to Google Play or official download sources. For your security, please download applications only from official sources specified by MSK Labs.'
+        },
+        {
+          q: '5. Which platforms does MSK Labs develop apps for?',
+          a: 'MSK Labs currently focuses on Android, Windows, and Web platforms. Multi-platform application architectures are also actively developed.<br><br>Platform support may vary depending on the technical structure of each application. Supported operating systems are specified on each application\'s product page.'
+        },
+        {
+          q: '6. Can MSK Labs applications work without an internet connection?',
+          a: 'This depends on the operational model of each application.<br><br>Features that do not require an internet connection are designed to run locally on the device whenever possible. However, apps using live data, maps, third-party services, or cloud backend features will require internet connectivity.<br><br>Offline support details are stated on each product page.'
+        },
+        {
+          q: '7. What personal data do MSK Labs applications collect?',
+          a: 'MSK Labs\' policy is never to collect unnecessary personal data that is not essential for app functionality, and never to use it for secondary purposes.<br><br>The required data depends on each application\'s technical scope. Data access permissions and processing details are clearly disclosed in the app\'s privacy notices and the Privacy Policy.'
+        },
+        {
+          q: '8. Why do applications request location, notification, or other permissions?',
+          a: 'Permissions requested by an application are directly linked to the features it offers.<br><br>For example, a location-based app requires location permissions to display nearby points of interest, while an app using alerts needs notification permissions.<br><br>MSK Labs strictly limits app permissions to essential features only.'
+        },
+        {
+          q: '9. Where is my data stored in MSK Labs applications?',
+          a: 'Data storage methods vary by application.<br><br>Some apps store data locally on your device. Apps using cloud services process necessary data through secure third-party servers.<br><br>Data processed by third-party APIs is not permanently stored by MSK Labs and is deleted once the request ends. MSK Labs does not store personal user data permanently on its own servers.'
+        },
+        {
+          q: '10. What should I do if I find a bug or issue in an application?',
+          a: 'If you encounter a bug, technical issue, or unexpected behavior in an application, you can submit a report via the MSK Labs Support & Feedback Center.<br><br>Providing details such as app version, device model, operating system, and reproduction steps helps resolve issues quickly.'
+        },
+        {
+          q: '11. Can I request new features or enhancements?',
+          a: 'Yes.<br><br>MSK Labs welcomes feature requests, feedback, and improvement ideas from users.<br><br>Implementation decisions depend on technical feasibility, security, user benefit, development cost, and project roadmap.'
+        },
+        {
+          q: '12. Can I propose a new app idea to MSK Labs?',
+          a: 'Yes. Users can submit new application concepts to MSK Labs.<br><br>For better evaluation, please explain what problem the app solves, who it benefits, and how it should function.<br><br>Submitting an idea does not guarantee development or publication.'
+        },
+        {
+          q: '13. How can I track my support request?',
+          a: 'Requests submitted through the MSK Labs Support & Feedback Center are assigned a support ticket number.<br><br>Please keep your ticket details and number for tracking and follow-up communication.'
+        },
+        {
+          q: '14. Does MSK Labs use AI to evaluate support requests?',
+          a: 'AI tools may be used in the MSK Labs support workflow to assist with request categorization and routing.<br><br>AI assistance does not mean automated rejection or instant resolution; it exists to improve workflow efficiency. Please avoid including sensitive personal data in support tickets.'
+        },
+        {
+          q: '15. How can I contact MSK Labs?',
+          a: 'For bug reports, feature requests, and app proposals, please use the MSK Labs Support & Feedback Center.<br><br>For general inquiries, use the contact channels listed on the website. Providing app name and version speeds up technical support response.'
+        }
+      ],
+      haydinamaza: [
+        {
+          q: 'Why didn\'t the Adhan sound play in the background?',
+          a: 'Battery optimization settings on Android devices may block Adhan alarms. Go to Settings > Apps > HaydiNamaza > Battery on your phone and select "Unrestricted".'
+        },
+        {
+          q: 'The Qibla direction seems inaccurate, what should I do?',
+          a: 'To calibrate the compass sensor, wave your phone in a figure-8 pattern in the air a couple of times, and ensure there are no magnetic or metallic objects nearby.'
+        }
+      ],
+      rekatsay: [
+        {
+          q: 'Does the prostration sensor work with a phone case?',
+          a: 'It is 100% compatible with thin or clear cases that do not block the proximity sensor. Simply bring your forehead 5-10 cm close to the sensor during prostration.'
+        }
+      ],
+      emekli: [],
+      deskpilot: [
+        {
+          q: 'How to set auto-start on Windows 11 boot?',
+          a: 'You can enable auto-start within DeskPilot Settings tab or via Windows Task Manager > Startup Apps menu.'
+        }
+      ]
+    },
+    ar: {
+      common: [
+        {
+          q: '1. ما هو MSK Labs؟',
+          a: 'مشروع MSK Labs هو مشروع برمجيات وتكنولوجيا مستقل يهدف إلى تسهيل الحياة اليومية وتقديم حلول عملية لاحتياجات محددة وتحسين تجربة المستخدم.<br><br>يتم تطوير تطبيقات لمنصات مختلفة في MSK Labs، بما في ذلك Android والمكتب والويب. لا يهدف المشروع فقط إلى بناء التطبيقات، بل يهدف أيضًا إلى إنشاء بيئة برمجية مستدامة وموثوقة ومحورية حول المستخدم.'
+        },
+        {
+          q: '2. هل تطبيقات MSK Labs مجانية؟',
+          a: 'تم تطوير جزء كبير من التطبيقات التي تنشرها MSK Labs ليتسنى للمستخدمين استخدامها مجانًا.<br><br>تتم طباعة شروط الترخيص والاستخدام والتوزيع لكل تطبيق على صفحة المنتج الخاصة به.<br><br>لا توجد تطبيقات مدفوعة حاليًا. وسيتم نشر التطبيقات المدفوعة مستقبلاً في فئة منفصلة.'
+        },
+        {
+          q: '3. هل توجد إعلانات في تطبيقات MSK Labs؟',
+          a: 'إن النهج الأساسي لـ MSK Labs هو تطوير تطبيقات مفيدة وقابلة للاستخدام دون إزعاج تجربة المستخدم بإعلانات مفاجئة أثناء الاستخدام النشط.<br><br>لن تتضمن الوظائف الأساسية للتطبيقات إعلانات بقدر الإمكان، ولن يتم استخدام إعلانات قسرية أو مزعجة تظهر فجأة أثناء الفتح أو التنقل.<br><br>لإبقاء التطبيقات مجانية بشكل دائم، قد توجد إعلانات غير مزعجة في أقسام الإعدادات مثل ادعمنا، من نحن، وعن الشركة.<br><br>بالإضافة إلى ذلك، قد توجد إعلانات على الموقع الإلكتروني <a href="http://www.msklabs.org" target="_blank" style="color:#0284c7; font-weight:600;">http://www.msklabs.org</a> في عرض الجوال والمكتب على حد سواء.'
+        },
+        {
+          q: '4. من أين يمكنني تحميل تطبيقات MSK Labs؟',
+          a: 'يمكنك الوصول إلى تطبيقات MSK Labs عبر صفحات المنتجات المخصصة لها على الموقع الإلكتروني.<br><br>حسب المنصة وطريقة التوزيع، قد يتم توجيهك إلى Google Play أو المصادر الرسمية. لحمايتك، يُرجى تحميل التطبيقات فقط من المصادر الرسمية المحددة بواسطة MSK Labs.'
+        },
+        {
+          q: '5. ما هي المنصات التي تطور MSK Labs تطبيقات لها؟',
+          a: 'تركز MSK Labs حاليًا على منصات Android و Windows و Web. كما يتم تطوير تطبيقات تعمل على منصات متعددة في وقت واحد.<br><br>قد يختلف دعم المنصة حسب البنية التقنية لكل تطبيق، وتظهر المنصات المدعومة في صفحة كل منتج.'
+        },
+        {
+          q: '6. هل يمكن لتطبيقات MSK Labs العمل بدون اتصال بالإنترنت؟',
+          a: 'يعتمد ذلك على نموذج عمل كل تطبيق.<br><br>تم تصميم الميزات التي لا تتطلب اتصالاً بالإنترنت لتعمل محليًا على الجهاز قدر الإمكان. أما التطبيقات التي تستخدم بيانات مباشرة أو خرائط أو خدمات سحابية فستحتاج إلى الاتصال بالإنترنت.'
+        },
+        {
+          q: '7. ما هي البيانات الشخصية التي تجمعها تطبيقات MSK Labs؟',
+          a: 'نهج MSK Labs هو عدم جمع البيانات الشخصية غير الضرورية لعمل التطبيق، وعدم استخدامها مطلقًا لأي غرض آخر.<br><br>تختلف البيانات المطلوبة باختلاف البنية التقنية لكل تطبيق، وتوضح تفاصيل الخصوصية في سياسة الخصوصية الخاصة بالمنتج.'
+        },
+        {
+          q: '8. لماذا تطلب التطبيقات أذونات الموقع أو الإشعارات أو أذونات أخرى؟',
+          a: 'ترتبط الأذونات التي يطلبها التطبيق بميزاته مباشرة.<br><br>على سبيل المثال، يحتاج التطبيق المعتمد على الموقع إلى إذن الموقع لعرض النقاط القريبة. تلتزم MSK Labs بتقييد الأذونات إلى الحد الأدنى الوظيفي فقط.'
+        },
+        {
+          q: '9. أين يتم تخزين بياناتي في تطبيقات MSK Labs؟',
+          a: 'تختلف طريقة تخزين البيانات حسب التطبيق.<br><br>تخزن بعض التطبيقات البيانات محليًا على جهازك. وفي الخدمات السحابية يتم معالجة البيانات عبر خوادم موثوقة، ولا تحتفظ MSK Labs بالبيانات الشخصية للمستخدمين بشكل دائم على خوادمها.'
+        },
+        {
+          q: '10. ماذا أفعل إذا وجدت خطأً أو مشكلة في أحد التطبيقات؟',
+          a: 'إذا واجهت خطأً أو مشكلة تقنية، يمكنك تقديم بلاغ عن طريق مركز الدعم والطلبات في MSK Labs.<br><br>تضمين تفاصيل التطبيق وإصداره ومعلومات الجهاز يسرع من عملية الفحص والمعالجة.'
+        },
+        {
+          q: '11. هل يمكنني طلب ميزة جديدة أو تحسين؟',
+          a: 'نعم.<br><br>ترحب MSK Labs باقتراحات الميزات والأفكار الجديدة من المستخدمين.<br><br>يتم تقييم كل طلب بناءً على الجدوى التقنية والأمان والفائدة والتكلفة.'
+        },
+        {
+          q: '12. هل يمكنني اقتراح فكرة تطبيق جديدة لـ MSK Labs؟',
+          a: 'نعم، يمكنك تقديم أفكار تطبيقات جديدة لـ MSK Labs.<br><br>يُفضل توضيح المشكلة التي يحلها التطبيق والفئة المستهدفة وكيفية عمله. لا يعني تقديم الفكرة قبولها للتطوير التلقائي.'
+        },
+        {
+          q: '13. كيف يمكنني متابعة طلب الدعم الخاص بي؟',
+          a: 'يتم تقييم الطلبات المقدمة عبر مركز الدعم كـ تذكرة دعم.<br><br>احتفظ برقم التذكرة والمعلومات المقدمة لمتابعة حالة الطلب.'
+        },
+        {
+          q: '14. هل تستخدم MSK Labs الذكاء الاصطناعي لتقييم طلبات الدعم؟',
+          a: 'قد يُستخدم الذكاء الاصطناعي لتصنيف الطلبات وتوجيهها في نظام الدعم.<br><br>استخدام الذكاء الاصطناعي لا يعني الرد التلقائي النهائي، بل يهدف لتنظيم وتحسين كفاءة خدمة الدعم.'
+        },
+        {
+          q: '15. كيف يمكنني الاتصال بـ MSK Labs؟',
+          a: 'لتقارير الأخطاء وطلبات الميزات واقتراحات التطبيقات، يُفضل استخدام مركز الدعم والطلبات.<br><br>للتواصل العام، تتوفر قنوات الاتصال الرسمية على الموقع الإلكتروني.'
+        }
+      ],
+      haydinamaza: [
+        {
+          q: 'لماذا لم يعمل صوت الأذان في الخلفية؟',
+          a: 'قد تمنع قيود توفير البطارية في أجهزة أندرويد من تشغيل الأذان. انتقل إلى الإعدادات > التطبيقات > HaydiNamaza > البطارية وحدد "غير مقيد".'
+        },
+        {
+          q: 'اتجاه القبلة غير دقيق، ماذا أفعل؟',
+          a: 'لمعايرة مستشعر البوصلة، حرك هاتفك في الهواء على شكل رقم 8 مرتين، وتأكد من عدم وجود أجسام مغناطيسية أو معدنية بالقرب منك.'
+        }
+      ],
+      rekatsay: [
+        {
+          q: 'هل يعمل مستشعر السجود مع غطاء الهاتف؟',
+          a: 'متوافق بنسبة 100% مع الأغطية الرفيعة أو الشفافة التي لا تغطي مستشعر القرب. يكفي تقريب الجبهة مسافة 5-10 سم من المستشعر عند السجود.'
+        }
+      ],
+      emekli: [],
+      deskpilot: [
+        {
+          q: 'كيفية ضبط التشغيل التلقائي عند بدء تشغيل Windows 11؟',
+          a: 'يمكنك تفعيل التشغيل التلقائي من تبويب الإعدادات داخل DeskPilot أو عبر مدير المهام في Windows > تطبيقات البدء.'
+        }
+      ]
+    }
+  };
+
+  let currentAppFaqs = [];
+
+  function loadFaqsForLang(lang) {
+    if (!lang) {
+      try { lang = localStorage.getItem('user_lang'); } catch(e) {}
+    }
+    lang = lang || 'tr';
+
+    const searchInput = document.getElementById('faqSearchInput');
+    if (searchInput) {
+      const placeholders = {"ar":"اكتب سؤالاً أو كلمة مفتاحية...","de":"Frage oder Stichwort eingeben...","en":"Type a question or keyword...","es":"Escribe una pregunta o palabra clave...","fr":"Saisissez une question ou un mot-clé...","id":"Ketik pertanyaan atau kata kunci...","ms":"Taip soalan atau kata kunci...","ru":"Введите вопрос или ключевое слово...","tr":"Soru veya anahtar kelime yazın... (örn: gizlilik, reklam, izinler, indirme)"};
+      searchInput.placeholder = {"ar":"اكتب سؤالاً أو كلمة مفتاحية...","de":"Frage oder Stichwort eingeben...","en":"Type a question or keyword...","es":"Escribe una pregunta o palabra clave...","fr":"Saisissez une question ou un mot-clé...","id":"Ketik pertanyaan atau kata kunci...","ms":"Taip soalan atau kata kunci...","ru":"Введите вопрос или ключевое слово...","tr":"Soru veya anahtar kelime yazın..."}[lang] || "Type a question or keyword...";
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const appId = (urlParams.get('app') || '').toLowerCase().trim();
+
+    if (appId && APPS_CONFIG[appId]) {
+      const appName = APPS_CONFIG[appId].name;
+      document.getElementById('appNameText').innerHTML = `
+        <span>${appName} – FAQ</span>
+        
+        
+      `;
+      document.getElementById('appIconBox').innerHTML = APPS_CONFIG[appId].icon;
+    }
+
+    if (window.MSK_FAQ_EXTRA) Object.assign(FAQ_DATABASE, window.MSK_FAQ_EXTRA);
+    const langDb = FAQ_DATABASE[lang] || FAQ_DATABASE['en'];
+    const specificFaqs = (appId && langDb[appId]) ? langDb[appId] : [];
+    const commonFaqs = langDb['common'] || [];
+
+    currentAppFaqs = [...specificFaqs, ...commonFaqs];
+    filterFaq();
+  }
+
+  function applyPageLang(lang, saveToStorage) {
+    if (!lang) lang = 'tr';
+    if (saveToStorage !== false) {
+      try { localStorage.setItem('user_lang', lang); } catch(e) {}
+    }
+    document.body.className = 'lang-' + lang;
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+    document.querySelectorAll('.lang-switcher button').forEach(function(btn) {
+      if (btn.getAttribute('data-lang') === lang) btn.classList.add('active');
+      else if (btn.getAttribute('data-lang')) btn.classList.remove('active');
+    });
+
+    loadFaqsForLang(lang);
+  }
+
+  window.addEventListener('languageChanged', function(e) {
+    if (e.detail && e.detail.lang) {
+      loadFaqsForLang(e.detail.lang);
+    }
+  });
+
+  function toggleFaq(btn) {
+    const card = btn.parentElement;
+    card.classList.toggle('open');
+  }
+
+  function renderFaqs(faqList) {
+    const container = document.getElementById('faqAccordionGroup');
+    container.innerHTML = '';
+
+    if (!faqList || faqList.length === 0) {
+      const currentLang = (document.documentElement.getAttribute('lang') || 'en').toLowerCase().slice(0, 2);
+      const emptyMsg = {"ar":"لم يتم العثور على أسئلة مطابقة. يُرجى تقديم استفسارك عبر نموذج الدعم المباشر.","de":"Keine passenden Fragen gefunden. Bitte nutzen Sie das Support-Formular.","en":"No matching questions found. Please submit your inquiry via the support form.","es":"No se encontraron preguntas coincidentes. Envía tu consulta por el formulario de soporte.","fr":"Aucune question correspondante. Envoyez votre demande via le formulaire de support.","id":"Tidak ada pertanyaan yang cocok. Silakan kirim pertanyaan melalui formulir dukungan.","ms":"Tiada soalan yang sepadan. Sila hantar pertanyaan melalui borang sokongan.","ru":"Подходящие вопросы не найдены. Отправьте запрос через форму поддержки.","tr":"Aradığınız kriterlere uygun soru bulunamadı. Lütfen canlı destek formuyla bize iletin."}[currentLang] || "No matching questions found. Please submit your inquiry via the support form.";
+      container.innerHTML = `<div style="text-align:center; padding:2rem; color:#64748b;">${emptyMsg}</div>`;
+      return;
+    }
+
+    faqList.forEach((item, index) => {
+      const card = document.createElement('div');
+      card.className = 'faq-item-card';
+      card.innerHTML = `
+        <button class="faq-question-btn" onclick="toggleFaq(this)">
+          <span class="faq-question-title">${item.q}</span>
+          <span class="arrow-icon">▶</span>
+        </button>
+        <div class="faq-answer-content">
+          <p style="margin: 0; padding: 0.25rem 0;">${item.a}</p>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function filterFaq() {
+    const query = document.getElementById('faqSearchInput').value.toLowerCase().trim();
+    if (!query) {
+      renderFaqs(currentAppFaqs);
+      return;
+    }
+    const filtered = currentAppFaqs.filter(item => 
+      item.q.toLowerCase().includes(query) || 
+      item.a.toLowerCase().replace(/<[^>]*>/g, '').toLowerCase().includes(query)
+    );
+    renderFaqs(filtered);
+  }
+
+  // Sayfa Yüklenme Anı Başlatıcısı
+  (function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const appId = (urlParams.get('app') || '').toLowerCase().trim();
+    const pathMatch = (window.location.pathname || '').match(/^\/(ar|de|en|es|fr|id|ms|ru|tr)(\/|$)/i);
+    const langParam = (pathMatch ? pathMatch[1].toLowerCase() : null) || urlParams.get('lang');
+    let savedLang = null;
+    let saveToStorage = true;
+    try { savedLang = localStorage.getItem('user_lang'); } catch(e) {}
+    
+    let activeLang = null;
+    if (langParam) {
+      activeLang = langParam.toLowerCase();
+      saveToStorage = false;
+    } else if (savedLang) {
+      activeLang = savedLang;
+    } else {
+      const sysLang = (navigator.language || '').toLowerCase();
+      if (sysLang.indexOf('tr') === 0) activeLang = 'tr';
+      else if (sysLang.indexOf('ar') === 0) activeLang = 'ar';
+      else if (sysLang.indexOf('en') === 0) activeLang = 'en';
+      else activeLang = 'tr';
+      saveToStorage = false;
+    }
+
+    applyPageLang(activeLang || 'de', false);
+
+    // Destek Butonuna App İlettiyse Parametre Ekle
+    if (appId) {
+      document.getElementById('supportCtaBtn').href = 'destek.html?app=' + appId;
+    }
+
+    // Header Rozet Bilgisini Güncelle
+    if (appId && APPS_CONFIG[appId]) {
+      document.getElementById('appNameText').innerText = APPS_CONFIG[appId].name + ' – FAQ';
+      document.getElementById('appIconBox').innerHTML = APPS_CONFIG[appId].icon;
+    }
+  })();
+</script>
+
+<!-- Standart Alt Footer Menusu -->
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/de/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Startseite</a> |
+    <a href="/de/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Ramadan-Tagebuch</a> |
+    <a href="/de/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
+    <a href="/de/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Unsere Apps</a> |
+    <a href="/de/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Über uns</a> |
+    <a href="/de/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Wer wir sind</a> |
+    <a href="/de/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Kontakt</a>
+  </div>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/de/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Übersicht</a> |
+    <a href="/de/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Support</a> |
+    <a href="/de/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">FAQ</a> |
+    <a href="/de/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Datenschutz</a> |
+    <a href="/de/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Cookie-Richtlinie</a> |
+    <a href="/de/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Datenschutz (KVKK)</a> |
+    <a href="/de/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Nutzungsbedingungen</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. Alle Rechte vorbehalten.
+  </p>
+</footer>
+<script src="/assets/js/layout.js?v=20261208_01"></script>
+</body>
+</html>

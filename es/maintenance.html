@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Mantenimiento programado | MSK Labs</title>
+  <meta name="description" content="Los servicios de MSK Labs no están disponibles temporalmente debido a tareas programadas de mantenimiento y mejora.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="canonical" href="https://msklabs.org/es/maintenance.html">
+  <link rel="alternate" hreflang="ar" href="https://msklabs.org/ar/maintenance.html">
+  <link rel="alternate" hreflang="de" href="https://msklabs.org/de/maintenance.html">
+  <link rel="alternate" hreflang="en" href="https://msklabs.org/en/maintenance.html">
+  <link rel="alternate" hreflang="es" href="https://msklabs.org/es/maintenance.html">
+  <link rel="alternate" hreflang="fr" href="https://msklabs.org/fr/maintenance.html">
+  <link rel="alternate" hreflang="id" href="https://msklabs.org/id/maintenance.html">
+  <link rel="alternate" hreflang="ms" href="https://msklabs.org/ms/maintenance.html">
+  <link rel="alternate" hreflang="ru" href="https://msklabs.org/ru/maintenance.html">
+  <link rel="alternate" hreflang="tr" href="https://msklabs.org/tr/maintenance.html">
+  <link rel="alternate" hreflang="x-default" href="https://msklabs.org/tr/maintenance.html">
+
+  <script>
+    (function(){
+      var t = localStorage.getItem("user_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/global.css?v=57">
+  <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
+
+  <style>
+    .maintenance-wrapper {
+      min-height: calc(100vh - 280px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      width: 100%;
+    }
+    .maintenance-card {
+      background: var(--bg-card, #ffffff);
+      border: 1px solid var(--border-color, #cbd5e1);
+      border-radius: 24px;
+      padding: 48px 32px;
+      max-width: 620px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      backdrop-filter: blur(12px);
+      position: relative;
+    }
+    .maintenance-icon-wrap {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 20px auto;
+      border-radius: 20px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      animation: pulseGlow 2.5s infinite ease-in-out;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(245, 158, 11, 0); }
+      50% { transform: scale(1.04); box-shadow: 0 0 20px rgba(245, 158, 11, 0.25); }
+    }
+    .maintenance-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.15);
+      color: #d97706;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 4px 14px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    [data-theme="dark"] .maintenance-badge {
+      color: #fbbf24;
+    }
+    .maintenance-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-main, #0f172a);
+      margin: 0 0 14px 0;
+      line-height: 1.3;
+    }
+    .maintenance-desc {
+      font-size: 0.98rem;
+      color: var(--text-muted, #475569);
+      line-height: 1.65;
+      margin: 0 0 20px 0;
+    }
+    .eta-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: rgba(2, 132, 199, 0.08);
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      color: #0284c7;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 28px;
+    }
+    [data-theme="dark"] .eta-box {
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+    .maintenance-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-color, #0284c7);
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-surface, #f1f5f9);
+      color: var(--text-main, #0f172a);
+      padding: 12px 24px;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid var(--border-color, #cbd5e1);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      background: var(--bg-surface-hover, #e2e8f0);
+      transform: translateY(-2px);
+    }
+  </style>
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/analytics.js"></script>
+  <link rel="stylesheet" href="/assets/css/lang-switcher.css?v=1">
+  <script src="/assets/js/lang-cookie.js?v=1" defer></script>
+</head>
+<body class="lang-es">
+
+<header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle">
+        <span>⚙️ BAKIM MODU</span>
+      </div>
+      <div class="header-logo-center">
+        <a href="/es/" title="MSK Labs Ana Sayfa">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher" style="display:inline-flex;align-items:center;">
+          <details class="msk-lang-dd" aria-label="Seleccionar idioma">
+          <summary title="Seleccionar idioma">ES ▾</summary>
+          <div class="msk-lang-dd-list"><a href="/ar/maintenance.html" data-msk-lang="ar" hreflang="ar" lang="ar"><span>العربية</span><span class="code">AR</span></a><a href="/de/maintenance.html" data-msk-lang="de" hreflang="de" lang="de"><span>Deutsch</span><span class="code">DE</span></a><a href="/en/maintenance.html" data-msk-lang="en" hreflang="en" lang="en"><span>English</span><span class="code">EN</span></a><a href="/es/maintenance.html" data-msk-lang="es" hreflang="es" lang="es" aria-current="true"><span>Español</span><span class="code">ES</span></a><a href="/fr/maintenance.html" data-msk-lang="fr" hreflang="fr" lang="fr"><span>Français</span><span class="code">FR</span></a><a href="/id/maintenance.html" data-msk-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span><span class="code">ID</span></a><a href="/ms/maintenance.html" data-msk-lang="ms" hreflang="ms" lang="ms"><span>Bahasa Melayu</span><span class="code">MS</span></a><a href="/ru/maintenance.html" data-msk-lang="ru" hreflang="ru" lang="ru"><span>Русский</span><span class="code">RU</span></a><a href="/tr/maintenance.html" data-msk-lang="tr" hreflang="tr" lang="tr"><span>Türkçe</span><span class="code">TR</span></a></div>
+        </details>
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Cambiar tema">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Abrir/cerrar menú" onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/es/">Inicio</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/ramazan/">Diario de Ramadán</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/blog/">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/apps.html">Nuestras Apps</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/about.html">Acerca de</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/destek.html">Soporte</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/contact.html">Contacto</a>
+      </nav>
+    </div>
+  </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/es/">🏠 Inicio</a>
+    <a href="/es/ramazan/">🌙 Diario de Ramadán</a>
+    <a href="/es/blog/">✍️ Blog</a>
+    <a href="/es/apps.html">📱 Nuestras Apps</a>
+    <a href="/es/about.html">ℹ️ Acerca de</a>
+    <a href="/es/destek.html">🎫 Soporte</a>
+    <a href="/es/contact.html">📞 Contacto</a>
+  </div>
+</header>
+
+<div class="layout-wrapper">
+  <main class="maintenance-wrapper">
+    <div class="maintenance-card">
+      <div class="maintenance-icon-wrap" aria-hidden="true">
+        ⚙️
+      </div>
+
+      <div class="maintenance-badge">Modo de mantenimiento programado</div>
+
+      <h1 class="maintenance-title" id="m-title">Nuestro sistema está temporalmente en mantenimiento</h1>
+
+      <p class="maintenance-desc" id="m-desc">
+        Estamos realizando actualizaciones programadas en nuestra infraestructura para ofrecer una experiencia mejor e ininterrumpida. Nuestra página volverá a estar en línea en breve.
+      </p>
+
+      <div class="eta-box" id="m-eta-box" style="display: none;">
+        <span>⏱️</span>
+        <span>Tahmini Tamamlanma: <strong id="m-eta-val">--:--</strong></span>
+      </div>
+
+      <div class="maintenance-actions">
+        <a href="/es/" class="btn-primary">🏠 Ana Sayfaya Dön</a>
+        <a href="/es/status.html" class="btn-secondary">📊 Sistem Durumu</a>
+        <button type="button" onclick="location.reload()" class="btn-secondary">🔄 Yenile</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/es/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Inicio</a> |
+    <a href="/es/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Diario de Ramadán</a> |
+    <a href="/es/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
+    <a href="/es/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Nuestras Apps</a> |
+    <a href="/es/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Acerca de</a> |
+    <a href="/es/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Quiénes somos</a> |
+    <a href="/es/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Contacto</a>
+  </div>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/es/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Vitrina</a> |
+    <a href="/es/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Soporte</a> |
+    <a href="/es/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Preguntas frecuentes</a> |
+    <a href="/es/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Privacidad</a> |
+    <a href="/es/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Política de cookies</a> |
+    <a href="/es/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Protección de datos</a> |
+    <a href="/es/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Términos de uso</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. Todos los derechos reservados.
+  </p>
+</footer>
+
+<script src="/assets/js/layout.js?v=20261208_01" defer></script>
+<script>
+  (function(){
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var customTitle = params.get('title') || params.get('section');
+      var customMsg = params.get('msg');
+      var customEta = params.get('eta');
+
+      if (customTitle) {
+        var tElem = document.getElementById('m-title');
+        if (tElem) tElem.textContent = decodeURIComponent(customTitle) + ' — Bakımda';
+      }
+
+      if (customMsg) {
+        var dElem = document.getElementById('m-desc');
+        if (dElem) dElem.textContent = decodeURIComponent(customMsg);
+      }
+
+      if (customEta) {
+        showEta(decodeURIComponent(customEta));
+      } else {
+        fetch('/api/v1/maintenance')
+          .then(function(res){ return res.json(); })
+          .then(function(data){
+            if (data && data.maintenance) {
+              var m = data.maintenance;
+              if (m.eta) showEta(m.eta);
+              if (m.message && !customMsg) {
+                var desc = document.getElementById('m-desc');
+                if (desc) desc.textContent = m.message;
+              }
+            }
+          })
+          .catch(function(){});
+      }
+    } catch (e) {}
+
+    function showEta(val) {
+      if (!val || val.trim() === '') return;
+      var box = document.getElementById('m-eta-box');
+      var vTr = document.getElementById('m-eta-val');
+      if (box) box.style.display = 'inline-flex';
+      if (vTr) vTr.textContent = val;
+    }
+  })();
+</script>
+</body>
+</html>

@@ -3,6 +3,11 @@
 > 28.12.2026 - 14:43: **9 Dilli Statik HTML (`ml`) Geçiş Kararı ve Dal Ayrımı:**
 > - **Dal düzeni:** Mevcut canlı TR sürümü **`tr`** yedek dalına donduruldu; 9 dilli temiz saf statik HTML mimarisi için **`ml`** geliştirme dalı açıldı (eski dinamik `TR+EN+AR+JS` sürümü **`js`** dalında yedekli kalmaya devam eder). Tüm dal açıklamaları `AGENTS.md` §4'e işlendi.
 > - **Hedef mimari (`AGENTS.md` §7):** 9 eşit alt klasör (`/tr/`, `/en/`, `/ar/`, `/fr/`, `/de/`, `/ru/`, `/es/`, `/ms/`, `/id/`), tarafsız `/` yönlendiricisi (`Accept-Language`, botlar hariç, `msk_lang` çerezi), eski TR kök yolları için `301` yönlendirme, tema ikonunun `10px` solunda ISO sıralı özgün-adlı açılır liste, karşılıklı `hreflang` + `canonical` + `ar` için `dir="rtl"` + `sitemap.xml` ve build-time tek kaynaklı üretim.
+> - **Ramazan Ajandası mobil geçiş notu (28.12.2026 - 14:54):** Mevcut tek `<iframe>` `src` değiştirme yapısı (`ramazan-ui.js`) her dil geçişinde belgeyi sıfırdan yükleyip yeniden boyutlandırıyor. `ml` mimarisinde mobil RAM ve senkronizasyon riskine girmemek için çoklu gizli `iframe` yerine **her dil için ayrı statik sayfa** (`/tr/ramazan/`, `/en/ramazan/`, ...) kullanılacak; `ramazan-ui.js`/`ramazan-sync.js` dili `?lang=` yerine `/xx/` yolundan okuyacak.
+
+## ML-I18N-001 — 9 Dilli Saf Statik HTML (`ml`) Mimarisi [ ]
+- **Detaylı Takip Dosyası:** Tüm kurallar, kaynak yolları (`blogs` + `UcAylar`), reklam/SEO gömme şartları ve 5 aşamalı kontrol listesi **`tasks_ml.md`** dosyasına taşındı (`30.12.2026 - 10:11`).
+- **Özet:** 9 eşit alt klasör (`/ar/`, `/de/`, `/en/`, `/es/`, `/fr/`, `/id/`, `/ms/`, `/ru/`, `/tr/`), **%100 saf statik HTML** (sıfır JS metin basımı), tarafsız `/` yönlendiricisi, `_redirects` (`301`), Yandex RTB + AdSense + SEO/hreflang/canonical gömülmesi.
 
 > 28.12.2026 - 14:01: Yandex RTB reklam boyutları sabitlendi ve `yandex-ads.js?v=5` olarak 35 aktif HTML sayfasında güncellendi (`3cc0667`).
 > - **Yandex Advertising Network / RTB (public):** Site ID `20739662` — `assets/js/yandex-ads.js?v=5` ile 4 blok: `R-A-20739662-1` (Sol Dikey `160×600`, `width:160px`, `>=1250px`), `R-A-20739662-2` (Sağ Dikey `160×600`, `width:160px`, `>=1250px`), `R-A-20739662-3` (Alt Yatay `970×90`, CSS: `max-width:994px; max-height:90px; overflow:hidden`), `R-A-20739662-4` (Orta Yatay hedef `90px` yükseklik / CSS: `max-width:728px`; şu an aktif sayfalarda kullanılmıyor, ekleneceği zaman `max-height:90px; overflow:hidden` uygulanacak). `hesap.html` ve `kitap/{tr,en,ar}.html` hariç; `@media print` ile yazdırmada gizli. *(Şifre, telefon ve kişisel veriler repo içine yazılmaz.)*
@@ -18,7 +23,7 @@
 
 > 09.12.2026 - 10:49: Kullanıcının mevcut ve uzun dönemli TR kullanım kapsamı AGENTS.md dosyasına kaydedildi; Analytics ve AdSense değerlendirmesi bu kapsamda ele alındı.
 
-> **AI Kod Ajanı Talimatı:** Her görevde yalnızca ilgili dosyalara cerrahi müdahale yapın, mevcut çalışan yapıları bozmayın ve doğrulamadan `[x]` işaretlemeyin. Zorunlu çoklu dil: **TR / EN / AR (RTL)** korunmalıdır.
+> **AI Kod Ajanı Talimatı (28.12.2026 - 15:48 Güncel):** Her görevde yalnızca ilgili dosyalara cerrahi müdahale yapın, mevcut çalışan yapıları bozmayın ve doğrulamadan `[x]` işaretlemeyin. `ml` dalında hedef çoklu dil kapsamı: **9 eşit alt klasör (`ar` [RTL], `de`, `en`, `es`, `fr`, `id`, `ms`, `ru`, `tr`)** (`AGENTS.md` §7).
 
 ---
 

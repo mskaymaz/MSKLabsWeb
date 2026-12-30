@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RekatSay – Penghitung Rakaat &amp; Ibadah Cerdas | MSK Labs</title>
+    <meta name="description" content="RekatSay adalah aplikasi gratis dan aman dari MSK Labs dengan dukungan sensor presisi yang memudahkan pelacakan rakaat saat salat.">
+    
+    <meta name="theme-color" content="#0f172a">
+    <link rel="canonical" href="https://msklabs.org/id/apps/rekatsay.html">
+  <link rel="alternate" hreflang="ar" href="https://msklabs.org/ar/apps/rekatsay.html">
+  <link rel="alternate" hreflang="de" href="https://msklabs.org/de/apps/rekatsay.html">
+  <link rel="alternate" hreflang="en" href="https://msklabs.org/en/apps/rekatsay.html">
+  <link rel="alternate" hreflang="es" href="https://msklabs.org/es/apps/rekatsay.html">
+  <link rel="alternate" hreflang="fr" href="https://msklabs.org/fr/apps/rekatsay.html">
+  <link rel="alternate" hreflang="id" href="https://msklabs.org/id/apps/rekatsay.html">
+  <link rel="alternate" hreflang="ms" href="https://msklabs.org/ms/apps/rekatsay.html">
+  <link rel="alternate" hreflang="ru" href="https://msklabs.org/ru/apps/rekatsay.html">
+  <link rel="alternate" hreflang="tr" href="https://msklabs.org/tr/apps/rekatsay.html">
+  <link rel="alternate" hreflang="x-default" href="https://msklabs.org/tr/apps/rekatsay.html">
+    <meta property="og:title" content="RekatSay – Penghitung Rakaat &amp; Ibadah Cerdas | MSK Labs">
+    <meta property="og:description" content="RekatSay adalah aplikasi gratis dan aman dari MSK Labs dengan dukungan sensor presisi yang memudahkan pelacakan rakaat saat salat.">
+    <meta property="og:url" content="https://msklabs.org/apps/rekatsay">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://msklabs.org/img/MSKLabsLogo.svg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "RekatSay",
+      "operatingSystem": "Android, iOS",
+      "applicationCategory": "LifestyleApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "RekatSay; namaz esnasında rekat takibini kolaylaştıran, hassas sensör destekli, ücretsiz ve güvenli MSK Labs uygulamasıdır.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "MSK Labs",
+        "url": "https://msklabs.org/"
+      }
+    }
+    </script>
+    <script>!function(){var t=localStorage.getItem("user_theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"===t&&document.documentElement.setAttribute("data-theme","dark")}()</script>
+
+    <!-- Google Fonts: Inter & Global Stylesheet -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/global.css?v=59">
+    
+    <style>
+      /* Üst Navigasyon */
+      .top-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: var(--text-main, #334155);
+        font-weight: 600;
+        font-size: 0.95rem;
+        background: var(--bg-card, #fff);
+        padding: 8px 16px;
+        border-radius: 8px;
+        border: 1px solid var(--border-color, #cbd5e1);
+        box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+        transition: all 0.2s ease;
+      }
+
+      .back-btn:hover {
+        background: var(--bg-surface-hover, #f1f5f9);
+        color: var(--primary-color, #2563eb);
+        transform: translateX(-3px);
+      }
+
+      /* Uygulama Hero Kartı */
+      .detail-card {
+        background: var(--bg-card, #ffffff);
+        border: 1px solid var(--border-color, #cbd5e1);
+        border-radius: 16px;
+        padding: 40px;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.03);
+        margin-bottom: 30px;
+      }
+
+      .app-header {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        margin-bottom: 24px;
+      }
+
+
+
+      .app-title-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .app-title-group h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0;
+        color: var(--text-main, #0f172a);
+      }
+
+      .badges {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .badge {
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .badge-platform {
+        background: var(--bg-surface, #eef2ff);
+        color: var(--primary-color, #2563eb);
+        border: 1px solid var(--border-color, #cbd5e1);
+      }
+
+      .badge-status {
+        background: var(--bg-surface, #fffbeb);
+        color: var(--text-main, #b45309);
+        border: 1px solid var(--border-color, #fef3c7);
+      }
+
+      .app-description {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        color: var(--text-muted, #334155);
+        margin-bottom: 30px;
+      }
+
+      .features-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 16px;
+        color: var(--text-main, #0f172a);
+        border-bottom: 2px solid var(--border-color, #f3f4f6);
+        padding-bottom: 8px;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+        margin-bottom: 30px;
+      }
+
+      .feature-box {
+        background: var(--bg-surface, #f9fafb);
+        border: 1px solid var(--border-color, #f3f4f6);
+        border-radius: 12px;
+        padding: 16px 20px;
+      }
+
+      .feature-box h4 {
+        margin: 0 0 6px 0;
+        font-size: 1rem;
+        color: var(--text-main, #0f172a);
+      }
+
+      .feature-box p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--text-muted, #334155);
+        line-height: 1.45;
+      }
+
+      .action-btn-container {
+        text-align: center;
+        padding-top: 10px;
+      }
+
+      .status-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--bg-surface, #f3f4f6);
+        color: var(--text-main, #334155);
+        font-weight: 600;
+        padding: 14px 28px;
+        border-radius: 10px;
+        border: 1px dashed var(--border-color, #d1d5db);
+        font-size: 1rem;
+      }
+
+      @media (max-width: 600px) {
+        .portfolio-container { padding: 20px 12px 40px 12px; }
+        .detail-card { padding: 24px 16px; }
+        .app-header { gap: 16px; }
+        .app-big-icon { width: 60px; height: 60px; font-size: 32px; border-radius: 14px; }
+        .app-title-group h1 { font-size: 1.5rem; }
+        .app-description { font-size: 0.95rem; }
+        .features-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+    <!-- MSK Labs Favicon & Kısayol İkonları -->
+    <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
+    <link rel="shortcut icon" href="/img/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/analytics.js"></script>
+  <script src="/assets/js/layout.js?v=20261208_01"></script>
+    <meta name="google-adsense-account" content="ca-pub-2352990136419931">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2352990136419931" crossorigin="anonymous"></script>
+  <script src="/assets/js/yandex-ads.js?v=5" defer></script>
+  <link rel="stylesheet" href="/assets/css/lang-switcher.css?v=1">
+  <script src="/assets/js/lang-cookie.js?v=1" defer></script>
+</head>
+<body class="lang-id">
+
+<header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle"><span>📱 APLIKASI KAMI</span></div>
+      <div class="header-logo-center">
+        <a href="/id/" title="MSK Labs Beranda">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher" style="display:inline-flex;align-items:center;">
+          <details class="msk-lang-dd" aria-label="Pilih Bahasa">
+          <summary title="Pilih Bahasa">ID ▾</summary>
+          <div class="msk-lang-dd-list"><a href="/ar/apps/rekatsay.html" data-msk-lang="ar" hreflang="ar" lang="ar"><span>العربية</span><span class="code">AR</span></a><a href="/de/apps/rekatsay.html" data-msk-lang="de" hreflang="de" lang="de"><span>Deutsch</span><span class="code">DE</span></a><a href="/en/apps/rekatsay.html" data-msk-lang="en" hreflang="en" lang="en"><span>English</span><span class="code">EN</span></a><a href="/es/apps/rekatsay.html" data-msk-lang="es" hreflang="es" lang="es"><span>Español</span><span class="code">ES</span></a><a href="/fr/apps/rekatsay.html" data-msk-lang="fr" hreflang="fr" lang="fr"><span>Français</span><span class="code">FR</span></a><a href="/id/apps/rekatsay.html" data-msk-lang="id" hreflang="id" lang="id" aria-current="true"><span>Bahasa Indonesia</span><span class="code">ID</span></a><a href="/ms/apps/rekatsay.html" data-msk-lang="ms" hreflang="ms" lang="ms"><span>Bahasa Melayu</span><span class="code">MS</span></a><a href="/ru/apps/rekatsay.html" data-msk-lang="ru" hreflang="ru" lang="ru"><span>Русский</span><span class="code">RU</span></a><a href="/tr/apps/rekatsay.html" data-msk-lang="tr" hreflang="tr" lang="tr"><span>Türkçe</span><span class="code">TR</span></a></div>
+        </details>
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Ubah Tema">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Buka/Tutup Menu" onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/id/">Beranda</a>
+        <span class="nav-divider">|</span>
+        <a href="/id/ramazan/">Jurnal Ramadan</a>
+        <span class="nav-divider">|</span>
+        <a href="/id/blog/">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/id/apps.html" class="active-nav-link" aria-current="page">Aplikasi Kami</a>
+        <span class="nav-divider">|</span>
+        <a href="/id/about.html">Tentang</a>
+        <span class="nav-divider">|</span>
+        <a href="/id/destek.html">Dukungan</a>
+        <span class="nav-divider">|</span>
+        <a href="/id/contact.html">Kontak</a>
+      </nav>
+    </div>
+  </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/id/">🏠 Beranda</a>
+    <a href="/id/ramazan/">🌙 Jurnal Ramadan</a>
+    <a href="/id/blog/">✍️ Blog</a>
+    <a href="/id/apps.html" class="active-nav-link" aria-current="page">📱 Aplikasi Kami</a>
+    <a href="/id/about.html">ℹ️ Tentang</a>
+    <a href="/id/destek.html">🎫 Dukungan</a>
+    <a href="/id/contact.html">📞 Kontak</a>
+  </div>
+</header>
+
+<div class="layout-wrapper">
+  <div class="portfolio-container">
+
+    <!-- Dil Destek Uyarısı & Çeviri Talebi Kutusu (Sadece EN ve AR dillerinde görünür) -->
+    
+
+    <!-- Uygulama Kartı -->
+    <div class="detail-card">
+      <div class="app-header">
+        <div class="app-big-icon"><img src="/media/rekatsay/icon.png" alt="RekatSay"></div>
+        <div class="app-title-group">
+          <h1>RekatSay</h1>
+          <div class="badges">
+            <span class="badge badge-platform">
+              <span>📱 Solusi Seluler</span>
+              
+              
+            </span>
+            <span class="badge badge-status">
+              <span>✨ v1.3.2 Rilis</span>
+              
+              
+            </span>
+            <span class="badge badge-free">
+              <span>🆓 Gratis.</span>
+              
+              
+            </span>
+          </div>
+          <a href="#download-section" class="hero-download-btn">
+            <span>🚀 Unduh Aplikasi</span>
+            
+            
+          </a>
+        </div>
+
+        <!-- Sağ Taraf: Global Dil Durumu & Laboratuvar Talep Butonları -->
+        <div class="app-header-right">
+          <div class="global-status-panel">
+            <span>🌐 Status Bahasa: <strong class="status-tag active">Bahasa Aplikasi: Turki (segera bahasa lain)</strong></span>
+            
+            
+          </div>
+          
+          
+
+          
+          
+
+          <a href="/media/rekatsay/guides/RekatSay_Kullanim_Kilavuzu_TR.pdf" target="_blank" rel="noopener noreferrer" download="RekatSay_Kullanim_Kilavuzu_TR.pdf" class="hero-guide-btn" title="Panduan Pengguna (PDF)">
+            <span>📖 Panduan Pengguna (PDF)</span>
+          </a>
+          <a href="/media/rekatsay/guides/RekatSay_Kullanim_Kilavuzu_TR" target="_blank" rel="noopener noreferrer" class="hero-guide-btn" title="Baca Panduan di Web">
+            <span>🌐 Baca di Web</span>
+          </a>
+
+          
+          
+
+          
+          
+        </div>
+      </div>
+
+      <div class="app-description">
+        <span>
+          <strong>RekatSay</strong>; namaz esnasında rekat ve secde sayılarını karıştırmadan, ibadetinize tam odaklanmanızı sağlamak amacıyla geliştirilmiş minimalist ve akıllı bir mobil uygulamadır. Sade ve sakin arayüz, temassız otomatik algılama ve yüksek gizlilik ilkeleri doğrultusunda tasarlanmıştır. Kamera veya yüz tanıma gibi müdahaleci yöntemler kullanmaz; tüm işlemler cihazınızın yerel sensörleri üzerinden %100 çevrimdışı ve güvenle gerçekleştirilir.
+          <br><br>
+          <strong>Cara Menggunakan?</strong> Buka aplikasi, tekan tombol mulai di tengah, lalu letakkan ponsel di dekat tempat sujud.<br>
+          <small style="opacity:0.85; display:inline-block; margin-top:4px;"><em>(Perhatian pengguna: Aplikasi tidak bekerja optimal dalam kondisi cahaya terlalu terang, gelap gulita, atau saat cahaya datang dominan dari samping.)</em></small>
+        </span>
+        
+        
+      </div>
+
+      <div class="features-title">
+        <span>Fitur Unggulan</span>
+        
+        
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <h4>🖐️ 
+            <span>Deteksi Sujud Otomatis Tanpa Sentuh</span>
+            
+            
+          </h4>
+          <p>
+            <span>Memanfaatkan sensor jarak dan cahaya pada perangkat Anda untuk mendeteksi gerakan sujud tanpa sentuh; algoritma cerdasnya mencegah hitungan salah atau ganda.</span>
+            
+            
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <h4>📿 
+            <span>Penghitung Rakaat &amp; Sujud</span>
+            
+            
+          </h4>
+          <p>
+            <span>Menampilkan jumlah rakaat dan sujud secara jelas di layar selama salat berlangsung untuk mencegah pikiran terpecah saat beribadah.</span>
+            
+            
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <h4>🎯 
+            <span>Kalibrasi Mudah &amp; Pengaturan Sensor</span>
+            
+            
+          </h4>
+          <p>
+            <span>Menyediakan pengaturan kalibrasi dan sensitivitas sensor yang praktis sesuai jarak penempatan ponsel di lantai.</span>
+            
+            
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <h4>🌙 
+            <span>Mode Terang / Gelap</span>
+            
+            
+          </h4>
+          <p>
+            <span>Melalui tombol Toggle praktis di kanan atas layar, Anda dapat berpindah dengan mudah antara tema terang dan gelap (Mode Gelap).</span>
+            
+            
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <h4>🕊️ 
+            <span>Desain Tenang &amp; Minimalis</span>
+            
+            
+          </h4>
+          <p>
+            <span>Dengan warna yang nyaman di mata serta struktur tanpa iklan dan gamifikasi (poin/lencana), aplikasi ini selaras penuh dengan kesungguhan dalam beribadah.</span>
+            
+            
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <h4>🔒 
+            <span>100% Luring &amp; Privasi Penuh</span>
+            
+            
+          </h4>
+          <p>
+            <span>Tidak ada pengenalan wajah, perekaman gambar, maupun suara; seluruh data disimpan di memori lokal perangkat, tanpa akun, dan hemat baterai.</span>
+            
+            
+          </p>
+        </div>
+      </div>
+
+      <!-- İndirme ve Yayın Kanalları Alanı -->
+      <div id="download-section" class="download-section">
+        <div class="download-section-title">
+          <span>
+            <span>📥 Opsi Unduhan</span>
+            
+            
+          </span>
+          <span class="download-version-badge">
+            <span>Versi Aplikasi: <strong>v1.3.2</strong></span>
+            
+            
+          </span>
+        </div>
+
+        <div class="download-grid">
+          <!-- Google Play Store (Pasif) -->
+          <div class="download-card disabled">
+            <div class="download-card-header">
+              <div class="download-card-icon">
+                <img src="/assets/img/store/google-play.png" alt="Google Play" class="store-brand-icon">
+              </div>
+              <div class="download-card-title">Google Play</div>
+            </div>
+            <div class="download-card-status">
+              <span>Belum aktif — Segera hadir</span>
+              
+              
+            </div>
+            <span class="download-tag tag-soon">
+              <span>🛠️ Sedang Disiapkan</span>
+              
+              
+            </span>
+          </div>
+
+          <!-- GitHub Direct Evrensel APK Download (Aktif) -->
+          <a href="https://msklabsdesk-backend.msklabs-org.workers.dev/dl/rekatsay/v1.3.2" download="RekatSay-v1.3.2.apk" target="_blank" rel="noopener noreferrer" class="download-card">
+            <div class="download-card-header">
+              <div class="download-card-icon">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" class="store-brand-icon" aria-label="Unduh Cepat"><path d="M7 16.5H5.5a4.5 4.5 0 0 1-.8-8.93A5.5 5.5 0 0 1 15.3 6.1a4 4 0 0 1 3.2 7.83" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v8m0 0-3.5-3.5M12 17l3.5-3.5" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="download-card-title">Unduh Langsung<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(Hızlı CDN - APK)</span></div>
+            </div>
+            <div class="download-card-status">
+              <span>Versi Universal untuk Semua Perangkat</span>
+              
+              
+            </div>
+            <span class="download-tag tag-active">
+              <span>⚡ Unduh Langsung</span>
+              
+              
+            </span>
+          </a>
+
+          <!-- Google Drive Direct Evrensel APK Download (Aktif) -->
+          <a href="https://drive.google.com/uc?export=download&confirm=no_antivirus&id=15tBdMCBX93fGRqhVFmXyeVtccxWFABnQ" target="_blank" rel="noopener noreferrer" class="download-card">
+            <div class="download-card-header">
+              <div class="download-card-icon">
+                <img src="/assets/img/store/google-drive.png" alt="Google Drive" class="store-brand-icon">
+              </div>
+              <div class="download-card-title">Google Drive<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(Evrensel APK)</span></div>
+            </div>
+            <div class="download-card-status">
+              <span>Versi Universal untuk Semua Perangkat (Drive)</span>
+              
+              
+            </div>
+            <span class="download-tag tag-active">
+              <span>⚡ Unduh Langsung</span>
+              
+              
+            </span>
+          </a>
+
+          <!-- Google Drive Direct ARM64 v8a APK Download (Aktif) -->
+          <a href="https://drive.google.com/uc?export=download&confirm=no_antivirus&id=1l3Jx9eAOEWGhpGs0DNpcsZRqLPpWR6QS" target="_blank" rel="noopener noreferrer" class="download-card">
+            <div class="download-card-header">
+              <div class="download-card-icon">
+                <img src="/assets/img/store/google-drive.png" alt="Google Drive" class="store-brand-icon">
+              </div>
+              <div class="download-card-title">Google Drive<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(ARM64 v8a APK)</span></div>
+            </div>
+            <div class="download-card-status">
+              <span>Versi Ringkas untuk Perangkat Modern (Drive)</span>
+              
+              
+            </div>
+            <span class="download-tag tag-active">
+              <span>⚡ Unduh Langsung</span>
+              
+              
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    </div> <!-- .portfolio-container Bitişi -->
+
+  </div>
+
+<script>
+  // MERKEZİ SİTE KONFİGÜRASYONU (config.js ile senkronize)
+  window.SITE_CONFIG = window.SITE_CONFIG || {
+    contactEmail: "iletisim@msklabs.org"
+  };
+
+  // E-posta adreslerini ve mailto bağlantılarını merkezi konfigürasyondan doldurur
+  function syncCentralConfig() {
+    var email = (window.SITE_CONFIG && window.SITE_CONFIG.contactEmail) ? window.SITE_CONFIG.contactEmail : "iletisim@msklabs.org";
+    
+    // Metin etiketlerini güncelle
+    document.querySelectorAll('.contact-email-text').forEach(function(el) {
+      el.textContent = email;
+    });
+
+    // Mailto bağlantılarını güncelle
+    document.querySelectorAll('a.contact-email-link').forEach(function(a) {
+      var subject = a.getAttribute('data-subject') || 'Talep';
+      var body = a.getAttribute('data-body') || '';
+      a.setAttribute('href', 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
+    });
+  }
+
+  // Sayfa Yüklenme Anında Çalışacak Ana Blok
+  (function() {
+    syncCentralConfig();
+
+    var pathMatch = (window.location.pathname || '').match(/^\/(en|ar)(\/|$)/i);
+      var urlParams = new URLSearchParams(window.location.search);
+      var langParam = urlParams.get('lang');
+      var savedLang = null;
+      try {
+        savedLang = localStorage.getItem('user_lang');
+      } catch (e) { }
+
+      var activeLang = (pathMatch ? pathMatch[1].toLowerCase() : null) || langParam || savedLang || 'tr';
+      if (typeof setLang === 'function') {
+        setLang(activeLang, false);
+      }
+  })();
+</script>
+
+
+  <!-- Standart Alt Footer Menusu -->
+  
+<div class="app-lang-request-box" role="note">
+  <span>🌐 Ingin aplikasi ini dirilis dalam bahasa Anda? Silakan ajukan permintaan ke tim MSK Labs melalui Dukungan & Permintaan.</span>
+  <a href="/id/destek.html" class="app-lang-req-btn">Minta Bahasa →</a>
+</div>
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/id/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Beranda</a> |
+    <a href="/id/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Jurnal Ramadan</a> |
+    <a href="/id/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
+    <a href="/id/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">Aplikasi Kami</a> |
+    <a href="/id/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Tentang</a> |
+    <a href="/id/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Siapa Kami</a> |
+    <a href="/id/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Kontak</a>
+  </div>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/id/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Etalase</a> |
+    <a href="/id/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Dukungan</a> |
+    <a href="/id/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">FAQ</a> |
+    <a href="/id/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Kebijakan Privasi</a> |
+    <a href="/id/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Kebijakan Cookie</a> |
+    <a href="/id/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Perlindungan Data</a> |
+    <a href="/id/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Ketentuan Penggunaan</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. Hak cipta dilindungi.
+  </p>
+</footer>
+</body>
+</html>
+

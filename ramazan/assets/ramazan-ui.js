@@ -1,14 +1,20 @@
 // Ramazan Ajandası — Dil (TR/EN/AR), Tema ve Sekme UI Yönetimi
 (function () {
-  var SUPPORTED = ['tr', 'en', 'ar'];
+  var SUPPORTED = ['ar', 'de', 'en', 'es', 'fr', 'id', 'ms', 'ru', 'tr'];
 
   function getLang() {
+    var m = window.location.pathname.match(/^\/(ar|de|en|es|fr|id|ms|ru|tr)(\/|$)/);
+    if (m) return m[1];
     var p = new URLSearchParams(window.location.search).get('lang');
     if (p && SUPPORTED.indexOf(p.toLowerCase()) !== -1) return p.toLowerCase();
     return 'tr';
   }
 
   function applyLang(lang) {
+    // 9 dilli statik /<lang>/ramazan/ sayfalarında metin, link ve iframe kaynağı JS ile ezilmez.
+    if (/^\/(ar|de|en|es|fr|id|ms|ru|tr)\/ramazan\//.test(window.location.pathname)) {
+      return;
+    }
     if (SUPPORTED.indexOf(lang) === -1) lang = 'tr';
     var shell = document.querySelector('.rmz-shell');
     if (shell) {
@@ -102,6 +108,38 @@
     } catch (_e) {}
   }
 
+  // Ramazan 2027 (1448) 1. gün başlangıcı: 8 Şubat 2027 → s9 (data-page="9")
+  var RAMAZAN_START_ISO = '2027-02-08';
+  var RAMAZAN_DAY1_PAGE = 9;
+  var RAMAZAN_MAX_DAY = 29;
+
+  function getRamazanTargetPage() {
+    var qp = Number(new URLSearchParams(window.location.search).get('day'));
+    if (qp >= 1 && qp <= RAMAZAN_MAX_DAY) return RAMAZAN_DAY1_PAGE + (qp - 1);
+    var p = RAMAZAN_START_ISO.split('-').map(Number);
+    var start = new Date(p[0], p[1] - 1, p[2]);
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var diff = Math.floor((today.getTime() - start.getTime()) / 86400000);
+    if (diff >= 0 && diff < RAMAZAN_MAX_DAY) return RAMAZAN_DAY1_PAGE + diff;
+    return 1;
+  }
+
+  function applyAutoRamazanDay(frame) {
+    if (!frame) return;
+    var page = getRamazanTargetPage();
+    if (page <= 1) return;
+    try {
+      var doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+      if (!doc) return;
+      var folio = doc.querySelector('#folio');
+      if (folio && String(folio.value) !== String(page)) {
+        folio.value = String(page);
+        folio.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    } catch (_e) {}
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.rmz-lang-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -112,6 +150,7 @@
     if (frame) {
       frame.addEventListener('load', function () {
         applySelectedCityToFrame(frame, getLang());
+        applyAutoRamazanDay(frame);
       });
     }
     var helpBtn = document.getElementById('rmzHelpBtn');

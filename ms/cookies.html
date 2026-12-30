@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ms" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dasar Kuki dan Pengurusan Pilihan | MSK Labs</title>
+  <meta name="description" content="Dasar Kuki (Cookie), teknologi storan setempat dan prinsip pengurusan pilihan kuki bagi platform web MSK Labs.">
+  <script>!function(){var t=localStorage.getItem("user_theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"===t&&document.documentElement.setAttribute("data-theme","dark")}()</script>
+  <link rel="canonical" href="https://msklabs.org/ms/cookies.html">
+  <link rel="alternate" hreflang="ar" href="https://msklabs.org/ar/cookies.html">
+  <link rel="alternate" hreflang="de" href="https://msklabs.org/de/cookies.html">
+  <link rel="alternate" hreflang="en" href="https://msklabs.org/en/cookies.html">
+  <link rel="alternate" hreflang="es" href="https://msklabs.org/es/cookies.html">
+  <link rel="alternate" hreflang="fr" href="https://msklabs.org/fr/cookies.html">
+  <link rel="alternate" hreflang="id" href="https://msklabs.org/id/cookies.html">
+  <link rel="alternate" hreflang="ms" href="https://msklabs.org/ms/cookies.html">
+  <link rel="alternate" hreflang="ru" href="https://msklabs.org/ru/cookies.html">
+  <link rel="alternate" hreflang="tr" href="https://msklabs.org/tr/cookies.html">
+  <link rel="alternate" hreflang="x-default" href="https://msklabs.org/tr/cookies.html">
+  <meta property="og:title" content="Dasar Kuki dan Pengurusan Pilihan | MSK Labs">
+  <meta property="og:description" content="Dasar Kuki (Cookie), teknologi storan setempat dan prinsip pengurusan pilihan kuki bagi platform web MSK Labs.">
+  <meta property="og:url" content="https://msklabs.org/cookies">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://msklabs.org/img/MSKLabsLogo.svg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/global.css?v=57">
+
+  <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
+  <link rel="shortcut icon" href="/img/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/analytics.js"></script>
+
+  <style>
+    /* 2pt Küçültülmüş Tipografi ve Kurumsal Düzen */
+    .legal-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 10px 16px;
+      background: var(--bg-card, #ffffff);
+      border: 1px solid var(--border-color, #cbd5e1);
+      border-radius: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted, #64748b);
+    }
+    .print-btn {
+      background: transparent;
+      border: 1px solid var(--border-color, #cbd5e1);
+      color: var(--text-main, #0f172a);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.80rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .print-btn:hover {
+      border-color: var(--primary-color, #0284c7);
+      color: var(--primary-color, #0284c7);
+    }
+    .open-pref-btn {
+      background: var(--primary-color, #0284c7);
+      border: 1px solid var(--primary-color, #0284c7);
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.80rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .open-pref-btn:hover {
+      opacity: 0.92;
+    }
+    .legal-content h2 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main, #0f172a);
+      margin: 28px 0 10px 0;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-color, #f1f5f9);
+    }
+    .legal-content h2:first-of-type {
+      margin-top: 0;
+    }
+    .legal-content h3 {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-main, #1e293b);
+      margin: 18px 0 6px 0;
+    }
+    .legal-content p, .legal-content li {
+      font-size: 0.86rem;
+      line-height: 1.68;
+      color: var(--text-main, #334155);
+    }
+    .legal-content ul, .legal-content ol {
+      padding-left: 22px;
+      margin: 10px 0 16px 0;
+    }
+    .legal-content li {
+      margin-bottom: 8px;
+    }
+    .cookie-highlight-box {
+      background: rgba(2, 132, 199, 0.05);
+      border-left: 4px solid var(--primary-color, #0284c7);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 16px 0 24px 0;
+    }
+    .cookie-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px 0;
+      font-size: 0.82rem;
+    }
+    .cookie-table th, .cookie-table td {
+      border: 1px solid var(--border-color, #cbd5e1);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .cookie-table th {
+      background: var(--bg-surface, #f1f5f9);
+      color: var(--text-main, #0f172a);
+      font-weight: 700;
+    }
+    .legal-footer-meta {
+      margin-top: 36px;
+      padding: 14px 18px;
+      background: var(--bg-surface, #f1f5f9);
+      border: 1px solid var(--border-color, #e2e8f0);
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted, #64748b);
+      line-height: 1.55;
+    }
+    .legal-footer-meta strong {
+      color: var(--text-main, #0f172a);
+    }
+    @media (max-width: 768px) {
+      .cookie-table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+    @media print {
+      .site-header-sticky, .site-footer, .desktop-ad, .print-btn, .infeed-ad-container, .legal-meta-bar, .open-pref-btn {
+        display: none !important;
+      }
+      .layout-wrapper, .portfolio-container {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .static-page-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/css/lang-switcher.css?v=1">
+  <script src="/assets/js/lang-cookie.js?v=1" defer></script>
+</head>
+<body class="lang-ms">
+
+<header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle"><span>🍪 DASAR KUKI</span></div>
+      <div class="header-logo-center">
+        <a href="/ms/" title="MSK Labs Ana Sayfa">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher" style="display:inline-flex;align-items:center;">
+          <details class="msk-lang-dd" aria-label="Pilih Bahasa">
+          <summary title="Pilih Bahasa">MS ▾</summary>
+          <div class="msk-lang-dd-list"><a href="/ar/cookies.html" data-msk-lang="ar" hreflang="ar" lang="ar"><span>العربية</span><span class="code">AR</span></a><a href="/de/cookies.html" data-msk-lang="de" hreflang="de" lang="de"><span>Deutsch</span><span class="code">DE</span></a><a href="/en/cookies.html" data-msk-lang="en" hreflang="en" lang="en"><span>English</span><span class="code">EN</span></a><a href="/es/cookies.html" data-msk-lang="es" hreflang="es" lang="es"><span>Español</span><span class="code">ES</span></a><a href="/fr/cookies.html" data-msk-lang="fr" hreflang="fr" lang="fr"><span>Français</span><span class="code">FR</span></a><a href="/id/cookies.html" data-msk-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span><span class="code">ID</span></a><a href="/ms/cookies.html" data-msk-lang="ms" hreflang="ms" lang="ms" aria-current="true"><span>Bahasa Melayu</span><span class="code">MS</span></a><a href="/ru/cookies.html" data-msk-lang="ru" hreflang="ru" lang="ru"><span>Русский</span><span class="code">RU</span></a><a href="/tr/cookies.html" data-msk-lang="tr" hreflang="tr" lang="tr"><span>Türkçe</span><span class="code">TR</span></a></div>
+        </details>
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Tukar Tema">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Buka/Tutup Menu" onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/ms/">Utama</a>
+        <span class="nav-divider">|</span>
+        <a href="/ms/ramazan/">Jurnal Ramadan</a>
+        <span class="nav-divider">|</span>
+        <a href="/ms/blog/">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/ms/apps.html">Aplikasi Kami</a>
+        <span class="nav-divider">|</span>
+        <a href="/ms/about.html">Tentang</a>
+        <span class="nav-divider">|</span>
+        <a href="/ms/destek.html">Sokongan</a>
+        <span class="nav-divider">|</span>
+        <a href="/ms/contact.html">Hubungi</a>
+      </nav>
+    </div>
+  </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/ms/">🏠 Utama</a>
+    <a href="/ms/ramazan/">🌙 Jurnal Ramadan</a>
+    <a href="/ms/blog/">✍️ Blog</a>
+    <a href="/ms/apps.html">📱 Aplikasi Kami</a>
+    <a href="/ms/about.html">ℹ️ Tentang</a>
+    <a href="/ms/destek.html">🎫 Sokongan</a>
+    <a href="/ms/contact.html">📞 Hubungi</a>
+  </div>
+</header>
+
+<div class="layout-wrapper">
+
+  
+
+  <main class="portfolio-container">
+
+    <h1 class="page-title">
+      <span>Dasar Kuki (Cookie)</span>
+      
+      
+    </h1>
+
+    <div class="legal-meta-bar">
+      <div>
+        <span>🍪 </span>
+        <strong>Pengurusan Kuki dan Keutamaan yang Telus</strong>
+        
+        
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" onclick="if(typeof window.mskOpenCookieSettings==='function'){window.mskOpenCookieSettings();}else{alert('Çerez ayar paneli yükleniyor...');}" class="open-pref-btn" aria-label="Çerez Ayarları">
+          ⚙️ <span>Tetapan Kuki</span>
+        </button>
+        <button type="button" onclick="window.print()" class="print-btn" aria-label="Cetak">
+          🖨️ <span>PDF / Cetak</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="static-page-card legal-content">
+<p>⚙️ Tetapan Kuki 🖨️ PDF / Cetak</p>
+<h3>MSK Labs — Dasar Kuki dan Pengurusan Pilihan (Draf)</h3>
+<p>Jenis Dokumen: Notis Penerangan Mengenai Kuki Dalam Talian, Teknologi Storan Setempat (Local Storage) dan Pengurusan Pilihan</p>
+<p>Skop: Laman Web msklabs.org dan Semua Subdomain Web Berkaitan</p>
+<h3>🍪 Teras Dasar Kuki dan Prinsip Asas Kami</h3>
+<p>MSK Labs menghormati privasi pengguna dan kedaulatan data pada tahap tertinggi.</p>
+<p>Dalam perisian mudah alih, desktop dan web kami sama sekali tiada kuki atau mekanisme penjejakan dalam talian digunakan; aplikasi ini beroperasi sepenuhnya secara setempat pada peranti anda.</p>
+<p>Di laman web msklabs.org kami, kuki hanya digunakan secara terhad bagi memastikan laman berjalan selamat dan teratur, mengingati pilihan anda (tema dan bahasa), serta sekiranya anda memberi persetujuan jelas, mengukur statistik lawatan secara tanpa nama dan meneruskan aktiviti pembangunan perisian bebas kami secara percuma. Data yang menyatakan identiti peribadi anda secara langsung tidak pernah disimpan dalam kuki, tidak dikongsi dan tidak dijual kepada pihak ketiga.</p>
+<h3>Perkara 1 — Apakah Itu Kuki (&quot;Cookie&quot;)?</h3>
+<p>Kuki ialah fail teks sangat kecil, lazimnya terdiri daripada huruf dan nombor, yang disimpan oleh pelayar anda pada peranti apabila anda melawati sesebuah laman web.</p>
+<p>Kuki membolehkan laman web mengenali anda pada lawatan seterusnya, mengekalkan tetapan antara muka anda (bahasa pilihan atau tema mod gelap) dan memastikan urusan anda berjalan lancar semasa melayari laman. Kuki semata-mata tidak mengandungi maklumat identiti peribadi seperti nama, nama keluarga, nombor telefon atau alamat.</p>
+<p>Maklumat bebas yang lebih terperinci mengenai kuki dan prinsip kerjanya boleh didapati di www.aboutcookies.org dan www.allaboutcookies.org.</p>
+<h3>Perkara 2 — Jenis Kuki dan Tempoh Penggunaan</h3>
+<p>Kuki yang digunakan di laman web kami dibahagikan kepada kategori berikut mengikut tempoh dan pihaknya:</p>
+<h4>A) Mengikut Tempoh Penggunaan:</h4>
+<ul>
+<li>Kuki Sesi: Kuki sementara yang sah sepanjang lawatan anda ke laman web. Ia dipadam secara automatik sebaik sahaja anda menutup pelayar.</li>
+<li>Kuki Kekal: Kuki yang disimpan pada peranti anda sehingga tarikh luput tertentu bagi mengingati pilihan anda. Ia hilang apabila tamat tempoh atau apabila dipadam oleh pengguna.</li>
+</ul>
+<h4>B) Mengikut Pihak:</h4>
+<ul>
+<li>Kuki Pihak Pertama: Kuki yang diletakkan terus oleh MSK Labs (msklabs.org) bagi mengurus keselamatan laman dan pilihan antara muka.</li>
+<li>Kuki Pihak Ketiga: Kuki yang diletakkan oleh penyedia perkhidmatan luar yang diluluskan pada laman web kami (penyedia keselamatan kami Cloudflare dan perkhidmatan iklan Google AdSense).</li>
+</ul>
+<h3>Perkara 3 — Pengelasan Kuki Kami Mengikut Tujuan Penggunaan</h3>
+<p>Kuki dan kunci storan setempat di laman web kami dikumpulkan kepada tiga kumpulan utama mengikut tujuannya:</p>
+<h4>1. Kuki Wajib dan Kuki Kefungsian (Strictly Necessary):</h4>
+<p>Kuki ini wajib secara teknikal supaya laman web kami berjalan selamat dan stabil, membolehkan peralihan antara halaman serta mengingati pilihan asas pengguna. Jika dinyahaktifkan, beberapa fungsi laman mungkin tidak berfungsi.</p>
+<ul>
+<li>user_theme (localStorage): Mengingati tema antara muka (Mod Cerah / Mod Gelap).</li>
+<li>user_lang (localStorage): Mengingati bahasa pilihan anda (TR, EN, AR) dan mengekalkan kesinambungan bahasa.</li>
+<li>msk_cookie_consent (localStorage): Menyimpan tetapan persetujuan dan pilihan kuki anda.</li>
+</ul>
+<h4>2. Kuki Prestasi dan Analitik (Analytics - Pilihan):</h4>
+<p>Membantu kami mengenal pasti secara tanpa nama cara pelawat menggunakan laman kami, halaman yang paling kerap dilihat dan potensi ralat sistem. Semua data statistik yang dikumpul dijadikan tanpa nama. Ia hanya diaktifkan sekiranya anda memberi persetujuan jelas daripada pusat pilihan kuki.</p>
+<h4>3. Kuki Penyasaran dan Pengiklanan (Advertising - Pilihan):</h4>
+<p>Bagi mengekalkan projek pembangunan perisian bebas dan perkhidmatan muat turun percuma kami, iklan Google yang diluluskan (Google AdSense) boleh dipaparkan di laman kami. Google mungkin menggunakan kuki untuk memaparkan kandungan yang bersesuaian berdasarkan lawatan terdahulu anda ke laman web kami dan laman lain di internet. Ia hanya aktif jika anda memberi persetujuan jelas.</p>
+<h3>Perkara 4 — Pengurusan dan Kawalan Pilihan Kuki</h3>
+<p>Pengurusan pilihan anda berkaitan penggunaan kuki berada sepenuhnya di bawah kawalan anda:</p>
+<h4>A) Pengurusan Melalui Panel Pilihan Kuki MSK Labs:</h4>
+<p>Melalui Panel Notis Kuki yang muncul di bahagian bawah skrin semasa lawatan pertama anda ke laman web kami:</p>
+<ul>
+<li>anda boleh mengaktifkan semua kategori melalui butang “Terima semua”,</li>
+<li>anda boleh menyekat semua kuki analitik dan iklan yang tidak wajib dengan satu klik melalui butang “Tolak semua”,</li>
+<li>anda boleh membuka atau menutup mana-mana kategori secara bebas melalui butang “⚙ Tetapan”.</li>
+<li>Jika ingin menukar pilihan anda kemudian, anda boleh membuka semula panel pada bila-bila masa dengan mengklik pautan Notis Kuki di bahagian bawah halaman.</li>
+</ul>
+<h4>B) Kawalan Kuki Melalui Tetapan Pelayar:</h4>
+<p>Anda boleh memadam, menyekat atau mengaktifkan amaran mengenai kuki pada bila-bila masa melalui tetapan pelayar internet anda:</p>
+<ul>
+<li>Google Chrome: Pengurusan Kuki Chrome</li>
+<li>Mozilla Firefox: Penyekatan Kuki Firefox</li>
+<li>Apple Safari: Pengurusan Kuki Safari</li>
+<li>Microsoft Edge: Keizinan Kuki Edge</li>
+</ul>
+<h4>C) Menyahaktifkan Iklan Diperibadikan:</h4>
+<p>Bagi mengurus kuki pengiklanan Google, anda boleh melawati halaman Tetapan Iklan Google atau menyahaktifkan rangkaian iklan pihak ketiga secara kolektif melalui aboutads.info choices.</p>
+<h3>Perkara 5 — Asas Undang-undang Pemprosesan Data Peribadi</h3>
+<p>Data yang diproses melalui kuki diproses mengikut Perkara 5 KVKK No. 6698 berdasarkan asas undang-undang berikut:</p>
+<ul>
+<li>Kuki Wajib dan Keselamatan: Diproses tanpa memerlukan persetujuan jelas di bawah Perkara 5/2-f (“keperluan pemprosesan bagi kepentingan sah pengawal data tanpa menjejaskan hak dan kebebasan asas pemilik data”) dan Perkara 5/2-c Undang-undang.</li>
+<li>Kuki Prestasi, Analitik dan Pengiklanan: Diproses mengikut Perkara 5/1 Undang-undang dengan memperoleh persetujuan jelas (opt-in) pengguna kami. Jika persetujuan tidak diberikan, kuki ini langsung tidak dijalankan.</li>
+</ul>
+<h3>Perkara 6 — Hak Pemilik Data dan Permohonan</h3>
+<p>Berkenaan data peribadi anda yang diproses melalui kuki, anda boleh mendapatkan maklumat terperinci mengenai semua hak undang-undang anda di bawah Perkara 11 KVKK No. 6698 (mengetahui, memadam, membetulkan, membantah dan sebagainya) serta prosedur permohonan di halaman Notis Pendedahan KVKK kami.</p>
+<h3>Perkara 7 — Perubahan dan Tarikh Berkuat Kuasa</h3>
+<p>MSK Labs berhak mengemas kini Dasar Kuki ini selaras dengan pembaharuan teknologi kuki yang digunakan di laman kami atau kemas kini perundangan. Teks terkini berkuat kuasa sebaik sahaja diterbitkan di msklabs.org/cookies.html.</p>
+<p>📅 Kemas Kini Terakhir: 30 Oktober 2026</p>
+<hr>
+<blockquote><strong>Statistik (<code>MS</code>):</strong> Bilangan Aksara: 6824 | Perkataan: 971 | Baris: 58 | Perenggan: 47</blockquote>
+      <div class="legal-footer-meta">
+        <div>📅 <strong>Kemas Kini Terakhir &amp; Tarikh Kuat Kuasa:</strong> 30.10.2026</div>
+        <div style="margin-top:4px;">🌐 <strong>Skop Aplikasi:</strong> Platform web <code>msklabs.org</code>, semua subdomain dan ekosistem perisian bebas.</div>
+      </div>
+    </div>
+
+
+    </main>
+
+  
+
+</div>
+
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/ms/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Utama</a> |
+    <a href="/ms/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Jurnal Ramadan</a> |
+    <a href="/ms/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
+    <a href="/ms/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Aplikasi Kami</a> |
+    <a href="/ms/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Tentang</a> |
+    <a href="/ms/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Siapa Kami</a> |
+    <a href="/ms/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Hubungi</a>
+  </div>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/ms/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Pameran</a> |
+    <a href="/ms/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Sokongan</a> |
+    <a href="/ms/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Soalan Lazim</a> |
+    <a href="/ms/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Dasar Privasi</a> |
+    <a href="/ms/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">Dasar Kuki</a> |
+    <a href="/ms/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Perlindungan Data</a> |
+    <a href="/ms/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Syarat Penggunaan</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. Hak cipta terpelihara.
+  </p>
+</footer>
+<script src="/assets/js/layout.js?v=20261208_01"></script>
+</body>
+</html>
+

@@ -17,15 +17,14 @@
   }
   var savedConsent = getSavedConsent();
 
+  var SUPPORTED_LANGS = ['ar', 'de', 'en', 'es', 'fr', 'id', 'ms', 'ru', 'tr'];
+
   function getLang() {
     try {
-      var urlParams = new URLSearchParams(window.location.search);
-      var langParam = urlParams.get('lang');
-      if (langParam && ['tr', 'en', 'ar'].indexOf(langParam.toLowerCase()) !== -1) {
-        return langParam.toLowerCase();
-      }
-      var htmlLang = document.documentElement.getAttribute('lang') || 'tr';
-      return ['tr', 'en', 'ar'].indexOf(htmlLang.toLowerCase()) !== -1 ? htmlLang.toLowerCase() : 'tr';
+      var m = (window.location.pathname || '').match(/^\/(ar|de|en|es|fr|id|ms|ru|tr)\//i);
+      if (m) return m[1].toLowerCase();
+      var htmlLang = (document.documentElement.getAttribute('lang') || 'tr').toLowerCase().slice(0, 2);
+      return SUPPORTED_LANGS.indexOf(htmlLang) !== -1 ? htmlLang : 'tr';
     } catch (_) {
       return 'tr';
     }
@@ -42,7 +41,7 @@
       modalTitle: 'Çerez ve Gizlilik Tercihleri',
       modalDesc: 'Hangi çerez türlerine izin vereceğinizi aşağıdan özelleştirebilirsiniz. Zorunlu çerezler sitenin çalışması için kapatılamaz.',
       catEssentialTitle: 'Zorunlu Çerezler',
-      catEssentialDesc: 'Sitenin güvenli çalışması, dil (TR/EN/AR), gece/gündüz teması ve temel oturum işlevleri için teknik olarak zorunludur.',
+      catEssentialDesc: 'Sitenin güvenli çalışması, dil seçimi, gece/gündüz teması ve temel oturum işlevleri için teknik olarak zorunludur.',
       catEssentialBadge: 'Her zaman etkin',
       catAnalyticsTitle: 'Performans ve Analitik',
       catAnalyticsDesc: 'Sayfa yükleme hızlarını optimize etmek ve anonim ziyaretçi istatistiklerini derlemek için kullanılır.',
@@ -88,6 +87,120 @@
       catMarketingDesc: 'تتيح عرض إعلانات Google AdSense الملائمة لاهتماماتك.',
       saveSettings: 'حفظ التفضيلات',
       close: 'إغلاق'
+    },
+    de: {
+      title: 'Ihre Privatsphäre ist uns wichtig',
+      text: 'Wir verwenden Cookies, um Ihre Erfahrung zu verbessern, Einstellungen zu speichern und Werbung anzuzeigen.',
+      privacyLink: 'Datenschutz & Cookie-Richtlinie',
+      acceptAll: 'Alle akzeptieren',
+      rejectAll: 'Alle ablehnen',
+      settings: 'Einstellungen',
+      modalTitle: 'Cookie- & Datenschutzeinstellungen',
+      modalDesc: 'Passen Sie an, welche Cookies Sie zulassen möchten. Notwendige Cookies können nicht deaktiviert werden.',
+      catEssentialTitle: 'Notwendige Cookies',
+      catEssentialDesc: 'Erforderlich für Sicherheit, Spracheinstellung, Hell/Dunkel-Modus und Grundfunktionen.',
+      catEssentialBadge: 'Immer aktiv',
+      catAnalyticsTitle: 'Leistung & Analyse',
+      catAnalyticsDesc: 'Zur Messung der Ladegeschwindigkeit und anonymen Besucherstatistik.',
+      catMarketingTitle: 'Marketing & Werbung',
+      catMarketingDesc: 'Ermöglicht passende Google AdSense-Anzeigen.',
+      saveSettings: 'Einstellungen speichern',
+      close: 'Schließen'
+    },
+    es: {
+      title: 'Valoramos tu privacidad',
+      text: 'Usamos cookies para mejorar tu experiencia, recordar tus preferencias y mostrar publicidad relevante.',
+      privacyLink: 'Política de Privacidad y Cookies',
+      acceptAll: 'Aceptar todas',
+      rejectAll: 'Rechazar todas',
+      settings: 'Configuración',
+      modalTitle: 'Preferencias de Cookies y Privacidad',
+      modalDesc: 'Personaliza qué cookies deseas permitir. Las necesarias no se pueden desactivar.',
+      catEssentialTitle: 'Cookies estrictamente necesarias',
+      catEssentialDesc: 'Esenciales para la seguridad, el idioma, el tema claro/oscuro y la navegación.',
+      catEssentialBadge: 'Siempre activas',
+      catAnalyticsTitle: 'Rendimiento y Analítica',
+      catAnalyticsDesc: 'Se usan para medir la velocidad y métricas anónimas de tráfico.',
+      catMarketingTitle: 'Marketing y Publicidad',
+      catMarketingDesc: 'Permite anuncios personalizados mediante Google AdSense.',
+      saveSettings: 'Guardar preferencias',
+      close: 'Cerrar'
+    },
+    fr: {
+      title: 'Nous respectons votre vie privée',
+      text: 'Nous utilisons des cookies pour améliorer votre expérience, mémoriser vos préférences et afficher des annonces.',
+      privacyLink: 'Politique de confidentialité et cookies',
+      acceptAll: 'Tout accepter',
+      rejectAll: 'Tout refuser',
+      settings: 'Paramètres',
+      modalTitle: 'Préférences des cookies et confidentialité',
+      modalDesc: 'Personnalisez les cookies autorisés. Les cookies essentiels ne peuvent pas être désactivés.',
+      catEssentialTitle: 'Cookies strictement nécessaires',
+      catEssentialDesc: 'Indispensables pour la sécurité, la langue, le thème et la navigation.',
+      catEssentialBadge: 'Toujours actifs',
+      catAnalyticsTitle: 'Performance et Analyse',
+      catAnalyticsDesc: 'Utilisés pour mesurer la vitesse et des statistiques anonymes.',
+      catMarketingTitle: 'Marketing et Publicité',
+      catMarketingDesc: 'Permet l’affichage de publicités Google AdSense adaptées.',
+      saveSettings: 'Enregistrer',
+      close: 'Fermer'
+    },
+    id: {
+      title: 'Kami menghargai privasi Anda',
+      text: 'Kami menggunakan cookie untuk meningkatkan pengalaman Anda, mengingat preferensi, dan menampilkan iklan.',
+      privacyLink: 'Kebijakan Privasi & Cookie',
+      acceptAll: 'Terima semua',
+      rejectAll: 'Tolak semua',
+      settings: 'Pengaturan',
+      modalTitle: 'Preferensi Cookie & Privasi',
+      modalDesc: 'Atur jenis cookie yang Anda izinkan. Cookie penting tidak dapat dinonaktifkan.',
+      catEssentialTitle: 'Cookie yang Diperlukan',
+      catEssentialDesc: 'Penting untuk keamanan, bahasa, tema gelap/terang, dan fungsi inti.',
+      catEssentialBadge: 'Selalu aktif',
+      catAnalyticsTitle: 'Performa & Analitik',
+      catAnalyticsDesc: 'Digunakan untuk mengukur kecepatan dan statistik anonim.',
+      catMarketingTitle: 'Pemasaran & Iklan',
+      catMarketingDesc: 'Memungkinkan iklan Google AdSense yang relevan.',
+      saveSettings: 'Simpan Preferensi',
+      close: 'Tutup'
+    },
+    ms: {
+      title: 'Kami menghargai privasi anda',
+      text: 'Kami menggunakan kuki untuk menambah baik pengalaman anda, mengingati pilihan dan memaparkan iklan.',
+      privacyLink: 'Dasar Privasi & Kuki',
+      acceptAll: 'Terima semua',
+      rejectAll: 'Tolak semua',
+      settings: 'Tetapan',
+      modalTitle: 'Keutamaan Kuki & Privasi',
+      modalDesc: 'Pilih jenis kuki yang anda benarkan. Kuki penting tidak boleh dimatikan.',
+      catEssentialTitle: 'Kuki Penting',
+      catEssentialDesc: 'Diperlukan untuk keselamatan, bahasa, tema dan navigasi asas.',
+      catEssentialBadge: 'Sentiasa aktif',
+      catAnalyticsTitle: 'Prestasi & Analitik',
+      catAnalyticsDesc: 'Digunakan untuk mengukur kelajuan dan statistik tanpa nama.',
+      catMarketingTitle: 'Pemasaran & Iklan',
+      catMarketingDesc: 'Membolehkan iklan Google AdSense yang berkaitan.',
+      saveSettings: 'Simpan Pilihan',
+      close: 'Tutup'
+    },
+    ru: {
+      title: 'Мы ценим вашу конфиденциальность',
+      text: 'Мы используем файлы cookie для улучшения работы сайта, сохранения настроек и показа рекламы.',
+      privacyLink: 'Политика конфиденциальности и cookie',
+      acceptAll: 'Принять все',
+      rejectAll: 'Отклонить все',
+      settings: 'Настройки',
+      modalTitle: 'Настройки cookie и конфиденциальности',
+      modalDesc: 'Выберите разрешённые категории cookie. Обязательные cookie нельзя отключить.',
+      catEssentialTitle: 'Обязательные cookie',
+      catEssentialDesc: 'Необходимы для безопасности, выбора языка, темы и базовой навигации.',
+      catEssentialBadge: 'Всегда активны',
+      catAnalyticsTitle: 'Производительность и аналитика',
+      catAnalyticsDesc: 'Используются для измерения скорости и анонимной статистики.',
+      catMarketingTitle: 'Маркетинг и реклама',
+      catMarketingDesc: 'Позволяет показывать релевантную рекламу Google AdSense.',
+      saveSettings: 'Сохранить настройки',
+      close: 'Закрыть'
     }
   };
 
@@ -465,7 +578,7 @@
       '</div>',
       '<p class="msk-banner-desc">',
       '  ' + t.text,
-      '  <a href="' + basePath + 'cookies.html" class="msk-banner-link">' + t.privacyLink + '</a>',
+      '  <a href="/' + lang + '/cookies.html" class="msk-banner-link">' + t.privacyLink + '</a>',
       '</p>',
       '<div class="msk-btn-group">',
       '  <button type="button" class="msk-btn msk-btn-settings" id="mskBtnOpenSettings">',
@@ -617,6 +730,18 @@
     }
   }
 
+  var COOKIE_PREFS_LABEL = {
+    ar: 'تفضيلات ملفات الارتباط',
+    de: 'Cookie-Einstellungen',
+    en: 'Cookie Preferences',
+    es: 'Preferencias de cookies',
+    fr: 'Préférences de cookies',
+    id: 'Preferensi Cookie',
+    ms: 'Keutamaan Kuki',
+    ru: 'Настройки cookie',
+    tr: 'Çerez Tercihleri'
+  };
+
   function injectFooterCookieTrigger() {
     try {
       if (document.getElementById('mskCookiePrefsBtn')) return;
@@ -626,8 +751,8 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.id = 'mskCookiePrefsBtn';
-      btn.textContent = 'Çerez Tercihleri';
-      btn.style.cssText = 'background:none;border:none;padding:0;margin:0 0.35rem;color:#64748b;font:inherit;font-size:0.8rem;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px;';
+      btn.textContent = COOKIE_PREFS_LABEL[getLang()] || COOKIE_PREFS_LABEL.tr;
+      btn.style.cssText = 'background:none;border:none;padding:0;margin:0 0.35rem;color:#64748b;font:inherit;font-size:0.8rem;font-weight:500;cursor:pointer;text-decoration:none;';
       btn.addEventListener('click', function() {
         window.mskOpenCookieSettings();
       });

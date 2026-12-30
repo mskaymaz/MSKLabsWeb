@@ -651,38 +651,150 @@ html[dir="rtl"] .arrow-icon-directional {
 
 .top-main-nav a:hover,
 .top-main-nav a.active-nav-link {
-  color: var(--primary-color, #0284c7);
-  background: var(--bg-surface, #f1f5f9);
+  color: #0284c7;
+  background: #e0f2fe;
+  font-weight: 700;
+  border-radius: 6px;
 }
 
-.top-main-nav a[href="/ramazan/"] {
-  background: #dcfce7;
+.top-main-nav a[href$="/ramazan/"] {
+  background: #e9fded;
   color: var(--text-main, #334155);
   padding: 0.3rem 0.65rem;
   margin: -0.1rem -0.3rem;
 }
 
-.mobile-drawer-menu a[href="/ramazan/"] {
-  background: #dcfce7;
+.mobile-drawer-menu a[href$="/ramazan/"] {
+  background: #e9fded !important;
+  color: var(--text-main, #334155) !important;
+  border-radius: 8px;
+}
+
+.mobile-drawer-menu a.active-nav-link {
+  background: #e0f2fe !important;
+  color: #0284c7 !important;
+  font-weight: 700;
+  border-radius: 6px;
+}
+
+.top-main-nav a[href$="/ramazan/"]:hover {
+  background: #d2f9da;
   color: var(--text-main, #334155);
 }
 
-.top-main-nav a[href="/ramazan/"]:hover,
-.top-main-nav a[href="/ramazan/"].active-nav-link {
-  background: #bbf7d0;
-  color: var(--text-main, #334155);
+.top-main-nav a[href$="/ramazan/"].active-nav-link,
+.mobile-drawer-menu a[href$="/ramazan/"].active-nav-link {
+  background: #e0f2fe !important;
+  color: #0284c7 !important;
+  font-weight: 700;
 }
 
-[data-theme="dark"] .top-main-nav a[href="/ramazan/"],
-[data-theme="dark"] .mobile-drawer-menu a[href="/ramazan/"] {
-  background: rgba(74, 222, 128, 0.2);
-  color: #e2e8f0;
+.mobile-drawer-menu a[href$="/ramazan/"]:hover {
+  background: #d2f9da !important;
+  color: var(--text-main, #334155) !important;
 }
 
-[data-theme="dark"] .top-main-nav a[href="/ramazan/"]:hover,
-[data-theme="dark"] .top-main-nav a[href="/ramazan/"].active-nav-link {
-  background: rgba(74, 222, 128, 0.3);
-  color: #f8fafc;
+[data-theme="dark"] .top-main-nav a.active-nav-link,
+[data-theme="dark"] .mobile-drawer-menu a.active-nav-link {
+  background: rgba(56, 189, 248, 0.16) !important;
+  color: #38bdf8 !important;
+}
+
+[data-theme="dark"] .top-main-nav a[href$="/ramazan/"],
+[data-theme="dark"] .mobile-drawer-menu a[href$="/ramazan/"] {
+  background: rgba(74, 222, 128, 0.14) !important;
+  color: #e2e8f0 !important;
+}
+
+[data-theme="dark"] .top-main-nav a[href$="/ramazan/"]:hover,
+[data-theme="dark"] .mobile-drawer-menu a[href$="/ramazan/"]:hover {
+  background: rgba(74, 222, 128, 0.22) !important;
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .top-main-nav a[href$="/ramazan/"].active-nav-link,
+[data-theme="dark"] .mobile-drawer-menu a[href$="/ramazan/"].active-nav-link {
+  background: rgba(56, 189, 248, 0.16) !important;
+  color: #38bdf8 !important;
+}
+
+.site-footer .footer-links-row1 a.active-nav-link,
+.site-footer .footer-links-row2 a.active-nav-link,
+.site-footer a[aria-current="page"] {
+  display: inline-block;
+  color: #0284c7 !important;
+  background: #e0f2fe !important;
+  font-weight: 700 !important;
+  border-radius: 5px;
+  padding: 2px 6px;
+}
+
+/* App detail page language status badge — wrap cleanly without overlapping */
+.app-header-right,
+.global-status-panel {
+  max-width: 100%;
+  min-width: 0;
+  height: auto !important;
+  white-space: normal !important;
+  line-height: 1.5 !important;
+}
+.status-tag,
+.app-lang-status,
+.lang-status-badge {
+  white-space: normal !important;
+  display: inline-block !important;
+  line-height: 1.45 !important;
+  max-width: 100%;
+  vertical-align: middle;
+  overflow-wrap: break-word;
+  height: auto !important;
+  margin-top: 2px;
+}
+
+/* Language request callout box on non-TR app detail pages */
+.app-lang-request-box {
+  max-width: 960px;
+  margin: 1.25rem auto 0 auto;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid #93c5fd;
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.app-lang-request-box a.app-lang-req-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background: #0284c7;
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.app-lang-request-box a.app-lang-req-btn:hover {
+  background: #0369a1;
+}
+[data-theme="dark"] .app-lang-request-box {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #e0f2fe;
+}
+
+[data-theme="dark"] .site-footer .footer-links-row1 a.active-nav-link,
+[data-theme="dark"] .site-footer .footer-links-row2 a.active-nav-link,
+[data-theme="dark"] .site-footer a[aria-current="page"] {
+  color: #38bdf8 !important;
+  background: rgba(56, 189, 248, 0.16) !important;
 }
 
 .top-main-nav .nav-divider,

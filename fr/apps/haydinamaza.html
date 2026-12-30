@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HaydiNamaza – Application intelligente de prière et suivi des horaires | MSK Labs</title>
+  <meta name="description" content="HaydiNamaza est une application gratuite MSK Labs proposant des horaires de prière géolocalisés, une planification du culte et une gestion intelligente du temps.">
+
+  <meta name="theme-color" content="#0f172a">
+  <link rel="canonical" href="https://msklabs.org/fr/apps/haydinamaza.html">
+  <link rel="alternate" hreflang="ar" href="https://msklabs.org/ar/apps/haydinamaza.html">
+  <link rel="alternate" hreflang="de" href="https://msklabs.org/de/apps/haydinamaza.html">
+  <link rel="alternate" hreflang="en" href="https://msklabs.org/en/apps/haydinamaza.html">
+  <link rel="alternate" hreflang="es" href="https://msklabs.org/es/apps/haydinamaza.html">
+  <link rel="alternate" hreflang="fr" href="https://msklabs.org/fr/apps/haydinamaza.html">
+  <link rel="alternate" hreflang="id" href="https://msklabs.org/id/apps/haydinamaza.html">
+  <link rel="alternate" hreflang="ms" href="https://msklabs.org/ms/apps/haydinamaza.html">
+  <link rel="alternate" hreflang="ru" href="https://msklabs.org/ru/apps/haydinamaza.html">
+  <link rel="alternate" hreflang="tr" href="https://msklabs.org/tr/apps/haydinamaza.html">
+  <link rel="alternate" hreflang="x-default" href="https://msklabs.org/tr/apps/haydinamaza.html">
+  <meta property="og:title" content="HaydiNamaza – Application intelligente de prière et suivi des horaires | MSK Labs">
+  <meta property="og:description" content="HaydiNamaza est une application gratuite MSK Labs proposant des horaires de prière géolocalisés, une planification du culte et une gestion intelligente du temps.">
+  <meta property="og:url" content="https://msklabs.org/apps/haydinamaza">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://msklabs.org/img/MSKLabsLogo.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "HaydiNamaza",
+    "operatingSystem": "Android, iOS",
+    "applicationCategory": "LifestyleApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "HaydiNamaza est une application gratuite de MSK Labs offrant les horaires de prière selon votre position.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "MSK Labs",
+      "url": "https://msklabs.org/"
+    }
+  }
+  </script>
+  <script>!function () { var t = localStorage.getItem("user_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); "dark" === t && document.documentElement.setAttribute("data-theme", "dark") }()</script>
+
+  <!-- Google Fonts: Inter & Global Stylesheet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/global.css?v=59">
+
+  <style>
+    /* Üst Navigasyon (Geri Dön & Dil) */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-main, #334155);
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: var(--bg-card, #fff);
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color, #cbd5e1);
+      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--bg-surface-hover, #f1f5f9);
+      color: var(--primary-color, #2563eb);
+      transform: translateX(-3px);
+    }
+
+    /* Uygulama Hero Kartı */
+    .detail-card {
+      background: var(--bg-card, #ffffff);
+      border: 1px solid var(--border-color, #cbd5e1);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.03);
+      margin-bottom: 30px;
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+
+
+    .app-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .app-title-group h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-main, #0f172a);
+    }
+
+    .badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-platform {
+      background: var(--bg-surface, #eef2ff);
+      color: var(--primary-color, #2563eb);
+      border: 1px solid var(--border-color, #cbd5e1);
+    }
+
+    .badge-status {
+      background: var(--bg-surface, #fffbeb);
+      color: var(--text-main, #b45309);
+      border: 1px solid var(--border-color, #fef3c7);
+    }
+
+    .app-description {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--text-muted, #334155);
+      margin-bottom: 30px;
+    }
+
+    /* Öne Çıkan Özellikler */
+    .features-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-main, #0f172a);
+      border-bottom: 2px solid var(--border-color, #f3f4f6);
+      padding-bottom: 8px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .feature-box {
+      background: var(--bg-surface, #f9fafb);
+      border: 1px solid var(--border-color, #f3f4f6);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+
+    .feature-box h4 {
+      margin: 0 0 6px 0;
+      font-size: 1rem;
+      color: var(--text-main, #0f172a);
+    }
+
+    .feature-box p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted, #334155);
+      line-height: 1.45;
+    }
+
+    .action-btn-container {
+      text-align: center;
+      padding-top: 10px;
+    }
+
+    .status-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-surface, #f3f4f6);
+      color: var(--text-main, #334155);
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 10px;
+      border: 1px dashed #d1d5db;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .portfolio-container {
+        padding: 20px 12px 40px 12px;
+      }
+
+      .detail-card {
+        padding: 24px 16px;
+      }
+
+      .app-header {
+        gap: 16px;
+      }
+
+      .app-big-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 32px;
+        border-radius: 14px;
+      }
+
+      .app-title-group h1 {
+        font-size: 1.5rem;
+      }
+
+      .app-description {
+        font-size: 0.95rem;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <!-- MSK Labs Favicon & Kısayol İkonları -->
+  <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
+  <link rel="shortcut icon" href="/img/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/analytics.js"></script>
+  <script src="/assets/js/layout.js?v=20261208_01"></script>
+    <meta name="google-adsense-account" content="ca-pub-2352990136419931">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2352990136419931" crossorigin="anonymous"></script>
+  <script src="/assets/js/yandex-ads.js?v=5" defer></script>
+  <link rel="stylesheet" href="/assets/css/lang-switcher.css?v=1">
+  <script src="/assets/js/lang-cookie.js?v=1" defer></script>
+</head>
+
+<body class="lang-fr">
+
+  <header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle"><span>📱 NOS APPS</span></div>
+      <div class="header-logo-center">
+        <a href="/fr/" title="MSK Labs Accueil">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher" style="display:inline-flex;align-items:center;">
+          <details class="msk-lang-dd" aria-label="Choisir la langue">
+          <summary title="Choisir la langue">FR ▾</summary>
+          <div class="msk-lang-dd-list"><a href="/ar/apps/haydinamaza.html" data-msk-lang="ar" hreflang="ar" lang="ar"><span>العربية</span><span class="code">AR</span></a><a href="/de/apps/haydinamaza.html" data-msk-lang="de" hreflang="de" lang="de"><span>Deutsch</span><span class="code">DE</span></a><a href="/en/apps/haydinamaza.html" data-msk-lang="en" hreflang="en" lang="en"><span>English</span><span class="code">EN</span></a><a href="/es/apps/haydinamaza.html" data-msk-lang="es" hreflang="es" lang="es"><span>Español</span><span class="code">ES</span></a><a href="/fr/apps/haydinamaza.html" data-msk-lang="fr" hreflang="fr" lang="fr" aria-current="true"><span>Français</span><span class="code">FR</span></a><a href="/id/apps/haydinamaza.html" data-msk-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span><span class="code">ID</span></a><a href="/ms/apps/haydinamaza.html" data-msk-lang="ms" hreflang="ms" lang="ms"><span>Bahasa Melayu</span><span class="code">MS</span></a><a href="/ru/apps/haydinamaza.html" data-msk-lang="ru" hreflang="ru" lang="ru"><span>Русский</span><span class="code">RU</span></a><a href="/tr/apps/haydinamaza.html" data-msk-lang="tr" hreflang="tr" lang="tr"><span>Türkçe</span><span class="code">TR</span></a></div>
+        </details>
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Changer le thème">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Ouvrir/fermer le menu" onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/fr/">Accueil</a>
+        <span class="nav-divider">|</span>
+        <a href="/fr/ramazan/">Journal du Ramadan</a>
+        <span class="nav-divider">|</span>
+        <a href="/fr/blog/">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/fr/apps.html" class="active-nav-link" aria-current="page">Nos Apps</a>
+        <span class="nav-divider">|</span>
+        <a href="/fr/about.html">À propos</a>
+        <span class="nav-divider">|</span>
+        <a href="/fr/destek.html">Support</a>
+        <span class="nav-divider">|</span>
+        <a href="/fr/contact.html">Contact</a>
+      </nav>
+    </div>
+  </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/fr/">🏠 Accueil</a>
+    <a href="/fr/ramazan/">🌙 Journal du Ramadan</a>
+    <a href="/fr/blog/">✍️ Blog</a>
+    <a href="/fr/apps.html" class="active-nav-link" aria-current="page">📱 Nos Apps</a>
+    <a href="/fr/about.html">ℹ️ À propos</a>
+    <a href="/fr/destek.html">🎫 Support</a>
+    <a href="/fr/contact.html">📞 Contact</a>
+  </div>
+</header>
+
+  <div class="layout-wrapper">
+
+    <!-- Ana Detay İçeriği -->
+    <div class="portfolio-container">
+
+      <!-- Dil Destek Uyarısı & Çeviri Talebi Kutusu (Sadece EN ve AR dillerinde görünür) -->
+      
+
+      <!-- Uygulama Kartı -->
+      <div class="detail-card">
+        <div class="app-header">
+          <div class="app-big-icon"><img src="/media/haydinamaza/icon.png" alt="HaydiNamaza"></div>
+          <div class="app-title-group">
+            <h1>HaydiNamaza <span style="font-size:0.62em;font-weight:500;opacity:0.78;">(Allons prier)</span></h1>
+            <div class="badges">
+              <span class="badge badge-platform">
+                <span>📱 Solution mobile</span>
+                
+                
+              </span>
+              <span class="badge badge-status">
+                <span>✨ v1.0.5 Publié</span>
+                
+                
+              </span>
+              <span class="badge badge-free">
+                <span>🆓 Gratuit.</span>
+                
+                
+              </span>
+            </div>
+            <a href="#download-section" class="hero-download-btn">
+              <span>🚀 Télécharger l'application</span>
+              
+              
+            </a>
+          </div>
+
+          <!-- Sağ Taraf: Global Dil Durumu & Laboratuvar Talep Butonları -->
+          <div class="app-header-right">
+            <div class="global-status-panel">
+              <span>🌐 Statut des langues : <strong class="status-tag active">Interface : Turc (autres langues bientôt)</strong></span>
+              
+              
+            </div>
+            
+            
+
+            
+            
+          </div>
+        </div>
+
+        <div class="app-description">
+          <span><strong>Haydi Namaza</strong> vous aide à suivre les horaires quotidiens de prière, trouver la Qibla avec fiabilité et organiser vos prières grâce à des rappels intelligents hors ligne.</span>
+          
+          
+        </div>
+
+        <div class="features-title">
+          <span>Fonctionnalités clés</span>
+          
+          
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-box">
+            <h4>🕋 
+              <span>Horaires de prière &amp; compte à rebours / Widgets</span>
+              
+              
+            </h4>
+            <p>
+              <span>Horaires d'Imsak, Lever du soleil, Dhouhr, Asr, Maghrib et Icha, compte à rebours en direct, widgets de différentes tailles et calcul compatible avec la Présidence des affaires religieuses de Turquie (Diyanet İşleri Başkanlığı).</span>
+              
+              
+            </p>
+          </div>
+
+          <div class="feature-box">
+            <h4>➕ 
+              <span>Ajoutez des horaires de prières surérogatoires</span>
+              
+              
+            </h4>
+            <p>
+              <span>Ne vous limitez pas aux 6 horaires de base ; vous pouvez ajouter, modifier et supprimer à tout moment les horaires des prières surérogatoires ou personnalisés que vous souhaitez suivre.</span>
+              
+              
+            </p>
+          </div>
+
+          <div class="feature-box">
+            <h4>⚠️ 
+              <span>Heures déconseillées &amp; alerte visuelle intelligente</span>
+              
+              
+            </h4>
+            <p>
+              <span>Pendant les horaires de kerahat, une alerte visuelle en direct apparaît sur la carte du compteur à l'écran d'accueil ; la durée peut être réglée à la minute selon votre école juridique préférée.</span>
+              
+              
+            </p>
+          </div>
+
+          <div class="feature-box">
+            <h4>🧭 
+              <span>Détection fiable et simple de la Qibla</span>
+              
+              
+            </h4>
+            <p>
+              <span>Utilisez les capteurs de boussole et la localisation de votre appareil pour déterminer sans confusion la direction de la qibla grâce aux indicateurs pratiques à l'écran.</span>
+              
+              
+            </p>
+          </div>
+
+          <div class="feature-box">
+            <h4>📖 
+              <span>Contenus quotidiens &amp; lecture vocale (TTS)</span>
+              
+              
+            </h4>
+            <p>
+              <span>Versets vérifiés et hadiths vérifiés, Beaux Noms d'Allah (Esma-i Hüsna) et Attributs d'Allah ; lecture vocale en direct en turc (TTS), commandes lecture/arrêt et transitions fluides entre panneaux.</span>
+              
+              
+            </p>
+          </div>
+
+          <div class="feature-box">
+            <h4>🔇 
+              <span>Namazda Sessiz Kal Otomasyonu</span>
+              
+              
+            </h4>
+            <p>
+              <span>Passe automatiquement votre téléphone en mode silencieux/vibreur à l'heure de la prière et rétablit le volume après la durée définie.</span>
+              
+              
+            </p>
+          </div>
+
+          <div class="feature-box">
+            <h4>⚙️ 
+              <span>Notifications et rappels audio personnalisables</span>
+              
+              
+            </h4>
+            <p>
+              <span>Réglages unifiés son/vibreur pour les horaires principaux et les horaires des prières surérogatoires ; rappel intelligent qui lit à haute voix en turc votre texte personnel avant l'Adhan au moment choisi.</span>
+              
+              
+            </p>
+          </div>
+
+          <div class="feature-box">
+            <h4>📍 
+              <span>Gestion des lieux et villes favorites</span>
+              
+              
+            </h4>
+            <p>
+              <span>Recherchez parmi les villes et districts en Turquie et dans le monde, sélectionnez votre position et ajoutez les lieux fréquents à vos favoris pour un accès rapide.</span>
+              
+              
+            </p>
+          </div>
+
+          <div class="feature-box">
+            <h4>⚡ 
+              <span>100 % hors ligne (cache 7 jours) &amp; confidentialité</span>
+              
+              
+            </h4>
+            <p>
+              <span>Lorsque Internet est disponible, met automatiquement en cache 7 jours d'horaires hors ligne ; sans compte, l'application conserve les données personnelles sur l'appareil et consomme peu de batterie.</span>
+              
+              
+            </p>
+          </div>
+        </div>
+
+        <!-- İndirme ve Yayın Kanalları Alanı -->
+        <div id="download-section" class="download-section">
+          <div class="download-section-title">
+            <span>
+              <span>📥 Options de téléchargement</span>
+              
+              
+            </span>
+            <span class="download-version-badge">
+              <span>Version de l’app : <strong>v1.0.5</strong></span>
+              
+              
+            </span>
+          </div>
+
+          <div class="download-grid">
+            <!-- Google Play Store (Pasif) -->
+            <div class="download-card disabled">
+              <div class="download-card-header">
+                <div class="download-card-icon">
+                  <img src="/assets/img/store/google-play.png" alt="Google Play" class="store-brand-icon">
+                </div>
+                <div class="download-card-title">Google Play</div>
+              </div>
+              <div class="download-card-status">
+                <span>Pas encore actif — Très bientôt</span>
+                
+                
+              </div>
+              <span class="download-tag tag-soon">
+                <span>🛠️ En préparation</span>
+                
+                
+              </span>
+            </div>
+
+            <!-- GitHub Direct APK Download (Aktif) -->
+            <a href="https://msklabsdesk-backend.msklabs-org.workers.dev/dl/haydi_namaza/v1.0.5"
+              download="HaydiNamaza.apk" target="_blank" rel="noopener noreferrer" class="download-card">
+              <div class="download-card-header">
+                <div class="download-card-icon">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" class="store-brand-icon" aria-label="Téléchargement rapide"><path d="M7 16.5H5.5a4.5 4.5 0 0 1-.8-8.93A5.5 5.5 0 0 1 15.3 6.1a4 4 0 0 1 3.2 7.83" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v8m0 0-3.5-3.5M12 17l3.5-3.5" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="download-card-title">Téléchargement direct<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(CDN rapide)</span></div>
+              </div>
+              <div class="download-card-status">
+                <span>Télécharger la version Android (APK)</span>
+                
+                
+              </div>
+              <span class="download-tag tag-active">
+                <span>⚡ Téléchargement direct</span>
+                
+                
+              </span>
+            </a>
+
+            <!-- Google Drive Direct APK Download (Aktif) -->
+            <a href="https://drive.google.com/uc?export=download&confirm=no_antivirus&id=1nMtU6tlxZw2U7x1OM_R49_HtViIGpCGe" target="_blank" rel="noopener noreferrer"
+              class="download-card">
+              <div class="download-card-header">
+                <div class="download-card-icon">
+                  <img src="/assets/img/store/google-drive.png" alt="Google Drive" class="store-brand-icon">
+                </div>
+                <div class="download-card-title">Google Drive<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(APK)</span></div>
+              </div>
+              <div class="download-card-status">
+                <span>Télécharger la version Android (Google Drive)</span>
+                
+                
+              </div>
+              <span class="download-tag tag-active">
+                <span>⚡ Téléchargement direct</span>
+                
+                
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      </div> <!-- .portfolio-container Bitişi -->
+
+    </div>
+
+  <script>
+    // MERKEZİ SİTE KONFİGÜRASYONU (config.js ile senkronize)
+    window.SITE_CONFIG = window.SITE_CONFIG || {
+      contactEmail: "iletisim@msklabs.org"
+    };
+
+    // E-posta adreslerini ve mailto bağlantılarını merkezi konfigürasyondan doldurur
+    function syncCentralConfig() {
+      var email = (window.SITE_CONFIG && window.SITE_CONFIG.contactEmail) ? window.SITE_CONFIG.contactEmail : "iletisim@msklabs.org";
+
+      // Metin etiketlerini güncelle
+      document.querySelectorAll('.contact-email-text').forEach(function (el) {
+        el.textContent = email;
+      });
+
+      // Mailto bağlantılarını güncelle
+      document.querySelectorAll('a.contact-email-link').forEach(function (a) {
+        var subject = a.getAttribute('data-subject') || 'Talep';
+        var body = a.getAttribute('data-body') || '';
+        a.setAttribute('href', 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
+      });
+    }
+
+    // Sayfa Yüklenme Anında Çalışacak Ana Blok
+    (function () {
+      syncCentralConfig();
+
+      var pathMatch = (window.location.pathname || '').match(/^\/(en|ar)(\/|$)/i);
+      var urlParams = new URLSearchParams(window.location.search);
+      var langParam = urlParams.get('lang');
+      var savedLang = null;
+      try {
+        savedLang = localStorage.getItem('user_lang');
+      } catch (e) { }
+
+      var activeLang = (pathMatch ? pathMatch[1].toLowerCase() : null) || langParam || savedLang || 'tr';
+      if (typeof setLang === 'function') {
+        setLang(activeLang, false);
+      }
+    })();
+  </script>
+
+
+  <!-- Standart Alt Footer Menusu -->
+  
+<div class="app-lang-request-box" role="note">
+  <span>🌐 Souhaitez-vous cette application dans votre langue ? Faites une demande à l’équipe MSK Labs via Support & Demandes.</span>
+  <a href="/fr/destek.html" class="app-lang-req-btn">Demander une langue →</a>
+</div>
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/fr/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Accueil</a> |
+    <a href="/fr/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Journal du Ramadan</a> |
+    <a href="/fr/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
+    <a href="/fr/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">Nos Apps</a> |
+    <a href="/fr/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">À propos</a> |
+    <a href="/fr/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Qui sommes-nous</a> |
+    <a href="/fr/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Contact</a>
+  </div>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/fr/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Vitrine</a> |
+    <a href="/fr/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Support</a> |
+    <a href="/fr/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">FAQ</a> |
+    <a href="/fr/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Confidentialité</a> |
+    <a href="/fr/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Politique de cookies</a> |
+    <a href="/fr/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Protection des données</a> |
+    <a href="/fr/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Conditions d'utilisation</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. Tous droits réservés.
+  </p>
+</footer>
+</body>
+
+</html>

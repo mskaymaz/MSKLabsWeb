@@ -55,9 +55,30 @@
     return filtered;
   }
 
+  var IMS_I18N = {
+    ar: { months: ['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'], src: 'هيكل مواقيت ديانت', loading: 'جارٍ تحميل المواقيت...', errVerify: 'فشل التحقق من البيانات.', errMissing: 'بيانات أيام ناقصة.', cacheOk: ' (تم التحميل من الذاكرة المؤقتة، 29 يومًا).', r2Ok: ' (تم التحميل من المصدر، 29 يومًا).', errLoad: 'تعذر جلب المواقيت', pickCountry: 'اختر الدولة', pickProv: 'اختر الولاية / المنطقة', pickDist: 'اختر المدينة / المنطقة', errPick: 'يرجى اختيار الولاية والمدينة.' },
+    de: { months: ['','Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'], src: 'Diyanet Gebetszeiten', loading: 'Zeiten werden geladen...', errVerify: 'Datenprüfung fehlgeschlagen.', errMissing: 'Unvollständige Tagesdaten.', cacheOk: ' (aus Cache geladen, 29 Tage).', r2Ok: ' (von Quelle geladen, 29 Tage).', errLoad: 'Zeiten konnten nicht geladen werden', pickCountry: 'Land wählen', pickProv: 'Provinz / Region wählen', pickDist: 'Stadt / Bezirk wählen', errPick: 'Bitte Region und Stadt wählen.' },
+    en: { months: ['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], src: 'Diyanet Prayer Times', loading: 'Loading prayer times...', errVerify: 'Data verification failed.', errMissing: 'Missing day data.', cacheOk: ' (loaded from cache, 29 days).', r2Ok: ' (loaded from source, 29 days).', errLoad: 'Failed to load times', pickCountry: 'Select country', pickProv: 'Select province / region', pickDist: 'Select district / city', errPick: 'Please select a province and district.' },
+    es: { months: ['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'], src: 'Horarios Diyanet', loading: 'Cargando horarios...', errVerify: 'Falló la verificación.', errMissing: 'Faltan datos de días.', cacheOk: ' (cargado de caché, 29 días).', r2Ok: ' (cargado de fuente, 29 días).', errLoad: 'No se pudieron cargar los horarios', pickCountry: 'Seleccionar país', pickProv: 'Seleccionar provincia / región', pickDist: 'Seleccionar ciudad / distrito', errPick: 'Por favor, elige provincia y ciudad.' },
+    fr: { months: ['','Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'], src: 'Horaires Diyanet', loading: 'Chargement des horaires...', errVerify: 'Échec de vérification.', errMissing: 'Données incomplètes.', cacheOk: ' (chargé du cache, 29 jours).', r2Ok: ' (chargé depuis la source, 29 jours).', errLoad: 'Impossible de charger les horaires', pickCountry: 'Choisir le pays', pickProv: 'Choisir la région', pickDist: 'Choisir la ville', errPick: 'Veuillez choisir une région et une ville.' },
+    id: { months: ['','Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'], src: 'Struktur Jadwal Diyanet', loading: 'Memuat jadwal...', errVerify: 'Verifikasi data gagal.', errMissing: 'Data hari tidak lengkap.', cacheOk: ' (dimuat dari cache, 29 hari).', r2Ok: ' (dimuat dari sumber, 29 hari).', errLoad: 'Gagal memuat jadwal', pickCountry: 'Pilih negara', pickProv: 'Pilih provinsi / wilayah', pickDist: 'Pilih kota / kecamatan', errPick: 'Silakan pilih provinsi dan kota.' },
+    ms: { months: ['','Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogos','Sep','Okt','Nov','Dis'], src: 'Struktur Waktu Diyanet', loading: 'Memuatkan waktu...', errVerify: 'Pengesahan data gagal.', errMissing: 'Data hari tidak lengkap.', cacheOk: ' (dimuatkan dari cache, 29 hari).', r2Ok: ' (dimuatkan dari sumber, 29 hari).', errLoad: 'Gagal memuatkan waktu', pickCountry: 'Pilih negara', pickProv: 'Pilih negeri / wilayah', pickDist: 'Pilih bandar / daerah', errPick: 'Sila pilih negeri dan bandar.' },
+    ru: { months: ['','янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'], src: 'Расписание Диянет', loading: 'Загрузка времени...', errVerify: 'Ошибка проверки данных.', errMissing: 'Неполные данные дней.', cacheOk: ' (из кэша, 29 дней).', r2Ok: ' (с сервера, 29 дней).', errLoad: 'Не удалось загрузить время', pickCountry: 'Выберите страну', pickProv: 'Выберите регион / область', pickDist: 'Выберите город / район', errPick: 'Пожалуйста, выберите регион и город.' },
+    tr: { months: ['','Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'], src: 'Diyanet Namaz Vakitleri Yapısı', loading: 'Vakitler yükleniyor...', errVerify: 'Veri doğrulaması başarısız.', errMissing: 'Eksik gün verisi.', cacheOk: ' (önbellekten yüklendi, 29 gün).', r2Ok: ' (R2 kaynağından yüklendi, 29 gün).', errLoad: 'Vakitler alınamadı', pickCountry: 'Ülke seçiniz', pickProv: 'İl / Bölge seçiniz', pickDist: 'İlçe seçiniz', errPick: 'Lütfen il ve ilçe seçiniz.' }
+  };
+
+  function activeLang() {
+    var m = (window.location.pathname || '').match(/^\/(ar|de|en|es|fr|id|ms|ru|tr)\//i);
+    if (m) return m[1].toLowerCase();
+    var h = (document.documentElement.getAttribute('lang') || 'tr').toLowerCase().slice(0, 2);
+    return IMS_I18N[h] ? h : 'tr';
+  }
+
+  function imsT() { return IMS_I18N[activeLang()] || IMS_I18N.tr; }
+
   function formatDateTR(iso) {
     var p = iso.split('-');
-    var months = ['', 'Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+    var months = imsT().months;
     return Number(p[2]) + ' ' + (months[Number(p[1])] || p[1]) + ' ' + p[0];
   }
 
@@ -77,7 +98,7 @@
         tds[cIdx].textContent = cells[cIdx] || '';
       }
     });
-    setMeta(locLabel, '2027 / 1448', 'Diyanet Namaz Vakitleri Yapısı');
+    setMeta(locLabel, '2027 / 1448', imsT().src);
   }
 
   function readLocalCache(cityId) {
@@ -146,11 +167,12 @@
   async function applyCity(provName, distObj, skipAccountSync) {
     if (!distObj) return;
     selectedDistrict = distObj;
-    setStatus('Vakitler yükleniyor...');
+    var t = imsT();
+    setStatus(t.loading);
     try {
       var result = await fetchCityData(distObj.id);
       var days = validateDays(result.data, distObj.id);
-      if (!days) throw new Error('Eksik gün verisi.');
+      if (!days) throw new Error(t.errMissing);
       var label = provName + ' / ' + distObj.name;
       renderDays(days, label);
       try {
@@ -158,25 +180,23 @@
           id: distObj.id,
           label: label,
           year: '2027 / 1448',
-          source: 'Diyanet Namaz Vakitleri Yapısı',
+          source: t.src,
           days: days
         }));
       } catch (_e) {}
       if (!skipAccountSync) syncLocationToAccount(distObj.id);
       var openBtn = document.getElementById('rmzOpenInBook');
       if (openBtn) {
-        var lang = (window.rmzGetLang && window.rmzGetLang()) || 'tr';
-        openBtn.href = '/ramazan/?city=' + encodeURIComponent(distObj.id) + (lang === 'tr' ? '' : '&lang=' + lang);
+        var lang = activeLang();
+        openBtn.href = '/' + lang + '/ramazan/?city=' + encodeURIComponent(distObj.id);
       }
       var url = new URL(window.location.href);
       url.searchParams.set('city', distObj.id);
       window.history.replaceState({}, '', url.pathname + url.search);
       document.dispatchEvent(new CustomEvent('rmz:citychange', { detail: { id: distObj.id } }));
-      setStatus(result.source === 'cache'
-        ? label + ' (önbellekten yüklendi, 29 gün).'
-        : label + ' (R2 kaynağından yüklendi, 29 gün).');
+      setStatus(result.source === 'cache' ? label + t.cacheOk : label + t.r2Ok);
     } catch (err) {
-      setStatus('Vakitler alınamadı (' + err.message + '). Yanlış şehir veya yıl ikame edilmedi.');
+      setStatus(t.errLoad + ' (' + err.message + ').');
     }
   }
 
@@ -188,7 +208,7 @@
     if (!prov) {
       var opt = document.createElement('option');
       opt.value = '';
-      opt.textContent = 'İlçe seçiniz';
+      opt.textContent = imsT().pickDist;
       dSel.appendChild(opt);
       dSel.disabled = true;
       return;
@@ -205,7 +225,7 @@
 
   function applyCountryToSelect(countryIdx, pSel) {
     var c = countries[countryIdx] || countries[0];
-    pSel.innerHTML = '<option value="">İl / Bölge seçiniz</option>';
+    pSel.innerHTML = '<option value="">' + imsT().pickProv + '</option>';
     populateDistricts('');
     provinces = ((c && c.s) || []).map(function (st) {
       return {
@@ -239,26 +259,36 @@
       var idx = await res.json();
       countries = idx.c || [];
     } catch (_e) {
-      setStatus('Yerleşim listesi yüklenemedi.');
+      setStatus(imsT().errLoad);
       return;
     }
 
     if (cSel) {
       cSel.innerHTML = '';
-      var isEn = (document.querySelector('.rmz-shell') && document.querySelector('.rmz-shell').getAttribute('data-lang') === 'en');
+      var ph = document.createElement('option');
+      ph.value = '';
+      ph.textContent = imsT().pickCountry;
+      ph.selected = true;
+      cSel.appendChild(ph);
+      var useEnName = activeLang() !== 'tr';
       countries.forEach(function (c, i) {
         var o = document.createElement('option');
         o.value = String(i);
-        o.textContent = isEn ? (c.e || c.n) : c.n;
+        o.textContent = useEnName ? (c.e || c.n) : c.n;
         cSel.appendChild(o);
       });
-      cSel.value = '0';
       cSel.addEventListener('change', function () {
-        applyCountryToSelect(Number(cSel.value || 0), pSel);
+        if (cSel.value === '') {
+          pSel.innerHTML = '<option value="">' + imsT().pickProv + '</option>';
+          populateDistricts('');
+          return;
+        }
+        applyCountryToSelect(Number(cSel.value), pSel);
       });
     }
 
-    applyCountryToSelect(cSel ? Number(cSel.value || 0) : 0, pSel);
+    pSel.innerHTML = '<option value="">' + imsT().pickProv + '</option>';
+    populateDistricts('');
 
     pSel.addEventListener('change', function () {
       populateDistricts(pSel.value);
@@ -269,7 +299,7 @@
         var prov = provinces.find(function (p) { return p.id === pSel.value; });
         var dist = prov && prov.districts.find(function (d) { return d.id === dSel.value; });
         if (!prov || !dist) {
-          setStatus('Lütfen il ve ilçe seçiniz.');
+          setStatus(imsT().errPick);
           return;
         }
         applyCity(prov.name, dist);

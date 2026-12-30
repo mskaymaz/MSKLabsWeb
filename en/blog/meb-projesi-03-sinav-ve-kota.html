@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project for High School and University Admission Without Separate Entrance Exams (July 2012) | MSK Labs</title>
+  <meta name="description" content="In the tier-advancement process, the student no longer waits for the teacher's written exam date, the end of the term, or the end of the year. The student schedules an appoint">
+  <script>!function(){var t=localStorage.getItem("user_theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"===t&&document.documentElement.setAttribute("data-theme","dark")}()</script>
+  <link rel="canonical" href="https://msklabs.org/en/blog/meb-projesi-03-sinav-ve-kota.html">
+  <link rel="alternate" hreflang="ar" href="https://msklabs.org/ar/blog/meb-projesi-03-sinav-ve-kota.html">
+  <link rel="alternate" hreflang="de" href="https://msklabs.org/de/blog/meb-projesi-03-sinav-ve-kota.html">
+  <link rel="alternate" hreflang="en" href="https://msklabs.org/en/blog/meb-projesi-03-sinav-ve-kota.html">
+  <link rel="alternate" hreflang="es" href="https://msklabs.org/es/blog/meb-projesi-03-sinav-ve-kota.html">
+  <link rel="alternate" hreflang="fr" href="https://msklabs.org/fr/blog/meb-projesi-03-sinav-ve-kota.html">
+  <link rel="alternate" hreflang="id" href="https://msklabs.org/id/blog/meb-projesi-03-sinav-ve-kota.html">
+  <link rel="alternate" hreflang="ms" href="https://msklabs.org/ms/blog/meb-projesi-03-sinav-ve-kota.html">
+  <link rel="alternate" hreflang="ru" href="https://msklabs.org/ru/blog/meb-projesi-03-sinav-ve-kota.html">
+  <link rel="alternate" hreflang="tr" href="https://msklabs.org/tr/blog/meb-projesi-03-sinav-ve-kota.html">
+  <link rel="alternate" hreflang="x-default" href="https://msklabs.org/tr/blog/meb-projesi-03-sinav-ve-kota.html">
+  <meta property="og:title" content="Sınavsız Liseye ve Üniversiteye Geçiş Projesi — Bölüm 3: Öğrenci Sınavı, Dinamik Puanlama ve Kota Sistemi | MSK Labs">
+  <meta property="og:description" content="Öğrenci Sınavı, Dinamik Puanlama ve Kota Sistemi.">
+  <meta property="og:url" content="https://msklabs.org/blog/meb-projesi-03-sinav-ve-kota">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://msklabs.org/media/blog/bizce/005-meb-projesi-2012-03-sinav-ve-kota.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Sınavsız Liseye ve Üniversiteye Geçiş Projesi — Bölüm 3: Öğrenci Sınavı, Dinamik Puanlama ve Kota Sistemi (July 2012)",
+      "datePublished": "2026-10-12",
+      "author": {
+          "@type": "Person",
+          "name": "Mustafa Salih"
+      },
+      "publisher": {
+          "@type": "Organization",
+          "name": "MSK Labs",
+          "logo": {
+              "@type": "ImageObject",
+              "url": "https://msklabs.org/img/MSKLabsLogo.svg"
+          }
+      },
+      "mainEntityOfPage": "https://msklabs.org/blog/meb-projesi-03-sinav-ve-kota",
+      "description": "Öğrenci Sınavı, Dinamik Puanlama ve Kota Sistemi: Kademe geçme, geçer (50) ve yeter (80) not, dinamik soru puanlaması ve 8 hak kotası.",
+      "image": "https://msklabs.org/media/blog/bizce/005-meb-projesi-2012-03-sinav-ve-kota.webp"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/global.css?v=57">
+  <link rel="stylesheet" href="/assets/css/blog.css?v=55">
+  <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
+  <link rel="shortcut icon" href="/img/favicon.ico">
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/analytics.js"></script>
+    <meta name="google-adsense-account" content="ca-pub-2352990136419931">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2352990136419931" crossorigin="anonymous"></script>
+  <script src="/assets/js/yandex-ads.js?v=5" defer></script>
+  <link rel="stylesheet" href="/assets/css/lang-switcher.css?v=1">
+  <script src="/assets/js/lang-cookie.js?v=1" defer></script>
+</head>
+<body class="lang-en">
+
+<header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle"><span>✍️ BLOG</span></div>
+      <div class="header-logo-center">
+        <a href="/en/" title="MSK Labs Home">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher" style="display:inline-flex;align-items:center;">
+          <details class="msk-lang-dd" aria-label="Select Language">
+          <summary title="Select Language">EN ▾</summary>
+          <div class="msk-lang-dd-list"><a href="/ar/blog/meb-projesi-03-sinav-ve-kota.html" data-msk-lang="ar" hreflang="ar" lang="ar"><span>العربية</span><span class="code">AR</span></a><a href="/de/blog/meb-projesi-03-sinav-ve-kota.html" data-msk-lang="de" hreflang="de" lang="de"><span>Deutsch</span><span class="code">DE</span></a><a href="/en/blog/meb-projesi-03-sinav-ve-kota.html" data-msk-lang="en" hreflang="en" lang="en" aria-current="true"><span>English</span><span class="code">EN</span></a><a href="/es/blog/meb-projesi-03-sinav-ve-kota.html" data-msk-lang="es" hreflang="es" lang="es"><span>Español</span><span class="code">ES</span></a><a href="/fr/blog/meb-projesi-03-sinav-ve-kota.html" data-msk-lang="fr" hreflang="fr" lang="fr"><span>Français</span><span class="code">FR</span></a><a href="/id/blog/meb-projesi-03-sinav-ve-kota.html" data-msk-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span><span class="code">ID</span></a><a href="/ms/blog/meb-projesi-03-sinav-ve-kota.html" data-msk-lang="ms" hreflang="ms" lang="ms"><span>Bahasa Melayu</span><span class="code">MS</span></a><a href="/ru/blog/meb-projesi-03-sinav-ve-kota.html" data-msk-lang="ru" hreflang="ru" lang="ru"><span>Русский</span><span class="code">RU</span></a><a href="/tr/blog/meb-projesi-03-sinav-ve-kota.html" data-msk-lang="tr" hreflang="tr" lang="tr"><span>Türkçe</span><span class="code">TR</span></a></div>
+        </details>
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Toggle Menu" onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/en/">Home</a>
+        <span class="nav-divider">|</span>
+        <a href="/en/ramazan/">Ramadan Journal</a>
+        <span class="nav-divider">|</span>
+        <a href="/en/blog/" class="active-nav-link" aria-current="page">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/en/apps.html">Our Apps</a>
+        <span class="nav-divider">|</span>
+        <a href="/en/about.html">About</a>
+        <span class="nav-divider">|</span>
+        <a href="/en/destek.html">Support</a>
+        <span class="nav-divider">|</span>
+        <a href="/en/contact.html">Contact</a>
+      </nav>
+    </div>
+  </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/en/">🏠 Home</a>
+    <a href="/en/ramazan/">🌙 Ramadan Journal</a>
+    <a href="/en/blog/" class="active-nav-link" aria-current="page">✍️ Blog</a>
+    <a href="/en/apps.html">📱 Our Apps</a>
+    <a href="/en/about.html">ℹ️ About</a>
+    <a href="/en/destek.html">🎫 Support</a>
+    <a href="/en/contact.html">📞 Contact</a>
+  </div>
+</header>
+
+<div class="layout-wrapper">
+  <main class="portfolio-container main-content-area">
+
+    <div style="margin-bottom: 16px;">
+      <a href="/en/blog/" style="display:inline-flex; align-items:center; gap:6px; text-decoration:none; font-weight:600; font-size:0.9rem; color:var(--primary-color, #0284c7);">← Back to All Blog Posts</a>
+    </div>
+
+    <article class="static-page-card">
+      <header style="margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color, #e2e8f0);">
+        <div class="post-meta" style="margin-bottom: 0.75rem; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+          <span class="post-tag">Exam-Free High School &amp; University Transition Project 3/6</span>
+          <div style="display:flex; flex-direction:column; align-items:flex-end; text-align:right; font-size:0.85rem; color:var(--text-muted, #64748b); line-height:1.35;">
+            <strong style="color:var(--text-main, #0f172a); font-weight:600;">Mustafa Salih</strong>
+            <time datetime="2026-10-12">12 October 2026</time>
+          </div>
+        </div>
+        <h1 style="font-size: 1.55rem; font-weight: 800; margin: 0 0 0.4rem 0; color: var(--text-main, #0f172a);">Project for High School and University Admission Without Separate Entrance Exams (July 2012)</h1>
+        <p style="font-size: 1.05rem; font-weight: 600; color: var(--text-muted, #475569); margin: 0;">Part 3 - Student Exam, Dynamic Scoring, and Quota System</p>
+      </header>
+
+      <figure style="margin: 0 0 1.5rem 0; text-align: center;">
+        <img src="/media/blog/bizce/005-meb-projesi-2012-03-sinav-ve-kota.webp" alt="Öğrenci Sınavı, Dinamik Puanlama ve Kota Sistemi" style="width: 100%; max-height: 380px; object-fit: cover; border-radius: 14px;" loading="lazy">
+      </figure>
+
+      <div id="readContent"><h3>Part 3 - Student Exam, Dynamic Scoring, and Quota System</h3>
+<p><strong>Advancing Through Tiers</strong></p>
+<p>In the tier-advancement process, the student no longer waits for the teacher's written exam date, the end of the term, or the end of the year. The student schedules an appointment at MEB's exam centers operating on a closed network inaccessible from the internet (an intranet or a similarly secure network)—and if a seat is available, they can take the exam on a computer right when they apply. The moment they solve the progressively scored questions and pass the threshold, they advance to the next tier. While this flexibility may cause some students to slacken, it directs many of them toward a more serious sense of responsibility. Moreover, because classrooms that become vacant in existing schools (especially central schools) thanks to tiered education can be converted into study and prep rooms, the student can also easily carry out their own study program inside the school between classes.</p>
+<p><strong>Passing (50) and Sufficient (80) Grades — Completing School (Diploma)</strong></p>
+<p>For university placement, one must score at least <strong>80 (sufficient)</strong> in the mandatory field subjects (Group A), and at least <strong>50 (passing)</strong> in the other foundational subjects (Group B) up to the level determined by MEB. Thus, to earn a high school diploma, a young person not considering university needs to score at least 50 in each of the mandatory levels designated by MEB and is exempted from advanced levels. Of course, there will be young people who aim only for 50 and wish to turn early in life to their own work—for instance, agriculture, homemaking, or the private sector. People's choices must not be forcibly interfered with.</p>
+<p>However, informational seminars are organized to show, even in their own fields, the difference between one who learns and one who does not. In these seminars, the working methods, job durations, process arrangements, and product issues of people trained in their field versus those working solely with traditional market habits are compared through real-life examples; thus, the practical efficiency provided by education is seen concretely. Those who do not attend, however, do not need to be subjected to sanctions.</p>
+<p><strong>Student Inclination and Changing Fields</strong></p>
+<p>A student drawn to the humanities and social sciences can pass quantitative subjects with 50 and focus on their primary field. What if they change their mind in 10th grade, or even after graduating from high school? Without submitting a petition to anyone or asking permission, they study the relevant subjects, retake the corresponding level exams (for graduates, by paying a nominal exam fee such as double the standard fee after 3 free exams), and their new score is automatically recorded on the subject record used for university placement. Because the system already analyzes the student's level clearly and openly starting from 9th grade, they see in advance how close they are to which department before the preference period arrives. In the current system, despite the inequalities experienced by a student who graduated with a low score, they have no opportunity to update their score; in this system, however, they have the opportunity to improve themselves through their own will and timing.</p>
+<p><strong>Eliminating the Risk of Missing Exams and Teacher Disparity in Assessment</strong></p>
+<p>The era of losing one's single exam opportunity (YKS, LGS) due to illness, family matters, or transportation disruptions comes to an end; outside the waiting interval, the student takes the exam on the day they feel ready. The gap in question difficulty and oral grades between two teachers at the same school in assessment also ends. One teacher distributing questions evenly while another victimizes students saying <em>&quot;whoever solves the hard ones can already do the easy ones&quot;</em> disappears. For instance, a student with limited quantitative aptitude may easily solve entry-level questions such as substitution or finding the degree of a polynomial, yet get stuck in complex steps such as polynomial division; when balanced measurement from entry to advanced level is applied, they are evaluated more consistently by at least answering the foundational questions. <strong>Especially the 100-point grades handed out as favors to students in private schools in recent times will certainly be prevented in a just manner.</strong> To speak plainly, assessment authority—with exceptions—has turned into an invisible stick in the teacher's hand. When this stick is removed, the classroom becomes a place not for those forced in by attendance roll calls, but for those who genuinely want to learn; and the teacher is not a prison guard, but an exemplary person who can convey their knowledge and is respected solely for their competence without instilling fear of grades.</p>
+<p><strong>Preparation of Exam Questions and Dynamic Scoring</strong></p>
+<p>The system rests on a two-legged question bank structure: a practice pool open to everyone, and a closed-circuit exam pool accessed only from exam centers. Memorizing all tens of thousands of questions for a single tier of a subject is practically impossible; rather than fighting probabilities via cram schools or tutoring centers, protecting the closed network is essential. In the open practice pool, meanwhile, a <strong>gradual (step-by-step)</strong> question system operates: as the student solves simple questions, their level in the session rises; at the point where they struggle and their success rate drops, the system steps them down one level to build a solid foundation, or if the student wishes, they can reinforce at a lower level by their own choice. Questions are prepared by MEB teachers and pass commission approval. Their scores are <strong>dynamic</strong>: as the rate of correct answers increases, the question's score decreases; as it drops, the score rises. This change is kept within a band of at most 1–3 points out of 100, or questions first receive a certain number of views in the open pool and are then moved into the exam pool with their score stabilized.</p>
+<p>Teachers who submit questions to the MEB pool are notified of how many times their questions have been used in exams with a deliberate delay in 3-, 6-, or 12-month periods (due to the possibility of sharing them with students around them); daily/monthly submission quotas are set, and additional earnings are provided based on question ratings and scores.</p>
+<p><strong>Exam Entry Quotas (8 Attempts, 3–5 Day Interval)</strong></p>
+<p>A student takes the exam for the same tier <strong>8 times free of charge</strong> (this number can be changed; this is our design); to prevent retrying the next day by rote memorization and crowding the centers, they wait at least <strong>3 or 5 days</strong> between two exams. After 8 attempts, they pay a nominal fee (for instance, the price of a simit). Considering that today a student is forced to pay the price of a hundred simits for a single general exam, this small fee following 8 free attempts is not an inequality; for the efficient use of the system, it is a reasonable measure that enables a student who does not wish to pay extra and who evaluates the assessment process properly to use the free opportunities at their disposal more consciously.</p>
+<hr>
+<p><strong>Author:</strong> Mustafa Salih, October 12, 2026</p></div>
+
+      <nav id="postSeriesBox" class="post-series-box" aria-label="Post Series" style="margin-top: 2rem; padding: 1.25rem; background: var(--bg-surface, #f8fafc); border: 1px solid var(--border-color, #e2e8f0); border-radius: 12px;">
+        <h4 style="margin: 0 0 0.85rem 0; font-size: 1rem; font-weight: 700; color: var(--text-main, #0f172a);">📚 Post Series: Exam-Free High School &amp; University Transition Project (6 Parts)</h4>
+        <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem;">
+          <li style="padding: 0.6rem 0.85rem; border-radius: 8px;"><a href="/en/blog/meb-projesi-01-giris.html" style="color: var(--bizce-primary, #0284c7); font-weight: 600; text-decoration: none; display: block;">1. Part 1 - Introduction: Why Was It Written, Why Was It Not Heard?</a></li>
+          <li style="padding: 0.6rem 0.85rem; border-radius: 8px;"><a href="/en/blog/meb-projesi-02-kademeli-egitim.html" style="color: var(--bizce-primary, #0284c7); font-weight: 600; text-decoration: none; display: block;">2. Part 2 - Tiered Education and Subject Groups</a></li>
+          <li style="padding: 0.65rem 0.85rem; border-radius: 8px; background: var(--bg-card, #ffffff); border: 1px solid var(--bizce-primary, #0284c7); display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+            <span style="font-weight: 700; color: var(--text-main, #0f172a);">3. Part 3 - Student Exam, Dynamic Scoring, and Quota System</span>
+            <span style="font-size: 0.78rem; font-weight: 600; color: var(--bizce-primary, #0284c7); background: rgba(2, 132, 199, 0.1); padding: 0.2rem 0.6rem; border-radius: 999px; white-space: nowrap;">(Currently reading this post)</span>
+          </li>
+          <li style="padding: 0.6rem 0.85rem; border-radius: 8px;"><a href="/en/blog/meb-projesi-04-sinav-merkezleri.html" style="color: var(--bizce-primary, #0284c7); font-weight: 600; text-decoration: none; display: block;">4. Part 4 - Independent Examination Centers</a></li>
+          <li style="padding: 0.6rem 0.85rem; border-radius: 8px;"><a href="/en/blog/meb-projesi-05-universite-gecis.html" style="color: var(--bizce-primary, #0284c7); font-weight: 600; text-decoration: none; display: block;">5. Part 5 - University Transition, Scoring, and 4-Stage Average System</a></li>
+          <li style="padding: 0.6rem 0.85rem; border-radius: 8px;"><a href="/en/blog/meb-projesi-06-ogretmen-ve-denetleme.html" style="color: var(--bizce-primary, #0284c7); font-weight: 600; text-decoration: none; display: block;">6. Part 6 - The Role of Teachers, Expertise Levels, and Supervision</a></li>
+        </ul>
+      </nav>
+
+      <nav id="postPrevNextBox" style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+  <a href="/en/blog/meb-projesi-02-kademeli-egitim.html" style="flex:1;padding:0.9rem 1rem;border:1px solid var(--border-color,#cbd5e1);border-radius:10px;text-decoration:none;color:inherit;background:var(--bg-surface,#fff);"><div style="font-size:0.75rem;opacity:0.7;margin-bottom:0.25rem;">← Previous Post</div><div style="font-weight:700;">Project for High School and University Admission Without Separate Entrance Exams (July 2012)</div></a>
+  <a href="/en/blog/meb-projesi-04-sinav-merkezleri.html" style="flex:1;padding:0.9rem 1rem;border:1px solid var(--border-color,#cbd5e1);border-radius:10px;text-decoration:none;color:inherit;background:var(--bg-surface,#fff);"><div style="font-size:0.75rem;opacity:0.7;margin-bottom:0.25rem;">Next Post →</div><div style="font-weight:700;">Project for High School and University Admission Without Separate Entrance Exams (July 2012)</div></a>
+</nav>
+    </article>
+
+  </main>
+</div>
+
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/en/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Home</a> |
+    <a href="/en/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Ramadan Journal</a> |
+    <a href="/en/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">Blog</a> |
+    <a href="/en/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Our Apps</a> |
+    <a href="/en/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">About</a> |
+    <a href="/en/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Who We Are</a> |
+    <a href="/en/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Contact</a>
+  </div>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/en/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Showcase</a> |
+    <a href="/en/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Support</a> |
+    <a href="/en/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">FAQ</a> |
+    <a href="/en/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Privacy Policy</a> |
+    <a href="/en/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Cookie Policy</a> |
+    <a href="/en/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Data Protection</a> |
+    <a href="/en/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Terms of Use</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. All rights reserved.
+  </p>
+</footer>
+
+<script src="/assets/js/layout.js?v=20261208_01" defer></script>
+</body>
+</html>

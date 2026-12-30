@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ms" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Status Sistem | MSK Labs</title>
+  <meta name="description" content="Perkhidmatan MSK Labs, pelayan API dan penunjuk status sistem secara langsung.">
+  <script>!function(){var t=localStorage.getItem("user_theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"===t&&document.documentElement.setAttribute("data-theme","dark")}()</script>
+  <link rel="canonical" href="https://msklabs.org/ms/status.html">
+  <link rel="alternate" hreflang="ar" href="https://msklabs.org/ar/status.html">
+  <link rel="alternate" hreflang="de" href="https://msklabs.org/de/status.html">
+  <link rel="alternate" hreflang="en" href="https://msklabs.org/en/status.html">
+  <link rel="alternate" hreflang="es" href="https://msklabs.org/es/status.html">
+  <link rel="alternate" hreflang="fr" href="https://msklabs.org/fr/status.html">
+  <link rel="alternate" hreflang="id" href="https://msklabs.org/id/status.html">
+  <link rel="alternate" hreflang="ms" href="https://msklabs.org/ms/status.html">
+  <link rel="alternate" hreflang="ru" href="https://msklabs.org/ru/status.html">
+  <link rel="alternate" hreflang="tr" href="https://msklabs.org/tr/status.html">
+  <link rel="alternate" hreflang="x-default" href="https://msklabs.org/tr/status.html">
+  <meta property="og:title" content="Status Sistem | MSK Labs">
+  <meta property="og:description" content="Perkhidmatan MSK Labs, pelayan API dan penunjuk status sistem secara langsung.">
+  <meta property="og:url" content="https://msklabs.org/status">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://msklabs.org/img/MSKLabsLogo.svg">
+  <link rel="stylesheet" href="/assets/css/global.css?v=57">
+  <style>
+    .status-banner-card {
+      background: #ecfdf5;
+      border: 1.5px solid #a7f3d0;
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .status-banner-card.maintenance {
+      background: #fffbeb;
+      border-color: #fef3c7;
+    }
+    .status-icon-big {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+    .status-banner-card h2 {
+      font-size: 1.5rem;
+      color: #047857;
+      margin: 0 0 0.5rem 0;
+      font-weight: 700;
+    }
+    .status-banner-card.maintenance h2 {
+      color: #b45309;
+    }
+    .status-banner-card p {
+      font-size: 0.95rem;
+      color: #065f46;
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .service-list-card {
+      background: var(--bg-card, #ffffff);
+      border: 1px solid var(--border-color, #e2e8f0);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    }
+    .service-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border-color, #f1f5f9);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .service-item:last-child {
+      border-bottom: none;
+    }
+    .service-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main, #0f172a);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .service-status-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .status-online {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #047857;
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- MSK Labs Favicon -->
+  <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
+  <link rel="shortcut icon" href="/img/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/analytics.js"></script>
+  <link rel="stylesheet" href="/assets/css/lang-switcher.css?v=1">
+  <script src="/assets/js/lang-cookie.js?v=1" defer></script>
+</head>
+<body class="lang-ms">
+
+<header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle">
+        <span>🟢 SİSTEM DURUMU</span>
+      </div>
+      <div class="header-logo-center">
+        <a href="/ms/" title="MSK Labs Ana Sayfa">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher" style="display:inline-flex;align-items:center;">
+          <details class="msk-lang-dd" aria-label="Pilih Bahasa">
+          <summary title="Pilih Bahasa">MS ▾</summary>
+          <div class="msk-lang-dd-list"><a href="/ar/status.html" data-msk-lang="ar" hreflang="ar" lang="ar"><span>العربية</span><span class="code">AR</span></a><a href="/de/status.html" data-msk-lang="de" hreflang="de" lang="de"><span>Deutsch</span><span class="code">DE</span></a><a href="/en/status.html" data-msk-lang="en" hreflang="en" lang="en"><span>English</span><span class="code">EN</span></a><a href="/es/status.html" data-msk-lang="es" hreflang="es" lang="es"><span>Español</span><span class="code">ES</span></a><a href="/fr/status.html" data-msk-lang="fr" hreflang="fr" lang="fr"><span>Français</span><span class="code">FR</span></a><a href="/id/status.html" data-msk-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span><span class="code">ID</span></a><a href="/ms/status.html" data-msk-lang="ms" hreflang="ms" lang="ms" aria-current="true"><span>Bahasa Melayu</span><span class="code">MS</span></a><a href="/ru/status.html" data-msk-lang="ru" hreflang="ru" lang="ru"><span>Русский</span><span class="code">RU</span></a><a href="/tr/status.html" data-msk-lang="tr" hreflang="tr" lang="tr"><span>Türkçe</span><span class="code">TR</span></a></div>
+        </details>
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Tukar Tema">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Buka/Tutup Menu" onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/ms/">Utama</a>
+        <span class="nav-divider">|</span>
+        <a href="/ms/ramazan/">Jurnal Ramadan</a>
+        <span class="nav-divider">|</span>
+        <a href="/ms/blog/">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/ms/apps.html">Aplikasi Kami</a>
+        <span class="nav-divider">|</span>
+        <a href="/ms/about.html">Tentang</a>
+        <span class="nav-divider">|</span>
+        <a href="/ms/destek.html">Sokongan</a>
+        <span class="nav-divider">|</span>
+        <a href="/ms/contact.html">Hubungi</a>
+      </nav>
+    </div>
+  </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/ms/">🏠 Utama</a>
+    <a href="/ms/ramazan/">🌙 Jurnal Ramadan</a>
+    <a href="/ms/blog/">✍️ Blog</a>
+    <a href="/ms/apps.html">📱 Aplikasi Kami</a>
+    <a href="/ms/about.html">ℹ️ Tentang</a>
+    <a href="/ms/destek.html">🎫 Sokongan</a>
+    <a href="/ms/contact.html">📞 Hubungi</a>
+  </div>
+</header>
+
+<div class="layout-wrapper">
+  <main class="portfolio-container">
+
+    <h1 class="page-title">Status Sistem dan Perkhidmatan</h1>
+
+    <!-- Global Health Status Banner -->
+    <div class="status-banner-card" id="statusBanner">
+      <div class="status-icon-big">🟢</div>
+      <h2 id="statusBannerTitle">Semua Sistem Beroperasi</h2>
+      <p id="statusBannerDesc">
+        Semua perkhidmatan mudah alih, web dan backend di bawah MSK Labs beroperasi tanpa gangguan.
+      </p>
+    </div>
+
+    <!-- Service Health List -->
+    <div class="service-list-card">
+      <div class="service-item">
+        <span class="service-name">🕌 Namaz Vakitleri &amp; Pusula API</span>
+        <span class="service-status-pill status-online">● %100 Aktif</span>
+      </div>
+      <div class="service-item">
+        <span class="service-name">📍 Konum ve Harita Servisleri</span>
+        <span class="service-status-pill status-online">● %100 Aktif</span>
+      </div>
+      <div class="service-item">
+        <span class="service-name">📩 Canlı Destek &amp; Bildirim Servisi</span>
+        <span class="service-status-pill status-online">● %100 Aktif</span>
+      </div>
+      <div class="service-item">
+        <span class="service-name">🖥️ Masaüstü İndirme Sunucuları</span>
+        <span class="service-status-pill status-online">● %100 Aktif</span>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/ms/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Utama</a> |
+    <a href="/ms/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Jurnal Ramadan</a> |
+    <a href="/ms/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
+    <a href="/ms/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Aplikasi Kami</a> |
+    <a href="/ms/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Tentang</a> |
+    <a href="/ms/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Siapa Kami</a> |
+    <a href="/ms/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Hubungi</a>
+  </div>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/ms/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Pameran</a> |
+    <a href="/ms/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Sokongan</a> |
+    <a href="/ms/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Soalan Lazim</a> |
+    <a href="/ms/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Dasar Privasi</a> |
+    <a href="/ms/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Dasar Kuki</a> |
+    <a href="/ms/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Perlindungan Data</a> |
+    <a href="/ms/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Syarat Penggunaan</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. Hak cipta terpelihara.
+  </p>
+</footer>
+
+<script src="/assets/js/layout.js?v=20261208_01" defer></script>
+</body>
+</html>

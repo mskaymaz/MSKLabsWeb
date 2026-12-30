@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Librarya – Software web integral de bibliotecas | MSK Labs</title>
+  <meta name="description" content="Librarya es un software web de bibliotecas moderno e integral desarrollado para universidades, instituciones, todas las unidades con biblioteca y particulares.">
+
+  <meta name="theme-color" content="#0f172a">
+  <link rel="canonical" href="https://msklabs.org/es/apps/librarya.html">
+  <link rel="alternate" hreflang="ar" href="https://msklabs.org/ar/apps/librarya.html">
+  <link rel="alternate" hreflang="de" href="https://msklabs.org/de/apps/librarya.html">
+  <link rel="alternate" hreflang="en" href="https://msklabs.org/en/apps/librarya.html">
+  <link rel="alternate" hreflang="es" href="https://msklabs.org/es/apps/librarya.html">
+  <link rel="alternate" hreflang="fr" href="https://msklabs.org/fr/apps/librarya.html">
+  <link rel="alternate" hreflang="id" href="https://msklabs.org/id/apps/librarya.html">
+  <link rel="alternate" hreflang="ms" href="https://msklabs.org/ms/apps/librarya.html">
+  <link rel="alternate" hreflang="ru" href="https://msklabs.org/ru/apps/librarya.html">
+  <link rel="alternate" hreflang="tr" href="https://msklabs.org/tr/apps/librarya.html">
+  <link rel="alternate" hreflang="x-default" href="https://msklabs.org/tr/apps/librarya.html">
+  <meta property="og:title" content="Librarya – Software web integral de bibliotecas | MSK Labs">
+  <meta property="og:description" content="Librarya es un software web de bibliotecas moderno e integral desarrollado para universidades, instituciones, todas las unidades con biblioteca y particulares.">
+  <meta property="og:url" content="https://msklabs.org/apps/librarya">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://msklabs.org/media/librarya/icon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Librarya",
+    "operatingSystem": "Web",
+    "applicationCategory": "EducationalApplication",
+    "url": "https://librarya.msklabs.org",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Librarya; üniversiteler, kurumlar, tüm kütüphane sahibi birimler ve kişiler için geliştirilmiş modern ve kapsamlı web kütüphane yazılımıdır.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "MSK Labs",
+      "url": "https://msklabs.org/"
+    }
+  }
+  </script>
+  <script>!function () { var t = localStorage.getItem("user_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); "dark" === t && document.documentElement.setAttribute("data-theme", "dark") }()</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/global.css?v=59">
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/analytics.js"></script>
+  <script src="/assets/js/layout.js?v=20261208_01"></script>
+  <meta name="google-adsense-account" content="ca-pub-2352990136419931">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2352990136419931" crossorigin="anonymous"></script>
+
+  <style>
+    .detail-card {
+      background: var(--bg-card, #ffffff);
+      border: 1px solid var(--border-color, #cbd5e1);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.03);
+      margin-bottom: 30px;
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .app-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .app-title-group h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-main, #0f172a);
+    }
+
+    .badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-platform {
+      background: var(--bg-surface, #eef2ff);
+      color: var(--primary-color, #2563eb);
+      border: 1px solid var(--border-color, #cbd5e1);
+    }
+
+    .badge-status {
+      background: var(--bg-surface, #fffbeb);
+      color: var(--text-main, #b45309);
+      border: 1px solid var(--border-color, #fef3c7);
+    }
+
+    .app-description {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--text-muted, #334155);
+      margin-bottom: 30px;
+    }
+
+    .features-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-main, #0f172a);
+      border-bottom: 2px solid var(--border-color, #f3f4f6);
+      padding-bottom: 8px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .feature-box {
+      background: var(--bg-surface, #f9fafb);
+      border: 1px solid var(--border-color, #f3f4f6);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+
+    .feature-box h4 {
+      margin: 0 0 6px 0;
+      font-size: 1rem;
+      color: var(--text-main, #0f172a);
+    }
+
+    .feature-box p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted, #334155);
+      line-height: 1.45;
+    }
+
+    @media (max-width: 600px) {
+      .portfolio-container { padding: 20px 12px 40px 12px; }
+      .detail-card { padding: 24px 16px; }
+      .app-header { gap: 16px; }
+    }
+  </style>
+  <script src="/assets/js/yandex-ads.js?v=5" defer></script>
+  <link rel="stylesheet" href="/assets/css/lang-switcher.css?v=1">
+  <script src="/assets/js/lang-cookie.js?v=1" defer></script>
+</head>
+
+<body class="lang-es">
+  <header class="site-header-sticky">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <a href="/es/" class="brand-logo" style="display:flex; align-items:center; gap:0.65rem; text-decoration:none;">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" style="height:30px;">
+          <span class="brand-name">MSK Labs</span>
+        </a>
+        <div class="header-actions-right">
+          <div class="lang-switcher" style="display:inline-flex;align-items:center;">
+          <details class="msk-lang-dd" aria-label="Seleccionar idioma">
+          <summary title="Seleccionar idioma">ES ▾</summary>
+          <div class="msk-lang-dd-list"><a href="/ar/apps/librarya.html" data-msk-lang="ar" hreflang="ar" lang="ar"><span>العربية</span><span class="code">AR</span></a><a href="/de/apps/librarya.html" data-msk-lang="de" hreflang="de" lang="de"><span>Deutsch</span><span class="code">DE</span></a><a href="/en/apps/librarya.html" data-msk-lang="en" hreflang="en" lang="en"><span>English</span><span class="code">EN</span></a><a href="/es/apps/librarya.html" data-msk-lang="es" hreflang="es" lang="es" aria-current="true"><span>Español</span><span class="code">ES</span></a><a href="/fr/apps/librarya.html" data-msk-lang="fr" hreflang="fr" lang="fr"><span>Français</span><span class="code">FR</span></a><a href="/id/apps/librarya.html" data-msk-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span><span class="code">ID</span></a><a href="/ms/apps/librarya.html" data-msk-lang="ms" hreflang="ms" lang="ms"><span>Bahasa Melayu</span><span class="code">MS</span></a><a href="/ru/apps/librarya.html" data-msk-lang="ru" hreflang="ru" lang="ru"><span>Русский</span><span class="code">RU</span></a><a href="/tr/apps/librarya.html" data-msk-lang="tr" hreflang="tr" lang="tr"><span>Türkçe</span><span class="code">TR</span></a></div>
+        </details>
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="window.toggleTheme && window.toggleTheme()" title="Cambiar tema">🌙</button>
+          </div>
+          <div class="header-action-toggles">
+            <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Abrir/cerrar menú" onclick="window.toggleMobileMenu && window.toggleMobileMenu()">☰</button>
+          </div>
+        </div>
+      </div>
+      <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+        <nav class="top-main-nav" style="width: 100%; text-align: center;">
+          <a href="/es/">Inicio</a>
+          <span class="nav-divider">|</span>
+          <a href="/es/ramazan/">Diario de Ramadán</a>
+          <span class="nav-divider">|</span>
+          <a href="/es/blog/">Blog</a>
+          <span class="nav-divider">|</span>
+          <a href="/es/apps.html" class="active-nav-link" aria-current="page">Nuestras Apps</a>
+          <span class="nav-divider">|</span>
+          <a href="/es/about.html">Acerca de</a>
+          <span class="nav-divider">|</span>
+          <a href="/es/destek.html">Soporte</a>
+          <span class="nav-divider">|</span>
+          <a href="/es/contact.html">Contacto</a>
+        </nav>
+      </div>
+    </div>
+    <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+      <a href="/es/">🏠 Inicio</a>
+      <a href="/es/ramazan/">🌙 Diario de Ramadán</a>
+      <a href="/es/blog/">✍️ Blog</a>
+      <a href="/es/apps.html" class="active-nav-link" aria-current="page">📱 Nuestras Apps</a>
+      <a href="/es/about.html">ℹ️ Acerca de</a>
+      <a href="/es/destek.html">🎫 Soporte</a>
+      <a href="/es/contact.html">📞 Contacto</a>
+    </div>
+  </header>
+
+  <div class="layout-wrapper">
+    <div class="portfolio-container">
+      <div class="detail-card">
+        <div class="app-header">
+          <div class="app-big-icon"><img src="/media/librarya/icon.svg" alt="Librarya"></div>
+          <div class="app-title-group">
+            <h1>Librarya</h1>
+            <div class="badges">
+              <span class="badge badge-platform">🌐 Aplicación web</span>
+              <span class="badge badge-status">✨ v0.1.0 Publicado</span>
+              <span class="badge badge-free">🆓 Demo gratuita</span>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:8px;">
+              <a href="https://librarya.msklabs.org" target="_blank" rel="noopener noreferrer" class="hero-download-btn" style="margin-top:0; padding:8px 16px; font-size:0.9rem; white-space:nowrap;">🚀 Ir a la app</a>
+              <a href="#download-section" class="hero-download-btn" style="margin-top:0; padding:8px 16px; font-size:0.9rem; white-space:nowrap; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);">📖 Kılavuz</a>
+            </div>
+          </div>
+
+          <div class="app-header-right">
+            <div class="global-status-panel">
+              🌐 Estado del idioma: <strong class="status-tag active">Interfaz: Turco (listo para varios idiomas)</strong>
+            </div>
+            <a href="/media/librarya/guides/Librarya_Kullanim_Kilavuzu_TR.pdf" target="_blank" rel="noopener noreferrer" download="Librarya_Kullanim_Kilavuzu_TR.pdf" class="hero-guide-btn" title="Guía de uso (PDF)">
+              <span>📖 Guía de usuario (PDF)</span>
+            </a>
+            <a href="/media/librarya/guides/Librarya_Kullanim_Kilavuzu_TR" target="_blank" rel="noopener noreferrer" class="hero-guide-btn" title="Leer guía en la web">
+              <span>🌐 Leer en la web</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="app-description">
+          <strong>Librarya</strong> es un software web moderno e integral de biblioteca para universidades, instituciones y particulares.</p>
+          </div>
+
+          <div class="feature-box">
+            <h4>📚 Alta en catálogo y organización de estanterías</h4>
+            <p>Creación sencilla de nuevos registros de libros y recursos, obtención automática de datos mediante ISBN y organización de estantería/ubicación.</p>
+          </div>
+
+          <div class="feature-box">
+            <h4>🔄 Mostrador de circulación y reservas</h4>
+            <p>Gestión rápida y ordenada de préstamos, devoluciones, prórrogas y reservas desde una única pantalla.</p>
+          </div>
+
+          <div class="feature-box">
+            <h4>👥 Gestión de socios y verificación presencial</h4>
+            <p>Gestión de registros de socios, verificación presencial de identidad por parte del personal y seguimiento de préstamos/reservas propios por cada socio.</p>
+          </div>
+
+          <div class="feature-box">
+            <h4>📊 Informes y transferencia de datos</h4>
+            <p>Consulta de informes de uso e inventario de la biblioteca; importación masiva de listas existentes de libros y socios al sistema.</p>
+          </div>
+
+          <div class="feature-box">
+            <h4>⚙️ Gestión de campos, ajustes y modo demo</h4>
+            <p>Personalización de campos de formularios de recursos y socios según la estructura de la biblioteca, gestión de ajustes del sistema y prueba inmediata de todos los flujos en modo demo.</p>
+          </div>
+        </div>
+
+        <div id="download-section" class="download-section">
+          <div class="download-section-title">
+            <span>🌐 Acceso y guía</span>
+            <span class="download-version-badge">Versión de la app: <strong>v0.1.0</strong></span>
+          </div>
+
+          <div class="download-grid">
+            <a href="https://librarya.msklabs.org" target="_blank" rel="noopener noreferrer" class="download-card">
+              <div class="download-card-header">
+                <div class="download-card-icon">🌐</div>
+                <div class="download-card-title">Librarya Web</div>
+              </div>
+              <div class="download-card-status">Acceda a la aplicación en vivo desde su navegador y pruébela de inmediato en modo demo.</div>
+              <span class="download-tag tag-active">✅ Publicada — Abrir</span>
+            </a>
+
+            <a href="/media/librarya/guides/Librarya_Kullanim_Kilavuzu_TR.pdf" target="_blank" rel="noopener noreferrer" download="Librarya_Kullanim_Kilavuzu_TR.pdf" class="download-card">
+              <div class="download-card-header">
+                <div class="download-card-icon">📄</div>
+                <div class="download-card-title">Guía de usuario (PDF)</div>
+              </div>
+              <div class="download-card-status">Descargue la presentación resumida y la guía de uso de Librarya en PDF.</div>
+              <span class="download-tag tag-active">✅ Descargar PDF</span>
+            </a>
+
+            <a href="/media/librarya/guides/Librarya_Kullanim_Kilavuzu_TR" target="_blank" rel="noopener noreferrer" class="download-card">
+              <div class="download-card-header">
+                <div class="download-card-icon">📘</div>
+                <div class="download-card-title">Guía en la web</div>
+              </div>
+              <div class="download-card-status">Lea la guía directamente en su navegador sin descargar nada.</div>
+              <span class="download-tag tag-active">✅ Leer en la web</span>
+            </a>
+
+            <a href="/destek?app=librarya" class="download-card">
+              <div class="download-card-header">
+                <div class="download-card-icon">🎫</div>
+                <div class="download-card-title">Solicitud de soporte e instalación</div>
+              </div>
+              <div class="download-card-status">Cree una solicitud de instalación y soporte para su institución o biblioteca.</div>
+              <span class="download-tag tag-active">✅ Página de soporte</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+<div class="app-lang-request-box" role="note">
+  <span>🌐 ¿Te gustaría esta app en tu idioma? Envía una solicitud al equipo de MSK Labs desde Soporte y Solicitudes.</span>
+  <a href="/es/destek.html" class="app-lang-req-btn">Solicitar idioma →</a>
+</div>
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+    <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+      <a href="/es/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Inicio</a> |
+      <a href="/es/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Diario de Ramadán</a> |
+    <a href="/es/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
+      <a href="/es/apps.html" style="color: #0284c7; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">Nuestras Apps</a> |
+      <a href="/es/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Acerca de</a> |
+      <a href="/es/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Quiénes somos</a> |
+      <a href="/es/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Contacto</a>
+    </div>
+    <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+      <a href="/es/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Vitrina</a> |
+      <a href="/es/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Soporte</a> |
+      <a href="/es/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Preguntas frecuentes</a> |
+      <a href="/es/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Privacidad</a> |
+      <a href="/es/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Política de cookies</a> |
+      <a href="/es/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Protección de datos</a> |
+      <a href="/es/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Términos de uso</a>
+    </div>
+    <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">© 2026 MSK Labs. Todos los derechos reservados.</p>
+  </footer>
+</body>
+
+</html>

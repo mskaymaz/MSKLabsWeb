@@ -1,0 +1,40 @@
+# Eski TR kök yollarından /tr/... altına 301 kalıcı yönlendirmeler (AGENTS.md §7)
+# Kök (/), /assets/, /media/, /img/, /admin/, /ar/../tr/, robots.txt, sitemap.xml, ads.txt hariçtir.
+
+/about /tr/about.html 301
+/about.html /tr/about.html 301
+/bizkimiz /tr/bizkimiz.html 301
+/bizkimiz.html /tr/bizkimiz.html 301
+/contact /tr/contact.html 301
+/contact.html /tr/contact.html 301
+/cookies /tr/cookies.html 301
+/cookies.html /tr/cookies.html 301
+/destek /tr/destek.html 301
+/destek.html /tr/destek.html 301
+/faq /tr/faq.html 301
+/faq.html /tr/faq.html 301
+/kvkk /tr/kvkk.html 301
+/kvkk.html /tr/kvkk.html 301
+/privacy /tr/privacy.html 301
+/privacy.html /tr/privacy.html 301
+/status /tr/status.html 301
+/status.html /tr/status.html 301
+/terms /tr/terms.html 301
+/terms.html /tr/terms.html 301
+/vitrin /tr/vitrin.html 301
+/vitrin.html /tr/vitrin.html 301
+/apps /tr/apps.html 301
+/apps.html /tr/apps.html 301
+/apps/* /tr/apps/:splat.html 301
+/app /tr/app.html 301
+/app.html /tr/app.html 301
+/blog /tr/blog/ 301
+/blog/ /tr/blog/ 301
+/blog/blog.html /tr/blog/ 301
+/blog/* /tr/blog/:splat.html 301
+/ramazan /tr/ramazan/ 301
+/ramazan/ /tr/ramazan/ 301
+/ramazan/imsakiye.html /tr/ramazan/imsakiye.html 301
+/ramazan/indir.html /tr/ramazan/indir.html 301
+/ramazan/nasil-kullanilir.html /tr/ramazan/nasil-kullanilir.html 301
+/ramazan/hesap.html /tr/ramazan/hesap.html 301
