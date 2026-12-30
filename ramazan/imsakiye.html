@@ -241,7 +241,10 @@
   }
   function toggleMobileMenu(){
     var d=document.getElementById('mobileDrawerMenu');
-    if(d) d.classList.toggle('open');
+    var b=document.getElementById('hamburgerToggleBtn');
+    if(!d) return;
+    d.classList.toggle('is-active');
+    if(b) b.textContent=d.classList.contains('is-active')?'✕':'☰';
   }
 </script>
 </body>
