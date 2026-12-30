@@ -140,82 +140,121 @@ async function handleFetch(request: Request, env: Env, _ctx: ExecutionContext): 
       }
     }
 
-    // SEO & Eski Rota 301 Kalıcı Yönlendirmeleri (Saf TR Statik Mimari)
+    // 9 Dilli Alt Klasör Mimarisi (AGENTS.md §7): ar, de, en, es, fr, id, ms, ru, tr
+    const SUPPORTED_LANGS = ['ar', 'de', 'en', 'es', 'fr', 'id', 'ms', 'ru', 'tr'];
+    const LANG_PREFIX_RE = /^\/(ar|de|en|es|fr|id|ms|ru|tr)(\/|$)/i;
+    const BOT_RE = /bot|crawler|spider|slurp|mediapartners-google|adsbot|bingpreview|duckduckbot|yandex|baidu|facebookexternalhit|whatsapp|telegrambot|twitterbot/i;
+    const EXCLUDE_REDIRECT_RE = /^\/(admin|assets|img|media|ramazan\/(assets|data|kitap)|blog\/[^/]+\.(js|json)|robots\.txt|sitemap\.xml|ads\.txt|manifest\.json|favicon\.ico|announcements\.json|CNAME|sw\.js|workbox-|404\.html|maintenance\.html|yandex_[^/]+\.html)/i;
     const normalizedPath = (pathname.endsWith('/') && pathname.length > 1) ? pathname.slice(0, -1) : pathname;
-    if (normalizedPath === '/en' || normalizedPath === '/ar' || pathname.startsWith('/en/') || pathname.startsWith('/ar/')) {
-      var stripped = pathname.replace(/^\/(?:en|ar)(?:\/|$)/, '/');
-      if (stripped === '/blog') stripped = '/blog/';
-      return Response.redirect(`https://msklabs.org${stripped}`, 301);
+    const qs = url.search || '';
+
+    const pickPreferredLang = () => {
+      const cookieHeader = request.headers.get('cookie') || '';
+      const cookieMatch = cookieHeader.match(/(?:^|;\s*)msk_lang=([^;]+)/);
+      const saved = cookieMatch ? decodeURIComponent(cookieMatch[1]).toLowerCase() : '';
+      if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
+      const accept = request.headers.get('accept-language') || '';
+      const parsed = accept
+        .split(',')
+        .map((p) => {
+          const [tag, qPart] = p.trim().split(';');
+          const q = qPart && qPart.trim().startsWith('q=') ? parseFloat(qPart.trim().slice(2)) : 1;
+          return { lang: (tag || '').toLowerCase().split('-')[0], q: Number.isFinite(q) ? q : 0 };
+        })
+        .sort((a, b) => b.q - a.q);
+      const found = parsed.find((item) => SUPPORTED_LANGS.includes(item.lang));
+      return found ? found.lang : 'tr';
+    };
+
+    // Kök "/" veya "/index.html": botlara tarafsız 200, kullanıcılara msk_lang / Accept-Language -> 302 /<lang>/
+    if (pathname === '/' || pathname === '/index.html') {
+      const ua = request.headers.get('user-agent') || '';
+      if (!BOT_RE.test(ua)) {
+        return Response.redirect(`${url.origin}/${pickPreferredLang()}/${qs}`, 302);
+      }
+      if (env.ASSETS) {
+        return await env.ASSETS.fetch(new Request(new URL('/index.html', request.url), request));
+      }
     }
-    if (url.searchParams.has('lang') && !pathname.startsWith('/ramazan')) {
+
+    // Eski ?lang= parametresi temizliği (9 dilli alt klasör dışındaki eski linkler)
+    if (url.searchParams.has('lang') && !LANG_PREFIX_RE.test(pathname) && !pathname.startsWith('/ramazan')) {
+      const qLang = (url.searchParams.get('lang') || '').toLowerCase();
+      const targetLang = SUPPORTED_LANGS.includes(qLang) ? qLang : 'tr';
       url.searchParams.delete('lang');
+      const rest = url.searchParams.toString();
       const cleanPath = normalizedPath === '' ? '/' : normalizedPath;
-      const qs = url.searchParams.toString();
-      return Response.redirect(`https://msklabs.org${cleanPath}${qs ? '?' + qs : ''}`, 301);
-    }
-    if (
-      normalizedPath === '/aniltilar' || normalizedPath === '/aniltilar.html' || pathname.startsWith('/aniltilar/') ||
-      normalizedPath === '/bizce' || normalizedPath === '/bizce.html' || pathname.startsWith('/bizce/') ||
-      normalizedPath === '/guncel' || normalizedPath === '/guncel.html' || pathname.startsWith('/guncel/') ||
-      normalizedPath === '/blog/bizce' || normalizedPath === '/blog/bizce.html' || pathname.startsWith('/blog/bizce/') ||
-      normalizedPath === '/blog/anilts' || normalizedPath === '/blog/anilts.html' || pathname.startsWith('/blog/anilts/') ||
-      normalizedPath === '/blog/guncel' || normalizedPath === '/blog/guncel.html' || pathname.startsWith('/blog/guncel/') ||
-      normalizedPath === '/blog/blog.html' || normalizedPath === '/blog/blog' || pathname.startsWith('/blog/blog/')
-    ) {
-      return Response.redirect('https://msklabs.org/blog/', 301);
-    }
-    if (normalizedPath === '/who-we-are' || normalizedPath === '/who-we-are.html') {
-      return Response.redirect('https://msklabs.org/bizkimiz', 301);
-    }
-    if (normalizedPath === '/app' || normalizedPath === '/app.html' || normalizedPath === '/dl' || normalizedPath === '/dl.html' || normalizedPath === '/download' || normalizedPath === '/download.html' || normalizedPath === '/v1/apps' || pathname.startsWith('/v1/apps')) {
-      return Response.redirect('https://msklabs.org/apps', 301);
-    }
-    if (normalizedPath === '/apps/date-counter' || normalizedPath === '/apps/date-counter.html' || normalizedPath === '/apps/emekli' || normalizedPath === '/apps/emekli.html') {
-      return Response.redirect('https://msklabs.org/apps/date_counter', 301);
-    }
-    if (normalizedPath === '/apps/notes' || normalizedPath === '/apps/notes.html' || normalizedPath === '/apps/docuedit' || normalizedPath === '/apps/docuedit.html' || normalizedPath === '/apps/pdflayout' || normalizedPath === '/apps/pdflayout.html') {
-      return Response.redirect('https://msklabs.org/apps#upcoming', 301);
-    }
-    if (normalizedPath === '/changelog' || normalizedPath === '/changelog.html' || normalizedPath === '/roadmap' || normalizedPath === '/roadmap.html' || normalizedPath === '/promo' || normalizedPath === '/promo.html') {
-      return Response.redirect('https://msklabs.org/', 301);
+      return Response.redirect(`${url.origin}/${targetLang}${cleanPath}${rest ? '?' + rest : ''}`, 301);
     }
 
-    // Temiz URL 301 Kalıcı Yönlendirmeleri (Cloudflare Assets 307 yerine 301)
-    if (!pathname.startsWith('/admin/') && !pathname.startsWith('/assets/') && !pathname.startsWith('/ramazan/') && pathname !== '/ramazan') {
-      const qs = url.search || '';
-      if (pathname === '/index.html') {
-        return Response.redirect(`https://msklabs.org/${qs}`, 301);
+    // Dil alt klasörü (/ar/, /de/, /en/, /es/, /fr/, /id/, /ms/, /ru/, /tr/) doğrudan servis edilir
+    const isLangPath = LANG_PREFIX_RE.test(pathname);
+    if (isLangPath && /^\/(ar|de|en|es|fr|id|ms|ru|tr)$/i.test(pathname)) {
+      return Response.redirect(`${url.origin}${pathname}/${qs}`, 301);
+    }
+
+    // Eski köksüz/TR rotalarından /tr/... karşılıklarına 301 yönlendirme
+    if (!isLangPath && !EXCLUDE_REDIRECT_RE.test(pathname)) {
+      if (
+        normalizedPath === '/aniltilar' || normalizedPath === '/aniltilar.html' || pathname.startsWith('/aniltilar/') ||
+        normalizedPath === '/bizce' || normalizedPath === '/bizce.html' || pathname.startsWith('/bizce/') ||
+        normalizedPath === '/guncel' || normalizedPath === '/guncel.html' || pathname.startsWith('/guncel/') ||
+        normalizedPath === '/blog/bizce' || normalizedPath === '/blog/bizce.html' || pathname.startsWith('/blog/bizce/') ||
+        normalizedPath === '/blog/anilts' || normalizedPath === '/blog/anilts.html' || pathname.startsWith('/blog/anilts/') ||
+        normalizedPath === '/blog/guncel' || normalizedPath === '/blog/guncel.html' || pathname.startsWith('/blog/guncel/') ||
+        normalizedPath === '/blog/blog.html' || normalizedPath === '/blog/blog' || pathname.startsWith('/blog/blog/')
+      ) {
+        return Response.redirect(`${url.origin}/tr/blog/`, 301);
       }
-      if (pathname === '/blog' || pathname === '/blog/index.html') {
-        return Response.redirect(`https://msklabs.org/blog/${qs}`, 301);
+      if (normalizedPath === '/who-we-are' || normalizedPath === '/who-we-are.html') {
+        return Response.redirect(`${url.origin}/tr/bizkimiz.html`, 301);
       }
-      if (pathname.endsWith('.html')) {
-        return Response.redirect(`https://msklabs.org${pathname.slice(0, -5)}${qs}`, 301);
+      if (normalizedPath === '/app' || normalizedPath === '/app.html' || normalizedPath === '/dl' || normalizedPath === '/dl.html' || normalizedPath === '/download' || normalizedPath === '/download.html' || normalizedPath === '/v1/apps' || pathname.startsWith('/v1/apps')) {
+        return Response.redirect(`${url.origin}/tr/apps.html`, 301);
       }
-      if (pathname.length > 1 && pathname.endsWith('/') && pathname !== '/blog/') {
-        return Response.redirect(`https://msklabs.org${pathname.slice(0, -1)}${qs}`, 301);
+      if (normalizedPath === '/apps/date-counter' || normalizedPath === '/apps/date-counter.html' || normalizedPath === '/apps/emekli' || normalizedPath === '/apps/emekli.html') {
+        return Response.redirect(`${url.origin}/tr/apps/date_counter.html`, 301);
+      }
+      if (normalizedPath === '/apps/notes' || normalizedPath === '/apps/notes.html' || normalizedPath === '/apps/docuedit' || normalizedPath === '/apps/docuedit.html' || normalizedPath === '/apps/pdflayout' || normalizedPath === '/apps/pdflayout.html') {
+        return Response.redirect(`${url.origin}/tr/apps.html#upcoming`, 301);
+      }
+      if (normalizedPath === '/changelog' || normalizedPath === '/changelog.html' || normalizedPath === '/roadmap' || normalizedPath === '/roadmap.html' || normalizedPath === '/promo' || normalizedPath === '/promo.html') {
+        return Response.redirect(`${url.origin}/tr/`, 301);
+      }
+      if (normalizedPath === '/imsakiye') {
+        return Response.redirect(`${url.origin}/tr/ramazan/imsakiye.html${qs}`, 301);
+      }
+      if (normalizedPath === '/blog') {
+        return Response.redirect(`${url.origin}/tr/blog/${qs}`, 301);
+      }
+      if (normalizedPath === '/ramazan') {
+        return Response.redirect(`${url.origin}/tr/ramazan/${qs}`, 301);
+      }
+      const lastSeg = normalizedPath.split('/').pop() || '';
+      if (!isStaticAsset) {
+        const dest = lastSeg.includes('.') ? `/tr${normalizedPath}` : `/tr${normalizedPath}.html`;
+        return Response.redirect(`${url.origin}${dest}${qs}`, 301);
       }
     }
 
-    // 2. Statik Varlıklar ve SPA Yönlendirmesi (Cloudflare Worker Assets)
+    // 2. Statik Varlıklar ve 9 Dilli Dizin Çözümleme (Cloudflare Worker Assets)
     if (env.ASSETS) {
       try {
         const lastSegment = pathname.split('/').pop() || '';
         const hasExtension = lastSegment.includes('.');
 
-        // SPA & Statik Kök Rota Yönlendirmesi: /, /admin ve /blog dizini
-        if (!hasExtension) {
-          if (pathname === '/') {
-            return await env.ASSETS.fetch(new Request(new URL('/index.html', request.url), request));
-          }
-          if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+        // SPA / admin kökü
+        if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+          if (!hasExtension) {
             return await env.ASSETS.fetch(new Request(new URL('/admin/index.html', request.url), request));
           }
-          if (pathname === '/blog' || pathname === '/blog/') {
-            return await env.ASSETS.fetch(new Request(new URL('/blog/index.html', request.url), request));
-          }
-          if (pathname === '/ramazan' || pathname === '/ramazan/') {
-            return await env.ASSETS.fetch(new Request(new URL('/ramazan/index.html', request.url), request));
+        }
+
+        // Dizin isteği (/tr/, /en/ramazan/, /tr/ramazan/kitap/, /tr/blog/ vb.) -> index.html
+        if (pathname.endsWith('/')) {
+          const idxRes = await env.ASSETS.fetch(new Request(new URL(`${pathname}index.html`, request.url), request));
+          if (idxRes.status === 200) {
+            return idxRes;
           }
         }
 
@@ -225,12 +264,15 @@ async function handleFetch(request: Request, env: Env, _ctx: ExecutionContext): 
           return assetRes;
         }
 
-        // Uzantısız HTML istekleri için otomatik .html denemesi (/about -> /about.html)
+        // Uzantısız istekler için önce .html, sonra /index.html dene
         if (!hasExtension && pathname !== '/') {
-          const htmlUrl = new URL(`${pathname}.html`, request.url);
-          const htmlRes = await env.ASSETS.fetch(new Request(htmlUrl, request));
+          const htmlRes = await env.ASSETS.fetch(new Request(new URL(`${pathname}.html`, request.url), request));
           if (htmlRes.status === 200) {
             return htmlRes;
+          }
+          const dirIdxRes = await env.ASSETS.fetch(new Request(new URL(`${pathname}/index.html`, request.url), request));
+          if (dirIdxRes.status === 200) {
+            return Response.redirect(`${url.origin}${pathname}/${qs}`, 301);
           }
         }
 
