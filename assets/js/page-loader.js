@@ -8,6 +8,8 @@
 (function () {
   'use strict';
 
+  if (document.querySelector('header[data-static="true"]')) return;
+
   var pathname = window.location.pathname.replace(/\\/g, '/');
   var pageName = pathname.substring(pathname.lastIndexOf('/') + 1).toLowerCase() || 'index.html';
 

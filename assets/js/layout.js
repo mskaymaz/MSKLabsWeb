@@ -723,7 +723,8 @@
           (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = (detail && detail.marketing === true) ? 0 : 1;
         });
       }
-      if (!document.querySelector('script[data-msk-pages]')) {
+      var isStaticPage = !!document.querySelector('header[data-static="true"]');
+      if (!isStaticPage && !document.querySelector('script[data-msk-pages]')) {
         var p = document.createElement('script');
         p.src = basePath + 'assets/js/page-loader.js';
         p.defer = true;

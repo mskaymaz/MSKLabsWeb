@@ -20,7 +20,7 @@
   <!-- OpenGraph Dynamic Meta Tags for Social Media (WhatsApp, X, Facebook) -->
   <meta id="ogTitle" property="og:title" content="MSK Labs Uygulaması">
   <meta id="ogDesc" property="og:description" content="MSK Labs ücretsiz ve kullanıcı odaklı yazılımları.">
-  <meta id="ogImage" property="og:image" content="img/MSKLabsLogo.svg">
+  <meta id="ogImage" property="og:image" content="/img/MSKLabsLogo.svg">
   <meta property="og:type" content="website">
 
   <!-- Schema.org Dynamic JSON-LD Structured Data for SEO -->
@@ -50,10 +50,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/global.css?v=26">
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/layout.js"></script>
-  <script src="assets/js/analytics.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/global.css?v=26">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/analytics.js" defer></script>
   <style>
     /* Üst Sabit Menü ile Geri Dön Butonu Arasındaki Boşluk: 20px */
     .portfolio-container {
@@ -661,16 +661,66 @@
     }
   </style>
   <!-- MSK Labs Favicon -->
-  <link rel="icon" type="image/png" href="img/favicon-96x96.png" sizes="96x96">
-  <link rel="shortcut icon" href="img/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
+  <link rel="shortcut icon" href="/img/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
   <script src="/assets/js/yandex-ads.js?v=5" defer></script>
   <link rel="stylesheet" href="/assets/css/lang-switcher.css?v=1">
   <script src="/assets/js/lang-cookie.js?v=1" defer></script>
 </head>
 <body>
 
-  <header class="site-header-sticky"></header>
+  <header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle"><span>📱 Nuestras Apps</span></div>
+      <div class="header-logo-center">
+        <a href="/es/" title="MSK Labs">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher" style="display:inline-flex;align-items:center;">
+          <details class="msk-lang-dd" aria-label="Seleccionar idioma">
+          <summary title="Seleccionar idioma">ES ▾</summary>
+          <div class="msk-lang-dd-list"><a href="/ar/app.html.html" data-msk-lang="ar" hreflang="ar" lang="ar"><span>العربية</span><span class="code">AR</span></a><a href="/de/app.html.html" data-msk-lang="de" hreflang="de" lang="de"><span>Deutsch</span><span class="code">DE</span></a><a href="/en/app.html.html" data-msk-lang="en" hreflang="en" lang="en"><span>English</span><span class="code">EN</span></a><a href="/es/app.html.html" data-msk-lang="es" hreflang="es" lang="es" aria-current="true"><span>Español</span><span class="code">ES</span></a><a href="/fr/app.html.html" data-msk-lang="fr" hreflang="fr" lang="fr"><span>Français</span><span class="code">FR</span></a><a href="/id/app.html.html" data-msk-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span><span class="code">ID</span></a><a href="/ms/app.html.html" data-msk-lang="ms" hreflang="ms" lang="ms"><span>Bahasa Melayu</span><span class="code">MS</span></a><a href="/ru/app.html.html" data-msk-lang="ru" hreflang="ru" lang="ru"><span>Русский</span><span class="code">RU</span></a><a href="/tr/app.html.html" data-msk-lang="tr" hreflang="tr" lang="tr"><span>Türkçe</span><span class="code">TR</span></a></div>
+        </details>
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Cambiar tema">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Abrir/cerrar menú" onclick="toggleMobileMenu()">☰</button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row" style="position:relative;display:flex;align-items:center;justify-content:center;width:100%;">
+      <nav class="top-main-nav" style="width:100%;text-align:center;">
+        <a href="/es/">Inicio</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/ramazan/">Diario de Ramadán</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/blog/">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/apps.html" class="active-nav-link">Nuestras Apps</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/about.html">Acerca de</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/destek.html">Soporte</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/contact.html">Contacto</a>
+      </nav>
+    </div>
+  </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/es/">🏠 Inicio</a>
+    <a href="/es/ramazan/">🌙 Diario de Ramadán</a>
+    <a href="/es/blog/">✍️ Blog</a>
+    <a href="/es/apps.html" class="active-nav-link">📱 Nuestras Apps</a>
+    <a href="/es/about.html">ℹ️ Acerca de</a>
+    <a href="/es/destek.html">🎫 Soporte</a>
+    <a href="/es/contact.html">📞 Contacto</a>
+  </div>
+</header>
 
   <div class="layout-wrapper">
     <!-- Masaüstü Sol Reklam -->
@@ -703,10 +753,19 @@
   </div>
 
   <!-- Layout Injector Footer -->
-  <footer id="site-footer" class="site-footer"></footer>
+  <footer class="site-footer" id="site-footer" data-static="true" style="text-align:center;padding:1.5rem 1rem;border-top:1px solid #cbd5e1;margin-top:2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom:0.4rem;font-weight:600;"><a href="/es/" style="color:#475569;text-decoration:none;margin:0 0.35rem;">Inicio</a> | <a href="/es/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Diario de Ramadán</a> |
+    <a href="/es/blog/" style="color:#475569;text-decoration:none;margin:0 0.35rem;">Blog</a> | <a href="/es/apps.html" style="color:#475569;text-decoration:none;margin:0 0.35rem;">Nuestras Apps</a> | <a href="/es/about.html" style="color:#475569;text-decoration:none;margin:0 0.35rem;">Acerca de</a> | <a href="/es/bizkimiz.html" style="color:#475569;text-decoration:none;margin:0 0.35rem;">Quiénes somos</a> | <a href="/es/contact.html" style="color:#475569;text-decoration:none;margin:0 0.35rem;">Contacto</a></div>
+  <div class="footer-links-row2" style="margin-bottom:0.75rem;font-weight:500;font-size:0.8rem;"><a href="/es/vitrin.html" style="color:#64748b;text-decoration:none;margin:0 0.35rem;">Vitrina</a> | <a href="/es/destek.html" style="color:#64748b;text-decoration:none;margin:0 0.35rem;">Soporte</a> | <a href="/es/faq.html" style="color:#64748b;text-decoration:none;margin:0 0.35rem;">Preguntas frecuentes</a> | <a href="/es/privacy.html" style="color:#64748b;text-decoration:none;margin:0 0.35rem;">Privacidad</a> | <a href="/es/cookies.html" style="color:#64748b;text-decoration:none;margin:0 0.35rem;">Política de cookies</a> | <a href="/es/kvkk.html" style="color:#64748b;text-decoration:none;margin:0 0.35rem;">Protección de datos</a> | <a href="/es/terms.html" style="color:#64748b;text-decoration:none;margin:0 0.35rem;">Términos de uso</a></div>
+  <p class="copyright-line" style="margin:0;font-size:0.85rem;color:#64748b;">© 2026 MSK Labs. Todos los derechos reservados.</p>
+</footer>
+<script>
+function toggleTheme(){var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';n==='dark'?r.setAttribute('data-theme','dark'):r.removeAttribute('data-theme');localStorage.setItem('user_theme',n);}
+function toggleMobileMenu(){var d=document.getElementById('mobileDrawerMenu'),b=document.getElementById('hamburgerToggleBtn');if(!d)return;d.classList.toggle('is-active');if(b)b.textContent=d.classList.contains('is-active')?'✕':'☰';}
+</script>
 
   <!-- Core Scripts -->
-  <script src="assets/js/apps-data.js"></script>
+  <script src="/assets/js/apps-data.js"></script>
   <script>
     (function() {
       var urlParams = new URLSearchParams(window.location.search);
@@ -1100,7 +1159,7 @@
             downloadCards.push(`
               <a href="${gpUrl}" target="_blank" rel="noopener noreferrer" class="download-card">
                 <div class="download-card-header">
-                  <div class="download-card-icon"><img src="assets/img/store/google-play.png" alt="Google Play" class="store-brand-icon"></div>
+                  <div class="download-card-icon"><img src="/assets/img/store/google-play.png" alt="Google Play" class="store-brand-icon"></div>
                   <div class="download-card-title">Google Play</div>
                 </div>
                 <div class="download-card-status">${activeLang === 'ar' ? 'تنزيل من متجر Google Play' : (activeLang === 'en' ? 'Get it on Google Play' : 'Play Store üzerinden edin')}</div>
@@ -1111,7 +1170,7 @@
             downloadCards.push(`
               <div class="download-card disabled">
                 <div class="download-card-header">
-                  <div class="download-card-icon"><img src="assets/img/store/google-play.png" alt="Google Play" class="store-brand-icon"></div>
+                  <div class="download-card-icon"><img src="/assets/img/store/google-play.png" alt="Google Play" class="store-brand-icon"></div>
                   <div class="download-card-title">Google Play</div>
                 </div>
                 <div class="download-card-status">${activeLang === 'ar' ? 'غير متاح حالياً (قريباً)' : (activeLang === 'en' ? 'Not active yet — Coming soon' : 'Henüz aktif değil — Çok yakında')}</div>
@@ -1158,7 +1217,7 @@
           downloadCards.push(`
             <a href="${gdUrl}" target="_blank" rel="noopener noreferrer" class="download-card">
               <div class="download-card-header">
-                <div class="download-card-icon"><img src="assets/img/store/google-drive.png" alt="Google Drive" class="store-brand-icon"></div>
+                <div class="download-card-icon"><img src="/assets/img/store/google-drive.png" alt="Google Drive" class="store-brand-icon"></div>
                 <div class="download-card-title">Google Drive${isDesktopApp ? '' : '<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(APK)</span>'}</div>
               </div>
               <div class="download-card-status">
@@ -1181,7 +1240,7 @@
             downloadCards.push(`
               <a href="${sl.app_store}" target="_blank" rel="noopener noreferrer" class="download-card">
                 <div class="download-card-header">
-                  <div class="download-card-icon"><img src="assets/img/store/apple.svg" alt="App Store" class="store-brand-icon" style="width: 22px; height: 22px;"></div>
+                  <div class="download-card-icon"><img src="/assets/img/store/apple.svg" alt="App Store" class="store-brand-icon" style="width: 22px; height: 22px;"></div>
                   <div class="download-card-title">App Store</div>
                 </div>
                 <div class="download-card-status">${activeLang === 'ar' ? 'متوفر على App Store' : (activeLang === 'en' ? 'Available on App Store' : 'App Store üzerinden edin')}</div>
@@ -1192,7 +1251,7 @@
             downloadCards.push(`
               <div class="download-card disabled">
                 <div class="download-card-header">
-                  <div class="download-card-icon"><img src="assets/img/store/apple.svg" alt="App Store" class="store-brand-icon" style="width: 22px; height: 22px;"></div>
+                  <div class="download-card-icon"><img src="/assets/img/store/apple.svg" alt="App Store" class="store-brand-icon" style="width: 22px; height: 22px;"></div>
                   <div class="download-card-title">App Store</div>
                 </div>
                 <div class="download-card-status" style="color: var(--text-muted); font-size: 0.82rem; line-height: 1.45; margin-top: 4px;">

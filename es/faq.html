@@ -22,7 +22,7 @@
   <meta property="og:url" content="https://msklabs.org/faq">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://msklabs.org/img/MSKLabsLogo.svg">
-  <link rel="stylesheet" href="assets/css/global.css?v=26">
+  <link rel="stylesheet" href="/assets/css/global.css?v=55">
   <style>
     /* SSS Sayfası Özel Akordeon ve Kart Stilleri */
     .faq-badge-card {
@@ -217,11 +217,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <!-- MSK Labs Favicon -->
-  <link rel="icon" type="image/png" href="img/favicon-96x96.png" sizes="96x96">
-  <link rel="shortcut icon" href="img/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/analytics.js"></script>
+  <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
+  <link rel="shortcut icon" href="/img/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/analytics.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -353,7 +353,7 @@
     <div class="faq-search-box">
       <span class="faq-search-icon">🔍</span>
       <input type="text" id="faqSearchInput" class="faq-search-input"
-        placeholder="Soru veya anahtar kelime yazın... (örn: gizlilik, reklam, izinler, indirme)" oninput="filterFaq()">
+        placeholder="Escribe una pregunta o palabra clave..." oninput="filterFaq()">
     </div>
 
     <!-- Akordeon SSS Listesi -->
@@ -374,7 +374,7 @@
         
       </p>
       <a href="/es/destek.html" id="supportCtaBtn" class="support-cta-btn">
-        📩 <span class="lang-tr">Destek &amp; Talep Merkezi'ne Git</span>
+        📩 <span class="lang-tr">Ir al Centro de Soporte</span>
       </a>
     </div>
 
@@ -390,7 +390,7 @@
     'haydinamaza': { name: 'HaydiNamaza', icon: '🕌' },
     'rekatsay': { name: 'RekatSay', icon: '📿' },
     'date-counter': { name: 'Date Counter (Tarih & Hedef Sayacı)', icon: '⏱️' },
-    'enyakin': { name: 'En Yakın', icon: '<img src="img/EnYakinLogo.svg" alt="En Yakın" style="height:28px; width:auto; vertical-align:middle;">' },
+    'enyakin': { name: 'En Yakın', icon: '<img src="/img/EnYakinLogo.svg" alt="En Yakın" style="height:28px; width:auto; vertical-align:middle;">' },
     'deskpilot': { name: 'DeskPilot', icon: '🖥️' },
     'gcpiluyari': { name: 'GC Pil Uyarı', icon: '🔋' }
   };
@@ -691,7 +691,7 @@
       document.getElementById('appIconBox').innerHTML = APPS_CONFIG[appId].icon;
     }
 
-    const langDb = FAQ_DATABASE[lang] || FAQ_DATABASE['tr'];
+    const langDb = FAQ_DATABASE[lang] || FAQ_DATABASE['en'];
     const specificFaqs = (appId && langDb[appId]) ? langDb[appId] : [];
     const commonFaqs = langDb['common'] || [];
 
@@ -732,7 +732,7 @@
     container.innerHTML = '';
 
     if (!faqList || faqList.length === 0) {
-      const currentLang = localStorage.getItem('user_lang') || 'tr';
+      const currentLang = (document.documentElement.getAttribute('lang') || 'en').toLowerCase().slice(0, 2);
       const emptyMsg = currentLang === 'en' 
         ? 'No matching questions found. Please submit your inquiry via the support form.'
         : currentLang === 'ar'
@@ -815,6 +815,7 @@
 <footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
   <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
     <a href="/es/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Inicio</a> |
+    <a href="/es/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Diario de Ramadán</a> |
     <a href="/es/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
     <a href="/es/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Nuestras Apps</a> |
     <a href="/es/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Acerca de</a> |

@@ -124,6 +124,7 @@ export function buildFooter({ lang, ui }) {
   const n = ui[lang].nav;
   const row1 = [
     [`/${lang}/`, n.home],
+    [`/${lang}/ramazan/`, n.ramazan],
     [`/${lang}/blog/`, n.blog],
     [`/${lang}/apps.html`, n.apps],
     [`/${lang}/about.html`, n.about],

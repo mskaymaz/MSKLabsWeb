@@ -27,14 +27,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/global.css?v=31">
+  <link rel="stylesheet" href="/assets/css/global.css?v=55">
 
-  <link rel="icon" type="image/png" href="img/favicon-96x96.png" sizes="96x96">
-  <link rel="shortcut icon" href="img/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
+  <link rel="shortcut icon" href="/img/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
 
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/analytics.js"></script>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/analytics.js"></script>
 
   <style>
     .legal-top-bar {
@@ -215,128 +215,116 @@
         
       </div>
       <button type="button" onclick="window.print()" class="print-btn" aria-label="Yazdır">
-        🖨️ <span class="lang-tr">PDF / Yazdır</span>
+        🖨️ <span class="lang-tr">PDF / Print</span>
       </button>
     </div>
 
     <div class="static-page-card legal-content">
-      <h2 style="font-size:1.35rem; font-weight:700; color:var(--text-main, #0f172a); margin-bottom:16px;">GENERAL TERMS OF USE AND SERVICE AGREEMENT FOR WEBSITE AND APPLICATIONS</h2>
-
-      <div class="legal-highlight-box" style="margin:16px 0; padding:14px 18px; border-radius:10px; background:var(--bg-surface, #f1f5f9); color:var(--text-main, #0f172a); border-left:4px solid var(--primary-color, #0284c7);"><p style="margin:0; line-height:1.7;"><strong>Kapsam:</strong> <code>msklabs.org</code> Web Platformu, Tüm Alt Alan Adları ve Geliştirilen Uygulamalar</p></div>
-
-      <p>Please read these Terms of Use and Service Agreement carefully before visiting our site, using our services, or downloading any of our applications.</p>
-
-      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
-
-      <h2>PREAMBLE AND ACCEPTANCE STATEMENT</h2>
-
-      <p>Bu web sitesine (<code>msklabs.org</code>) erişen, sitenin sunduğu herhangi bir servisten faydalanan veya MSK Labs tarafından geliştirilen uygulamalarımızı cihazına indiren, kuran, web arayüzünde çalışan uygulamalarımızı kullanan ya da çalıştıran tüm kullanıcılar ve ziyaretçiler; aşağıdaki sözleşme şartlarını peşinen, kesin ve geri dönülemez biçimde kabul etmiş sayılırlar.</p>
-
-      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
-
-      <h2>ARTICLE 1 — DEFINITIONS</h2>
-
-      <p>The key terms appearing in this agreement text are defined as follows:</p>
-
-      <ul><li><strong>MSK Labs ("Geliştirici", "Kuruluş" veya "Biz"):</strong> <code>msklabs.org</code> alan adını, bağlı tüm alt alan adlarını, web servislerini ve yayınlanan bağımsız masaüstü, mobil, web ve yardımcı teknoloji yazılımlarını geliştiren ve yöneten bağımsız teknoloji inisiyatifi.</li><li><strong>Site ("Web Sitesi"):</strong> <code>msklabs.org</code> alan adına ve buna bağlı alt alan adlarına sahip internet sitesi ve web portalları.</li><li><strong>Masaüstü Yazılımları:</strong> MSK Labs tarafından Windows, macOS veya Linux işletim sistemleri için derlenmiş ve kullanıma sunulmuş olan tüm masaüstü yardımcı araçları ve uygulamaları.</li><li><strong>Mobil Uygulamalar:</strong> Google Play Store, Apple App Store veya doğrudan kurulum paketleri (APK/IPA) üzerinden dağıtılan tüm MSK Labs mobil çözümleri.</li><li><strong>Hizmetler:</strong> Web sitesi, masaüstü yazılımları, mobil uygulamalar, e-bülten, teknik destek masası ve vitrin servisleri dahil olmak üzere MSK Labs tarafından sunulan tüm dijital ürün ve servislerin bütünü.</li><li><strong>Kullanıcı ("Ziyaretçi"):</strong> Web sitesini ziyaret eden, servislerinden yararlanan veya herhangi bir MSK Labs uygulamasını cihazına indiren, kuran veya kullanan tüm gerçek ve tüzel kişiler.</li><li><strong>Yerel Veri (Local Data):</strong> Kullanıcının kendi fiziksel cihazında üretilen, işlenen ve saklanan; MSK Labs sunucularına aktarılmayan ayar dosyaları, SQLite/JSON veri tabanları, sayaç değerleri ve kullanıcı tercihleri.</li><li><strong>Gizlilik Politikası:</strong> Bu Kullanım Koşulları'nın ayrılmaz bir parçası olan, kişisel verilerin korunmasını ve çerez kullanım kurallarını düzenleyen metin.</li></ul>
-
-      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
-
-      <h2>ARTICLE 2 — NATURE OF SERVICES, LOCAL-FIRST ARCHITECTURE, AND DATA SOVEREIGNTY</h2>
-
-      <ol><li><strong>Hizmet Kapsamı:</strong> MSK Labs; kullanıcıların günlük yaşamlarını kolaylaştıran, minimalist, odaklı ve bağımsız yazılım çözümleri üretir ve yayınlar.</li><li><strong>Değişiklik Hakkı:</strong> MSK Labs, sunulan hizmetlerin kapsamını, özelliklerini, arayüzlerini ve sürümlerini önceden bildirmeksizin değiştirme, güncelleme veya yayından kaldırma hakkını saklı tutar.</li><li><strong>Local-First Architecture and User Data Sovereignty:</strong><ul><li>MSK Labs yazılımları prensip olarak <strong>merkezi kullanıcı hesabı açma, oturum oluşturma veya kişisel profil çıkarma zorunluluğu getirmez</strong>.</li></ul><ul><li><em>"Veriniz tamamen sizindir"</em> ilkesi uyarınca; kullanıcı kayıtları, notlar, hedefler, ayarlar ve çalışma verileri merkezi sunucularımızda depolanmaz; doğrudan kullanıcının kendi yerel cihazında işlenir ve saklanır.</li></ul><ul><li>Users hold full and exclusive authority to view, edit, back up, and permanently delete local data stored on their devices at any time.</li></ul></li><li><strong>Yedekleme Sorumluluğu:</strong> Yerel verilerin cihazlar arasında taşınması, harici sürücülere yedeklenmesi veya cihaz formatlama/sıfırlama süreçlerinde korunması tamamen kullanıcının kendi sorumluluğundadır. Donanım arızası, işletim sistemi çökmesi veya uygulamanın kullanıcı tarafından silinmesi sonucunda meydana gelebilecek veri kayıplarından MSK Labs sorumlu tutulamaz.</li></ol>
-
-      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
-
-      <h2>ARTICLE 3 — SCOPE AND TERMS OF THE USAGE LICENSE</h2>
-
-      <ol><li><strong>Lisans Tanımı:</strong> Bu sözleşmedeki kurallara uyulması kaydıyla, MSK Labs tarafından kullanıcıya; yazılımları ve web servislerini kişisel, ticari olmayan veya kurum içi meşru ihtiyaçlar için çalıştırması amacıyla <strong>başkasına devredilemez, alt lisans verilemez, tek taraflı geri alınabilir ve kişiye özel</strong> sınırlı bir kullanım lisansı tanınmaktadır.</li><li><strong>Lisans Kısıtlamaları:</strong> Bu lisans, kullanıcıya yazılımların mülkiyetini veya kaynak kod haklarını devretmez. Kullanıcı bu lisans kapsamında aşağıdaki işlemleri yapamaz:<ul><li>Modify, copy, publicly display without permission, or commercially sell the software, code, or compiled files,</li></ul><ul><li>Bundle MSK Labs software as part of a commercial product package (bundling) or rent it to third parties for a fee,</li></ul><ul><li>“Mirror” the software or documentation on any other server without permission or distribute it in altered packages through unapproved distribution channels,</li></ul><ul><li>Remove, conceal, or alter copyright, trademark, patent, or other proprietary notices from the materials.</li></ul></li><li><strong>Lisansın Sona Ermesi:</strong> Bu kısıtlamalardan herhangi birinin ihlal edilmesi durumunda kullanım lisansı kendiliğinden ve derhal geçersiz sayılır. MSK Labs, gerekli gördüğü durumlarda kullanım lisansını herhangi bir zamanda ve önceden bildirimde bulunmaksızın iptal edebilir. Lisansın sona ermesi halinde kullanıcı, elinde bulunan ilgili yazılım ve materyalleri elektronik veya basılı tüm ortamlardan kalıcı olarak silmekle yükümlüdür.</li></ol>
-
-      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
-
-      <h2>ARTICLE 4 — USER OBLIGATIONS AND PROHIBITED ACTIONS</h2>
-
-      <p>The user undertakes to act in compliance with all applicable laws, public order, and rules of good faith when using the website and applications. The following actions are strictly prohibited:</p>
-
-      <ol><li><strong>Tersine Mühendislik Yasağı:</strong> Yazılımların kaynak kodunu bulmaya, elde etmeye, kodlarını çözmeye (decompilation), tersine mühendislik uygulamaya (reverse engineering) veya kod mimarisini ayrıştırmaya (disassembly) yönelik herhangi bir girişimde bulunmak kesinlikle yasaktır.</li><li><strong>Güvenlik ve Altyapı İhlalleri:</strong> Web sitesine, sunuculara veya API servislerine zarar verecek, aşırı yük getirecek (servis dışı bırakma / DoS / DDoS), sistemlerin normal çalışmasını engelleyecek yöntemler, kötü amaçlı yazılımlar, virüsler, truva atları veya yetkisiz erişim araçları kullanmak yasaktır.</li><li><strong>Otomasyon ve Veri Kazıma (Scraping) Yasağı:</strong> Site içeriğini, API servislerini veya veri tabanı çıktılarını botlar, örümcekler (spiders), web tarayıcıları (crawlers) veya otomatik veri kazıyıcılar (scrapers) kullanarak çekmek, kopyalamak veya izinsiz dizine eklemek yasaktır.</li><li><strong>Hukuka ve Ahlaka Aykırı İçerik:</strong> Sitenin destek masası, iletişim formları, blog yorumları veya herhangi bir etkileşimli alanında; suç oluşturan, tehdit içeren, hakaret niteliğinde, kişilik haklarına saldıran veya telif haklarını çiğneyen hiçbir mesaj veya içerik paylaşılamaz.</li><li><strong>Yanıltıcı Bilgi Verme Yasağı:</strong> İletişim formları, teknik destek talepleri veya bülten aboneliklerinde bilerek yanlış, yanıltıcı veya başkalarına ait kimlik ve iletişim bilgilerini izinsiz olarak kullanmak yasaktır.</li></ol>
-
-      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
-
-      <h2>ARTICLE 5 — INTELLECTUAL AND INDUSTRIAL PROPERTY RIGHTS</h2>
-
-      <ol><li><strong>Mülkiyet Hakkı:</strong> Web sitesinde ve MSK Labs uygulamalarında yer alan unvan, logo, marka, arayüz tasarımı, kaynak kodları, derlenmiş dosyalar, algoritmalar, grafikler, metinler, simgeler ve yöntemler gibi tescilli veya tescilsiz tüm fikri ve sınai mülkiyet hakları <strong>tamamen ve yalnızca MSK Labs'e aittir.</strong></li><li><strong>Yasal Koruma:</strong> Belirtilen tüm unsurlar 5846 sayılı Fikir ve Sanat Eserleri Kanunu, 6769 sayılı Sınai Mülkiyet Kanunu, Türk Ceza Kanunu ve uluslararası telif hakkı mevzuatı ile korunmaktadır.</li><li><strong>İzinsiz Çoğaltma Yasağı:</strong> Sitede ve uygulamalarda yer alan hiçbir içerik ya da yazılım parçası; MSK Labs'in önceden verilmiş yazılı açık izni olmaksızın kısmen veya tamamen kopyalanamaz, çoğaltılamaz, dağıtılamaz veya başka bir platformda çerçevelenemez (framing).</li><li><strong>Açık Kaynak Bileşenler:</strong> Yazılımlarımızda yararlanılan açık kaynak kodlu üçüncü taraf kütüphaneler (MIT, Apache 2.0, BSD vb.) kendi özgün lisans koşullarına tabidir.</li></ol>
-
-      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
-
-      <h2>ARTICLE 6 — PRIVACY AND PROTECTION OF PERSONAL DATA</h2>
-
-      <ol><li><strong>Gizli Bilgi:</strong> Kullanıcıların iletişim kanalları üzerinden paylaştıkları ad, soyad ve e-posta adresi gibi bilgiler gizli tutulur; ticari amaçlarla üçüncü şahıslara satılmaz veya kiralanmaz.</li><li><strong>Yasal Metinler Ayrılığı:</strong> Kişisel verilerin işlenme esasları ve veri sahibi hakları <a href="/en/privacy.html" style="color:var(--primary-color, #0284c7); font-weight:600;">Privacy Policy</a> ve <a href="/en/kvkk.html" style="color:var(--primary-color, #0284c7); font-weight:600;">KVKK Aydınlatma Metni</a> sayfalarımızda; çerez kullanım ilkeleri ise <a href="/en/cookies.html" style="color:var(--primary-color, #0284c7); font-weight:600;">Cookie Policy</a> sayfamızda düzenlenmiş olup bu sözleşmenin ayrılmaz parçalarıdır.</li></ol>
-
-      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
-
-      <h2>ARTICLE 7 — DISCLAIMER OF WARRANTIES AND “AS-IS” BASIS</h2>
-
-      <ol><li><strong>Olduğu Gibi ve Mevcut Haliyle Sunum:</strong> MSK Labs tarafından sunulan tüm web uygulamaları, masaüstü araçları ve mobil uygulamalar <strong>"OLDUĞU GİBİ" (AS-IS)</strong> ve <strong>"MEVCUT DURUMUYLA" (AS-AVAILABLE)</strong> kullanıma sunulmaktadır.</li><li><strong>Açık veya Dolaylı Garanti Yokluğu:</strong> Geliştirici; yazılımların ticari olarak pazarlanabilirliği, belirli bir amaca uygunluğu, kesintisiz veya hatasız çalışması gibi konularda açıkça veya dolaylı olarak hiçbir hukuki ya da ticari taahhütte bulunmamaktadır.</li><li><strong>İçeriklerin Doğruluğu:</strong> Sitede veya uygulamalarda yer alan bilgiler teknik veya hesaplama hataları içerebilir. MSK Labs, içerikleri dilediği zaman haber vermeksizin güncelleme hakkını saklı tutar.</li></ol>
-
-      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
-
-      <h2>ARTICLE 8 — LIMITATIONS OF LIABILITY</h2>
-
-      <ol><li><strong>Zarar Sorumluluğunun Reddi:</strong> MSK Labs, kurucuları veya teknik çalışanları; web sitesinin veya uygulamaların kullanılmasından ya da kullanılamamasından kaynaklanabilecek doğrudan, dolaylı, arızi veya sonuç olarak ortaya çıkan zararlardan (kâr kaybı, veri kaybı, iş kesintisi veya cihaz arızaları dahil) sorumlu tutulamaz.</li><li><strong>Cihaz Güvenliği:</strong> Kullanıcı, uygulamaları çalıştırdığı cihazın işletim sistemi güncellemelerinden, antivirüs korumasından ve donanım sağlığından bizzat kendisi sorumludur.</li></ol>
-
-      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
-
-      <h2>ARTICLE 9 — HARDWARE AND SENSOR DEPENDENCY EXEMPTION</h2>
-
-      <ol><li><strong>Yerel Sensör Kullanımı:</strong> Bazı uygulamalarımız; işlevlerini yerine getirebilmek için cihazın donanımsal yapılarından (yakınlık sensörü, GPS alıcısı, pusula vb.) gelen sinyalleri yalnızca yerel matematiksel hesaplamalar için anlık olarak işler.</li><li><strong>Kamera ve Mikrofon İzinleri ve İstisnası:</strong> MSK Labs uygulamaları; prensip olarak arka planda veya habersiz biçimde kamera ve mikrofon erişimi talep etmez; gizli ses veya görüntü kaydı kesinlikle almaz. Doğası gereği ses kaydı (sesli not alma, ses işleme vb.) veya optik görüntü işleme (belge tarama, görsel düzenleme vb.) fonksiyonuna sahip özel araçlarımızda ise bu izinler; yalnızca ilgili işlevin icrası amacıyla, kullanıcının açık rızası ve anlık işletim sistemi onayıyla talep edilir. Bu kapsamda üretilen tüm ses ve görüntü kayıtları münhasıran kullanıcının kendi yerel cihazında işlenir ve saklanır; merkezi sunucularımıza aktarılmaz. Bu verileri yönetme, dışa aktarma ve dilediği an kalıcı olarak silme yetkisi tamamen kullanıcıya aittir.</li><li><strong>Sensör Sapmaları:</strong> Manyetik alan bozulmaları, donanım kalibrasyon eksiklikleri, kapalı alanlardaki zayıf GPS sinyalleri veya işletim sistemi kısıtlamalarından kaynaklanabilecek hesaplama sapmalarından dolayı MSK Labs'e hiçbir hukuki veya maddi sorumluluk yüklenemez.</li><li><strong>Kritik Sistemlerde Kullanım Yasağı:</strong> Yazılımlarımız; insan hayatını, tıbbi müdahaleleri, acil durum operasyonlarını veya yüksek riskli finansal altyapıları doğrudan ilgilendiren alanlarda birincil karar verici olarak kullanılamaz.</li></ol>
-
-      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
-
-      <h2>ARTICLE 10 — THIRD-PARTY LINKS AND ADVERTISING NETWORKS</h2>
-
-      <ol><li><strong>Harici Bağlantılar:</strong> Sitemiz veya uygulamalarımız üçüncü taraf web sitelerine bağlantılar içerebilir. Bu sitelerin güvenliği, gizlilik politikaları ve sunduğu içerikler kendi sözleşmelerine tabi olup, MSK Labs sorumlu değildir.</li><li><strong>Reklam Ağları (AdSense / AdMob):</strong> Bağımsız yazılım geliştirme faaliyetlerimizin ücretsiz olarak sürdürülebilmesi için sitemizde ve uygulamalarımızda kullanıcıyı rahatsız etmeyecek ve uygulamaların fonksiyonel yapılarını geciktirme ve engelleme yapısı taşımayacak şekilde onaylı reklam ağları (Google AdSense ve Google AdMob) kullanılabilir. Reklam içerikleri ve çerezler ilgili reklam sağlayıcılarının kendi kullanım ve gizlilik sözleşmelerine tabidir.</li></ol>
-
-      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
-
-      <h2>ARTICLE 11 — SECURITY AND UNAUTHORIZED ACCESS</h2>
-
-      <p>Attempting to gain unauthorized access to areas of the website or API services not open to the general public, or attempting to bypass security mechanisms, constitutes a cybercrime under the Turkish Penal Code. Legal action is immediately initiated against those engaging in such attempts.</p>
-
-      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
-
-      <h2>ARTICLE 12 — FORCE MAJEURE</h2>
-
-      <p>If contractual obligations cannot be fulfilled on time due to force majeure events beyond the control of the parties—such as natural disasters, fire, flood, war, cyberattacks, nationwide communication and infrastructure outages, or server hosting failures—MSK Labs cannot be held liable.</p>
-
-      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
-
-      <h2>ARTICLE 13 — SEVERABILITY</h2>
-
-      <p>If any provision of this agreement is deemed invalid by a competent authority, all other provisions of the agreement shall remain valid and binding.</p>
-
-      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
-
-      <h2>ARTICLE 14 — AMENDMENTS AND EFFECTIVE DATE</h2>
-
-      <p>MSK Labs, yasal düzenlemeler veya ürün gereksinimleri doğrultusunda bu sözleşmeyi dilediği zaman güncelleme hakkını saklı tutar. Güncellenmiş kurallar <code>msklabs.org/terms.html</code> adresinde yayımlandığı anda geçerlilik kazanır.</p>
-
-      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
-
-      <h2>ARTICLE 15 — NOTICE, EVIDENCE AGREEMENT, AND DISPUTE RESOLUTION</h2>
-
-      <ol><li><strong>Bildirim:</strong> Taraflar arasındaki resmi bildirimler kurumsal e-posta adresleri üzerinden elektronik olarak yapılır.</li><li><strong>Delil Sözleşmesi (HMK m. 193):</strong> Taraflar arasında doğabilecek uyuşmazlıklarda MSK Labs'e ait sunucu erişim logları, sistem güvenlik kayıtları ve dijital işlem kayıtları 6100 sayılı Hukuk Muhakemeleri Kanunu'nun 193. maddesi gereğince kesin delil niteliğindedir.</li></ol>
-
-      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
-
-      <h2>ARTICLE 16 — CORPORATE CONTACT CHANNELS</h2>
-
-      <p>For any questions or notices regarding the Terms of Use and Service Agreement, you can contact us through the corporate channels below:</p>
-
-      <ul><li>🌐 <strong>Resmi Web Sitesi:</strong> <a href="https://msklabs.org" style="color:var(--primary-color, #0284c7); font-weight:600;" target="_blank" rel="noopener noreferrer">https://msklabs.org</a></li><li>🎫 <strong>Çevrim İçi Destek Masası:</strong> <a href="https://msklabs.org/destek.html" style="color:var(--primary-color, #0284c7); font-weight:600;" target="_blank" rel="noopener noreferrer">https://msklabs.org/destek.html</a></li></ul>
-
-      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
-
-      <div class="legal-highlight-box" style="margin:16px 0; padding:14px 18px; border-radius:10px; background:var(--bg-surface, #f1f5f9); color:var(--text-main, #0f172a); border-left:4px solid var(--primary-color, #0284c7);"><p style="margin:0; line-height:1.7;">📅 <strong>Son Güncelleme:</strong> 30 Ekim 2026</p></div>
+<h3>GENERAL TERMS OF USE AND SERVICE AGREEMENT FOR WEBSITE AND APPLICATIONS</h3>
+<p>Scope: msklabs.org Web Platform, All Subdomains, and Developed Applications</p>
+<p>Please read these Terms of Use and Service Agreement carefully before visiting our site, using our services, or downloading any of our applications.</p>
+<h3>PREAMBLE AND ACCEPTANCE STATEMENT</h3>
+<p>All users and visitors who access this website (msklabs.org), benefit from any service offered by the site, or download MSK Labs applications to their devices, install them, use our applications through the web interface, or run applications developed by MSK Labs are deemed to have accepted the following contract terms in advance, definitively, and irrevocably.</p>
+<h3>ARTICLE 1 — DEFINITIONS</h3>
+<p>The key terms appearing in this agreement text are defined as follows:</p>
+<ul>
+<li>MSK Labs (“Developer,” “Organization,” or “We”): The independent technology initiative that develops and manages the msklabs.org domain, all associated subdomains, web services, and the published independent desktop, mobile, web, and assistive technology software.</li>
+<li>Site (“Website”): The website and web portals belonging to the msklabs.org domain and its associated subdomains.</li>
+<li>Desktop Software: All desktop utility tools and applications compiled and made available for use by MSK Labs for Windows, macOS, or Linux operating systems.</li>
+<li>Mobile Applications: All MSK Labs mobile solutions distributed via Google Play Store, Apple App Store, or direct installation packages (APK/IPA).</li>
+<li>Services: The entirety of digital products and services provided by MSK Labs, including the website, desktop software, mobile applications, email newsletter, technical support desk, and showcase services.</li>
+<li>User (“Visitor”): All natural and legal persons who visit the website, benefit from its services, or download, install, or use any MSK Labs application on their device.</li>
+<li>Local Data: Configuration files, SQLite/JSON databases, counter values, and user preferences generated, processed, and stored on the user's own physical device and not transferred to MSK Labs servers.</li>
+<li>Privacy Policy: The text that forms an integral part of these Terms of Use and regulates the protection of personal data and rules for cookie usage.</li>
+</ul>
+<h3>ARTICLE 2 — NATURE OF SERVICES, LOCAL-FIRST ARCHITECTURE, AND DATA SOVEREIGNTY</h3>
+<ul>
+<li>Service Scope: MSK Labs produces and publishes independent, minimalist, focused software solutions that simplify users' daily lives.</li>
+<li>Right of Modification: MSK Labs reserves the right to modify, update, or discontinue the scope, features, interfaces, and versions of the services offered without prior notice.</li>
+<li>Local-First Architecture and User Data Sovereignty:</li>
+<li>As a matter of principle, MSK Labs software does not require creating a central user account, logging in, or personal profiling.</li>
+<li>Pursuant to the principle “Your data is entirely yours,” user records, notes, goals, settings, and working data are not stored on our central servers; they are processed and stored directly on the user's own local device.</li>
+<li>Users hold full and exclusive authority to view, edit, back up, and permanently delete local data stored on their devices at any time.</li>
+<li>Backup Responsibility: Transferring local data between devices, backing it up to external drives, or protecting it during device formatting/resetting processes is solely the user's own responsibility. MSK Labs cannot be held liable for data loss resulting from hardware failure, operating system crashes, or deletion of the application by the user.</li>
+</ul>
+<h3>ARTICLE 3 — SCOPE AND TERMS OF THE USAGE LICENSE</h3>
+<ul>
+<li>License Definition: Subject to compliance with the rules in this agreement, MSK Labs grants the user a non-transferable, non-sublicensable, unilaterally revocable, personal limited usage license to run the software and web services for personal, non-commercial, or legitimate internal organizational needs.</li>
+<li>License Restrictions: This license does not transfer ownership of the software or source code rights to the user. Under this license, the user may not perform the following actions:</li>
+<li>Modify, copy, publicly display without permission, or commercially sell the software, code, or compiled files,</li>
+<li>Bundle MSK Labs software as part of a commercial product package (bundling) or rent it to third parties for a fee,</li>
+<li>“Mirror” the software or documentation on any other server without permission or distribute it in altered packages through unapproved distribution channels,</li>
+<li>Remove, conceal, or alter copyright, trademark, patent, or other proprietary notices from the materials.</li>
+<li>Termination of License: If any of these restrictions is violated, the usage license is automatically and immediately void. MSK Labs may revoke the usage license at any time without prior notice when it deems necessary. Upon termination of the license, the user is obliged to permanently delete the relevant software and materials from all electronic or printed media.</li>
+</ul>
+<h3>ARTICLE 4 — USER OBLIGATIONS AND PROHIBITED ACTIONS</h3>
+<p>The user undertakes to act in compliance with all applicable laws, public order, and rules of good faith when using the website and applications. The following actions are strictly prohibited:</p>
+<ul>
+<li>Prohibition of Reverse Engineering: Any attempt to discover, obtain, decompile, reverse engineer, or disassemble the source code or code architecture of the software is strictly prohibited.</li>
+<li>Security and Infrastructure Violations: It is prohibited to use methods that damage, overload (denial of service / DoS / DDoS), or hinder the normal operation of the website, servers, or API services, or to use malware, viruses, trojans, or unauthorized access tools.</li>
+<li>Prohibition of Automation and Scraping: It is prohibited to extract, copy, or index site content, API services, or database outputs without permission using bots, spiders, web crawlers, or automated scrapers.</li>
+<li>Unlawful and Unethical Content: No message or content that constitutes a crime, contains threats or insults, attacks personal rights, or infringes copyrights may be shared in the support desk, contact forms, blog comments, or any interactive area of the site.</li>
+<li>Prohibition of Misleading Information: It is prohibited to knowingly use false, misleading, or unauthorized third-party identity and contact information in contact forms, technical support requests, or newsletter subscriptions.</li>
+</ul>
+<h3>ARTICLE 5 — INTELLECTUAL AND INDUSTRIAL PROPERTY RIGHTS</h3>
+<ul>
+<li>Ownership Right: All registered or unregistered intellectual and industrial property rights contained in the website and MSK Labs applications—such as name, logo, trademark, interface design, source codes, compiled files, algorithms, graphics, texts, icons, and methods—belong wholly and exclusively to MSK Labs.</li>
+<li>Legal Protection: All stated elements are protected under Law No. 5846 on Intellectual and Artistic Works, Industrial Property Law No. 6769, the Turkish Penal Code, and international copyright legislation.</li>
+<li>Prohibition of Unauthorized Reproduction: No content or software component on the site and applications may be copied, reproduced, distributed, or framed on another platform, in whole or in part, without the prior express written permission of MSK Labs.</li>
+<li>Open-Source Components: Open-source third-party libraries used in our software (MIT, Apache 2.0, BSD, etc.) are subject to their own original license terms.</li>
+</ul>
+<h3>ARTICLE 6 — PRIVACY AND PROTECTION OF PERSONAL DATA</h3>
+<ul>
+<li>Confidential Information: Information such as name, surname, and email address shared by users through communication channels is kept confidential; it is not sold or rented to third parties for commercial purposes.</li>
+<li>Separation of Legal Texts: Principles for processing personal data and data subject rights are regulated on our Privacy Policy and KVKK Disclosure Notice pages; cookie usage principles are regulated on our Cookie Policy page, and all form integral parts of this agreement.</li>
+</ul>
+<h3>ARTICLE 7 — DISCLAIMER OF WARRANTIES AND “AS-IS” BASIS</h3>
+<ul>
+<li>As-Is and As-Available Provision: All web applications, desktop tools, and mobile applications offered by MSK Labs are provided “AS-IS” and “AS-AVAILABLE.”</li>
+<li>No Express or Implied Warranty: The developer makes no express or implied legal or commercial commitment regarding the software's merchantability, fitness for a particular purpose, or uninterrupted or error-free operation.</li>
+<li>Accuracy of Content: Information on the site or in applications may contain technical or calculation errors. MSK Labs reserves the right to update content at any time without notice.</li>
+</ul>
+<h3>ARTICLE 8 — LIMITATIONS OF LIABILITY</h3>
+<ul>
+<li>Disclaimer of Damages: MSK Labs, its founders, or technical staff cannot be held liable for any direct, indirect, incidental, or consequential damages (including loss of profit, data loss, business interruption, or device failure) that may arise from the use or inability to use the website or applications.</li>
+<li>Device Security: The user is personally responsible for operating system updates, antivirus protection, and hardware health of the device on which the applications are run.</li>
+</ul>
+<h3>ARTICLE 9 — HARDWARE AND SENSOR DEPENDENCY EXEMPTION</h3>
+<ul>
+<li>Local Sensor Usage: To fulfill their functions, some of our applications momentarily process signals from device hardware structures (proximity sensor, GPS receiver, compass, etc.) solely for local mathematical calculations.</li>
+<li>Camera and Microphone Permissions and Exception: As a matter of principle, MSK Labs applications do not request camera or microphone access in the background or without notice; they never secretly capture audio or visual recordings. In our specialized tools that by their nature include audio recording (voice notes, audio processing, etc.) or optical image processing (document scanning, visual editing, etc.), these permissions are requested solely to perform the relevant function, with the user's explicit consent and immediate operating system approval. All audio and visual recordings generated within this scope are processed and stored exclusively on the user's own local device and are not transferred to our central servers. Authority to manage, export, and permanently delete this data at any time belongs entirely to the user.</li>
+<li>Sensor Deviations: No legal or financial liability may be imposed on MSK Labs for calculation deviations resulting from magnetic field distortions, lack of hardware calibration, weak GPS signals indoors, or operating system limitations.</li>
+<li>Prohibition of Use in Critical Systems: Our software may not be used as a primary decision-maker in areas directly involving human life, medical interventions, emergency operations, or high-risk financial infrastructures.</li>
+</ul>
+<h3>ARTICLE 10 — THIRD-PARTY LINKS AND ADVERTISING NETWORKS</h3>
+<ul>
+<li>External Links: Our site or applications may contain links to third-party websites. The security, privacy policies, and content offered by these sites are subject to their own agreements, and MSK Labs is not responsible.</li>
+<li>Advertising Networks (AdSense / AdMob): In order for our independent software development activities to continue free of charge, approved advertising networks (Google AdSense and Google AdMob) may be used on our site and in our applications in a manner that does not disturb the user and does not delay or obstruct the functional structures of the applications. Ad content and cookies are subject to the respective usage and privacy agreements of the ad providers.</li>
+</ul>
+<h3>ARTICLE 11 — SECURITY AND UNAUTHORIZED ACCESS</h3>
+<p>Attempting to gain unauthorized access to areas of the website or API services not open to the general public, or attempting to bypass security mechanisms, constitutes a cybercrime under the Turkish Penal Code. Legal action is immediately initiated against those engaging in such attempts.</p>
+<h3>ARTICLE 12 — FORCE MAJEURE</h3>
+<p>If contractual obligations cannot be fulfilled on time due to force majeure events beyond the control of the parties—such as natural disasters, fire, flood, war, cyberattacks, nationwide communication and infrastructure outages, or server hosting failures—MSK Labs cannot be held liable.</p>
+<h3>ARTICLE 13 — SEVERABILITY</h3>
+<p>If any provision of this agreement is deemed invalid by a competent authority, all other provisions of the agreement shall remain valid and binding.</p>
+<h3>ARTICLE 14 — AMENDMENTS AND EFFECTIVE DATE</h3>
+<p>MSK Labs reserves the right to update this agreement at any time in accordance with legal regulations or product requirements. Updated rules take effect upon publication at msklabs.org/terms.html.</p>
+<h3>ARTICLE 15 — NOTICE, EVIDENCE AGREEMENT, AND DISPUTE RESOLUTION</h3>
+<ul>
+<li>Notice: Official notices between the parties are made electronically via corporate email addresses.</li>
+<li>Evidence Agreement (HMK Art. 193): In disputes that may arise between the parties, MSK Labs' server access logs, system security records, and digital transaction records constitute conclusive evidence pursuant to Article 193 of Code of Civil Procedure No. 6100.</li>
+</ul>
+<h3>ARTICLE 16 — CORPORATE CONTACT CHANNELS</h3>
+<p>For any questions or notices regarding the Terms of Use and Service Agreement, you can contact us through the corporate channels below:</p>
+<ul>
+<li>🌐 Official Website: https://msklabs.org</li>
+<li>🎫 Online Support Desk: https://msklabs.org/destek.html</li>
+</ul>
+<p>📅 Last Updated: October 30, 2026</p>
+      <div class="legal-footer-meta">
+        <div>📅 <strong>Last Updated &amp; Effective Date:</strong> 30.10.2026</div>
+        <div style="margin-top:4px;">🌐 <strong>Scope:</strong> <code>msklabs.org</code> web platform, all subdomains, and independent software ecosystem.</div>
+      </div>
     </div>
 
 
@@ -349,6 +337,7 @@
 <footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
   <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
     <a href="/en/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Home</a> |
+    <a href="/en/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Ramadan Journal</a> |
     <a href="/en/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
     <a href="/en/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Our Apps</a> |
     <a href="/en/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">About</a> |
