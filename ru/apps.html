@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/global.css?v=20261028_1145">
+    <link rel="stylesheet" href="/assets/css/global.css?v=57_1145">
     <!-- MSK Labs Favicon -->
     <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
     <link rel="shortcut icon" href="/img/favicon.ico">
@@ -36,7 +36,7 @@
     <script src="/assets/js/config.js" defer></script>
     <script src="/assets/js/analytics.js"></script>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"CollectionPage","name":"Uygulamalarımız | MSK Labs","url":"https://msklabs.org/apps","description":"MSK Labs bağımsız mobil, masaüstü ve web yazılım portföyü.","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"HaydiNamaza","url":"https://msklabs.org/apps/haydinamaza.html"},{"@type":"ListItem","position":2,"name":"RekatSay","url":"https://msklabs.org/apps/rekatsay.html"},{"@type":"ListItem","position":3,"name":"Date Counter","url":"https://msklabs.org/apps/date_counter.html"},{"@type":"ListItem","position":4,"name":"Librarya","url":"https://msklabs.org/apps/librarya.html"}]}}
+    {"@context":"https://schema.org","@type":"CollectionPage","name":"Наши приложения | MSK Labs","url":"https://msklabs.org/apps","description":"Независимое портфолио мобильных, настольных и веб-приложений MSK Labs.","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"HaydiNamaza","url":"https://msklabs.org/apps/haydinamaza.html"},{"@type":"ListItem","position":2,"name":"RekatSay","url":"https://msklabs.org/apps/rekatsay.html"},{"@type":"ListItem","position":3,"name":"Date Counter","url":"https://msklabs.org/apps/date_counter.html"},{"@type":"ListItem","position":4,"name":"Librarya","url":"https://msklabs.org/apps/librarya.html"}]}}
     </script>
     <meta name="google-adsense-account" content="ca-pub-2352990136419931">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2352990136419931" crossorigin="anonymous"></script>
@@ -49,11 +49,9 @@
 <header class="site-header-sticky" data-static="true">
   <div class="header-sticky-container">
     <div class="header-top-row">
-      <div class="header-page-title" id="stickyHeaderTitle">
-        <span>📱 UYGULAMALARIMIZ</span>
-      </div>
+      <div class="header-page-title" id="stickyHeaderTitle"><span>📱 НАШИ ПРИЛОЖЕНИЯ</span></div>
       <div class="header-logo-center">
-        <a href="/ru/" title="MSK Labs Ana Sayfa">
+        <a href="/ru/" title="MSK Labs Главная">
           <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
           <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
         </a>
@@ -81,7 +79,7 @@
         <span class="nav-divider">|</span>
         <a href="/ru/blog/">Блог</a>
         <span class="nav-divider">|</span>
-        <a href="/ru/apps.html" class="active-nav-link">Наши приложения</a>
+        <a href="/ru/apps.html" class="active-nav-link" aria-current="page">Наши приложения</a>
         <span class="nav-divider">|</span>
         <a href="/ru/about.html">О нас</a>
         <span class="nav-divider">|</span>
@@ -95,7 +93,7 @@
     <a href="/ru/">🏠 Главная</a>
     <a href="/ru/ramazan/">🌙 Дневник Рамадана</a>
     <a href="/ru/blog/">✍️ Блог</a>
-    <a href="/ru/apps.html" class="active-nav-link">📱 Наши приложения</a>
+    <a href="/ru/apps.html" class="active-nav-link" aria-current="page">📱 Наши приложения</a>
     <a href="/ru/about.html">ℹ️ О нас</a>
     <a href="/ru/destek.html">🎫 Поддержка</a>
     <a href="/ru/contact.html">📞 Контакты</a>
@@ -126,20 +124,20 @@
     <div class="app-grid" id="activeAppsGrid">
       <a href="/ru/apps/haydinamaza.html" class="app-card" data-platform="mobile">
         <div class="app-icon"><img src="/media/haydinamaza/icon.png" alt="HaydiNamaza"></div>
-        <h3 class="app-name">HaydiNamaza</h3>
+        <h3 class="app-name">HaydiNamaza<span class="app-name-sub" style="display:block; font-size:0.70em; font-weight:400; opacity:0.85; margin-top:2px;">(Пора на намаз)</span></h3>
         <p class="app-vision">Планирование актов поклонения на основе местоположения и автоматизация управления временем.</p>
         <span class="app-status-badge active">Опубликовано</span>
       </a>
       <a href="/ru/apps/rekatsay.html" class="app-card" data-platform="mobile">
         <div class="app-icon"><img src="/media/rekatsay/icon.png" alt="RekatSay"></div>
-        <h3 class="app-name">RekatSay</h3>
+        <h3 class="app-name">RekatSay<span class="app-name-sub" style="display:block; font-size:0.70em; font-weight:400; opacity:0.85; margin-top:2px;">(Счётчик ракатов)</span></h3>
         <p class="app-vision">Минималистичный и интерактивный инструмент отслеживания для повышения концентрации.</p>
         <span class="app-status-badge active">Опубликовано</span>
       </a>
       <a href="/ru/apps/date_counter.html" class="app-card" data-platform="desktop">
         <div class="app-icon"><img src="/media/date-counter/icon.png" alt="Date Counter"></div>
         <h3 class="app-name">
-          Date Counter<span class="app-name-sub" style="display:block; font-size:0.70em; font-weight:400; opacity:0.85; margin-top:2px;">(Tarih &amp; Hedef Sayacı)</span>
+          Date Counter<span class="app-name-sub" style="display:block; font-size:0.70em; font-weight:400; opacity:0.85; margin-top:2px;">(Счётчик дат и целей)</span>
         </h3>
         <p class="app-vision">Продвинутый счётчик времени, отслеживающий выход на пенсию, экзамены и личные цели в реальном времени на рабочем столе и панели задач.</p>
         <span class="app-status-badge active">Опубликовано (v1.1.3)</span>
@@ -147,7 +145,7 @@
       <a href="/ru/apps/librarya.html" class="app-card" data-platform="web">
         <div class="app-icon"><img src="/media/librarya/icon.svg" alt="Librarya"></div>
         <h3 class="app-name">
-          Librarya<span class="app-name-sub" style="display:block; font-size:0.70em; font-weight:400; opacity:0.85; margin-top:2px;">(Kapsamlı Web Kütüphane Yazılımı)</span>
+          Librarya<span class="app-name-sub" style="display:block; font-size:0.70em; font-weight:400; opacity:0.85; margin-top:2px;">(Комплексная веб-система для библиотек)</span>
         </h3>
         <p class="app-vision">Современное и комплексное веб-приложение для библиотек, разработанное для университетов, учреждений, всех библиотечных подразделений и частных лиц.</p>
         <span class="app-status-badge active">Опубликовано (Web v0.1.0)</span>
@@ -159,7 +157,7 @@
     <div class="app-grid">
       <a href="/ru/apps/gcpiluyari.html" class="app-card">
         <div class="app-icon">🔋</div>
-        <h3 class="app-name">GÇ Pil Uyarı</h3>
+        <h3 class="app-name">GÇ Pil Uyarı<span class="app-name-sub" style="display:block; font-size:0.70em; font-weight:400; opacity:0.85; margin-top:2px;">(Сигнал батареи)</span></h3>
         <p class="app-vision">Служба мониторинга и уведомлений о заряде батареи на панели задач для защиты оборудования.</p>
         <span class="app-status-badge dev">В разработке</span>
       </a>
@@ -171,7 +169,7 @@
       </a>
       <a href="/ru/apps/enyakin.html" class="app-card">
         <div class="app-icon"><img src="/media/enyakin/icon.png" alt="En Yakın"></div>
-        <h3 class="app-name">En Yakın</h3>
+        <h3 class="app-name">En Yakın<span class="app-name-sub" style="display:block; font-size:0.70em; font-weight:400; opacity:0.85; margin-top:2px;">(Ближайшие)</span></h3>
         <p class="app-vision">Мобильный движок геолокации, мгновенно определяющий важные точки обслуживания.</p>
         <span class="app-status-badge dev">В разработке</span>
       </a>
@@ -210,7 +208,7 @@
     <a href="/ru/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Главная</a> |
     <a href="/ru/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Дневник Рамадана</a> |
     <a href="/ru/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Блог</a> |
-    <a href="/ru/apps.html" class="active-nav-link" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Наши приложения</a> |
+    <a href="/ru/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">Наши приложения</a> |
     <a href="/ru/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">О нас</a> |
     <a href="/ru/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Кто мы</a> |
     <a href="/ru/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Контакты</a>

@@ -50,7 +50,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/global.css?v=25">
+  <link rel="stylesheet" href="/assets/css/global.css?v=59">
 
   <style>
     /* Üst Navigasyon */
@@ -256,11 +256,9 @@
 <header class="site-header-sticky" data-static="true">
   <div class="header-sticky-container">
     <div class="header-top-row">
-      <div class="header-page-title" id="stickyHeaderTitle">
-        <span>📱 UYGULAMALARIMIZ</span>
-      </div>
+      <div class="header-page-title" id="stickyHeaderTitle"><span>📱 تطبيقاتنا</span></div>
       <div class="header-logo-center">
-        <a href="/ar/" title="MSK Labs Ana Sayfa">
+        <a href="/ar/" title="MSK Labs الرئيسية">
           <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
           <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
         </a>
@@ -288,7 +286,7 @@
         <span class="nav-divider">|</span>
         <a href="/ar/blog/">المدونة</a>
         <span class="nav-divider">|</span>
-        <a href="/ar/apps.html">تطبيقاتنا</a>
+        <a href="/ar/apps.html" class="active-nav-link" aria-current="page">تطبيقاتنا</a>
         <span class="nav-divider">|</span>
         <a href="/ar/about.html">من نحن</a>
         <span class="nav-divider">|</span>
@@ -302,7 +300,7 @@
     <a href="/ar/">🏠 الرئيسية</a>
     <a href="/ar/ramazan/">🌙 مفكرة رمضان</a>
     <a href="/ar/blog/">✍️ المدونة</a>
-    <a href="/ar/apps.html">📱 تطبيقاتنا</a>
+    <a href="/ar/apps.html" class="active-nav-link" aria-current="page">📱 تطبيقاتنا</a>
     <a href="/ar/about.html">ℹ️ من نحن</a>
     <a href="/ar/destek.html">🎫 الدعم والطلبات</a>
     <a href="/ar/contact.html">📞 اتصل بنا</a>
@@ -322,27 +320,27 @@
           <div class="app-big-icon"><img src="/media/enyakin/icon.png" alt="En Yakın"></div>
           <div class="app-title-group">
             <h1>
-              <span class="lang-tr">En Yakın</span>
+              <span>En Yakın</span>
               
               
-            </h1>
+             <span style="font-size:0.62em;font-weight:500;opacity:0.78;">(الأقرب)</span></h1>
             <div class="badges">
               <span class="badge badge-platform">
-                <span class="lang-tr">📱 Mobil Çözüm</span>
+                <span>📱 حل للجوال</span>
                 
                 
               </span>
               <span class="badge badge-status">
-                <span class="lang-tr">🚧 Yapım Aşamasında</span>
+                <span>🚧 قيد التطوير</span>
               </span>
               <span class="badge badge-free">
-                <span class="lang-tr">🆓 Ücretsizdir.</span>
+                <span>🆓 مجاني.</span>
                 
                 
               </span>
             </div>
             <a href="#download-section" class="hero-download-btn">
-              <span class="lang-tr">🚀 تنزيل التطبيق</span>
+              <span>🚀 تنزيل التطبيق</span>
               
               
             </a>
@@ -351,7 +349,7 @@
           <!-- Sağ Taraf: Global Dil Durumu & Laboratuvar Talep Butonları -->
           <div class="app-header-right">
             <div class="global-status-panel">
-              <span class="lang-tr">🌐 Dil Durumu: <strong class="status-tag active">TR (Aktif)</strong></span>
+              <span>🌐 حالة اللغة: <strong class="status-tag active">واجهة التطبيق: التركية (لغات أخرى قريبًا)</strong></span>
               
               
             </div>
@@ -364,13 +362,13 @@
         </div>
 
         <div class="app-description">
-          <span class="lang-tr">محرك مواقع يحدد فورًا نقاط الخدمة الحيوية. يعرض على الخريطة فورًا أقرب نقاط خدمات الطوارئ والخدمات الاجتماعية والعامة إلى موقعك الحالي.</span>
+          <span>محرك مواقع يحدد فورًا نقاط الخدمة الحيوية. يعرض على الخريطة فورًا أقرب نقاط خدمات الطوارئ والخدمات الاجتماعية والعامة إلى موقعك الحالي.</span>
           
           
         </div>
 
         <div class="features-title">
-          <span class="lang-tr">المزايا البارزة</span>
+          <span>المزايا البارزة</span>
           
           
         </div>
@@ -378,12 +376,12 @@
         <div class="features-grid">
           <div class="feature-box">
             <h4>🗺️
-              <span class="lang-tr">Canlı Harita Motoru</span>
+              <span>محرك خرائط مباشر</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">عرض خريطة ديناميكي مع حساب المسافة والمسار.</span>
+              <span>عرض خريطة ديناميكي مع حساب المسافة والمسار.</span>
               
               
             </p>
@@ -391,12 +389,12 @@
 
           <div class="feature-box">
             <h4>🏥
-              <span class="lang-tr">Kritik Hizmet Filtreleme</span>
+              <span>Kritik Hizmet Filtreleme</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">تصنيف الصيدليات والمستشفيات والمرافق ونقاط المساعدة الطارئة.</span>
+              <span>تصنيف الصيدليات والمستشفيات والمرافق ونقاط المساعدة الطارئة.</span>
               
               
             </p>
@@ -404,12 +402,12 @@
 
           <div class="feature-box">
             <h4>🚀
-              <span class="lang-tr">Tek Tıkla Navigasyon</span>
+              <span>ملاحة بنقرة واحدة</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">تحويل المسار مباشرةً إلى تطبيق الخرائط المفضل لديك.</span>
+              <span>تحويل المسار مباشرةً إلى تطبيق الخرائط المفضل لديك.</span>
               
               
             </p>
@@ -420,12 +418,12 @@
         <div id="download-section" class="download-section">
           <div class="download-section-title">
             <span>
-              <span class="lang-tr">📥 İndirme Seçenekleri</span>
+              <span>📥 خيارات التحميل</span>
               
               
             </span>
             <span class="download-version-badge">
-              <span class="lang-tr">Durum: <strong>Yapım Aşamasında</strong></span>
+              <span>الحالة: <strong>قيد التطوير</strong></span>
             </span>
           </div>
 
@@ -439,12 +437,12 @@
                 <div class="download-card-title">Google Play</div>
               </div>
               <div class="download-card-status">
-                <span class="lang-tr">قريبًا هنا</span>
+                <span>قريبًا هنا</span>
                 
                 
               </div>
               <span class="download-tag tag-soon">
-                <span class="lang-tr">🛠️ قيد الإعداد</span>
+                <span>🛠️ قيد الإعداد</span>
                 
                 
               </span>
@@ -454,17 +452,17 @@
             <div class="download-card disabled">
               <div class="download-card-header">
                 <div class="download-card-icon">
-                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" class="store-brand-icon" aria-label="Hızlı İndirme"><path d="M7 16.5H5.5a4.5 4.5 0 0 1-.8-8.93A5.5 5.5 0 0 1 15.3 6.1a4 4 0 0 1 3.2 7.83" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v8m0 0-3.5-3.5M12 17l3.5-3.5" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" class="store-brand-icon" aria-label="تحميل سريع"><path d="M7 16.5H5.5a4.5 4.5 0 0 1-.8-8.93A5.5 5.5 0 0 1 15.3 6.1a4 4 0 0 1 3.2 7.83" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v8m0 0-3.5-3.5M12 17l3.5-3.5" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </div>
                 <div class="download-card-title">GitHub</div>
               </div>
               <div class="download-card-status">
-                <span class="lang-tr">قريبًا هنا</span>
+                <span>قريبًا هنا</span>
                 
                 
               </div>
               <span class="download-tag tag-soon">
-                <span class="lang-tr">🛠️ قيد الإعداد</span>
+                <span>🛠️ قيد الإعداد</span>
                 
                 
               </span>
@@ -479,12 +477,12 @@
                 <div class="download-card-title">Google Drive</div>
               </div>
               <div class="download-card-status">
-                <span class="lang-tr">قريبًا هنا</span>
+                <span>قريبًا هنا</span>
                 
                 
               </div>
               <span class="download-tag tag-soon">
-                <span class="lang-tr">🛠️ قيد الإعداد</span>
+                <span>🛠️ قيد الإعداد</span>
                 
                 
               </span>
@@ -540,12 +538,17 @@
 
 
   <!-- Standart Alt Footer Menusu -->
-  <footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  
+<div class="app-lang-request-box" role="note">
+  <span>🌐 هل ترغب في نشر هذا التطبيق بلغتك؟ يمكنك إرسال طلب إلى فريق MSK Labs عبر صفحة الدعم والطلبات.</span>
+  <a href="/ar/destek.html" class="app-lang-req-btn">طلب لغة التطبيق →</a>
+</div>
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
   <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
     <a href="/ar/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">الرئيسية</a> |
     <a href="/ar/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">مفكرة رمضان</a> |
     <a href="/ar/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">المدونة</a> |
-    <a href="/ar/apps.html" class="active-nav-link" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">تطبيقاتنا</a> |
+    <a href="/ar/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">تطبيقاتنا</a> |
     <a href="/ar/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">من نحن</a> |
     <a href="/ar/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">من نحن بالتفصيل</a> |
     <a href="/ar/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">اتصل بنا</a>

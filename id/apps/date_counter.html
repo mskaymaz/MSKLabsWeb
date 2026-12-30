@@ -50,7 +50,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/global.css?v=26">
+  <link rel="stylesheet" href="/assets/css/global.css?v=59">
   
   <script src="/assets/js/config.js"></script>
   <script src="/assets/js/analytics.js"></script>
@@ -368,11 +368,9 @@
   <header class="site-header-sticky" data-static="true">
   <div class="header-sticky-container">
     <div class="header-top-row">
-      <div class="header-page-title" id="stickyHeaderTitle">
-        <span>📱 UYGULAMALARIMIZ</span>
-      </div>
+      <div class="header-page-title" id="stickyHeaderTitle"><span>📱 APLIKASI KAMI</span></div>
       <div class="header-logo-center">
-        <a href="/id/" title="MSK Labs Ana Sayfa">
+        <a href="/id/" title="MSK Labs Beranda">
           <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
           <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
         </a>
@@ -400,7 +398,7 @@
         <span class="nav-divider">|</span>
         <a href="/id/blog/">Blog</a>
         <span class="nav-divider">|</span>
-        <a href="/id/apps.html">Aplikasi Kami</a>
+        <a href="/id/apps.html" class="active-nav-link" aria-current="page">Aplikasi Kami</a>
         <span class="nav-divider">|</span>
         <a href="/id/about.html">Tentang</a>
         <span class="nav-divider">|</span>
@@ -414,7 +412,7 @@
     <a href="/id/">🏠 Beranda</a>
     <a href="/id/ramazan/">🌙 Jurnal Ramadan</a>
     <a href="/id/blog/">✍️ Blog</a>
-    <a href="/id/apps.html">📱 Aplikasi Kami</a>
+    <a href="/id/apps.html" class="active-nav-link" aria-current="page">📱 Aplikasi Kami</a>
     <a href="/id/about.html">ℹ️ Tentang</a>
     <a href="/id/destek.html">🎫 Dukungan</a>
     <a href="/id/contact.html">📞 Kontak</a>
@@ -426,7 +424,7 @@
 
       <div class="top-nav">
         <a href="/id/apps.html" class="back-btn">
-          <span class="lang-tr">← Semua Aplikasi</span>
+          <span>← Semua Aplikasi</span>
           
           
         </a>
@@ -439,35 +437,35 @@
             <img src="/media/date-counter/logo.svg" alt="Date Counter" onerror="this.onerror=null; this.src='/media/date-counter/icon.png';">
           </div>
           <div class="app-title-group">
-            <h1>Date Counter <span style="font-size: 1.1rem; font-weight: 600; color: #64748b;">(Tarih &amp; Hedef Sayacı)</span></h1>
+            <h1>Date Counter <span style="font-size: 1.1rem; font-weight: 600; color: #64748b;">(Penghitung Tanggal &amp; Target)</span></h1>
             <div class="badges">
               <span class="badge badge-platform">
-                <span class="lang-tr">💻 Masaüstü Sistem (Windows)</span>
+                <span>💻 Sistem Desktop (Windows)</span>
                 
                 
               </span>
               <span class="badge badge-status">
-                <span class="lang-tr">✨ v1.1.3 Yayında</span>
+                <span>✨ v1.1.3 Rilis</span>
                 
                 
               </span>
               <span class="badge badge-free">
-                <span class="lang-tr">🆓 Ücretsizdir.</span>
+                <span>🆓 Gratis.</span>
                 
                 
               </span>
             </div>
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:4px;">
               <a href="#download-section" class="hero-download-btn">
-                <span class="lang-tr">🚀 Uygulamayı İndir</span>
+                <span>🚀 Unduh Aplikasi</span>
                 
                 
               </a>
-              <a href="/media/date-counter/guides/DateCounter_Kullanim_Kilavuzu_TR.pdf" target="_blank" rel="noopener noreferrer" download="DateCounter_Kullanim_Kilavuzu_TR.pdf" class="hero-guide-btn lang-tr" title="Kullanım Kılavuzu (PDF)">
+              <a href="/media/date-counter/guides/DateCounter_Kullanim_Kilavuzu_TR.pdf" target="_blank" rel="noopener noreferrer" download="DateCounter_Kullanim_Kilavuzu_TR.pdf" class="hero-guide-btn" title="Panduan Pengguna (PDF)">
                 <span>📖 Panduan Pengguna (PDF)</span>
               </a>
-              <a href="/media/date-counter/guides/DateCounter_Kullanim_Kilavuzu_TR" target="_blank" rel="noopener noreferrer" class="hero-guide-btn lang-tr" title="Kılavuzu Web'de Oku">
-                <span>🌐 Web'de Oku</span>
+              <a href="/media/date-counter/guides/DateCounter_Kullanim_Kilavuzu_TR" target="_blank" rel="noopener noreferrer" class="hero-guide-btn" title="Baca Panduan di Web">
+                <span>🌐 Baca di Web</span>
               </a>
               
               
@@ -478,13 +476,13 @@
         </div>
 
         <div class="app-description">
-          <span class="lang-tr"><strong>Date Counter (Penghitung Tanggal &amp; Target)</strong>; hedef yaş hesaplamalarının yanı sıra sınav süreçleri, proje teslim tarihleri, askerlik dönüşü, yıl dönümleri veya hayatınızdaki önemli dönüm noktalarını anlık olarak takip etmenizi sağlayan şık ve gelişmiş bir masaüstü zaman yönetim aracıdır. Masaüstünüzde ve görev çubuğunuzda gözü yormayan şeffaf ve minimalist tasarımıyla yer alan uygulama; sade kullanım, yüksek kişiselleştirme, hassas zaman senkronizasyonu, tam 3 dil desteği ve %100 çevrimdışı gizlilik ilkeleriyle geliştirilmiştir. Hesap açma zorunluluğu yoktur; tüm hedef tarihleriniz doğrudan bilgisayarınızda güvenle saklanır.</span>
+          <span><strong>Date Counter</strong> memantau pensiun, ujian, proyek, dan target pribadi secara langsung di desktop dan taskbar.</span>
           
           
         </div>
 
         <div class="features-title">
-          <span class="lang-tr">Fitur Unggulan</span>
+          <span>Fitur Unggulan</span>
           
           
         </div>
@@ -492,12 +490,12 @@
         <div class="features-grid">
           <div class="feature-box">
             <h4>🔒 
-              <span class="lang-tr">Görev Çubuğu Entegrasyonu (Taskbar Docking)</span>
+              <span>Integrasi Taskbar (Docking)</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">Tampilan penghitung transparan yang dapat digeser secara horizontal dan Always-on-Top (selalu di atas) di bilah tugas tanpa memenuhi layar.</span>
+              <span>Tampilan penghitung transparan yang dapat digeser secara horizontal dan Always-on-Top (selalu di atas) di bilah tugas tanpa memenuhi layar.</span>
               
               
             </p>
@@ -505,12 +503,12 @@
 
           <div class="feature-box">
             <h4>🎯 
-              <span class="lang-tr">3 Farklı Hesaplama Modu</span>
+              <span>3 Mode Perhitungan Berbeda</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">Durasi Target (65), Usia Khusus yang ditentukan pengguna, atau target Tanggal Khusus mendatang seperti ujian maupun pengiriman proyek.</span>
+              <span>Durasi Target (65), Usia Khusus yang ditentukan pengguna, atau target Tanggal Khusus mendatang seperti ujian maupun pengiriman proyek.</span>
               
               
             </p>
@@ -518,12 +516,12 @@
 
           <div class="feature-box">
             <h4>📊 
-              <span class="lang-tr">Çoklu Zaman Formatı Gösterimi</span>
+              <span>Beragam Format Waktu</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">Pantau sisa waktu secara langsung dalam format Rinci (Tahun, Bulan, Hari, HH:MM:SS), Berbasis Hari (Total hari), atau Total Jam, Menit, dan Detik.</span>
+              <span>Pantau sisa waktu secara langsung dalam format Rinci (Tahun, Bulan, Hari, HH:MM:SS), Berbasis Hari (Total hari), atau Total Jam, Menit, dan Detik.</span>
               
               
             </p>
@@ -531,12 +529,12 @@
 
           <div class="feature-box">
             <h4>🎨 
-              <span class="lang-tr">Gelişmiş Görsel Tasarım &amp; Fontlar</span>
+              <span>Desain Visual &amp; Font Lanjutan</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">Font Tipis (Thin), Normal, dan Tebal (Bold), kustomisasi warna, ukuran font, serta opsi skala layar (Scale).</span>
+              <span>Font Tipis (Thin), Normal, dan Tebal (Bold), kustomisasi warna, ukuran font, serta opsi skala layar (Scale).</span>
               
               
             </p>
@@ -544,12 +542,12 @@
 
           <div class="feature-box">
             <h4>🌐 
-              <span class="lang-tr">Tam 3 Dil Desteği (TR, EN, AR)</span>
+              <span>Dukungan Multi-Bahasa</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">Pergantian antarmuka dinamis secara instan antara bahasa Turki, Inggris, dan Arab, lengkap dengan notifikasi dan panduan yang dilokalkan.</span>
+              <span>Pergantian antarmuka dinamis secara instan antara bahasa Turki, Inggris, dan Arab, lengkap dengan notifikasi dan panduan yang dilokalkan.</span>
               
               
             </p>
@@ -557,12 +555,12 @@
 
           <div class="feature-box">
             <h4>🛡️ 
-              <span class="lang-tr">%100 Gizlilik &amp; Çevrimdışı Güvenlik</span>
+              <span>100% Privasi &amp; Keamanan Luring</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">Üyelik veya hesap gerektirmez; tüm hedef verileriniz yerel bilgisayarınızda (`settings.json`) saklanır, son derece hafif mimari.</span>
+              <span>Tanpa akun; semua data tersimpan lokal di komputer Anda (<code>settings.json</code>).</span>
               
               
             </p>
@@ -572,12 +570,12 @@
         <!-- 📖 Çevrimiçi Kullanım Kılavuzu (Kompakt Dikey Daraltılmış Bar - Sağ Taraf Buton) -->
         <div class="manual-pdf-section" style="display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 14px 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; margin: 25px 0 30px 0; flex-wrap: wrap;">
           <div style="font-size: 0.95rem; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-            <span class="lang-tr">📖 Panduan Pengguna (PDF)</span>
+            <span>📖 Panduan Pengguna (PDF)</span>
             
             
           </div>
           <div style="display: flex; align-items: center;">
-            <span class="lang-tr">
+            <span>
               <a href="javascript:void(0)" onclick="alert('Kullanım kılavuzu (PDF) hazırlanıyor, yakında eklenecektir.')" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; background: #ffffff; border: 1px solid #0284c7; color: #0284c7; border-radius: 8px; font-weight: 700; font-size: 0.88rem; text-decoration: none; transition: all 0.2s ease;">
                 📖 Panduan Pengguna (Sedang Disiapkan)
               </a>
@@ -587,16 +585,16 @@
           </div>
         </div>
 
-        <!-- İndirme Seçenekleri Alanı -->
+        <!-- Opsi Unduhan Alanı -->
         <div id="download-section" class="download-section">
           <div class="download-section-title">
             <span>
-              <span class="lang-tr">📥 İndirme Seçenekleri</span>
+              <span>📥 Opsi Unduhan</span>
               
               
             </span>
             <span class="download-version-badge">
-              <span class="lang-tr">Uygulama Versiyonu: <strong>v1.1.3</strong></span>
+              <span>Versi Aplikasi: <strong>v1.1.3</strong></span>
               
               
             </span>
@@ -607,17 +605,17 @@
             <a href="https://msklabsdesk-backend.msklabs-org.workers.dev/dl/date_counter/v1.1.3" target="_blank" class="download-card">
               <div class="download-card-header">
                 <div class="download-card-icon">
-                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" class="store-brand-icon" aria-label="Hızlı İndirme"><path d="M7 16.5H5.5a4.5 4.5 0 0 1-.8-8.93A5.5 5.5 0 0 1 15.3 6.1a4 4 0 0 1 3.2 7.83" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v8m0 0-3.5-3.5M12 17l3.5-3.5" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" class="store-brand-icon" aria-label="Unduh Cepat"><path d="M7 16.5H5.5a4.5 4.5 0 0 1-.8-8.93A5.5 5.5 0 0 1 15.3 6.1a4 4 0 0 1 3.2 7.83" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v8m0 0-3.5-3.5M12 17l3.5-3.5" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </div>
                 <div class="download-card-title">CDN Cepat</div>
               </div>
               <div class="download-card-status">
-                <span class="lang-tr">Unduh Langsung</span>
+                <span>Unduh Langsung</span>
                 
                 
               </div>
               <span class="download-tag tag-active">
-                <span class="lang-tr">⚡ Unduh Otomatis Langsung (Disarankan)</span>
+                <span>⚡ Unduh Otomatis Langsung (Disarankan)</span>
                 
                 
               </span>
@@ -632,12 +630,12 @@
                 <div class="download-card-title">Google Drive</div>
               </div>
               <div class="download-card-status">
-                <span class="lang-tr">Unduh</span>
+                <span>Unduh</span>
                 
                 
               </div>
               <span class="download-tag tag-active">
-                <span class="lang-tr">⚡ Tautan Unduhan</span>
+                <span>⚡ Tautan Unduhan</span>
                 
                 
               </span>
@@ -651,12 +649,17 @@
     </div> <!-- .layout-wrapper Bitişi -->
 
   <!-- Alt Bilgi / Footer -->
-  <footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  
+<div class="app-lang-request-box" role="note">
+  <span>🌐 Ingin aplikasi ini dirilis dalam bahasa Anda? Silakan ajukan permintaan ke tim MSK Labs melalui Dukungan & Permintaan.</span>
+  <a href="/id/destek.html" class="app-lang-req-btn">Minta Bahasa →</a>
+</div>
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
   <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
     <a href="/id/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Beranda</a> |
     <a href="/id/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Jurnal Ramadan</a> |
     <a href="/id/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
-    <a href="/id/apps.html" class="active-nav-link" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Aplikasi Kami</a> |
+    <a href="/id/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">Aplikasi Kami</a> |
     <a href="/id/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Tentang</a> |
     <a href="/id/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Siapa Kami</a> |
     <a href="/id/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Kontak</a>

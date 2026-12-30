@@ -49,7 +49,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/global.css?v=25">
+    <link rel="stylesheet" href="/assets/css/global.css?v=59">
     
     <style>
       /* Üst Navigasyon */
@@ -231,11 +231,9 @@
 <header class="site-header-sticky" data-static="true">
   <div class="header-sticky-container">
     <div class="header-top-row">
-      <div class="header-page-title" id="stickyHeaderTitle">
-        <span>📱 UYGULAMALARIMIZ</span>
-      </div>
+      <div class="header-page-title" id="stickyHeaderTitle"><span>📱 НАШИ ПРИЛОЖЕНИЯ</span></div>
       <div class="header-logo-center">
-        <a href="/ru/" title="MSK Labs Ana Sayfa">
+        <a href="/ru/" title="MSK Labs Главная">
           <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
           <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
         </a>
@@ -263,7 +261,7 @@
         <span class="nav-divider">|</span>
         <a href="/ru/blog/">Блог</a>
         <span class="nav-divider">|</span>
-        <a href="/ru/apps.html">Наши приложения</a>
+        <a href="/ru/apps.html" class="active-nav-link" aria-current="page">Наши приложения</a>
         <span class="nav-divider">|</span>
         <a href="/ru/about.html">О нас</a>
         <span class="nav-divider">|</span>
@@ -277,7 +275,7 @@
     <a href="/ru/">🏠 Главная</a>
     <a href="/ru/ramazan/">🌙 Дневник Рамадана</a>
     <a href="/ru/blog/">✍️ Блог</a>
-    <a href="/ru/apps.html">📱 Наши приложения</a>
+    <a href="/ru/apps.html" class="active-nav-link" aria-current="page">📱 Наши приложения</a>
     <a href="/ru/about.html">ℹ️ О нас</a>
     <a href="/ru/destek.html">🎫 Поддержка</a>
     <a href="/ru/contact.html">📞 Контакты</a>
@@ -298,23 +296,23 @@
           <h1>RekatSay</h1>
           <div class="badges">
             <span class="badge badge-platform">
-              <span class="lang-tr">📱 Mobil Çözüm</span>
+              <span>📱 Мобильное решение</span>
               
               
             </span>
             <span class="badge badge-status">
-              <span class="lang-tr">✨ v1.3.2 Yayında</span>
+              <span>✨ v1.3.2 Опубликовано</span>
               
               
             </span>
             <span class="badge badge-free">
-              <span class="lang-tr">🆓 Ücretsizdir.</span>
+              <span>🆓 Бесплатно.</span>
               
               
             </span>
           </div>
           <a href="#download-section" class="hero-download-btn">
-            <span class="lang-tr">🚀 Скачать приложение</span>
+            <span>🚀 Скачать приложение</span>
             
             
           </a>
@@ -323,7 +321,7 @@
         <!-- Sağ Taraf: Global Dil Durumu & Laboratuvar Talep Butonları -->
         <div class="app-header-right">
           <div class="global-status-panel">
-            <span class="lang-tr">🌐 Dil Durumu: <strong class="status-tag active">TR (Aktif)</strong></span>
+            <span>🌐 Статус языков: <strong class="status-tag active">Интерфейс приложения: турецкий (скоро другие языки)</strong></span>
             
             
           </div>
@@ -333,11 +331,11 @@
           
           
 
-          <a href="/media/rekatsay/guides/RekatSay_Kullanim_Kilavuzu_TR.pdf" target="_blank" rel="noopener noreferrer" download="RekatSay_Kullanim_Kilavuzu_TR.pdf" class="hero-guide-btn lang-tr" title="Kullanım Kılavuzu (PDF)">
-            <span>📖 Kullanım Kılavuzu (PDF)</span>
+          <a href="/media/rekatsay/guides/RekatSay_Kullanim_Kilavuzu_TR.pdf" target="_blank" rel="noopener noreferrer" download="RekatSay_Kullanim_Kilavuzu_TR.pdf" class="hero-guide-btn" title="Руководство (PDF)">
+            <span>📖 Руководство (PDF)</span>
           </a>
-          <a href="/media/rekatsay/guides/RekatSay_Kullanim_Kilavuzu_TR" target="_blank" rel="noopener noreferrer" class="hero-guide-btn lang-tr" title="Kılavuzu Web'de Oku">
-            <span>🌐 Web'de Oku</span>
+          <a href="/media/rekatsay/guides/RekatSay_Kullanim_Kilavuzu_TR" target="_blank" rel="noopener noreferrer" class="hero-guide-btn" title="Читать руководство в веб">
+            <span>🌐 Читать в веб</span>
           </a>
 
           
@@ -349,11 +347,10 @@
       </div>
 
       <div class="app-description">
-        <span class="lang-tr">
+        <span>
           <strong>RekatSay</strong>; namaz esnasında rekat ve secde sayılarını karıştırmadan, ibadetinize tam odaklanmanızı sağlamak amacıyla geliştirilmiş minimalist ve akıllı bir mobil uygulamadır. Sade ve sakin arayüz, temassız otomatik algılama ve yüksek gizlilik ilkeleri doğrultusunda tasarlanmıştır. Kamera veya yüz tanıma gibi müdahaleci yöntemler kullanmaz; tüm işlemler cihazınızın yerel sensörleri üzerinden %100 çevrimdışı ve güvenle gerçekleştirilir.
           <br><br>
-          <strong>Nasıl Kullanılır?</strong> Uygulama mobil cihazda açıldıktan sonra ekran ortasındaki başlat butonuna basılır; ardından kullanıcının secdesine engel olmayacak şekilde, secde esnasında çenesinin hizasına ve ekran kısmı üst yöne bakacak şekilde yere bırakılır.
-          <br>
+          <strong>Как пользоваться?</strong> Откройте приложение, нажмите кнопку старта в центре экрана и положите телефон рядом с местом земного поклона.<br>
           <small style="opacity:0.85; display:inline-block; margin-top:4px;"><em>(Вниманию пользователя: приложение неэффективно работает при чрезмерно ярком освещении, полной темноте или когда свет падает преимущественно сбоку.)</em></small>
         </span>
         
@@ -361,7 +358,7 @@
       </div>
 
       <div class="features-title">
-        <span class="lang-tr">Ключевые возможности</span>
+        <span>Ключевые возможности</span>
         
         
       </div>
@@ -369,12 +366,12 @@
       <div class="features-grid">
         <div class="feature-box">
           <h4>🖐️ 
-            <span class="lang-tr">Temassız Otomatik Secde Algılama</span>
+            <span>Бесконтактное автоопределение саджда</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">Использует датчики приближения и освещённости устройства для бесконтактного определения движения земного поклона; умный алгоритм предотвращает ошибочные или двойные подсчёты.</span>
+            <span>Использует датчики приближения и освещённости устройства для бесконтактного определения движения земного поклона; умный алгоритм предотвращает ошибочные или двойные подсчёты.</span>
             
             
           </p>
@@ -382,12 +379,12 @@
 
         <div class="feature-box">
           <h4>📿 
-            <span class="lang-tr">Rekat ve Secde Sayacı</span>
+            <span>Счётчик ракатов и поклонов</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">Чётко отображает на экране количество ракаатов и земных поклонов на протяжении всей молитвы, предотвращая рассеянность во время поклонения.</span>
+            <span>Чётко отображает на экране количество ракаатов и земных поклонов на протяжении всей молитвы, предотвращая рассеянность во время поклонения.</span>
             
             
           </p>
@@ -395,12 +392,12 @@
 
         <div class="feature-box">
           <h4>🎯 
-            <span class="lang-tr">Kolay Kalibrasyon ve Sensör Ayarı</span>
+            <span>Простая калибровка и настройка датчика</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">Предлагает удобные настройки калибровки и чувствительности датчика в зависимости от расстояния, на которое вы кладёте телефон.</span>
+            <span>Предлагает удобные настройки калибровки и чувствительности датчика в зависимости от расстояния, на которое вы кладёте телефон.</span>
             
             
           </p>
@@ -408,12 +405,12 @@
 
         <div class="feature-box">
           <h4>🌙 
-            <span class="lang-tr">Açık / Koyu Mod (Sağ Üst Toggle)</span>
+            <span>Светлая / тёмная тема</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">С помощью удобного переключателя Toggle в правом верхнем углу экрана вы можете легко переключаться между светлой и тёмной темами (тёмный режим).</span>
+            <span>С помощью удобного переключателя Toggle в правом верхнем углу экрана вы можете легко переключаться между светлой и тёмной темами (тёмный режим).</span>
             
             
           </p>
@@ -421,12 +418,12 @@
 
         <div class="feature-box">
           <h4>🕊️ 
-            <span class="lang-tr">Sakin ve Minimalist Tasarım</span>
+            <span>Спокойный минималистичный дизайн</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">Благодаря приятным для глаз цветам и структуре без рекламы и геймификации (очков/значков) оно полностью соответствует серьёзности молитвы.</span>
+            <span>Благодаря приятным для глаз цветам и структуре без рекламы и геймификации (очков/значков) оно полностью соответствует серьёзности молитвы.</span>
             
             
           </p>
@@ -434,12 +431,12 @@
 
         <div class="feature-box">
           <h4>🔒 
-            <span class="lang-tr">%100 Çevrimdışı Çalışma &amp; Tam Gizlilik</span>
+            <span>100% офлайн и полная конфиденциальность</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">Распознавание лиц, запись изображений или звука не ведутся; все данные хранятся в локальной памяти устройства, а приложение не требует аккаунта и экономит заряд батареи.</span>
+            <span>Распознавание лиц, запись изображений или звука не ведутся; все данные хранятся в локальной памяти устройства, а приложение не требует аккаунта и экономит заряд батареи.</span>
             
             
           </p>
@@ -450,12 +447,12 @@
       <div id="download-section" class="download-section">
         <div class="download-section-title">
           <span>
-            <span class="lang-tr">📥 İndirme Seçenekleri</span>
+            <span>📥 Варианты загрузки</span>
             
             
           </span>
           <span class="download-version-badge">
-            <span class="lang-tr">Uygulama Versiyonu: <strong>v1.3.2</strong></span>
+            <span>Версия приложения: <strong>v1.3.2</strong></span>
             
             
           </span>
@@ -471,12 +468,12 @@
               <div class="download-card-title">Google Play</div>
             </div>
             <div class="download-card-status">
-              <span class="lang-tr">Пока не активен — Очень скоро</span>
+              <span>Пока не активен — Очень скоро</span>
               
               
             </div>
             <span class="download-tag tag-soon">
-              <span class="lang-tr">🛠️ Готовится</span>
+              <span>🛠️ Готовится</span>
               
               
             </span>
@@ -486,17 +483,17 @@
           <a href="https://msklabsdesk-backend.msklabs-org.workers.dev/dl/rekatsay/v1.3.2" download="RekatSay-v1.3.2.apk" target="_blank" rel="noopener noreferrer" class="download-card">
             <div class="download-card-header">
               <div class="download-card-icon">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" class="store-brand-icon" aria-label="Hızlı İndirme"><path d="M7 16.5H5.5a4.5 4.5 0 0 1-.8-8.93A5.5 5.5 0 0 1 15.3 6.1a4 4 0 0 1 3.2 7.83" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v8m0 0-3.5-3.5M12 17l3.5-3.5" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" class="store-brand-icon" aria-label="Быстрая загрузка"><path d="M7 16.5H5.5a4.5 4.5 0 0 1-.8-8.93A5.5 5.5 0 0 1 15.3 6.1a4 4 0 0 1 3.2 7.83" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v8m0 0-3.5-3.5M12 17l3.5-3.5" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </div>
-              <div class="download-card-title">Doğrudan İndir<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(Hızlı CDN - APK)</span></div>
+              <div class="download-card-title">Прямая загрузка<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(Hızlı CDN - APK)</span></div>
             </div>
             <div class="download-card-status">
-              <span class="lang-tr">Универсальная версия для всех устройств</span>
+              <span>Универсальная версия для всех устройств</span>
               
               
             </div>
             <span class="download-tag tag-active">
-              <span class="lang-tr">⚡ Прямая загрузка</span>
+              <span>⚡ Прямая загрузка</span>
               
               
             </span>
@@ -511,12 +508,12 @@
               <div class="download-card-title">Google Drive<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(Evrensel APK)</span></div>
             </div>
             <div class="download-card-status">
-              <span class="lang-tr">Универсальная версия для всех устройств (Drive)</span>
+              <span>Универсальная версия для всех устройств (Drive)</span>
               
               
             </div>
             <span class="download-tag tag-active">
-              <span class="lang-tr">⚡ Прямая загрузка</span>
+              <span>⚡ Прямая загрузка</span>
               
               
             </span>
@@ -531,12 +528,12 @@
               <div class="download-card-title">Google Drive<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(ARM64 v8a APK)</span></div>
             </div>
             <div class="download-card-status">
-              <span class="lang-tr">Компактная версия для современных устройств (Drive)</span>
+              <span>Компактная версия для современных устройств (Drive)</span>
               
               
             </div>
             <span class="download-tag tag-active">
-              <span class="lang-tr">⚡ Прямая загрузка</span>
+              <span>⚡ Прямая загрузка</span>
               
               
             </span>
@@ -593,12 +590,17 @@
 
 
   <!-- Standart Alt Footer Menusu -->
-  <footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  
+<div class="app-lang-request-box" role="note">
+  <span>🌐 Хотите, чтобы это приложение вышло на вашем языке? Отправьте запрос команде MSK Labs через раздел Поддержка.</span>
+  <a href="/ru/destek.html" class="app-lang-req-btn">Запросить язык →</a>
+</div>
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
   <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
     <a href="/ru/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Главная</a> |
     <a href="/ru/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Дневник Рамадана</a> |
     <a href="/ru/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Блог</a> |
-    <a href="/ru/apps.html" class="active-nav-link" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Наши приложения</a> |
+    <a href="/ru/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">Наши приложения</a> |
     <a href="/ru/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">О нас</a> |
     <a href="/ru/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Кто мы</a> |
     <a href="/ru/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Контакты</a>

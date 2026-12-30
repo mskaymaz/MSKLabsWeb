@@ -22,7 +22,7 @@
   <meta property="og:url" content="https://msklabs.org/faq">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://msklabs.org/img/MSKLabsLogo.svg">
-  <link rel="stylesheet" href="/assets/css/global.css?v=55">
+  <link rel="stylesheet" href="/assets/css/global.css?v=57">
   <style>
     /* SSS Sayfası Özel Akordeon ve Kart Stilleri */
     .faq-badge-card {
@@ -259,15 +259,15 @@
   <script src="/assets/js/yandex-ads.js?v=5" defer></script>
   <link rel="stylesheet" href="/assets/css/lang-switcher.css?v=1">
   <script src="/assets/js/lang-cookie.js?v=1" defer></script>
+  <script src="/assets/js/faq-i18n.js?v=2"></script>
+  <script src="/assets/js/faq-i18n-2.js?v=1"></script>
 </head>
 <body class="lang-fr">
 
 <header class="site-header-sticky" data-static="true">
   <div class="header-sticky-container">
     <div class="header-top-row">
-      <div class="header-page-title" id="stickyHeaderTitle">
-        <span>❓ SSS</span>
-      </div>
+      <div class="header-page-title" id="stickyHeaderTitle"><span>❓ FAQ</span></div>
       <div class="header-logo-center">
         <a href="/fr/" title="MSK Labs Ana Sayfa">
           <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
@@ -325,7 +325,7 @@
   <div class="portfolio-container">
 
     <h1 class="page-title">
-      <span class="lang-tr">Foire aux questions (FAQ)</span>
+      <span>Foire aux questions (FAQ)</span>
       
       
     </h1>
@@ -336,12 +336,12 @@
         <div class="app-meta-icon" id="appIconBox">💡</div>
         <div class="app-meta-info">
           <h2 id="appNameText">
-            <span class="lang-tr">MSK Labs – Foire aux questions</span>
+            <span>MSK Labs – Foire aux questions</span>
             
             
           </h2>
           <p id="appMetaSub">
-            <span class="lang-tr">MSK Labs est un projet technologique indépendant qui développe des logiciels gratuits et centrés sur l'utilisateur. Les applications sont développées en tenant compte de la confidentialité, de la simplicité d'utilisation, des performances et d'un fonctionnement aussi local que possible. Vous trouverez ci-dessous les réponses aux questions les plus fréquentes concernant MSK Labs, les applications, les téléchargements, la confidentialité, l'assistance et les demandes des utilisateurs.</span>
+            <span>MSK Labs est un projet technologique indépendant qui développe des logiciels gratuits et centrés sur l'utilisateur. Les applications sont développées en tenant compte de la confidentialité, de la simplicité d'utilisation, des performances et d'un fonctionnement aussi local que possible. Vous trouverez ci-dessous les réponses aux questions les plus fréquentes concernant MSK Labs, les applications, les téléchargements, la confidentialité, l'assistance et les demandes des utilisateurs.</span>
             
             
           </p>
@@ -364,17 +364,17 @@
     <!-- Canlı Destek Yönlendirme Kartı -->
     <div class="support-cta-card">
       <h3>
-        <span class="lang-tr">Vous n'avez pas trouvé la réponse recherchée ?</span>
+        <span>Vous n'avez pas trouvé la réponse recherchée ?</span>
         
         
       </h3>
       <p>
-        <span class="lang-tr">Vous pouvez soumettre un signalement de bug, une suggestion de nouvelle fonctionnalité ou une idée d'application via notre Centre d'assistance et de demandes.</span>
+        <span>Vous pouvez soumettre un signalement de bug, une suggestion de nouvelle fonctionnalité ou une idée d'application via notre Centre d'assistance et de demandes.</span>
         
         
       </p>
       <a href="/fr/destek.html" id="supportCtaBtn" class="support-cta-btn">
-        📩 <span class="lang-tr">Aller au centre de support</span>
+        📩 <span>Aller au centre de support</span>
       </a>
     </div>
 
@@ -670,12 +670,8 @@
 
     const searchInput = document.getElementById('faqSearchInput');
     if (searchInput) {
-      const placeholders = {
-        tr: 'Soru veya anahtar kelime yazın... (örn: gizlilik, reklam, izinler, indirme)',
-        en: 'Type a question or keyword... (e.g. privacy, ads, permissions, download)',
-        ar: 'اكتب سؤالاً أو كلمة رئيسية... (مثال: الخصوصية، الإعلانات، الأذونات، التحميل)'
-      };
-      searchInput.placeholder = placeholders[lang] || placeholders.tr;
+      const placeholders = {"ar":"اكتب سؤالاً أو كلمة مفتاحية...","de":"Frage oder Stichwort eingeben...","en":"Type a question or keyword...","es":"Escribe una pregunta o palabra clave...","fr":"Saisissez une question ou un mot-clé...","id":"Ketik pertanyaan atau kata kunci...","ms":"Taip soalan atau kata kunci...","ru":"Введите вопрос или ключевое слово...","tr":"Soru veya anahtar kelime yazın... (örn: gizlilik, reklam, izinler, indirme)"};
+      searchInput.placeholder = {"ar":"اكتب سؤالاً أو كلمة مفتاحية...","de":"Frage oder Stichwort eingeben...","en":"Type a question or keyword...","es":"Escribe una pregunta o palabra clave...","fr":"Saisissez une question ou un mot-clé...","id":"Ketik pertanyaan atau kata kunci...","ms":"Taip soalan atau kata kunci...","ru":"Введите вопрос или ключевое слово...","tr":"Soru veya anahtar kelime yazın..."}[lang] || "Type a question or keyword...";
     }
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -684,13 +680,14 @@
     if (appId && APPS_CONFIG[appId]) {
       const appName = APPS_CONFIG[appId].name;
       document.getElementById('appNameText').innerHTML = `
-        <span class="lang-tr">${appName} – Sıkça Sorulan Sorular</span>
+        <span>${appName} – FAQ</span>
         
         
       `;
       document.getElementById('appIconBox').innerHTML = APPS_CONFIG[appId].icon;
     }
 
+    if (window.MSK_FAQ_EXTRA) Object.assign(FAQ_DATABASE, window.MSK_FAQ_EXTRA);
     const langDb = FAQ_DATABASE[lang] || FAQ_DATABASE['en'];
     const specificFaqs = (appId && langDb[appId]) ? langDb[appId] : [];
     const commonFaqs = langDb['common'] || [];
@@ -733,11 +730,7 @@
 
     if (!faqList || faqList.length === 0) {
       const currentLang = (document.documentElement.getAttribute('lang') || 'en').toLowerCase().slice(0, 2);
-      const emptyMsg = currentLang === 'en' 
-        ? 'No matching questions found. Please submit your inquiry via the support form.'
-        : currentLang === 'ar'
-        ? 'لم يتم العثور على أسئلة مطابقة. يُرجى تقديم استفسارك عبر نموذج الدعم المباشر.'
-        : 'Aradığınız kriterlere uygun soru bulunamadı. Lütfen canlı destek formuyla bize iletin.';
+      const emptyMsg = {"ar":"لم يتم العثور على أسئلة مطابقة. يُرجى تقديم استفسارك عبر نموذج الدعم المباشر.","de":"Keine passenden Fragen gefunden. Bitte nutzen Sie das Support-Formular.","en":"No matching questions found. Please submit your inquiry via the support form.","es":"No se encontraron preguntas coincidentes. Envía tu consulta por el formulario de soporte.","fr":"Aucune question correspondante. Envoyez votre demande via le formulaire de support.","id":"Tidak ada pertanyaan yang cocok. Silakan kirim pertanyaan melalui formulir dukungan.","ms":"Tiada soalan yang sepadan. Sila hantar pertanyaan melalui borang sokongan.","ru":"Подходящие вопросы не найдены. Отправьте запрос через форму поддержки.","tr":"Aradığınız kriterlere uygun soru bulunamadı. Lütfen canlı destek formuyla bize iletin."}[currentLang] || "No matching questions found. Please submit your inquiry via the support form.";
       container.innerHTML = `<div style="text-align:center; padding:2rem; color:#64748b;">${emptyMsg}</div>`;
       return;
     }
@@ -775,7 +768,7 @@
   (function() {
     const urlParams = new URLSearchParams(window.location.search);
     const appId = (urlParams.get('app') || '').toLowerCase().trim();
-    const pathMatch = (window.location.pathname || '').match(/^\/(en|ar)(\/|$)/i);
+    const pathMatch = (window.location.pathname || '').match(/^\/(ar|de|en|es|fr|id|ms|ru|tr)(\/|$)/i);
     const langParam = (pathMatch ? pathMatch[1].toLowerCase() : null) || urlParams.get('lang');
     let savedLang = null;
     let saveToStorage = true;
@@ -796,7 +789,7 @@
       saveToStorage = false;
     }
 
-    applyPageLang(activeLang || 'tr', false);
+    applyPageLang(activeLang || 'fr', false);
 
     // Destek Butonuna App İlettiyse Parametre Ekle
     if (appId) {
@@ -805,7 +798,7 @@
 
     // Header Rozet Bilgisini Güncelle
     if (appId && APPS_CONFIG[appId]) {
-      document.getElementById('appNameText').innerText = APPS_CONFIG[appId].name + ' – Sıkça Sorulan Sorular';
+      document.getElementById('appNameText').innerText = APPS_CONFIG[appId].name + ' – FAQ';
       document.getElementById('appIconBox').innerHTML = APPS_CONFIG[appId].icon;
     }
   })();
@@ -825,7 +818,7 @@
   <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
     <a href="/fr/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Vitrine</a> |
     <a href="/fr/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Support</a> |
-    <a href="/fr/faq.html" class="active-nav-link" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">FAQ</a> |
+    <a href="/fr/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">FAQ</a> |
     <a href="/fr/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Confidentialité</a> |
     <a href="/fr/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Politique de cookies</a> |
     <a href="/fr/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Protection des données</a> |

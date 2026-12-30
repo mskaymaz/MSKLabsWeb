@@ -80,9 +80,15 @@ function copyStaticAssetsPlugin(): Plugin {
       }
 
       // 4. Root static metadata files
-      const rootFiles = ['announcements.json', 'CNAME', 'robots.txt', 'manifest.json', 'favicon.ico', 'ads.txt', 'sitemap.xml'];
+      const rootFiles = ['announcements.json', 'CNAME', 'robots.txt', 'manifest.json', 'favicon.ico', 'ads.txt', 'sitemap.xml', '_redirects'];
       for (const f of rootFiles) {
         copyFile(path.resolve(__dirname, f), path.resolve(outDir, f));
+      }
+
+      // 5. 9-language pure static HTML directories (verbatim copy, untouched by Vite)
+      const langs = ['ar', 'de', 'en', 'es', 'fr', 'id', 'ms', 'ru', 'tr'];
+      for (const lang of langs) {
+        copyDir(path.resolve(__dirname, lang), path.resolve(outDir, lang));
       }
     }
   };
@@ -160,6 +166,35 @@ function ramazanRewritePlugin(): Plugin {
   };
 }
 
+function legacyTrRedirectPlugin(): Plugin {
+  const LANG_PREFIX_RE = /^\/(ar|de|en|es|fr|id|ms|ru|tr)(\/|$)/i;
+  const EXCLUDE_RE = /^\/(api|admin|assets|img|media|src|node_modules|@vite|@fs|@id|__vite_ping|ramazan\/(kitap|assets|data)|blog\/[^/]+\.(js|json)|robots\.txt|sitemap\.xml|ads\.txt|manifest\.json|favicon\.ico|sw\.js|workbox-)/i;
+  const STATIC_EXT_RE = /\.(js|mjs|ts|tsx|css|png|jpg|jpeg|gif|svg|ico|webp|woff2?|ttf|eot|json|xml|txt|map|pdf|webmanifest)$/i;
+
+  return {
+    name: 'legacy-tr-redirect-plugin',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        if (!req.url || (req.method !== 'GET' && req.method !== 'HEAD')) return next();
+        const qIdx = req.url.indexOf('?');
+        const urlPath = qIdx === -1 ? req.url : req.url.slice(0, qIdx);
+        const query = qIdx === -1 ? '' : req.url.slice(qIdx);
+
+        if (urlPath === '/' || urlPath === '/index.html') {
+          res.writeHead(302, { Location: `/tr/${query}` });
+          res.end();
+          return;
+        }
+        if (LANG_PREFIX_RE.test(urlPath) || EXCLUDE_RE.test(urlPath) || STATIC_EXT_RE.test(urlPath)) {
+          return next();
+        }
+        res.writeHead(302, { Location: `/tr${urlPath}${query}` });
+        res.end();
+      });
+    },
+  };
+}
+
 export default defineConfig({
   server: {
     port: 5174,
@@ -173,6 +208,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    legacyTrRedirectPlugin(),
     adminRewritePlugin(),
     blogRewritePlugin(),
     ramazanRewritePlugin(),

@@ -33,7 +33,7 @@
       "name": "MSK Labs",
       "url": "https://msklabs.org/",
       "logo": "https://msklabs.org/img/MSKLabsLogo.svg",
-      "description": "MSK Labs; kullanıcı dostu, güvenli ve gizlilik odaklı mobil, masaüstü ve web uygulamaları geliştiren bağımsız bir teknoloji ekibidir.",
+      "description": "MSK Labs is an independent technology team developing user-friendly, secure, and privacy-focused mobile, desktop, and web applications.",
       "sameAs": [
         "https://github.com/mskaymaz"
       ]
@@ -57,7 +57,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/global.css?v=55">
+    <link rel="stylesheet" href="/assets/css/global.css?v=57">
 
     <!-- MSK Labs Favicon & Kısayol İkonları -->
     <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
@@ -76,11 +76,9 @@
 <header class="site-header-sticky" data-static="true">
   <div class="header-sticky-container">
     <div class="header-top-row">
-      <div class="header-page-title" id="stickyHeaderTitle">
-        <span>🏠 ANA SAYFA</span>
-      </div>
+      <div class="header-page-title" id="stickyHeaderTitle"><span>🏠 HOME</span></div>
       <div class="header-logo-center">
-        <a href="/en/" title="MSK Labs Ana Sayfa">
+        <a href="/en/" title="MSK Labs Home">
           <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
           <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
         </a>
@@ -102,7 +100,7 @@
     </div>
     <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
       <nav class="top-main-nav" style="width: 100%; text-align: center;">
-        <a href="/en/" class="active-nav-link">Home</a>
+        <a href="/en/" class="active-nav-link" aria-current="page">Home</a>
         <span class="nav-divider">|</span>
         <a href="/en/ramazan/">Ramadan Journal</a>
         <span class="nav-divider">|</span>
@@ -117,7 +115,7 @@
         <a href="/en/contact.html">Contact</a>
       </nav>
       <div class="header-nav-announcement" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: flex; align-items: center; z-index: 2;">
-        <button id="mskAnnTriggerBtnDesk" class="announcement-trigger-btn ann-trigger-desktop" style="display:none; align-items:center; justify-content:center; gap:2px; background:transparent; border:none; outline:none; box-shadow:none; cursor:pointer; padding:0; margin:0; height:26px; color:inherit;" title="Duyurular &amp; Kampanyalar" aria-label="Duyurular">
+        <button id="mskAnnTriggerBtnDesk" class="announcement-trigger-btn ann-trigger-desktop" style="display:none; align-items:center; justify-content:center; gap:2px; background:transparent; border:none; outline:none; box-shadow:none; cursor:pointer; padding:0; margin:0; height:26px; color:inherit;" title="Announcements &amp; Campaigns" aria-label="Announcements &amp; Campaigns">
           <span class="msk-ann-badge" id="mskAnnBadge" style="display:none; color:rgba(245, 158, 11, 0.7); font-size:10.5px; font-weight:600; line-height:1; pointer-events:none;">0</span>
           <svg class="ann-icon-svg" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block; flex-shrink:0;">
             <path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>
@@ -129,7 +127,7 @@
     </div>
   </div>
   <div class="mobile-drawer-menu" id="mobileDrawerMenu">
-    <a href="/en/" class="active-nav-link">🏠 Home</a>
+    <a href="/en/" class="active-nav-link" aria-current="page">🏠 Home</a>
     <a href="/en/ramazan/">🌙 Ramadan Journal</a>
     <a href="/en/blog/">✍️ Blog</a>
     <a href="/en/apps.html">📱 Our Apps</a>
@@ -145,7 +143,7 @@
     <!-- HERO GİRİŞ / HOŞ GELDİNİZ ALANI -->
     <section class="hero-intro-section">
       <h1 class="hero-intro-title">
-        <img src="/img/MSKLabsType.svg" alt="MSK Labs - Kullanıcı Odaklı, Güvenli ve Gizlilik Odaklı Yazılım" class="hero-intro-logo-svg">
+        <img src="/img/MSKLabsType.svg" alt="MSK Labs - User-Centered, Secure, and Privacy-Focused Software" class="hero-intro-logo-svg">
         <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
           MSK Labs – User-Centered, Secure, and Privacy-Focused Software
         </span>
@@ -158,14 +156,14 @@
     <!-- BİZ KİMİZ ÖZET GİRİŞ ALANI -->
     <section class="biz-kimiz-intro-card" style="background: var(--bg-card, #ffffff); border: 1px solid var(--border-color, #e2e8f0); border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; line-height: 1.7; font-size: 0.98rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04); color: var(--text-muted);">
       <h2 class="biz-kimiz-intro-title">What Is MSK Labs?</h2>
-      <p style="margin-bottom: 10px;">MSK Labs, <strong>Müslüman</strong>, <strong>Samimi</strong> ve <strong>Kararlı</strong> insanların bir araya gelerek oluşturduğu; insanlara fayda sağlayabilecek teknoloji ve sosyal yapılar üretmeyi amaçlayan bağımsız bir ekip çalışmasıdır.</p>
+      <p style="margin-bottom: 10px;">MSK Labs is an independent team effort brought together by <strong>Müslüman</strong> (Muslim), <strong>Samimi</strong> (Sincere), and <strong>Kararlı</strong> (Determined) people, aiming to build technology and social structures that benefit humanity.</p>
       <p style="margin-bottom: 10px;">Today, software is at the center of our work. Across mobile, desktop, and web platforms, we strive to develop products for everyday needs that are as secure, privacy-respecting, accessible, and user-centered as possible.</p>
       <p style="margin-bottom: 10px;">We do not view MSK Labs merely as a team that produces software. We care about how technology touches human life and how users' data and trust should be protected; within our means, we aim to build structures that benefit people.</p>
-      <p style="margin-bottom: 10px;">Bu anlayışın yanında <a href="/en/blog/" style="color: var(--primary-color, #2563eb); text-decoration: underline;">Blog</a> bölümümüzde düşüncelerimizi, yaşanmışlıklardan çıkardığımız tecrübeleri ve güncel olaylara MSK Labs'ın bakışını paylaşıyoruz.</p>
+      <p style="margin-bottom: 10px;">Alongside this approach, in our <a href="/en/blog/" style="color: var(--primary-color, #2563eb); text-decoration: underline;">Blog</a> section we share our thoughts, lessons from lived experiences, and MSK Labs’ perspective on current events.</p>
       <p style="margin-bottom: 12px;">Starting today as a small team, this effort aims to grow in the future into a structure capable of developing more comprehensive, human-centered products across different fields of technology.</p>
       <p style="margin-bottom: 0; font-weight: 600;">
-        MSK Labs hakkında bizi, çalışma anlayışımızı, hedeflerimizi ve yaptığımız çalışmaları daha yakından tanımak için:
-        <a href="/en/bizkimiz.html" style="color: var(--primary-color, #2563eb); text-decoration: underline; margin-left: 4px;">Devamını Oku →</a>
+        To get to know MSK Labs, our working approach, our goals, and our projects more closely:
+        <a href="/en/bizkimiz.html" style="color: var(--primary-color, #2563eb); text-decoration: underline; margin-left: 4px;">Read More →</a>
       </p>
     </section>
 
@@ -178,7 +176,7 @@
           <div class="hub-card-header">
             <h2 class="hub-card-title">
               <span>✍️</span>
-              <span>Bizce</span>
+              <span>Opinions</span>
             </h2>
             <span class="hub-badge">Articles &amp; Ideas</span>
           </div>
@@ -191,7 +189,7 @@
             <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem;">
               <li><a href="/en/blog/blog-nedir.html" style="color: inherit; text-decoration: none; font-weight: 600;">• Why Do We Write? — The Voice of the Silent Crowd</a></li>
               <li><a href="/en/blog/neden-ucretsiz.html" style="color: inherit; text-decoration: none; font-weight: 600;">• Why Free? — Software That Puts the User First</a></li>
-              <li><a href="/en/blog/meb-projesi-01-giris.html" style="color: inherit; text-decoration: none; font-weight: 600;">• Sınavsız Liseye ve Üniversiteye Geçiş Projesi</a></li>
+              <li><a href="/en/blog/meb-projesi-01-giris.html" style="color: inherit; text-decoration: none; font-weight: 600;">• Exam-Free High School &amp; University Transition Project</a></li>
             </ul>
           </div>
         </div>
@@ -207,7 +205,7 @@
           <div class="hub-card-header">
             <h2 class="hub-card-title">
               <span>📱</span>
-              <span>Uygulamalarımız</span>
+              <span>Our Apps</span>
             </h2>
             <span class="hub-badge">Portfolio</span>
           </div>
@@ -249,7 +247,7 @@
           <div class="hub-card-header">
             <h2 class="hub-card-title">
               <span>📢</span>
-              <span>Güncel</span>
+              <span>News</span>
             </h2>
             <span class="hub-badge">Announcements &amp; Analysis</span>
           </div>
@@ -276,7 +274,7 @@
           <div class="hub-card-header">
             <h2 class="hub-card-title">
               <span>📜</span>
-              <span>Anıltılar</span>
+              <span>Memories</span>
             </h2>
             <span class="hub-badge">Memoirs &amp; Experiences</span>
           </div>
@@ -306,7 +304,7 @@
 
 <footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
   <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
-    <a href="/en/" class="active-nav-link" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Home</a> |
+    <a href="/en/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">Home</a> |
     <a href="/en/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Ramadan Journal</a> |
     <a href="/en/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
     <a href="/en/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Our Apps</a> |

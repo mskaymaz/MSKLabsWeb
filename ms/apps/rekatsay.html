@@ -49,7 +49,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/global.css?v=25">
+    <link rel="stylesheet" href="/assets/css/global.css?v=59">
     
     <style>
       /* Üst Navigasyon */
@@ -231,11 +231,9 @@
 <header class="site-header-sticky" data-static="true">
   <div class="header-sticky-container">
     <div class="header-top-row">
-      <div class="header-page-title" id="stickyHeaderTitle">
-        <span>📱 UYGULAMALARIMIZ</span>
-      </div>
+      <div class="header-page-title" id="stickyHeaderTitle"><span>📱 APLIKASI KAMI</span></div>
       <div class="header-logo-center">
-        <a href="/ms/" title="MSK Labs Ana Sayfa">
+        <a href="/ms/" title="MSK Labs Utama">
           <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
           <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
         </a>
@@ -263,7 +261,7 @@
         <span class="nav-divider">|</span>
         <a href="/ms/blog/">Blog</a>
         <span class="nav-divider">|</span>
-        <a href="/ms/apps.html">Aplikasi Kami</a>
+        <a href="/ms/apps.html" class="active-nav-link" aria-current="page">Aplikasi Kami</a>
         <span class="nav-divider">|</span>
         <a href="/ms/about.html">Tentang</a>
         <span class="nav-divider">|</span>
@@ -277,7 +275,7 @@
     <a href="/ms/">🏠 Utama</a>
     <a href="/ms/ramazan/">🌙 Jurnal Ramadan</a>
     <a href="/ms/blog/">✍️ Blog</a>
-    <a href="/ms/apps.html">📱 Aplikasi Kami</a>
+    <a href="/ms/apps.html" class="active-nav-link" aria-current="page">📱 Aplikasi Kami</a>
     <a href="/ms/about.html">ℹ️ Tentang</a>
     <a href="/ms/destek.html">🎫 Sokongan</a>
     <a href="/ms/contact.html">📞 Hubungi</a>
@@ -298,23 +296,23 @@
           <h1>RekatSay</h1>
           <div class="badges">
             <span class="badge badge-platform">
-              <span class="lang-tr">📱 Mobil Çözüm</span>
+              <span>📱 Penyelesaian Mudah Alih</span>
               
               
             </span>
             <span class="badge badge-status">
-              <span class="lang-tr">✨ v1.3.2 Yayında</span>
+              <span>✨ v1.3.2 Diterbitkan</span>
               
               
             </span>
             <span class="badge badge-free">
-              <span class="lang-tr">🆓 Ücretsizdir.</span>
+              <span>🆓 Percuma.</span>
               
               
             </span>
           </div>
           <a href="#download-section" class="hero-download-btn">
-            <span class="lang-tr">🚀 Muat Turun Aplikasi</span>
+            <span>🚀 Muat Turun Aplikasi</span>
             
             
           </a>
@@ -323,7 +321,7 @@
         <!-- Sağ Taraf: Global Dil Durumu & Laboratuvar Talep Butonları -->
         <div class="app-header-right">
           <div class="global-status-panel">
-            <span class="lang-tr">🌐 Dil Durumu: <strong class="status-tag active">TR (Aktif)</strong></span>
+            <span>🌐 Status Bahasa: <strong class="status-tag active">Bahasa Aplikasi: Turki (bahasa lain menyusul)</strong></span>
             
             
           </div>
@@ -333,11 +331,11 @@
           
           
 
-          <a href="/media/rekatsay/guides/RekatSay_Kullanim_Kilavuzu_TR.pdf" target="_blank" rel="noopener noreferrer" download="RekatSay_Kullanim_Kilavuzu_TR.pdf" class="hero-guide-btn lang-tr" title="Kullanım Kılavuzu (PDF)">
-            <span>📖 Kullanım Kılavuzu (PDF)</span>
+          <a href="/media/rekatsay/guides/RekatSay_Kullanim_Kilavuzu_TR.pdf" target="_blank" rel="noopener noreferrer" download="RekatSay_Kullanim_Kilavuzu_TR.pdf" class="hero-guide-btn" title="Panduan Pengguna (PDF)">
+            <span>📖 Panduan Pengguna (PDF)</span>
           </a>
-          <a href="/media/rekatsay/guides/RekatSay_Kullanim_Kilavuzu_TR" target="_blank" rel="noopener noreferrer" class="hero-guide-btn lang-tr" title="Kılavuzu Web'de Oku">
-            <span>🌐 Web'de Oku</span>
+          <a href="/media/rekatsay/guides/RekatSay_Kullanim_Kilavuzu_TR" target="_blank" rel="noopener noreferrer" class="hero-guide-btn" title="Baca Panduan di Web">
+            <span>🌐 Baca di Web</span>
           </a>
 
           
@@ -349,11 +347,10 @@
       </div>
 
       <div class="app-description">
-        <span class="lang-tr">
+        <span>
           <strong>RekatSay</strong>; namaz esnasında rekat ve secde sayılarını karıştırmadan, ibadetinize tam odaklanmanızı sağlamak amacıyla geliştirilmiş minimalist ve akıllı bir mobil uygulamadır. Sade ve sakin arayüz, temassız otomatik algılama ve yüksek gizlilik ilkeleri doğrultusunda tasarlanmıştır. Kamera veya yüz tanıma gibi müdahaleci yöntemler kullanmaz; tüm işlemler cihazınızın yerel sensörleri üzerinden %100 çevrimdışı ve güvenle gerçekleştirilir.
           <br><br>
-          <strong>Nasıl Kullanılır?</strong> Uygulama mobil cihazda açıldıktan sonra ekran ortasındaki başlat butonuna basılır; ardından kullanıcının secdesine engel olmayacak şekilde, secde esnasında çenesinin hizasına ve ekran kısmı üst yöne bakacak şekilde yere bırakılır.
-          <br>
+          <strong>Cara Menggunakan?</strong> Buka aplikasi, tekan butang mula di tengah, dan letakkan telefon berhampiran tempat sujud.<br>
           <small style="opacity:0.85; display:inline-block; margin-top:4px;"><em>(Perhatian pengguna: Aplikasi tidak berfungsi secara cekap dalam keadaan terlalu terang, gelap sepenuhnya atau apabila cahaya datang secara dominan dari sisi.)</em></small>
         </span>
         
@@ -361,7 +358,7 @@
       </div>
 
       <div class="features-title">
-        <span class="lang-tr">Ciri Utama</span>
+        <span>Ciri Utama</span>
         
         
       </div>
@@ -369,12 +366,12 @@
       <div class="features-grid">
         <div class="feature-box">
           <h4>🖐️ 
-            <span class="lang-tr">Temassız Otomatik Secde Algılama</span>
+            <span>Pengesanan Sujud Automatik Tanpa Sentuh</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">Memanfaatkan penderia jarak dan cahaya peranti anda untuk mengesan pergerakan sujud tanpa sentuh; algoritma pintarnya menghalang kiraan salah atau berganda.</span>
+            <span>Memanfaatkan penderia jarak dan cahaya peranti anda untuk mengesan pergerakan sujud tanpa sentuh; algoritma pintarnya menghalang kiraan salah atau berganda.</span>
             
             
           </p>
@@ -382,12 +379,12 @@
 
         <div class="feature-box">
           <h4>📿 
-            <span class="lang-tr">Rekat ve Secde Sayacı</span>
+            <span>Pengira Rakaat &amp; Sujud</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">Memaparkan bilangan rakaat dan sujud dengan jelas di skrin sepanjang solat didirikan bagi mengelakkan gangguan tumpuan semasa beribadah.</span>
+            <span>Memaparkan bilangan rakaat dan sujud dengan jelas di skrin sepanjang solat didirikan bagi mengelakkan gangguan tumpuan semasa beribadah.</span>
             
             
           </p>
@@ -395,12 +392,12 @@
 
         <div class="feature-box">
           <h4>🎯 
-            <span class="lang-tr">Kolay Kalibrasyon ve Sensör Ayarı</span>
+            <span>Kalibrasi Mudah &amp; Tetapan Sensor</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">Menyediakan tetapan penentukuran dan kepekaan penderia yang praktikal mengikut jarak peletakan telefon di lantai.</span>
+            <span>Menyediakan tetapan penentukuran dan kepekaan penderia yang praktikal mengikut jarak peletakan telefon di lantai.</span>
             
             
           </p>
@@ -408,12 +405,12 @@
 
         <div class="feature-box">
           <h4>🌙 
-            <span class="lang-tr">Açık / Koyu Mod (Sağ Üst Toggle)</span>
+            <span>Mod Cerah / Gelap</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">Melalui suis togol praktikal di penjuru kanan atas skrin, anda boleh bertukar dengan mudah antara tema cerah dan gelap (Mod Gelap).</span>
+            <span>Melalui suis togol praktikal di penjuru kanan atas skrin, anda boleh bertukar dengan mudah antara tema cerah dan gelap (Mod Gelap).</span>
             
             
           </p>
@@ -421,12 +418,12 @@
 
         <div class="feature-box">
           <h4>🕊️ 
-            <span class="lang-tr">Sakin ve Minimalist Tasarım</span>
+            <span>Reka Bentuk Tenang &amp; Minimalis</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">Dengan warna yang selesa dipandang serta struktur tanpa iklan dan gamifikasi (mata/lencana), ia selaras sepenuhnya dengan kesungguhan ibadah.</span>
+            <span>Dengan warna yang selesa dipandang serta struktur tanpa iklan dan gamifikasi (mata/lencana), ia selaras sepenuhnya dengan kesungguhan ibadah.</span>
             
             
           </p>
@@ -434,12 +431,12 @@
 
         <div class="feature-box">
           <h4>🔒 
-            <span class="lang-tr">%100 Çevrimdışı Çalışma &amp; Tam Gizlilik</span>
+            <span>100% Luar Talian &amp; Privasi Penuh</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">Tiada pengecaman wajah, rakaman imej atau audio dilakukan; semua data disimpan dalam memori setempat peranti, tanpa akaun dan mesra bateri.</span>
+            <span>Tiada pengecaman wajah, rakaman imej atau audio dilakukan; semua data disimpan dalam memori setempat peranti, tanpa akaun dan mesra bateri.</span>
             
             
           </p>
@@ -450,12 +447,12 @@
       <div id="download-section" class="download-section">
         <div class="download-section-title">
           <span>
-            <span class="lang-tr">📥 İndirme Seçenekleri</span>
+            <span>📥 Pilihan Muat Turun</span>
             
             
           </span>
           <span class="download-version-badge">
-            <span class="lang-tr">Uygulama Versiyonu: <strong>v1.3.2</strong></span>
+            <span>Versi Aplikasi: <strong>v1.3.2</strong></span>
             
             
           </span>
@@ -471,12 +468,12 @@
               <div class="download-card-title">Google Play</div>
             </div>
             <div class="download-card-status">
-              <span class="lang-tr">Belum aktif — Akan datang tidak lama lagi</span>
+              <span>Belum aktif — Akan datang tidak lama lagi</span>
               
               
             </div>
             <span class="download-tag tag-soon">
-              <span class="lang-tr">🛠️ Sedang Disediakan</span>
+              <span>🛠️ Sedang Disediakan</span>
               
               
             </span>
@@ -486,17 +483,17 @@
           <a href="https://msklabsdesk-backend.msklabs-org.workers.dev/dl/rekatsay/v1.3.2" download="RekatSay-v1.3.2.apk" target="_blank" rel="noopener noreferrer" class="download-card">
             <div class="download-card-header">
               <div class="download-card-icon">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" class="store-brand-icon" aria-label="Hızlı İndirme"><path d="M7 16.5H5.5a4.5 4.5 0 0 1-.8-8.93A5.5 5.5 0 0 1 15.3 6.1a4 4 0 0 1 3.2 7.83" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v8m0 0-3.5-3.5M12 17l3.5-3.5" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" class="store-brand-icon" aria-label="Muat Turun Pantas"><path d="M7 16.5H5.5a4.5 4.5 0 0 1-.8-8.93A5.5 5.5 0 0 1 15.3 6.1a4 4 0 0 1 3.2 7.83" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v8m0 0-3.5-3.5M12 17l3.5-3.5" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </div>
-              <div class="download-card-title">Doğrudan İndir<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(Hızlı CDN - APK)</span></div>
+              <div class="download-card-title">Muat Turun Terus<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(Hızlı CDN - APK)</span></div>
             </div>
             <div class="download-card-status">
-              <span class="lang-tr">Versi Universal untuk Semua Peranti</span>
+              <span>Versi Universal untuk Semua Peranti</span>
               
               
             </div>
             <span class="download-tag tag-active">
-              <span class="lang-tr">⚡ Muat Turun Terus</span>
+              <span>⚡ Muat Turun Terus</span>
               
               
             </span>
@@ -511,12 +508,12 @@
               <div class="download-card-title">Google Drive<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(Evrensel APK)</span></div>
             </div>
             <div class="download-card-status">
-              <span class="lang-tr">Versi Universal untuk Semua Peranti (Drive)</span>
+              <span>Versi Universal untuk Semua Peranti (Drive)</span>
               
               
             </div>
             <span class="download-tag tag-active">
-              <span class="lang-tr">⚡ Muat Turun Terus</span>
+              <span>⚡ Muat Turun Terus</span>
               
               
             </span>
@@ -531,12 +528,12 @@
               <div class="download-card-title">Google Drive<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(ARM64 v8a APK)</span></div>
             </div>
             <div class="download-card-status">
-              <span class="lang-tr">Versi Bersaiz Kecil untuk Peranti Moden (Drive)</span>
+              <span>Versi Bersaiz Kecil untuk Peranti Moden (Drive)</span>
               
               
             </div>
             <span class="download-tag tag-active">
-              <span class="lang-tr">⚡ Muat Turun Terus</span>
+              <span>⚡ Muat Turun Terus</span>
               
               
             </span>
@@ -593,12 +590,17 @@
 
 
   <!-- Standart Alt Footer Menusu -->
-  <footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  
+<div class="app-lang-request-box" role="note">
+  <span>🌐 Mahu aplikasi ini diterbitkan dalam bahasa anda? Sila buat permintaan kepada pasukan MSK Labs melalui Sokongan & Permintaan.</span>
+  <a href="/ms/destek.html" class="app-lang-req-btn">Mohon Bahasa →</a>
+</div>
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
   <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
     <a href="/ms/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Utama</a> |
     <a href="/ms/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Jurnal Ramadan</a> |
     <a href="/ms/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
-    <a href="/ms/apps.html" class="active-nav-link" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Aplikasi Kami</a> |
+    <a href="/ms/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">Aplikasi Kami</a> |
     <a href="/ms/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Tentang</a> |
     <a href="/ms/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Siapa Kami</a> |
     <a href="/ms/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Hubungi</a>

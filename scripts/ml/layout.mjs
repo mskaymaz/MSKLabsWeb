@@ -32,7 +32,7 @@ export function buildHead({ lang, pageKey, title, description, ui, extraCss = []
   const includeAdsense = !NO_ADSENSE.has(pageKey);
   const includeAnalytics = !NO_ANALYTICS.has(pageKey);
   const includeSeo = !NO_SEO_META.has(pageKey);
-  const cssLinks = ['/assets/css/global.css?v=55', '/assets/css/lang-switcher.css?v=1', ...extraCss]
+  const cssLinks = ['/assets/css/global.css?v=57', '/assets/css/lang-switcher.css?v=1', ...extraCss]
     .map((href) => `  <link rel="stylesheet" href="${href}">`)
     .join('\n');
 

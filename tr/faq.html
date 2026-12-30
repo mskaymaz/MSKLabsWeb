@@ -22,7 +22,7 @@
   <meta property="og:url" content="https://msklabs.org/faq">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://msklabs.org/img/MSKLabsLogo.svg">
-  <link rel="stylesheet" href="/assets/css/global.css?v=55">
+  <link rel="stylesheet" href="/assets/css/global.css?v=57">
   <style>
     /* SSS Sayfası Özel Akordeon ve Kart Stilleri */
     .faq-badge-card {
@@ -259,6 +259,8 @@
   <script src="/assets/js/yandex-ads.js?v=5" defer></script>
   <link rel="stylesheet" href="/assets/css/lang-switcher.css?v=1">
   <script src="/assets/js/lang-cookie.js?v=1" defer></script>
+  <script src="/assets/js/faq-i18n.js?v=2"></script>
+  <script src="/assets/js/faq-i18n-2.js?v=1"></script>
 </head>
 <body class="lang-tr">
 
@@ -670,12 +672,8 @@
 
     const searchInput = document.getElementById('faqSearchInput');
     if (searchInput) {
-      const placeholders = {
-        tr: 'Soru veya anahtar kelime yazın... (örn: gizlilik, reklam, izinler, indirme)',
-        en: 'Type a question or keyword... (e.g. privacy, ads, permissions, download)',
-        ar: 'اكتب سؤالاً أو كلمة رئيسية... (مثال: الخصوصية، الإعلانات، الأذونات، التحميل)'
-      };
-      searchInput.placeholder = placeholders[lang] || placeholders.tr;
+      const placeholders = {"ar":"اكتب سؤالاً أو كلمة مفتاحية...","de":"Frage oder Stichwort eingeben...","en":"Type a question or keyword...","es":"Escribe una pregunta o palabra clave...","fr":"Saisissez une question ou un mot-clé...","id":"Ketik pertanyaan atau kata kunci...","ms":"Taip soalan atau kata kunci...","ru":"Введите вопрос или ключевое слово...","tr":"Soru veya anahtar kelime yazın... (örn: gizlilik, reklam, izinler, indirme)"};
+      searchInput.placeholder = {"ar":"اكتب سؤالاً أو كلمة مفتاحية...","de":"Frage oder Stichwort eingeben...","en":"Type a question or keyword...","es":"Escribe una pregunta o palabra clave...","fr":"Saisissez une question ou un mot-clé...","id":"Ketik pertanyaan atau kata kunci...","ms":"Taip soalan atau kata kunci...","ru":"Введите вопрос или ключевое слово...","tr":"Soru veya anahtar kelime yazın..."}[lang] || "Type a question or keyword...";
     }
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -684,14 +682,15 @@
     if (appId && APPS_CONFIG[appId]) {
       const appName = APPS_CONFIG[appId].name;
       document.getElementById('appNameText').innerHTML = `
-        <span class="lang-tr">${appName} – Sıkça Sorulan Sorular</span>
+        <span>${appName} – Sıkça Sorulan Sorular</span>
         
         
       `;
       document.getElementById('appIconBox').innerHTML = APPS_CONFIG[appId].icon;
     }
 
-    const langDb = FAQ_DATABASE[lang] || FAQ_DATABASE['tr'];
+    if (window.MSK_FAQ_EXTRA) Object.assign(FAQ_DATABASE, window.MSK_FAQ_EXTRA);
+    const langDb = FAQ_DATABASE[lang] || FAQ_DATABASE['en'];
     const specificFaqs = (appId && langDb[appId]) ? langDb[appId] : [];
     const commonFaqs = langDb['common'] || [];
 
@@ -733,11 +732,7 @@
 
     if (!faqList || faqList.length === 0) {
       const currentLang = localStorage.getItem('user_lang') || 'tr';
-      const emptyMsg = currentLang === 'en' 
-        ? 'No matching questions found. Please submit your inquiry via the support form.'
-        : currentLang === 'ar'
-        ? 'لم يتم العثور على أسئلة مطابقة. يُرجى تقديم استفسارك عبر نموذج الدعم المباشر.'
-        : 'Aradığınız kriterlere uygun soru bulunamadı. Lütfen canlı destek formuyla bize iletin.';
+      const emptyMsg = {"ar":"لم يتم العثور على أسئلة مطابقة. يُرجى تقديم استفسارك عبر نموذج الدعم المباشر.","de":"Keine passenden Fragen gefunden. Bitte nutzen Sie das Support-Formular.","en":"No matching questions found. Please submit your inquiry via the support form.","es":"No se encontraron preguntas coincidentes. Envía tu consulta por el formulario de soporte.","fr":"Aucune question correspondante. Envoyez votre demande via le formulaire de support.","id":"Tidak ada pertanyaan yang cocok. Silakan kirim pertanyaan melalui formulir dukungan.","ms":"Tiada soalan yang sepadan. Sila hantar pertanyaan melalui borang sokongan.","ru":"Подходящие вопросы не найдены. Отправьте запрос через форму поддержки.","tr":"Aradığınız kriterlere uygun soru bulunamadı. Lütfen canlı destek formuyla bize iletin."}[currentLang] || "No matching questions found. Please submit your inquiry via the support form.";
       container.innerHTML = `<div style="text-align:center; padding:2rem; color:#64748b;">${emptyMsg}</div>`;
       return;
     }
@@ -775,7 +770,7 @@
   (function() {
     const urlParams = new URLSearchParams(window.location.search);
     const appId = (urlParams.get('app') || '').toLowerCase().trim();
-    const pathMatch = (window.location.pathname || '').match(/^\/(en|ar)(\/|$)/i);
+    const pathMatch = (window.location.pathname || '').match(/^\/(ar|de|en|es|fr|id|ms|ru|tr)(\/|$)/i);
     const langParam = (pathMatch ? pathMatch[1].toLowerCase() : null) || urlParams.get('lang');
     let savedLang = null;
     let saveToStorage = true;
@@ -825,7 +820,7 @@
   <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
     <a href="/tr/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Vitrin</a> |
     <a href="/tr/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Destek &amp; Talep</a> |
-    <a href="/tr/faq.html" class="active-nav-link" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">SSS</a> |
+    <a href="/tr/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">SSS</a> |
     <a href="/tr/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Gizlilik Politikası</a> |
     <a href="/tr/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Çerez Politikası</a> |
     <a href="/tr/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">KVKK</a> |

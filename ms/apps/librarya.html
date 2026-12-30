@@ -50,7 +50,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/global.css?v=26">
+  <link rel="stylesheet" href="/assets/css/global.css?v=59">
 
   <script src="/assets/js/config.js"></script>
   <script src="/assets/js/analytics.js"></script>
@@ -199,7 +199,7 @@
           <span class="nav-divider">|</span>
           <a href="/ms/blog/">Blog</a>
           <span class="nav-divider">|</span>
-          <a href="/ms/apps.html">Aplikasi Kami</a>
+          <a href="/ms/apps.html" class="active-nav-link" aria-current="page">Aplikasi Kami</a>
           <span class="nav-divider">|</span>
           <a href="/ms/about.html">Tentang</a>
           <span class="nav-divider">|</span>
@@ -213,7 +213,7 @@
       <a href="/ms/">🏠 Utama</a>
       <a href="/ms/ramazan/">🌙 Jurnal Ramadan</a>
       <a href="/ms/blog/">✍️ Blog</a>
-      <a href="/ms/apps.html">📱 Aplikasi Kami</a>
+      <a href="/ms/apps.html" class="active-nav-link" aria-current="page">📱 Aplikasi Kami</a>
       <a href="/ms/about.html">ℹ️ Tentang</a>
       <a href="/ms/destek.html">🎫 Sokongan</a>
       <a href="/ms/contact.html">📞 Hubungi</a>
@@ -228,39 +228,31 @@
           <div class="app-title-group">
             <h1>Librarya</h1>
             <div class="badges">
-              <span class="badge badge-platform">🌐 Web Uygulaması</span>
-              <span class="badge badge-status">✨ v0.1.0 Yayında</span>
-              <span class="badge badge-free">🆓 Ücretsiz Demo</span>
+              <span class="badge badge-platform">🌐 Aplikasi Web</span>
+              <span class="badge badge-status">✨ v0.1.0 Diterbitkan</span>
+              <span class="badge badge-free">🆓 Demo Percuma</span>
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:8px;">
-              <a href="https://librarya.msklabs.org" target="_blank" rel="noopener noreferrer" class="hero-download-btn" style="margin-top:0; padding:8px 16px; font-size:0.9rem; white-space:nowrap;">🌐 Web Arayüzü</a>
+              <a href="https://librarya.msklabs.org" target="_blank" rel="noopener noreferrer" class="hero-download-btn" style="margin-top:0; padding:8px 16px; font-size:0.9rem; white-space:nowrap;">🚀 Pergi ke Aplikasi</a>
               <a href="#download-section" class="hero-download-btn" style="margin-top:0; padding:8px 16px; font-size:0.9rem; white-space:nowrap; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);">📖 Kılavuz</a>
             </div>
           </div>
 
           <div class="app-header-right">
             <div class="global-status-panel">
-              🌐 Dil Durumu: <strong class="status-tag active">TR (Aktif · Diğer dillere uyumlu)</strong>
+              🌐 Status Bahasa: <strong class="status-tag active">Bahasa Aplikasi: Turki (sedia pelbagai bahasa)</strong>
             </div>
-            <a href="/media/librarya/guides/Librarya_Kullanim_Kilavuzu_TR.pdf" target="_blank" rel="noopener noreferrer" download="Librarya_Kullanim_Kilavuzu_TR.pdf" class="hero-guide-btn" title="Kullanım Kılavuzu (PDF)">
+            <a href="/media/librarya/guides/Librarya_Kullanim_Kilavuzu_TR.pdf" target="_blank" rel="noopener noreferrer" download="Librarya_Kullanim_Kilavuzu_TR.pdf" class="hero-guide-btn" title="Panduan Pengguna (PDF)">
               <span>📖 Panduan Pengguna (PDF)</span>
             </a>
-            <a href="/media/librarya/guides/Librarya_Kullanim_Kilavuzu_TR" target="_blank" rel="noopener noreferrer" class="hero-guide-btn" title="Kılavuzu Web'de Oku">
-              <span>🌐 Web'de Oku</span>
+            <a href="/media/librarya/guides/Librarya_Kullanim_Kilavuzu_TR" target="_blank" rel="noopener noreferrer" class="hero-guide-btn" title="Baca Panduan di Web">
+              <span>🌐 Baca di Web</span>
             </a>
           </div>
         </div>
 
         <div class="app-description">
-          <strong>Librarya</strong>; üniversiteler, kurumlar, tüm kütüphane sahibi birimler ve kişiler için geliştirilmiş modern ve kapsamlı bir web kütüphane yazılımıdır. Kitap ve kaynak kataloglama, hızlı arama, raf ve konum düzenleme, ödünç-iade takibi, üye yönetimi, raporlama ve veri aktarımı süreçlerini tek bir sade web arayüzünde bir araya getirir.
-        </div>
-
-        <div class="features-title">Ciri Utama</div>
-
-        <div class="features-grid">
-          <div class="feature-box">
-            <h4>🔍 Carian Sumber (OPAC) &amp; Semua Sumber</h4>
-            <p>Carian pantas dan penapisan koleksi perpustakaan mengikut buku, pengarang dan subjek dengan paparan langsung status karya di rak atau sedang dipinjam.</p>
+          <strong>Librarya</strong> ialah perisian perpustakaan web moden untuk universiti, institusi dan individu.</p>
           </div>
 
           <div class="feature-box">
@@ -291,8 +283,8 @@
 
         <div id="download-section" class="download-section">
           <div class="download-section-title">
-            <span>🌐 Erişim &amp; Kılavuz Seçenekleri</span>
-            <span class="download-version-badge">Uygulama Versiyonu: <strong>v0.1.0</strong></span>
+            <span>🌐 Akses &amp; Panduan</span>
+            <span class="download-version-badge">Versi Aplikasi: <strong>v0.1.0</strong></span>
           </div>
 
           <div class="download-grid">
@@ -337,12 +329,17 @@
     </div>
   </div>
 
-  <footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  
+<div class="app-lang-request-box" role="note">
+  <span>🌐 Mahu aplikasi ini diterbitkan dalam bahasa anda? Sila buat permintaan kepada pasukan MSK Labs melalui Sokongan & Permintaan.</span>
+  <a href="/ms/destek.html" class="app-lang-req-btn">Mohon Bahasa →</a>
+</div>
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
     <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
       <a href="/ms/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Utama</a> |
       <a href="/ms/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Jurnal Ramadan</a> |
     <a href="/ms/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
-      <a href="/ms/apps.html" class="active-nav-link" style="color: #0284c7; text-decoration: none; margin: 0 0.35rem;">Aplikasi Kami</a> |
+      <a href="/ms/apps.html" style="color: #0284c7; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">Aplikasi Kami</a> |
       <a href="/ms/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Tentang</a> |
       <a href="/ms/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Siapa Kami</a> |
       <a href="/ms/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Hubungi</a>

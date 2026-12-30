@@ -223,8 +223,10 @@
           memFields = Object.assign({}, guestLocal.fields);
           if (frame) bindFrameInputs(frame);
         }
-        var l = (window.rmzGetLang && window.rmzGetLang()) || 'tr';
-        setStatusBadge(l === 'en' ? 'Guest' : (l === 'ar' ? 'ضيف' : 'Misafir'));
+        var mLang = (window.location.pathname || '').match(/^\/(ar|de|en|es|fr|id|ms|ru|tr)\//i);
+        var l = mLang ? mLang[1].toLowerCase() : ((window.rmzGetLang && window.rmzGetLang()) || 'tr');
+        var GUEST_MAP = { ar: 'ضيف', de: 'Gast', en: 'Guest', es: 'Invitado', fr: 'Invité', id: 'Tamu', ms: 'Tetamu', ru: 'Гость', tr: 'Misafir' };
+        setStatusBadge(GUEST_MAP[l] || GUEST_MAP.tr);
         return;
       }
       isAuthenticated = true;
@@ -239,7 +241,20 @@
 
       var guestKeys = Object.keys(memFields);
       if (guestKeys.length > 0 && Object.keys(pendingDelta).length === 0) {
-        if (window.confirm('Misafir oturumundaki notlarınızı hesabınıza aktarmak ister misiniz?')) {
+        var mLang2 = (window.location.pathname || '').match(/^\/(ar|de|en|es|fr|id|ms|ru|tr)\//i);
+        var l2 = mLang2 ? mLang2[1].toLowerCase() : 'tr';
+        var MIGRATE_MSG = {
+          ar: 'هل تريد نقل ملاحظات جلسة الضيف إلى حسابك؟',
+          de: 'Möchten Sie Ihre Gast-Notizen in Ihr Konto übertragen?',
+          en: 'Do you want to transfer your guest session notes to your account?',
+          es: '¿Quieres transferir tus notas de invitado a tu cuenta?',
+          fr: 'Voulez-vous transférer vos notes d’invité vers votre compte ?',
+          id: 'Apakah Anda ingin memindahkan catatan tamu ke akun Anda?',
+          ms: 'Adakah anda mahu memindahkan nota tetamu ke akaun anda?',
+          ru: 'Перенести заметки гостевой сессии в ваш аккаунт?',
+          tr: 'Misafir oturumundaki notlarınızı hesabınıza aktarmak ister misiniz?'
+        };
+        if (window.confirm(MIGRATE_MSG[l2] || MIGRATE_MSG.tr)) {
           guestKeys.forEach(function (k) {
             baseValues[k] = Object.prototype.hasOwnProperty.call(serverFields, k) ? serverFields[k] : null;
             pendingDelta[k] = memFields[k];

@@ -36,7 +36,7 @@
       "price": "0",
       "priceCurrency": "USD"
     },
-    "description": "HaydiNamaza; lokasyon bazlı namaz vakitleri, ibadet planlaması ve akıllı zaman yönetimi sunan ücretsiz MSK Labs uygulamasıdır.",
+    "description": "HaydiNamaza est une application gratuite de MSK Labs offrant les horaires de prière selon votre position.",
     "publisher": {
       "@type": "Organization",
       "name": "MSK Labs",
@@ -50,7 +50,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/global.css?v=25">
+  <link rel="stylesheet" href="/assets/css/global.css?v=59">
 
   <style>
     /* Üst Navigasyon (Geri Dön & Dil) */
@@ -257,11 +257,9 @@
   <header class="site-header-sticky" data-static="true">
   <div class="header-sticky-container">
     <div class="header-top-row">
-      <div class="header-page-title" id="stickyHeaderTitle">
-        <span>📱 UYGULAMALARIMIZ</span>
-      </div>
+      <div class="header-page-title" id="stickyHeaderTitle"><span>📱 NOS APPS</span></div>
       <div class="header-logo-center">
-        <a href="/fr/" title="MSK Labs Ana Sayfa">
+        <a href="/fr/" title="MSK Labs Accueil">
           <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
           <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
         </a>
@@ -289,7 +287,7 @@
         <span class="nav-divider">|</span>
         <a href="/fr/blog/">Blog</a>
         <span class="nav-divider">|</span>
-        <a href="/fr/apps.html">Nos Apps</a>
+        <a href="/fr/apps.html" class="active-nav-link" aria-current="page">Nos Apps</a>
         <span class="nav-divider">|</span>
         <a href="/fr/about.html">À propos</a>
         <span class="nav-divider">|</span>
@@ -303,7 +301,7 @@
     <a href="/fr/">🏠 Accueil</a>
     <a href="/fr/ramazan/">🌙 Journal du Ramadan</a>
     <a href="/fr/blog/">✍️ Blog</a>
-    <a href="/fr/apps.html">📱 Nos Apps</a>
+    <a href="/fr/apps.html" class="active-nav-link" aria-current="page">📱 Nos Apps</a>
     <a href="/fr/about.html">ℹ️ À propos</a>
     <a href="/fr/destek.html">🎫 Support</a>
     <a href="/fr/contact.html">📞 Contact</a>
@@ -323,26 +321,26 @@
         <div class="app-header">
           <div class="app-big-icon"><img src="/media/haydinamaza/icon.png" alt="HaydiNamaza"></div>
           <div class="app-title-group">
-            <h1>HaydiNamaza</h1>
+            <h1>HaydiNamaza <span style="font-size:0.62em;font-weight:500;opacity:0.78;">(Allons prier)</span></h1>
             <div class="badges">
               <span class="badge badge-platform">
-                <span class="lang-tr">📱 Mobil Çözüm</span>
+                <span>📱 Solution mobile</span>
                 
                 
               </span>
               <span class="badge badge-status">
-                <span class="lang-tr">✨ v1.0.5 Yayında</span>
+                <span>✨ v1.0.5 Publié</span>
                 
                 
               </span>
               <span class="badge badge-free">
-                <span class="lang-tr">🆓 Ücretsizdir.</span>
+                <span>🆓 Gratuit.</span>
                 
                 
               </span>
             </div>
             <a href="#download-section" class="hero-download-btn">
-              <span class="lang-tr">🚀 Télécharger l'application</span>
+              <span>🚀 Télécharger l'application</span>
               
               
             </a>
@@ -351,7 +349,7 @@
           <!-- Sağ Taraf: Global Dil Durumu & Laboratuvar Talep Butonları -->
           <div class="app-header-right">
             <div class="global-status-panel">
-              <span class="lang-tr">🌐 Dil Durumu: <strong class="status-tag active">TR (Aktif)</strong></span>
+              <span>🌐 Statut des langues : <strong class="status-tag active">Interface : Turc (autres langues bientôt)</strong></span>
               
               
             </div>
@@ -364,13 +362,13 @@
         </div>
 
         <div class="app-description">
-          <span class="lang-tr"><strong>Haydi Namaza</strong>; günlük namaz vakitlerinizi takip etmenizi, kıble yönünüzü kolayca bulmanızı, günlük hatırlatma maksatlı yayınlanan dinî içeriklere ulaşmanızı ve vakit bildirimlerinizi tamamen kendi tercihlerinize göre kişiselleştirmenizi sağlayan modern bir mobil yardımcı uygulamadır. Sade arayüz, çevrimdışı kullanım kolaylığı, tam kullanıcı kontrolü ve veri şeffaflığı ilkeleriyle geliştirilmektedir. Hesap açma zorunluluğu bulunmaz; verileriniz ve kişisel ayarlarınız güvende kalacak şekilde doğrudan kendi cihazınızda saklanır.</span>
+          <span><strong>Haydi Namaza</strong> vous aide à suivre les horaires quotidiens de prière, trouver la Qibla avec fiabilité et organiser vos prières grâce à des rappels intelligents hors ligne.</span>
           
           
         </div>
 
         <div class="features-title">
-          <span class="lang-tr">Fonctionnalités clés</span>
+          <span>Fonctionnalités clés</span>
           
           
         </div>
@@ -378,12 +376,12 @@
         <div class="features-grid">
           <div class="feature-box">
             <h4>🕋 
-              <span class="lang-tr">Namaz Vakitleri &amp; Canlı Sayaç / Widgetler</span>
+              <span>Horaires de prière &amp; compte à rebours / Widgets</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">Horaires d'Imsak, Lever du soleil, Dhouhr, Asr, Maghrib et Icha, compte à rebours en direct, widgets de différentes tailles et calcul compatible avec la Présidence des affaires religieuses de Turquie (Diyanet İşleri Başkanlığı).</span>
+              <span>Horaires d'Imsak, Lever du soleil, Dhouhr, Asr, Maghrib et Icha, compte à rebours en direct, widgets de différentes tailles et calcul compatible avec la Présidence des affaires religieuses de Turquie (Diyanet İşleri Başkanlığı).</span>
               
               
             </p>
@@ -391,12 +389,12 @@
 
           <div class="feature-box">
             <h4>➕ 
-              <span class="lang-tr">İhtiyacınıza Göre Nafile Vakitler Ekleyin</span>
+              <span>Ajoutez des horaires de prières surérogatoires</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">Ne vous limitez pas aux 6 horaires de base ; vous pouvez ajouter, modifier et supprimer à tout moment les horaires des prières surérogatoires ou personnalisés que vous souhaitez suivre.</span>
+              <span>Ne vous limitez pas aux 6 horaires de base ; vous pouvez ajouter, modifier et supprimer à tout moment les horaires des prières surérogatoires ou personnalisés que vous souhaitez suivre.</span>
               
               
             </p>
@@ -404,12 +402,12 @@
 
           <div class="feature-box">
             <h4>⚠️ 
-              <span class="lang-tr">Kerahat Vakitleri &amp; Akıllı Görsel Uyarı</span>
+              <span>Heures déconseillées &amp; alerte visuelle intelligente</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">Pendant les horaires de kerahat, une alerte visuelle en direct apparaît sur la carte du compteur à l'écran d'accueil ; la durée peut être réglée à la minute selon votre école juridique préférée.</span>
+              <span>Pendant les horaires de kerahat, une alerte visuelle en direct apparaît sur la carte du compteur à l'écran d'accueil ; la durée peut être réglée à la minute selon votre école juridique préférée.</span>
               
               
             </p>
@@ -417,12 +415,12 @@
 
           <div class="feature-box">
             <h4>🧭 
-              <span class="lang-tr">Güvenilir ve Kolay Kıble Yönü Tespiti</span>
+              <span>Détection fiable et simple de la Qibla</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">Utilisez les capteurs de boussole et la localisation de votre appareil pour déterminer sans confusion la direction de la qibla grâce aux indicateurs pratiques à l'écran.</span>
+              <span>Utilisez les capteurs de boussole et la localisation de votre appareil pour déterminer sans confusion la direction de la qibla grâce aux indicateurs pratiques à l'écran.</span>
               
               
             </p>
@@ -430,12 +428,12 @@
 
           <div class="feature-box">
             <h4>📖 
-              <span class="lang-tr">Günlük Dinî İçerikler &amp; Sesli Okuma (TTS)</span>
+              <span>Contenus quotidiens &amp; lecture vocale (TTS)</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">Versets vérifiés et hadiths vérifiés, Beaux Noms d'Allah (Esma-i Hüsna) et Attributs d'Allah ; lecture vocale en direct en turc (TTS), commandes lecture/arrêt et transitions fluides entre panneaux.</span>
+              <span>Versets vérifiés et hadiths vérifiés, Beaux Noms d'Allah (Esma-i Hüsna) et Attributs d'Allah ; lecture vocale en direct en turc (TTS), commandes lecture/arrêt et transitions fluides entre panneaux.</span>
               
               
             </p>
@@ -443,12 +441,12 @@
 
           <div class="feature-box">
             <h4>🔇 
-              <span class="lang-tr">Namazda Sessiz Kal Otomasyonu</span>
+              <span>Namazda Sessiz Kal Otomasyonu</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">Passe automatiquement votre téléphone en mode silencieux/vibreur à l'heure de la prière et rétablit le volume après la durée définie.</span>
+              <span>Passe automatiquement votre téléphone en mode silencieux/vibreur à l'heure de la prière et rétablit le volume après la durée définie.</span>
               
               
             </p>
@@ -456,12 +454,12 @@
 
           <div class="feature-box">
             <h4>⚙️ 
-              <span class="lang-tr">Özelleştirilebilir Bildirimler &amp; Sesli Hatırlatma</span>
+              <span>Notifications et rappels audio personnalisables</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">Réglages unifiés son/vibreur pour les horaires principaux et les horaires des prières surérogatoires ; rappel intelligent qui lit à haute voix en turc votre texte personnel avant l'Adhan au moment choisi.</span>
+              <span>Réglages unifiés son/vibreur pour les horaires principaux et les horaires des prières surérogatoires ; rappel intelligent qui lit à haute voix en turc votre texte personnel avant l'Adhan au moment choisi.</span>
               
               
             </p>
@@ -469,12 +467,12 @@
 
           <div class="feature-box">
             <h4>📍 
-              <span class="lang-tr">Konum Yönetimi &amp; Favori Şehirler</span>
+              <span>Gestion des lieux et villes favorites</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">Recherchez parmi les villes et districts en Turquie et dans le monde, sélectionnez votre position et ajoutez les lieux fréquents à vos favoris pour un accès rapide.</span>
+              <span>Recherchez parmi les villes et districts en Turquie et dans le monde, sélectionnez votre position et ajoutez les lieux fréquents à vos favoris pour un accès rapide.</span>
               
               
             </p>
@@ -482,12 +480,12 @@
 
           <div class="feature-box">
             <h4>⚡ 
-              <span class="lang-tr">%100 Çevrimdışı Kullanım (7 Günlük Önbellek) &amp; Gizlilik</span>
+              <span>100 % hors ligne (cache 7 jours) &amp; confidentialité</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">Lorsque Internet est disponible, met automatiquement en cache 7 jours d'horaires hors ligne ; sans compte, l'application conserve les données personnelles sur l'appareil et consomme peu de batterie.</span>
+              <span>Lorsque Internet est disponible, met automatiquement en cache 7 jours d'horaires hors ligne ; sans compte, l'application conserve les données personnelles sur l'appareil et consomme peu de batterie.</span>
               
               
             </p>
@@ -498,12 +496,12 @@
         <div id="download-section" class="download-section">
           <div class="download-section-title">
             <span>
-              <span class="lang-tr">📥 İndirme Seçenekleri</span>
+              <span>📥 Options de téléchargement</span>
               
               
             </span>
             <span class="download-version-badge">
-              <span class="lang-tr">Uygulama Versiyonu: <strong>v1.0.5</strong></span>
+              <span>Version de l’app : <strong>v1.0.5</strong></span>
               
               
             </span>
@@ -519,12 +517,12 @@
                 <div class="download-card-title">Google Play</div>
               </div>
               <div class="download-card-status">
-                <span class="lang-tr">Pas encore actif — Très bientôt</span>
+                <span>Pas encore actif — Très bientôt</span>
                 
                 
               </div>
               <span class="download-tag tag-soon">
-                <span class="lang-tr">🛠️ En préparation</span>
+                <span>🛠️ En préparation</span>
                 
                 
               </span>
@@ -535,17 +533,17 @@
               download="HaydiNamaza.apk" target="_blank" rel="noopener noreferrer" class="download-card">
               <div class="download-card-header">
                 <div class="download-card-icon">
-                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" class="store-brand-icon" aria-label="Hızlı İndirme"><path d="M7 16.5H5.5a4.5 4.5 0 0 1-.8-8.93A5.5 5.5 0 0 1 15.3 6.1a4 4 0 0 1 3.2 7.83" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v8m0 0-3.5-3.5M12 17l3.5-3.5" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" class="store-brand-icon" aria-label="Téléchargement rapide"><path d="M7 16.5H5.5a4.5 4.5 0 0 1-.8-8.93A5.5 5.5 0 0 1 15.3 6.1a4 4 0 0 1 3.2 7.83" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v8m0 0-3.5-3.5M12 17l3.5-3.5" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </div>
-                <div class="download-card-title">Doğrudan İndir<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(Hızlı CDN)</span></div>
+                <div class="download-card-title">Téléchargement direct<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(CDN rapide)</span></div>
               </div>
               <div class="download-card-status">
-                <span class="lang-tr">Télécharger la version Android (APK)</span>
+                <span>Télécharger la version Android (APK)</span>
                 
                 
               </div>
               <span class="download-tag tag-active">
-                <span class="lang-tr">⚡ Téléchargement direct</span>
+                <span>⚡ Téléchargement direct</span>
                 
                 
               </span>
@@ -561,12 +559,12 @@
                 <div class="download-card-title">Google Drive<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(APK)</span></div>
               </div>
               <div class="download-card-status">
-                <span class="lang-tr">Télécharger la version Android (Google Drive)</span>
+                <span>Télécharger la version Android (Google Drive)</span>
                 
                 
               </div>
               <span class="download-tag tag-active">
-                <span class="lang-tr">⚡ Téléchargement direct</span>
+                <span>⚡ Téléchargement direct</span>
                 
                 
               </span>
@@ -623,12 +621,17 @@
 
 
   <!-- Standart Alt Footer Menusu -->
-  <footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  
+<div class="app-lang-request-box" role="note">
+  <span>🌐 Souhaitez-vous cette application dans votre langue ? Faites une demande à l’équipe MSK Labs via Support & Demandes.</span>
+  <a href="/fr/destek.html" class="app-lang-req-btn">Demander une langue →</a>
+</div>
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
   <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
     <a href="/fr/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Accueil</a> |
     <a href="/fr/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Journal du Ramadan</a> |
     <a href="/fr/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
-    <a href="/fr/apps.html" class="active-nav-link" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Nos Apps</a> |
+    <a href="/fr/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">Nos Apps</a> |
     <a href="/fr/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">À propos</a> |
     <a href="/fr/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Qui sommes-nous</a> |
     <a href="/fr/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Contact</a>

@@ -49,7 +49,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/global.css?v=25">
+    <link rel="stylesheet" href="/assets/css/global.css?v=59">
     
     <style>
       /* Üst Navigasyon */
@@ -231,11 +231,9 @@
 <header class="site-header-sticky" data-static="true">
   <div class="header-sticky-container">
     <div class="header-top-row">
-      <div class="header-page-title" id="stickyHeaderTitle">
-        <span>📱 UYGULAMALARIMIZ</span>
-      </div>
+      <div class="header-page-title" id="stickyHeaderTitle"><span>📱 UNSERE APPS</span></div>
       <div class="header-logo-center">
-        <a href="/de/" title="MSK Labs Ana Sayfa">
+        <a href="/de/" title="MSK Labs Startseite">
           <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
           <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
         </a>
@@ -263,7 +261,7 @@
         <span class="nav-divider">|</span>
         <a href="/de/blog/">Blog</a>
         <span class="nav-divider">|</span>
-        <a href="/de/apps.html">Unsere Apps</a>
+        <a href="/de/apps.html" class="active-nav-link" aria-current="page">Unsere Apps</a>
         <span class="nav-divider">|</span>
         <a href="/de/about.html">Über uns</a>
         <span class="nav-divider">|</span>
@@ -277,7 +275,7 @@
     <a href="/de/">🏠 Startseite</a>
     <a href="/de/ramazan/">🌙 Ramadan-Tagebuch</a>
     <a href="/de/blog/">✍️ Blog</a>
-    <a href="/de/apps.html">📱 Unsere Apps</a>
+    <a href="/de/apps.html" class="active-nav-link" aria-current="page">📱 Unsere Apps</a>
     <a href="/de/about.html">ℹ️ Über uns</a>
     <a href="/de/destek.html">🎫 Support</a>
     <a href="/de/contact.html">📞 Kontakt</a>
@@ -295,26 +293,26 @@
       <div class="app-header">
         <div class="app-big-icon"><img src="/media/rekatsay/icon.png" alt="RekatSay"></div>
         <div class="app-title-group">
-          <h1>RekatSay</h1>
+          <h1>RekatSay <span style="font-size:0.62em;font-weight:500;opacity:0.78;">(Rakaat-Zähler)</span></h1>
           <div class="badges">
             <span class="badge badge-platform">
-              <span class="lang-tr">📱 Mobil Çözüm</span>
+              <span>📱 Mobile Lösung</span>
               
               
             </span>
             <span class="badge badge-status">
-              <span class="lang-tr">✨ v1.3.2 Yayında</span>
+              <span>✨ v1.3.2 Verfügbar</span>
               
               
             </span>
             <span class="badge badge-free">
-              <span class="lang-tr">🆓 Ücretsizdir.</span>
+              <span>🆓 Kostenlos.</span>
               
               
             </span>
           </div>
           <a href="#download-section" class="hero-download-btn">
-            <span class="lang-tr">🚀 Anwendung herunterladen</span>
+            <span>🚀 Anwendung herunterladen</span>
             
             
           </a>
@@ -323,7 +321,7 @@
         <!-- Sağ Taraf: Global Dil Durumu & Laboratuvar Talep Butonları -->
         <div class="app-header-right">
           <div class="global-status-panel">
-            <span class="lang-tr">🌐 Dil Durumu: <strong class="status-tag active">TR (Aktif)</strong></span>
+            <span>🌐 Sprachstatus: <strong class="status-tag active">App-Sprache: Türkisch (weitere bald)</strong></span>
             
             
           </div>
@@ -333,11 +331,11 @@
           
           
 
-          <a href="/media/rekatsay/guides/RekatSay_Kullanim_Kilavuzu_TR.pdf" target="_blank" rel="noopener noreferrer" download="RekatSay_Kullanim_Kilavuzu_TR.pdf" class="hero-guide-btn lang-tr" title="Kullanım Kılavuzu (PDF)">
-            <span>📖 Kullanım Kılavuzu (PDF)</span>
+          <a href="/media/rekatsay/guides/RekatSay_Kullanim_Kilavuzu_TR.pdf" target="_blank" rel="noopener noreferrer" download="RekatSay_Kullanim_Kilavuzu_TR.pdf" class="hero-guide-btn" title="Benutzerhandbuch (PDF)">
+            <span>📖 Benutzerhandbuch (PDF)</span>
           </a>
-          <a href="/media/rekatsay/guides/RekatSay_Kullanim_Kilavuzu_TR" target="_blank" rel="noopener noreferrer" class="hero-guide-btn lang-tr" title="Kılavuzu Web'de Oku">
-            <span>🌐 Web'de Oku</span>
+          <a href="/media/rekatsay/guides/RekatSay_Kullanim_Kilavuzu_TR" target="_blank" rel="noopener noreferrer" class="hero-guide-btn" title="Handbuch im Web lesen">
+            <span>🌐 Im Web lesen</span>
           </a>
 
           
@@ -349,11 +347,10 @@
       </div>
 
       <div class="app-description">
-        <span class="lang-tr">
+        <span>
           <strong>RekatSay</strong>; namaz esnasında rekat ve secde sayılarını karıştırmadan, ibadetinize tam odaklanmanızı sağlamak amacıyla geliştirilmiş minimalist ve akıllı bir mobil uygulamadır. Sade ve sakin arayüz, temassız otomatik algılama ve yüksek gizlilik ilkeleri doğrultusunda tasarlanmıştır. Kamera veya yüz tanıma gibi müdahaleci yöntemler kullanmaz; tüm işlemler cihazınızın yerel sensörleri üzerinden %100 çevrimdışı ve güvenle gerçekleştirilir.
           <br><br>
-          <strong>Nasıl Kullanılır?</strong> Uygulama mobil cihazda açıldıktan sonra ekran ortasındaki başlat butonuna basılır; ardından kullanıcının secdesine engel olmayacak şekilde, secde esnasında çenesinin hizasına ve ekran kısmı üst yöne bakacak şekilde yere bırakılır.
-          <br>
+          <strong>Wie wird es genutzt?</strong> Öffnen Sie die App, tippen Sie auf Start in der Bildschirmmitte und legen Sie das Telefon nahe dem Niederwerfungsbereich ab.<br>
           <small style="opacity:0.85; display:inline-block; margin-top:4px;"><em>(Hinweis für Nutzer: Die App arbeitet bei extrem hellem Licht, völliger Dunkelheit oder stark dominierendem Seitenlicht nicht effizient.)</em></small>
         </span>
         
@@ -361,7 +358,7 @@
       </div>
 
       <div class="features-title">
-        <span class="lang-tr">Herausragende Funktionen</span>
+        <span>Herausragende Funktionen</span>
         
         
       </div>
@@ -369,12 +366,12 @@
       <div class="features-grid">
         <div class="feature-box">
           <h4>🖐️ 
-            <span class="lang-tr">Temassız Otomatik Secde Algılama</span>
+            <span>Kontaktlose automatische Sadschda-Erkennung</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">Nutzt die Näherungs- und Lichtsensoren Ihres Geräts, um die Bewegung der Niederwerfung berührungslos zu erkennen; ihr intelligenter Algorithmus verhindert Fehl- oder Doppelzählungen.</span>
+            <span>Nutzt die Näherungs- und Lichtsensoren Ihres Geräts, um die Bewegung der Niederwerfung berührungslos zu erkennen; ihr intelligenter Algorithmus verhindert Fehl- oder Doppelzählungen.</span>
             
             
           </p>
@@ -382,12 +379,12 @@
 
         <div class="feature-box">
           <h4>📿 
-            <span class="lang-tr">Rekat ve Secde Sayacı</span>
+            <span>Rakaat- und Sadschda-Zähler</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">Zeigt während des gesamten Gebets die Anzahl der Rakats und Niederwerfungen klar auf dem Bildschirm an und verhindert geistige Zerstreuung beim Gebet.</span>
+            <span>Zeigt während des gesamten Gebets die Anzahl der Rakats und Niederwerfungen klar auf dem Bildschirm an und verhindert geistige Zerstreuung beim Gebet.</span>
             
             
           </p>
@@ -395,12 +392,12 @@
 
         <div class="feature-box">
           <h4>🎯 
-            <span class="lang-tr">Kolay Kalibrasyon ve Sensör Ayarı</span>
+            <span>Einfache Kalibrierung &amp; Sensor-Einstellung</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">Bietet praktische Kalibrierungs- und Sensorempfindlichkeitseinstellungen entsprechend dem Abstand, in dem Sie das Telefon ablegen.</span>
+            <span>Bietet praktische Kalibrierungs- und Sensorempfindlichkeitseinstellungen entsprechend dem Abstand, in dem Sie das Telefon ablegen.</span>
             
             
           </p>
@@ -408,12 +405,12 @@
 
         <div class="feature-box">
           <h4>🌙 
-            <span class="lang-tr">Açık / Koyu Mod (Sağ Üst Toggle)</span>
+            <span>Hell-/Dunkel-Modus</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">Über den praktischen Toggle-Schalter oben rechts auf dem Bildschirm können Sie bequem zwischen hellem und dunklem Design (Dunkelmodus) wechseln.</span>
+            <span>Über den praktischen Toggle-Schalter oben rechts auf dem Bildschirm können Sie bequem zwischen hellem und dunklem Design (Dunkelmodus) wechseln.</span>
             
             
           </p>
@@ -421,12 +418,12 @@
 
         <div class="feature-box">
           <h4>🕊️ 
-            <span class="lang-tr">Sakin ve Minimalist Tasarım</span>
+            <span>Ruhiges &amp; minimalistisches Design</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">Mit augenschonenden Farben sowie einer Struktur ohne Werbung und Gamification (Punkte/Abzeichen) passt sie vollständig zur Ernsthaftigkeit des Gebets.</span>
+            <span>Mit augenschonenden Farben sowie einer Struktur ohne Werbung und Gamification (Punkte/Abzeichen) passt sie vollständig zur Ernsthaftigkeit des Gebets.</span>
             
             
           </p>
@@ -434,12 +431,12 @@
 
         <div class="feature-box">
           <h4>🔒 
-            <span class="lang-tr">%100 Çevrimdışı Çalışma &amp; Tam Gizlilik</span>
+            <span>100 % Offline &amp; voller Datenschutz</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">Keine Gesichtserkennung, Bild- oder Tonaufnahme; alle Daten werden im lokalen Gerätespeicher abgelegt, die App erfordert kein Konto und schont den Akku.</span>
+            <span>Keine Gesichtserkennung, Bild- oder Tonaufnahme; alle Daten werden im lokalen Gerätespeicher abgelegt, die App erfordert kein Konto und schont den Akku.</span>
             
             
           </p>
@@ -450,12 +447,12 @@
       <div id="download-section" class="download-section">
         <div class="download-section-title">
           <span>
-            <span class="lang-tr">📥 İndirme Seçenekleri</span>
+            <span>📥 Download-Optionen</span>
             
             
           </span>
           <span class="download-version-badge">
-            <span class="lang-tr">Uygulama Versiyonu: <strong>v1.3.2</strong></span>
+            <span>App-Version: <strong>v1.3.2</strong></span>
             
             
           </span>
@@ -471,12 +468,12 @@
               <div class="download-card-title">Google Play</div>
             </div>
             <div class="download-card-status">
-              <span class="lang-tr">Noch nicht aktiv — Schon bald</span>
+              <span>Noch nicht aktiv — Schon bald</span>
               
               
             </div>
             <span class="download-tag tag-soon">
-              <span class="lang-tr">🛠️ In Vorbereitung</span>
+              <span>🛠️ In Vorbereitung</span>
               
               
             </span>
@@ -486,17 +483,17 @@
           <a href="https://msklabsdesk-backend.msklabs-org.workers.dev/dl/rekatsay/v1.3.2" download="RekatSay-v1.3.2.apk" target="_blank" rel="noopener noreferrer" class="download-card">
             <div class="download-card-header">
               <div class="download-card-icon">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" class="store-brand-icon" aria-label="Hızlı İndirme"><path d="M7 16.5H5.5a4.5 4.5 0 0 1-.8-8.93A5.5 5.5 0 0 1 15.3 6.1a4 4 0 0 1 3.2 7.83" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v8m0 0-3.5-3.5M12 17l3.5-3.5" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" class="store-brand-icon" aria-label="Schneller Download"><path d="M7 16.5H5.5a4.5 4.5 0 0 1-.8-8.93A5.5 5.5 0 0 1 15.3 6.1a4 4 0 0 1 3.2 7.83" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v8m0 0-3.5-3.5M12 17l3.5-3.5" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </div>
-              <div class="download-card-title">Doğrudan İndir<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(Hızlı CDN - APK)</span></div>
+              <div class="download-card-title">Direkt herunterladen<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(Hızlı CDN - APK)</span></div>
             </div>
             <div class="download-card-status">
-              <span class="lang-tr">Universelle Version für alle Geräte</span>
+              <span>Universelle Version für alle Geräte</span>
               
               
             </div>
             <span class="download-tag tag-active">
-              <span class="lang-tr">⚡ Direkter Download</span>
+              <span>⚡ Direkter Download</span>
               
               
             </span>
@@ -511,12 +508,12 @@
               <div class="download-card-title">Google Drive<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(Evrensel APK)</span></div>
             </div>
             <div class="download-card-status">
-              <span class="lang-tr">Universelle Version für alle Geräte (Drive)</span>
+              <span>Universelle Version für alle Geräte (Drive)</span>
               
               
             </div>
             <span class="download-tag tag-active">
-              <span class="lang-tr">⚡ Direkter Download</span>
+              <span>⚡ Direkter Download</span>
               
               
             </span>
@@ -531,12 +528,12 @@
               <div class="download-card-title">Google Drive<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(ARM64 v8a APK)</span></div>
             </div>
             <div class="download-card-status">
-              <span class="lang-tr">Kompakte Version für moderne Geräte (Drive)</span>
+              <span>Kompakte Version für moderne Geräte (Drive)</span>
               
               
             </div>
             <span class="download-tag tag-active">
-              <span class="lang-tr">⚡ Direkter Download</span>
+              <span>⚡ Direkter Download</span>
               
               
             </span>
@@ -593,12 +590,17 @@
 
 
   <!-- Standart Alt Footer Menusu -->
-  <footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  
+<div class="app-lang-request-box" role="note">
+  <span>🌐 Möchten Sie diese App in Ihrer Sprache? Senden Sie dem MSK Labs-Team eine Anfrage über Support & Anfragen.</span>
+  <a href="/de/destek.html" class="app-lang-req-btn">Sprache anfordern →</a>
+</div>
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
   <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
     <a href="/de/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Startseite</a> |
     <a href="/de/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Ramadan-Tagebuch</a> |
     <a href="/de/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
-    <a href="/de/apps.html" class="active-nav-link" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Unsere Apps</a> |
+    <a href="/de/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">Unsere Apps</a> |
     <a href="/de/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Über uns</a> |
     <a href="/de/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Wer wir sind</a> |
     <a href="/de/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Kontakt</a>

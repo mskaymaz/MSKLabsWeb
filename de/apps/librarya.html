@@ -50,7 +50,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/global.css?v=26">
+  <link rel="stylesheet" href="/assets/css/global.css?v=59">
 
   <script src="/assets/js/config.js"></script>
   <script src="/assets/js/analytics.js"></script>
@@ -199,7 +199,7 @@
           <span class="nav-divider">|</span>
           <a href="/de/blog/">Blog</a>
           <span class="nav-divider">|</span>
-          <a href="/de/apps.html">Unsere Apps</a>
+          <a href="/de/apps.html" class="active-nav-link" aria-current="page">Unsere Apps</a>
           <span class="nav-divider">|</span>
           <a href="/de/about.html">Über uns</a>
           <span class="nav-divider">|</span>
@@ -213,7 +213,7 @@
       <a href="/de/">🏠 Startseite</a>
       <a href="/de/ramazan/">🌙 Ramadan-Tagebuch</a>
       <a href="/de/blog/">✍️ Blog</a>
-      <a href="/de/apps.html">📱 Unsere Apps</a>
+      <a href="/de/apps.html" class="active-nav-link" aria-current="page">📱 Unsere Apps</a>
       <a href="/de/about.html">ℹ️ Über uns</a>
       <a href="/de/destek.html">🎫 Support</a>
       <a href="/de/contact.html">📞 Kontakt</a>
@@ -228,39 +228,31 @@
           <div class="app-title-group">
             <h1>Librarya</h1>
             <div class="badges">
-              <span class="badge badge-platform">🌐 Web Uygulaması</span>
-              <span class="badge badge-status">✨ v0.1.0 Yayında</span>
-              <span class="badge badge-free">🆓 Ücretsiz Demo</span>
+              <span class="badge badge-platform">🌐 Web-Anwendung</span>
+              <span class="badge badge-status">✨ v0.1.0 Verfügbar</span>
+              <span class="badge badge-free">🆓 Kostenlose Demo</span>
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:8px;">
-              <a href="https://librarya.msklabs.org" target="_blank" rel="noopener noreferrer" class="hero-download-btn" style="margin-top:0; padding:8px 16px; font-size:0.9rem; white-space:nowrap;">🌐 Web Arayüzü</a>
+              <a href="https://librarya.msklabs.org" target="_blank" rel="noopener noreferrer" class="hero-download-btn" style="margin-top:0; padding:8px 16px; font-size:0.9rem; white-space:nowrap;">🚀 Zur App</a>
               <a href="#download-section" class="hero-download-btn" style="margin-top:0; padding:8px 16px; font-size:0.9rem; white-space:nowrap; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);">📖 Kılavuz</a>
             </div>
           </div>
 
           <div class="app-header-right">
             <div class="global-status-panel">
-              🌐 Dil Durumu: <strong class="status-tag active">TR (Aktif · Diğer dillere uyumlu)</strong>
+              🌐 Sprachstatus: <strong class="status-tag active">App-Sprache: Türkisch (mehrsprachig bereit)</strong>
             </div>
-            <a href="/media/librarya/guides/Librarya_Kullanim_Kilavuzu_TR.pdf" target="_blank" rel="noopener noreferrer" download="Librarya_Kullanim_Kilavuzu_TR.pdf" class="hero-guide-btn" title="Kullanım Kılavuzu (PDF)">
+            <a href="/media/librarya/guides/Librarya_Kullanim_Kilavuzu_TR.pdf" target="_blank" rel="noopener noreferrer" download="Librarya_Kullanim_Kilavuzu_TR.pdf" class="hero-guide-btn" title="Benutzerhandbuch (PDF)">
               <span>📖 Benutzerhandbuch (PDF)</span>
             </a>
-            <a href="/media/librarya/guides/Librarya_Kullanim_Kilavuzu_TR" target="_blank" rel="noopener noreferrer" class="hero-guide-btn" title="Kılavuzu Web'de Oku">
-              <span>🌐 Web'de Oku</span>
+            <a href="/media/librarya/guides/Librarya_Kullanim_Kilavuzu_TR" target="_blank" rel="noopener noreferrer" class="hero-guide-btn" title="Handbuch im Web lesen">
+              <span>🌐 Im Web lesen</span>
             </a>
           </div>
         </div>
 
         <div class="app-description">
-          <strong>Librarya</strong>; üniversiteler, kurumlar, tüm kütüphane sahibi birimler ve kişiler için geliştirilmiş modern ve kapsamlı bir web kütüphane yazılımıdır. Kitap ve kaynak kataloglama, hızlı arama, raf ve konum düzenleme, ödünç-iade takibi, üye yönetimi, raporlama ve veri aktarımı süreçlerini tek bir sade web arayüzünde bir araya getirir.
-        </div>
-
-        <div class="features-title">Herausragende Funktionen</div>
-
-        <div class="features-grid">
-          <div class="feature-box">
-            <h4>🔍 Quellensuche (OPAC) &amp; Alle Quellen</h4>
-            <p>Schnelle Suche und Filterung im Bibliotheksbestand nach Buch, Autor und Thema sowie Live-Anzeige, ob Werke im Regal stehen oder ausgeliehen sind.</p>
+          <strong>Librarya</strong> ist eine moderne und umfassende Web-Bibliothekssoftware für Universitäten, Institutionen und Privatpersonen.</p>
           </div>
 
           <div class="feature-box">
@@ -291,8 +283,8 @@
 
         <div id="download-section" class="download-section">
           <div class="download-section-title">
-            <span>🌐 Erişim &amp; Kılavuz Seçenekleri</span>
-            <span class="download-version-badge">Uygulama Versiyonu: <strong>v0.1.0</strong></span>
+            <span>🌐 Zugriff &amp; Handbuch</span>
+            <span class="download-version-badge">App-Version: <strong>v0.1.0</strong></span>
           </div>
 
           <div class="download-grid">
@@ -337,12 +329,17 @@
     </div>
   </div>
 
-  <footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  
+<div class="app-lang-request-box" role="note">
+  <span>🌐 Möchten Sie diese App in Ihrer Sprache? Senden Sie dem MSK Labs-Team eine Anfrage über Support & Anfragen.</span>
+  <a href="/de/destek.html" class="app-lang-req-btn">Sprache anfordern →</a>
+</div>
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
     <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
       <a href="/de/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Startseite</a> |
       <a href="/de/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Ramadan-Tagebuch</a> |
     <a href="/de/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
-      <a href="/de/apps.html" class="active-nav-link" style="color: #0284c7; text-decoration: none; margin: 0 0.35rem;">Unsere Apps</a> |
+      <a href="/de/apps.html" style="color: #0284c7; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">Unsere Apps</a> |
       <a href="/de/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Über uns</a> |
       <a href="/de/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Wer wir sind</a> |
       <a href="/de/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Kontakt</a>

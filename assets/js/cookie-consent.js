@@ -730,6 +730,18 @@
     }
   }
 
+  var COOKIE_PREFS_LABEL = {
+    ar: 'تفضيلات ملفات الارتباط',
+    de: 'Cookie-Einstellungen',
+    en: 'Cookie Preferences',
+    es: 'Preferencias de cookies',
+    fr: 'Préférences de cookies',
+    id: 'Preferensi Cookie',
+    ms: 'Keutamaan Kuki',
+    ru: 'Настройки cookie',
+    tr: 'Çerez Tercihleri'
+  };
+
   function injectFooterCookieTrigger() {
     try {
       if (document.getElementById('mskCookiePrefsBtn')) return;
@@ -739,8 +751,8 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.id = 'mskCookiePrefsBtn';
-      btn.textContent = 'Çerez Tercihleri';
-      btn.style.cssText = 'background:none;border:none;padding:0;margin:0 0.35rem;color:#64748b;font:inherit;font-size:0.8rem;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px;';
+      btn.textContent = COOKIE_PREFS_LABEL[getLang()] || COOKIE_PREFS_LABEL.tr;
+      btn.style.cssText = 'background:none;border:none;padding:0;margin:0 0.35rem;color:#64748b;font:inherit;font-size:0.8rem;font-weight:500;cursor:pointer;text-decoration:none;';
       btn.addEventListener('click', function() {
         window.mskOpenCookieSettings();
       });

@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/global.css?v=26">
+    <link rel="stylesheet" href="/assets/css/global.css?v=57">
 
     <!-- MSK Labs Favicon -->
     <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
@@ -43,9 +43,7 @@
 <header class="site-header-sticky" data-static="true">
   <div class="header-sticky-container">
     <div class="header-top-row">
-      <div class="header-page-title" id="stickyHeaderTitle">
-        <span>🎫 DESTEK &amp; TALEP</span>
-      </div>
+      <div class="header-page-title" id="stickyHeaderTitle"><span>🎫 SUPPORT</span></div>
       <div class="header-logo-center">
         <a href="/fr/" title="MSK Labs Ana Sayfa">
           <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
@@ -79,7 +77,7 @@
         <span class="nav-divider">|</span>
         <a href="/fr/about.html">À propos</a>
         <span class="nav-divider">|</span>
-        <a href="/fr/destek.html" class="active-nav-link">Support</a>
+        <a href="/fr/destek.html" class="active-nav-link" aria-current="page">Support</a>
         <span class="nav-divider">|</span>
         <a href="/fr/contact.html">Contact</a>
       </nav>
@@ -91,7 +89,7 @@
     <a href="/fr/blog/">✍️ Blog</a>
     <a href="/fr/apps.html">📱 Nos Apps</a>
     <a href="/fr/about.html">ℹ️ À propos</a>
-    <a href="/fr/destek.html" class="active-nav-link">🎫 Support</a>
+    <a href="/fr/destek.html" class="active-nav-link" aria-current="page">🎫 Support</a>
     <a href="/fr/contact.html">📞 Contact</a>
   </div>
 </header>
@@ -208,7 +206,7 @@
           <span>Adresse e-mail non vérifiable !</span>
         </div>
         <div>
-          Girdiğiniz e-posta sunucusuna ulaşılamadı. Talebiniz yöneticilerimize iletildi ancak geçersiz e-posta sebebiyle tarafınıza <strong>yanıt e-postası iletilemeyecektir.</strong>
+          Le serveur de messagerie saisi est inaccessible. Votre demande a été transmise, mais aucune réponse ne pourra être envoyée si l’adresse est invalide.<strong>Aucun e-mail de réponse ne pourra être livré.</strong>
         </div>
       </div>
 
@@ -335,7 +333,7 @@
 
     const captchaAns = parseInt(document.getElementById('supportCaptchaAnswer').value, 10);
     if (isNaN(captchaAns) || captchaAns !== supportCaptcha.answer) {
-      alert('Lütfen güvenlik doğrulamasını (robot testi) doğru yanıtlayınız.');
+      alert('Veuillez résoudre correctement la vérification de sécurité.');
       generateSupportCaptcha();
       const el = document.getElementById('supportCaptchaAnswer');
       if (el) el.focus();
@@ -343,7 +341,7 @@
     }
 
     const submitBtn = document.getElementById('submitBtn');
-    submitBtn.innerHTML = '⏳ <span>İletiliyor...</span>';
+    submitBtn.innerHTML = '⏳ <span>Envoi...</span>';
     submitBtn.disabled = true;
 
     const emailVal = document.getElementById('emailInput').value.trim();
@@ -356,7 +354,7 @@
     const pathLang = /^\/(en|ar)(\/|$)/i.exec(window.location.pathname || '');
     const activeLang = pathLang ? pathLang[1].toLowerCase() : (detectedLang === 'en' || detectedLang === 'ar' ? detectedLang : 'tr');
     const payload = {
-      sender_name: appName ? (appName + ' Kullanıcısı') : 'Web Ziyaretçisi',
+      sender_name: appName ? (appName + 'Utilisateur ') : 'Visiteur web',
       sender_email: emailVal || 'destek@msklabs.org',
       subject: subjectVal,
       content: messageVal,
@@ -387,8 +385,8 @@
       });
       const json = await res.json().catch(function() { return null; });
       if (!res.ok || (json && json.error)) {
-        alert((json && json.error) || 'Talebiniz iletilemedi. Lütfen bilgilerinizi kontrol edip tekrar deneyiniz.');
-        submitBtn.innerHTML = '🚀 <span>Talebi Gönder</span>';
+        alert((json && json.error) || 'Votre demande n’a pas pu être envoyée. Veuillez vérifier vos informations.');
+        submitBtn.innerHTML = '🚀 <span>Envoyer la demande</span>';
         submitBtn.disabled = false;
         generateSupportCaptcha();
         return;
@@ -402,8 +400,8 @@
       if (warnBanner) warnBanner.style.display = isEmailValid ? 'none' : 'block';
     } catch (err) {
       console.error('Destek API iletim hatası:', err);
-      alert('Sunucuya bağlanılamadı. Lütfen internet bağlantınızı kontrol edip tekrar deneyiniz.');
-      submitBtn.innerHTML = '🚀 <span>Talebi Gönder</span>';
+      alert('Impossible de se connecter au serveur. Vérifiez votre connexion internet.');
+      submitBtn.innerHTML = '🚀 <span>Envoyer la demande</span>';
       submitBtn.disabled = false;
       generateSupportCaptcha();
       return;
@@ -422,14 +420,14 @@
     document.getElementById('ticketNumberDisplay').innerText = '#' + ticketId;
     document.getElementById('supportFormCard').style.display = 'none';
     document.getElementById('receiptCard').style.display = 'block';
-    submitBtn.innerHTML = '🚀 <span>Talebi Gönder</span>';
+    submitBtn.innerHTML = '🚀 <span>Envoyer la demande</span>';
     submitBtn.disabled = false;
     generateSupportCaptcha();
   }
 
   function copyTicketNumber() {
     const ticketText = document.getElementById('ticketNumberDisplay').innerText;
-    navigator.clipboard.writeText(ticketText).then(() => { alert('Bilet numaranız kopyalandı: ' + ticketText); });
+    navigator.clipboard.writeText(ticketText).then(() => { alert('Numéro de ticket copié : ' + ticketText); });
   }
 
   function resetForm() {
@@ -454,7 +452,7 @@
   </div>
   <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
     <a href="/fr/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Vitrine</a> |
-    <a href="/fr/destek.html" class="active-nav-link" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Support</a> |
+    <a href="/fr/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">Support</a> |
     <a href="/fr/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">FAQ</a> |
     <a href="/fr/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Confidentialité</a> |
     <a href="/fr/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Politique de cookies</a> |

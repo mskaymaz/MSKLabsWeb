@@ -50,7 +50,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/global.css?v=26">
+  <link rel="stylesheet" href="/assets/css/global.css?v=59">
   
   <script src="/assets/js/config.js"></script>
   <script src="/assets/js/analytics.js"></script>
@@ -368,11 +368,9 @@
   <header class="site-header-sticky" data-static="true">
   <div class="header-sticky-container">
     <div class="header-top-row">
-      <div class="header-page-title" id="stickyHeaderTitle">
-        <span>📱 UYGULAMALARIMIZ</span>
-      </div>
+      <div class="header-page-title" id="stickyHeaderTitle"><span>📱 OUR APPS</span></div>
       <div class="header-logo-center">
-        <a href="/en/" title="MSK Labs Ana Sayfa">
+        <a href="/en/" title="MSK Labs Home">
           <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
           <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
         </a>
@@ -400,7 +398,7 @@
         <span class="nav-divider">|</span>
         <a href="/en/blog/">Blog</a>
         <span class="nav-divider">|</span>
-        <a href="/en/apps.html">Our Apps</a>
+        <a href="/en/apps.html" class="active-nav-link" aria-current="page">Our Apps</a>
         <span class="nav-divider">|</span>
         <a href="/en/about.html">About</a>
         <span class="nav-divider">|</span>
@@ -414,7 +412,7 @@
     <a href="/en/">🏠 Home</a>
     <a href="/en/ramazan/">🌙 Ramadan Journal</a>
     <a href="/en/blog/">✍️ Blog</a>
-    <a href="/en/apps.html">📱 Our Apps</a>
+    <a href="/en/apps.html" class="active-nav-link" aria-current="page">📱 Our Apps</a>
     <a href="/en/about.html">ℹ️ About</a>
     <a href="/en/destek.html">🎫 Support</a>
     <a href="/en/contact.html">📞 Contact</a>
@@ -426,7 +424,7 @@
 
       <div class="top-nav">
         <a href="/en/apps.html" class="back-btn">
-          <span class="lang-tr">← All Applications</span>
+          <span>← All Applications</span>
           
           
         </a>
@@ -439,35 +437,35 @@
             <img src="/media/date-counter/logo.svg" alt="Date Counter" onerror="this.onerror=null; this.src='/media/date-counter/icon.png';">
           </div>
           <div class="app-title-group">
-            <h1>Date Counter <span style="font-size: 1.1rem; font-weight: 600; color: #64748b;">(Tarih &amp; Hedef Sayacı)</span></h1>
+            <h1>Date Counter <span style="font-size: 1.1rem; font-weight: 600; color: #64748b;">(Date &amp; Goal Counter)</span></h1>
             <div class="badges">
               <span class="badge badge-platform">
-                <span class="lang-tr">💻 Masaüstü Sistem (Windows)</span>
+                <span>💻 Desktop System (Windows)</span>
                 
                 
               </span>
               <span class="badge badge-status">
-                <span class="lang-tr">✨ v1.1.3 Yayında</span>
+                <span>✨ v1.1.3 Live</span>
                 
                 
               </span>
               <span class="badge badge-free">
-                <span class="lang-tr">🆓 Ücretsizdir.</span>
+                <span>🆓 Free.</span>
                 
                 
               </span>
             </div>
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:4px;">
               <a href="#download-section" class="hero-download-btn">
-                <span class="lang-tr">🚀 Uygulamayı İndir</span>
+                <span>🚀 Download App</span>
                 
                 
               </a>
-              <a href="/media/date-counter/guides/DateCounter_Kullanim_Kilavuzu_TR.pdf" target="_blank" rel="noopener noreferrer" download="DateCounter_Kullanim_Kilavuzu_TR.pdf" class="hero-guide-btn lang-tr" title="Kullanım Kılavuzu (PDF)">
+              <a href="/media/date-counter/guides/DateCounter_Kullanim_Kilavuzu_TR.pdf" target="_blank" rel="noopener noreferrer" download="DateCounter_Kullanim_Kilavuzu_TR.pdf" class="hero-guide-btn" title="User Guide (PDF)">
                 <span>📖 User Guide (PDF)</span>
               </a>
-              <a href="/media/date-counter/guides/DateCounter_Kullanim_Kilavuzu_TR" target="_blank" rel="noopener noreferrer" class="hero-guide-btn lang-tr" title="Kılavuzu Web'de Oku">
-                <span>🌐 Web'de Oku</span>
+              <a href="/media/date-counter/guides/DateCounter_Kullanim_Kilavuzu_TR" target="_blank" rel="noopener noreferrer" class="hero-guide-btn" title="Read Guide on Web">
+                <span>🌐 Read on Web</span>
               </a>
               
               
@@ -478,13 +476,13 @@
         </div>
 
         <div class="app-description">
-          <span class="lang-tr"><strong>Date Counter (Date &amp; Goal Counter)</strong>; hedef yaş hesaplamalarının yanı sıra sınav süreçleri, proje teslim tarihleri, askerlik dönüşü, yıl dönümleri veya hayatınızdaki önemli dönüm noktalarını anlık olarak takip etmenizi sağlayan şık ve gelişmiş bir masaüstü zaman yönetim aracıdır. Masaüstünüzde ve görev çubuğunuzda gözü yormayan şeffaf ve minimalist tasarımıyla yer alan uygulama; sade kullanım, yüksek kişiselleştirme, hassas zaman senkronizasyonu, tam 3 dil desteği ve %100 çevrimdışı gizlilik ilkeleriyle geliştirilmiştir. Hesap açma zorunluluğu yoktur; tüm hedef tarihleriniz doğrudan bilgisayarınızda güvenle saklanır.</span>
+          <span><strong>Date Counter</strong> tracks retirement, exams, projects, and personal goals in real time on your desktop and taskbar.</span>
           
           
         </div>
 
         <div class="features-title">
-          <span class="lang-tr">Key Features</span>
+          <span>Key Features</span>
           
           
         </div>
@@ -492,12 +490,12 @@
         <div class="features-grid">
           <div class="feature-box">
             <h4>🔒 
-              <span class="lang-tr">Görev Çubuğu Entegrasyonu (Taskbar Docking)</span>
+              <span>Taskbar Docking Integration</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">Horizontally scrollable, Always-on-Top, and transparent counter view on the taskbar without covering the screen.</span>
+              <span>Horizontally scrollable, Always-on-Top, and transparent counter view on the taskbar without covering the screen.</span>
               
               
             </p>
@@ -505,12 +503,12 @@
 
           <div class="feature-box">
             <h4>🎯 
-              <span class="lang-tr">3 Farklı Hesaplama Modu</span>
+              <span>3 Different Calculation Modes</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">Target Duration (65), a user-defined Custom Age, or future Custom Date goals such as exams or project deliveries.</span>
+              <span>Target Duration (65), a user-defined Custom Age, or future Custom Date goals such as exams or project deliveries.</span>
               
               
             </p>
@@ -518,12 +516,12 @@
 
           <div class="feature-box">
             <h4>📊 
-              <span class="lang-tr">Çoklu Zaman Formatı Gösterimi</span>
+              <span>Multiple Time Format Displays</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">View remaining time live in Detailed (Year, Month, Day, HH:MM:SS), Day-Based (Total days), or Total Hours, Minutes, and Seconds formats.</span>
+              <span>View remaining time live in Detailed (Year, Month, Day, HH:MM:SS), Day-Based (Total days), or Total Hours, Minutes, and Seconds formats.</span>
               
               
             </p>
@@ -531,12 +529,12 @@
 
           <div class="feature-box">
             <h4>🎨 
-              <span class="lang-tr">Gelişmiş Görsel Tasarım &amp; Fontlar</span>
+              <span>Advanced Visual Design &amp; Fonts</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">Thin, Normal, and Bold fonts, color customization, font sizes, and screen scaling (Scale) preferences.</span>
+              <span>Thin, Normal, and Bold fonts, color customization, font sizes, and screen scaling (Scale) preferences.</span>
               
               
             </p>
@@ -544,12 +542,12 @@
 
           <div class="feature-box">
             <h4>🌐 
-              <span class="lang-tr">Tam 3 Dil Desteği (TR, EN, AR)</span>
+              <span>Multi-Language Support</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">Instant dynamic interface switching between Turkish, English, and Arabic, with fully localized notifications and guides.</span>
+              <span>Instant dynamic interface switching between Turkish, English, and Arabic, with fully localized notifications and guides.</span>
               
               
             </p>
@@ -557,12 +555,12 @@
 
           <div class="feature-box">
             <h4>🛡️ 
-              <span class="lang-tr">%100 Gizlilik &amp; Çevrimdışı Güvenlik</span>
+              <span>100% Privacy &amp; Offline Security</span>
               
               
             </h4>
             <p>
-              <span class="lang-tr">Üyelik veya hesap gerektirmez; tüm hedef verileriniz yerel bilgisayarınızda (`settings.json`) saklanır, son derece hafif mimari.</span>
+              <span>No account required; all goal data stays locally on your computer (<code>settings.json</code>).</span>
               
               
             </p>
@@ -572,12 +570,12 @@
         <!-- 📖 Çevrimiçi Kullanım Kılavuzu (Kompakt Dikey Daraltılmış Bar - Sağ Taraf Buton) -->
         <div class="manual-pdf-section" style="display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 14px 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; margin: 25px 0 30px 0; flex-wrap: wrap;">
           <div style="font-size: 0.95rem; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-            <span class="lang-tr">📖 User Guide (PDF)</span>
+            <span>📖 User Guide (PDF)</span>
             
             
           </div>
           <div style="display: flex; align-items: center;">
-            <span class="lang-tr">
+            <span>
               <a href="javascript:void(0)" onclick="alert('Kullanım kılavuzu (PDF) hazırlanıyor, yakında eklenecektir.')" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; background: #ffffff; border: 1px solid #0284c7; color: #0284c7; border-radius: 8px; font-weight: 700; font-size: 0.88rem; text-decoration: none; transition: all 0.2s ease;">
                 📖 User Guide (In Preparation)
               </a>
@@ -587,16 +585,16 @@
           </div>
         </div>
 
-        <!-- İndirme Seçenekleri Alanı -->
+        <!-- Download Options Alanı -->
         <div id="download-section" class="download-section">
           <div class="download-section-title">
             <span>
-              <span class="lang-tr">📥 İndirme Seçenekleri</span>
+              <span>📥 Download Options</span>
               
               
             </span>
             <span class="download-version-badge">
-              <span class="lang-tr">Uygulama Versiyonu: <strong>v1.1.3</strong></span>
+              <span>App Version: <strong>v1.1.3</strong></span>
               
               
             </span>
@@ -607,17 +605,17 @@
             <a href="https://msklabsdesk-backend.msklabs-org.workers.dev/dl/date_counter/v1.1.3" target="_blank" class="download-card">
               <div class="download-card-header">
                 <div class="download-card-icon">
-                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" class="store-brand-icon" aria-label="Hızlı İndirme"><path d="M7 16.5H5.5a4.5 4.5 0 0 1-.8-8.93A5.5 5.5 0 0 1 15.3 6.1a4 4 0 0 1 3.2 7.83" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v8m0 0-3.5-3.5M12 17l3.5-3.5" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" class="store-brand-icon" aria-label="Quick Download"><path d="M7 16.5H5.5a4.5 4.5 0 0 1-.8-8.93A5.5 5.5 0 0 1 15.3 6.1a4 4 0 0 1 3.2 7.83" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v8m0 0-3.5-3.5M12 17l3.5-3.5" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </div>
                 <div class="download-card-title">Fast CDN</div>
               </div>
               <div class="download-card-status">
-                <span class="lang-tr">Direct Download</span>
+                <span>Direct Download</span>
                 
                 
               </div>
               <span class="download-tag tag-active">
-                <span class="lang-tr">⚡ Direct Auto Download (Recommended)</span>
+                <span>⚡ Direct Auto Download (Recommended)</span>
                 
                 
               </span>
@@ -632,12 +630,12 @@
                 <div class="download-card-title">Google Drive</div>
               </div>
               <div class="download-card-status">
-                <span class="lang-tr">Download</span>
+                <span>Download</span>
                 
                 
               </div>
               <span class="download-tag tag-active">
-                <span class="lang-tr">⚡ Download Link</span>
+                <span>⚡ Download Link</span>
                 
                 
               </span>
@@ -651,12 +649,17 @@
     </div> <!-- .layout-wrapper Bitişi -->
 
   <!-- Alt Bilgi / Footer -->
-  <footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  
+<div class="app-lang-request-box" role="note">
+  <span>🌐 Would you like this app released in your language? Please send a request to the MSK Labs team via Support & Request.</span>
+  <a href="/en/destek.html" class="app-lang-req-btn">Request Language →</a>
+</div>
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
   <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
     <a href="/en/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Home</a> |
     <a href="/en/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Ramadan Journal</a> |
     <a href="/en/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
-    <a href="/en/apps.html" class="active-nav-link" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Our Apps</a> |
+    <a href="/en/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">Our Apps</a> |
     <a href="/en/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">About</a> |
     <a href="/en/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Who We Are</a> |
     <a href="/en/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Contact</a>

@@ -306,6 +306,7 @@
 
   // 3. Safe Active Link Highlighter & Nav Sync
   function highlightActiveTopNav() {
+    if (document.querySelector('header[data-static="true"]')) return;
     var navLinks = document.querySelectorAll('.top-main-nav a, .site-subnav a, .mobile-drawer-menu a, .footer-links a, .footer-links-row1 a, .footer-links-row2 a');
     var isBlog = isBlogRoute();
     var activeBlogSec = isBlog ? getActiveBlogSection() : '';
@@ -665,8 +666,9 @@
     }
   };
 
-  // Dynamic HTML lang sync (TR-only active scope; ignore stale localStorage/navigator EN/AR)
+  // Dynamic HTML lang sync (skip on 9-language static pages where HTML lang & path are authoritative)
   function syncLangAttributes() {
+    if (document.querySelector('header[data-static="true"]')) return;
     var config = window.MSK_I18N_CONFIG;
     var activeLang = getLangFromPath(window.location.pathname) || config.defaultLang;
     try {

@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/global.css?v=26">
+    <link rel="stylesheet" href="/assets/css/global.css?v=57">
 
     <!-- MSK Labs Favicon -->
     <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
@@ -43,9 +43,7 @@
 <header class="site-header-sticky" data-static="true">
   <div class="header-sticky-container">
     <div class="header-top-row">
-      <div class="header-page-title" id="stickyHeaderTitle">
-        <span>🎫 DESTEK &amp; TALEP</span>
-      </div>
+      <div class="header-page-title" id="stickyHeaderTitle"><span>🎫 SOKONGAN</span></div>
       <div class="header-logo-center">
         <a href="/ms/" title="MSK Labs Ana Sayfa">
           <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
@@ -79,7 +77,7 @@
         <span class="nav-divider">|</span>
         <a href="/ms/about.html">Tentang</a>
         <span class="nav-divider">|</span>
-        <a href="/ms/destek.html" class="active-nav-link">Sokongan</a>
+        <a href="/ms/destek.html" class="active-nav-link" aria-current="page">Sokongan</a>
         <span class="nav-divider">|</span>
         <a href="/ms/contact.html">Hubungi</a>
       </nav>
@@ -91,7 +89,7 @@
     <a href="/ms/blog/">✍️ Blog</a>
     <a href="/ms/apps.html">📱 Aplikasi Kami</a>
     <a href="/ms/about.html">ℹ️ Tentang</a>
-    <a href="/ms/destek.html" class="active-nav-link">🎫 Sokongan</a>
+    <a href="/ms/destek.html" class="active-nav-link" aria-current="page">🎫 Sokongan</a>
     <a href="/ms/contact.html">📞 Hubungi</a>
   </div>
 </header>
@@ -208,7 +206,7 @@
           <span>E-mel Tidak Dapat Disahkan!</span>
         </div>
         <div>
-          Girdiğiniz e-posta sunucusuna ulaşılamadı. Talebiniz yöneticilerimize iletildi ancak geçersiz e-posta sebebiyle tarafınıza <strong>yanıt e-postası iletilemeyecektir.</strong>
+          Pelayan e-mel anda tidak dapat dicapai. Permintaan anda telah dihantar, tetapi balasan mungkin tidak sampai kerana e-mel tidak sah.<strong>E-mel balasan tidak dapat dihantar.</strong>
         </div>
       </div>
 
@@ -335,7 +333,7 @@
 
     const captchaAns = parseInt(document.getElementById('supportCaptchaAnswer').value, 10);
     if (isNaN(captchaAns) || captchaAns !== supportCaptcha.answer) {
-      alert('Lütfen güvenlik doğrulamasını (robot testi) doğru yanıtlayınız.');
+      alert('Sila jawab pengesahan keselamatan (captcha) dengan betul.');
       generateSupportCaptcha();
       const el = document.getElementById('supportCaptchaAnswer');
       if (el) el.focus();
@@ -343,7 +341,7 @@
     }
 
     const submitBtn = document.getElementById('submitBtn');
-    submitBtn.innerHTML = '⏳ <span>İletiliyor...</span>';
+    submitBtn.innerHTML = '⏳ <span>Menghantar...</span>';
     submitBtn.disabled = true;
 
     const emailVal = document.getElementById('emailInput').value.trim();
@@ -356,7 +354,7 @@
     const pathLang = /^\/(en|ar)(\/|$)/i.exec(window.location.pathname || '');
     const activeLang = pathLang ? pathLang[1].toLowerCase() : (detectedLang === 'en' || detectedLang === 'ar' ? detectedLang : 'tr');
     const payload = {
-      sender_name: appName ? (appName + ' Kullanıcısı') : 'Web Ziyaretçisi',
+      sender_name: appName ? (appName + 'Pengguna ') : 'Pelawat Web',
       sender_email: emailVal || 'destek@msklabs.org',
       subject: subjectVal,
       content: messageVal,
@@ -387,8 +385,8 @@
       });
       const json = await res.json().catch(function() { return null; });
       if (!res.ok || (json && json.error)) {
-        alert((json && json.error) || 'Talebiniz iletilemedi. Lütfen bilgilerinizi kontrol edip tekrar deneyiniz.');
-        submitBtn.innerHTML = '🚀 <span>Talebi Gönder</span>';
+        alert((json && json.error) || 'Permintaan tidak dapat dihantar. Semak maklumat anda dan cuba lagi.');
+        submitBtn.innerHTML = '🚀 <span>Hantar Permintaan</span>';
         submitBtn.disabled = false;
         generateSupportCaptcha();
         return;
@@ -402,8 +400,8 @@
       if (warnBanner) warnBanner.style.display = isEmailValid ? 'none' : 'block';
     } catch (err) {
       console.error('Destek API iletim hatası:', err);
-      alert('Sunucuya bağlanılamadı. Lütfen internet bağlantınızı kontrol edip tekrar deneyiniz.');
-      submitBtn.innerHTML = '🚀 <span>Talebi Gönder</span>';
+      alert('Tidak dapat menyambung ke pelayan. Semak sambungan internet anda.');
+      submitBtn.innerHTML = '🚀 <span>Hantar Permintaan</span>';
       submitBtn.disabled = false;
       generateSupportCaptcha();
       return;
@@ -422,14 +420,14 @@
     document.getElementById('ticketNumberDisplay').innerText = '#' + ticketId;
     document.getElementById('supportFormCard').style.display = 'none';
     document.getElementById('receiptCard').style.display = 'block';
-    submitBtn.innerHTML = '🚀 <span>Talebi Gönder</span>';
+    submitBtn.innerHTML = '🚀 <span>Hantar Permintaan</span>';
     submitBtn.disabled = false;
     generateSupportCaptcha();
   }
 
   function copyTicketNumber() {
     const ticketText = document.getElementById('ticketNumberDisplay').innerText;
-    navigator.clipboard.writeText(ticketText).then(() => { alert('Bilet numaranız kopyalandı: ' + ticketText); });
+    navigator.clipboard.writeText(ticketText).then(() => { alert('Nombor tiket disalin: ' + ticketText); });
   }
 
   function resetForm() {
@@ -454,7 +452,7 @@
   </div>
   <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
     <a href="/ms/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Pameran</a> |
-    <a href="/ms/destek.html" class="active-nav-link" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Sokongan</a> |
+    <a href="/ms/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">Sokongan</a> |
     <a href="/ms/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Soalan Lazim</a> |
     <a href="/ms/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Dasar Privasi</a> |
     <a href="/ms/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Dasar Kuki</a> |

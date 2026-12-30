@@ -49,7 +49,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/global.css?v=25">
+    <link rel="stylesheet" href="/assets/css/global.css?v=59">
     
     <style>
       /* Üst Navigasyon */
@@ -231,11 +231,9 @@
 <header class="site-header-sticky" data-static="true">
   <div class="header-sticky-container">
     <div class="header-top-row">
-      <div class="header-page-title" id="stickyHeaderTitle">
-        <span>📱 UYGULAMALARIMIZ</span>
-      </div>
+      <div class="header-page-title" id="stickyHeaderTitle"><span>📱 تطبيقاتنا</span></div>
       <div class="header-logo-center">
-        <a href="/ar/" title="MSK Labs Ana Sayfa">
+        <a href="/ar/" title="MSK Labs الرئيسية">
           <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
           <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
         </a>
@@ -263,7 +261,7 @@
         <span class="nav-divider">|</span>
         <a href="/ar/blog/">المدونة</a>
         <span class="nav-divider">|</span>
-        <a href="/ar/apps.html">تطبيقاتنا</a>
+        <a href="/ar/apps.html" class="active-nav-link" aria-current="page">تطبيقاتنا</a>
         <span class="nav-divider">|</span>
         <a href="/ar/about.html">من نحن</a>
         <span class="nav-divider">|</span>
@@ -277,7 +275,7 @@
     <a href="/ar/">🏠 الرئيسية</a>
     <a href="/ar/ramazan/">🌙 مفكرة رمضان</a>
     <a href="/ar/blog/">✍️ المدونة</a>
-    <a href="/ar/apps.html">📱 تطبيقاتنا</a>
+    <a href="/ar/apps.html" class="active-nav-link" aria-current="page">📱 تطبيقاتنا</a>
     <a href="/ar/about.html">ℹ️ من نحن</a>
     <a href="/ar/destek.html">🎫 الدعم والطلبات</a>
     <a href="/ar/contact.html">📞 اتصل بنا</a>
@@ -298,23 +296,23 @@
           <h1>RekatSay</h1>
           <div class="badges">
             <span class="badge badge-platform">
-              <span class="lang-tr">📱 Mobil Çözüm</span>
+              <span>📱 حل للجوال</span>
               
               
             </span>
             <span class="badge badge-status">
-              <span class="lang-tr">✨ v1.3.2 Yayında</span>
+              <span>✨ v1.3.2 متاح</span>
               
               
             </span>
             <span class="badge badge-free">
-              <span class="lang-tr">🆓 Ücretsizdir.</span>
+              <span>🆓 مجاني.</span>
               
               
             </span>
           </div>
           <a href="#download-section" class="hero-download-btn">
-            <span class="lang-tr">🚀 تنزيل التطبيق</span>
+            <span>🚀 تنزيل التطبيق</span>
             
             
           </a>
@@ -323,7 +321,7 @@
         <!-- Sağ Taraf: Global Dil Durumu & Laboratuvar Talep Butonları -->
         <div class="app-header-right">
           <div class="global-status-panel">
-            <span class="lang-tr">🌐 Dil Durumu: <strong class="status-tag active">TR (Aktif)</strong></span>
+            <span>🌐 حالة اللغة: <strong class="status-tag active">واجهة التطبيق: التركية (لغات أخرى قريبًا)</strong></span>
             
             
           </div>
@@ -333,11 +331,11 @@
           
           
 
-          <a href="/media/rekatsay/guides/RekatSay_Kullanim_Kilavuzu_TR.pdf" target="_blank" rel="noopener noreferrer" download="RekatSay_Kullanim_Kilavuzu_TR.pdf" class="hero-guide-btn lang-tr" title="Kullanım Kılavuzu (PDF)">
-            <span>📖 Kullanım Kılavuzu (PDF)</span>
+          <a href="/media/rekatsay/guides/RekatSay_Kullanim_Kilavuzu_TR.pdf" target="_blank" rel="noopener noreferrer" download="RekatSay_Kullanim_Kilavuzu_TR.pdf" class="hero-guide-btn" title="دليل الاستخدام (PDF)">
+            <span>📖 دليل الاستخدام (PDF)</span>
           </a>
-          <a href="/media/rekatsay/guides/RekatSay_Kullanim_Kilavuzu_TR" target="_blank" rel="noopener noreferrer" class="hero-guide-btn lang-tr" title="Kılavuzu Web'de Oku">
-            <span>🌐 Web'de Oku</span>
+          <a href="/media/rekatsay/guides/RekatSay_Kullanim_Kilavuzu_TR" target="_blank" rel="noopener noreferrer" class="hero-guide-btn" title="قراءة الدليل على الويب">
+            <span>🌐 اقرأ على الويب</span>
           </a>
 
           
@@ -349,11 +347,10 @@
       </div>
 
       <div class="app-description">
-        <span class="lang-tr">
+        <span>
           <strong>RekatSay</strong>; namaz esnasında rekat ve secde sayılarını karıştırmadan, ibadetinize tam odaklanmanızı sağlamak amacıyla geliştirilmiş minimalist ve akıllı bir mobil uygulamadır. Sade ve sakin arayüz, temassız otomatik algılama ve yüksek gizlilik ilkeleri doğrultusunda tasarlanmıştır. Kamera veya yüz tanıma gibi müdahaleci yöntemler kullanmaz; tüm işlemler cihazınızın yerel sensörleri üzerinden %100 çevrimdışı ve güvenle gerçekleştirilir.
           <br><br>
-          <strong>Nasıl Kullanılır?</strong> Uygulama mobil cihazda açıldıktan sonra ekran ortasındaki başlat butonuna basılır; ardından kullanıcının secdesine engel olmayacak şekilde, secde esnasında çenesinin hizasına ve ekran kısmı üst yöne bakacak şekilde yere bırakılır.
-          <br>
+          <strong>كيف يُستخدم؟</strong> بعد فتح التطبيق اضغط زر البدء في منتصف الشاشة، ثم ضع الهاتف بالقرب من موضع السجود.<br>
           <small style="opacity:0.85; display:inline-block; margin-top:4px;"><em>(تنبيه للمستخدم: لا يعمل التطبيق بكفاءة في ظروف الإضاءة الشديدة أو الظلام التام أو عند قدوم الإضاءة بشكل سائد من الجانب.)</em></small>
         </span>
         
@@ -361,7 +358,7 @@
       </div>
 
       <div class="features-title">
-        <span class="lang-tr">المزايا البارزة</span>
+        <span>المزايا البارزة</span>
         
         
       </div>
@@ -369,12 +366,12 @@
       <div class="features-grid">
         <div class="feature-box">
           <h4>🖐️ 
-            <span class="lang-tr">Temassız Otomatik Secde Algılama</span>
+            <span>كشف السجود التلقائي بدون لمس</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">يستفيد من مستشعرات القرب والإضاءة في جهازك لاكتشاف حركة الوصول إلى السجود دون تلامس؛ وتمنع خوارزميته الذكية العد الخاطئ أو المزدوج.</span>
+            <span>يستفيد من مستشعرات القرب والإضاءة في جهازك لاكتشاف حركة الوصول إلى السجود دون تلامس؛ وتمنع خوارزميته الذكية العد الخاطئ أو المزدوج.</span>
             
             
           </p>
@@ -382,12 +379,12 @@
 
         <div class="feature-box">
           <h4>📿 
-            <span class="lang-tr">Rekat ve Secde Sayacı</span>
+            <span>عدّاد الركعات والسجدات</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">يعرض بوضوح عدد الركعات والسجدات على الشاشة طوال الصلاة المؤداة؛ ويمنع التشتت الذهني أثناء العبادة.</span>
+            <span>يعرض بوضوح عدد الركعات والسجدات على الشاشة طوال الصلاة المؤداة؛ ويمنع التشتت الذهني أثناء العبادة.</span>
             
             
           </p>
@@ -395,12 +392,12 @@
 
         <div class="feature-box">
           <h4>🎯 
-            <span class="lang-tr">Kolay Kalibrasyon ve Sensör Ayarı</span>
+            <span>معايرة سهلة وضبط الحساس</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">يوفر إعدادات عملية للمعايرة وحساسية المستشعر حسب مسافة وضع الهاتف على الأرض.</span>
+            <span>يوفر إعدادات عملية للمعايرة وحساسية المستشعر حسب مسافة وضع الهاتف على الأرض.</span>
             
             
           </p>
@@ -408,12 +405,12 @@
 
         <div class="feature-box">
           <h4>🌙 
-            <span class="lang-tr">Açık / Koyu Mod (Sağ Üst Toggle)</span>
+            <span>الوضع الفاتح / الداكن</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">بفضل مفتاح Toggle العملي في أعلى يمين الشاشة، يمكنك التبديل بسهولة بين السمتين الفاتحة والداكنة (الوضع الليلي).</span>
+            <span>بفضل مفتاح Toggle العملي في أعلى يمين الشاشة، يمكنك التبديل بسهولة بين السمتين الفاتحة والداكنة (الوضع الليلي).</span>
             
             
           </p>
@@ -421,12 +418,12 @@
 
         <div class="feature-box">
           <h4>🕊️ 
-            <span class="lang-tr">Sakin ve Minimalist Tasarım</span>
+            <span>تصميم هادئ وبسيط</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">بألوانه المريحة للعين وبنيته الخالية من الإعلانات وعناصر التلعيب (النقاط/الشارات)، يتوافق تمامًا مع وقار العبادة.</span>
+            <span>بألوانه المريحة للعين وبنيته الخالية من الإعلانات وعناصر التلعيب (النقاط/الشارات)، يتوافق تمامًا مع وقار العبادة.</span>
             
             
           </p>
@@ -434,12 +431,12 @@
 
         <div class="feature-box">
           <h4>🔒 
-            <span class="lang-tr">%100 Çevrimdışı Çalışma &amp; Tam Gizlilik</span>
+            <span>عمل كامل دون إنترنت وخصوصية تامة</span>
             
             
           </h4>
           <p>
-            <span class="lang-tr">لا يتم التعرف على الوجه أو تسجيل الصور أو الصوت؛ تُحفظ جميع البيانات في الذاكرة المحلية للجهاز، ولا يتطلب التطبيق حسابًا، كما أنه موفّر لطاقة البطارية.</span>
+            <span>لا يتم التعرف على الوجه أو تسجيل الصور أو الصوت؛ تُحفظ جميع البيانات في الذاكرة المحلية للجهاز، ولا يتطلب التطبيق حسابًا، كما أنه موفّر لطاقة البطارية.</span>
             
             
           </p>
@@ -450,12 +447,12 @@
       <div id="download-section" class="download-section">
         <div class="download-section-title">
           <span>
-            <span class="lang-tr">📥 İndirme Seçenekleri</span>
+            <span>📥 خيارات التحميل</span>
             
             
           </span>
           <span class="download-version-badge">
-            <span class="lang-tr">Uygulama Versiyonu: <strong>v1.3.2</strong></span>
+            <span>إصدار التطبيق: <strong>v1.3.2</strong></span>
             
             
           </span>
@@ -471,12 +468,12 @@
               <div class="download-card-title">Google Play</div>
             </div>
             <div class="download-card-status">
-              <span class="lang-tr">غير نشط بعد — قريبًا جدًا</span>
+              <span>غير نشط بعد — قريبًا جدًا</span>
               
               
             </div>
             <span class="download-tag tag-soon">
-              <span class="lang-tr">🛠️ قيد الإعداد</span>
+              <span>🛠️ قيد الإعداد</span>
               
               
             </span>
@@ -486,17 +483,17 @@
           <a href="https://msklabsdesk-backend.msklabs-org.workers.dev/dl/rekatsay/v1.3.2" download="RekatSay-v1.3.2.apk" target="_blank" rel="noopener noreferrer" class="download-card">
             <div class="download-card-header">
               <div class="download-card-icon">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" class="store-brand-icon" aria-label="Hızlı İndirme"><path d="M7 16.5H5.5a4.5 4.5 0 0 1-.8-8.93A5.5 5.5 0 0 1 15.3 6.1a4 4 0 0 1 3.2 7.83" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v8m0 0-3.5-3.5M12 17l3.5-3.5" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" class="store-brand-icon" aria-label="تحميل سريع"><path d="M7 16.5H5.5a4.5 4.5 0 0 1-.8-8.93A5.5 5.5 0 0 1 15.3 6.1a4 4 0 0 1 3.2 7.83" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v8m0 0-3.5-3.5M12 17l3.5-3.5" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </div>
-              <div class="download-card-title">Doğrudan İndir<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(Hızlı CDN - APK)</span></div>
+              <div class="download-card-title">تحميل مباشر<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(Hızlı CDN - APK)</span></div>
             </div>
             <div class="download-card-status">
-              <span class="lang-tr">النسخة العالمية لجميع الأجهزة</span>
+              <span>النسخة العالمية لجميع الأجهزة</span>
               
               
             </div>
             <span class="download-tag tag-active">
-              <span class="lang-tr">⚡ تنزيل مباشر</span>
+              <span>⚡ تنزيل مباشر</span>
               
               
             </span>
@@ -511,12 +508,12 @@
               <div class="download-card-title">Google Drive<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(Evrensel APK)</span></div>
             </div>
             <div class="download-card-status">
-              <span class="lang-tr">النسخة العالمية لجميع الأجهزة (Drive)</span>
+              <span>النسخة العالمية لجميع الأجهزة (Drive)</span>
               
               
             </div>
             <span class="download-tag tag-active">
-              <span class="lang-tr">⚡ تنزيل مباشر</span>
+              <span>⚡ تنزيل مباشر</span>
               
               
             </span>
@@ -531,12 +528,12 @@
               <div class="download-card-title">Google Drive<span style="display:block;font-size:0.74em;font-weight:500;opacity:0.8;line-height:1.15;margin-top:1px;">(ARM64 v8a APK)</span></div>
             </div>
             <div class="download-card-status">
-              <span class="lang-tr">نسخة صغيرة الحجم للأجهزة الحديثة (Drive)</span>
+              <span>نسخة صغيرة الحجم للأجهزة الحديثة (Drive)</span>
               
               
             </div>
             <span class="download-tag tag-active">
-              <span class="lang-tr">⚡ تنزيل مباشر</span>
+              <span>⚡ تنزيل مباشر</span>
               
               
             </span>
@@ -593,12 +590,17 @@
 
 
   <!-- Standart Alt Footer Menusu -->
-  <footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  
+<div class="app-lang-request-box" role="note">
+  <span>🌐 هل ترغب في نشر هذا التطبيق بلغتك؟ يمكنك إرسال طلب إلى فريق MSK Labs عبر صفحة الدعم والطلبات.</span>
+  <a href="/ar/destek.html" class="app-lang-req-btn">طلب لغة التطبيق →</a>
+</div>
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
   <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
     <a href="/ar/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">الرئيسية</a> |
     <a href="/ar/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">مفكرة رمضان</a> |
     <a href="/ar/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">المدونة</a> |
-    <a href="/ar/apps.html" class="active-nav-link" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">تطبيقاتنا</a> |
+    <a href="/ar/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">تطبيقاتنا</a> |
     <a href="/ar/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">من نحن</a> |
     <a href="/ar/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">من نحن بالتفصيل</a> |
     <a href="/ar/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">اتصل بنا</a>

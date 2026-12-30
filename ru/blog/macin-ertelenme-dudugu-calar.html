@@ -49,7 +49,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/global.css?v=55">
+  <link rel="stylesheet" href="/assets/css/global.css?v=57">
   <link rel="stylesheet" href="/assets/css/blog.css?v=55">
   <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
   <link rel="shortcut icon" href="/img/favicon.ico">
@@ -66,11 +66,9 @@
 <header class="site-header-sticky" data-static="true">
   <div class="header-sticky-container">
     <div class="header-top-row">
-      <div class="header-page-title" id="stickyHeaderTitle">
-        <span>✍️ BLOG</span>
-      </div>
+      <div class="header-page-title" id="stickyHeaderTitle"><span>✍️ БЛОГ</span></div>
       <div class="header-logo-center">
-        <a href="/ru/" title="MSK Labs Ana Sayfa">
+        <a href="/ru/" title="MSK Labs Главная">
           <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
           <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
         </a>
@@ -96,7 +94,7 @@
         <span class="nav-divider">|</span>
         <a href="/ru/ramazan/">Дневник Рамадана</a>
         <span class="nav-divider">|</span>
-        <a href="/ru/blog/" class="active-nav-link">Блог</a>
+        <a href="/ru/blog/" class="active-nav-link" aria-current="page">Блог</a>
         <span class="nav-divider">|</span>
         <a href="/ru/apps.html">Наши приложения</a>
         <span class="nav-divider">|</span>
@@ -111,7 +109,7 @@
   <div class="mobile-drawer-menu" id="mobileDrawerMenu">
     <a href="/ru/">🏠 Главная</a>
     <a href="/ru/ramazan/">🌙 Дневник Рамадана</a>
-    <a href="/ru/blog/" class="active-nav-link">✍️ Блог</a>
+    <a href="/ru/blog/" class="active-nav-link" aria-current="page">✍️ Блог</a>
     <a href="/ru/apps.html">📱 Наши приложения</a>
     <a href="/ru/about.html">ℹ️ О нас</a>
     <a href="/ru/destek.html">🎫 Поддержка</a>
@@ -123,16 +121,16 @@
   <main class="portfolio-container main-content-area">
 
     <div style="margin-bottom: 16px;">
-      <a href="/ru/blog/" style="display:inline-flex; align-items:center; gap:6px; text-decoration:none; font-weight:600; font-size:0.9rem; color:var(--primary-color, #0284c7);">← Tüm Blog Yazılarına Dön</a>
+      <a href="/ru/blog/" style="display:inline-flex; align-items:center; gap:6px; text-decoration:none; font-weight:600; font-size:0.9rem; color:var(--primary-color, #0284c7);">← Назад ко всем статьям</a>
     </div>
 
     <article class="static-page-card">
       <header style="margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color, #e2e8f0);">
         <div class="post-meta" style="margin-bottom: 0.75rem; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
-          <span class="post-tag">Güncel Analiz</span>
+          <span class="post-tag">Актуальный анализ</span>
           <div style="display:flex; flex-direction:column; align-items:flex-end; text-align:right; font-size:0.85rem; color:var(--text-muted, #64748b); line-height:1.35;">
-            <strong style="color:var(--text-main, #0f172a); font-weight:600;">MSK Labs GÜNCEL Değerlendirmesi</strong>
-            <time datetime="2026-10-01">1 Ekim 2026</time>
+            <strong style="color:var(--text-main, #0f172a); font-weight:600;">Актуальная оценка MSK Labs</strong>
+            <time datetime="2026-10-01">1 октября 2026</time>
           </div>
         </div>
         <h1 style="font-size: 1.85rem; font-weight: 800; margin: 0; color: var(--text-main, #0f172a);">Звучит свисток о переносе матча, и все продолжают с того же места</h1>
@@ -166,9 +164,7 @@
 <blockquote><strong>«Здесь важно не то, что мы организовали матч за Палестину, а то, что мы продолжаем делать для Палестины после того, как прозвучит свисток».</strong></blockquote>
 <blockquote>— Оценка GÜNCEL от MSK Labs</blockquote>
 <hr>
-<p><strong>Автор:</strong> Оценка GÜNCEL от MSK Labs, 1 октября 2026 г.</p>
-<hr>
-<blockquote><strong>Статистика (<code>RU</code>):</strong> Символы: 7030 | Слова: 949 | Строки: 24 | Абзацы: 22</blockquote></div>
+<p><strong>Автор:</strong> Оценка GÜNCEL от MSK Labs, 1 октября 2026 г.</p></div>
 
       <nav id="postPrevNextBox" style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
   <a href="/ru/blog/neden-ucretsiz.html" style="flex:1;padding:0.9rem 1rem;border:1px solid var(--border-color,#cbd5e1);border-radius:10px;text-decoration:none;color:inherit;background:var(--bg-surface,#fff);"><div style="font-size:0.75rem;opacity:0.7;margin-bottom:0.25rem;">← Предыдущая статья</div><div style="font-weight:700;">002: Почему бесплатно?</div></a>
@@ -183,7 +179,7 @@
   <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
     <a href="/ru/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Главная</a> |
     <a href="/ru/ramazan/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Дневник Рамадана</a> |
-    <a href="/ru/blog/" class="active-nav-link" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Блог</a> |
+    <a href="/ru/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;" class="active-nav-link" aria-current="page">Блог</a> |
     <a href="/ru/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Наши приложения</a> |
     <a href="/ru/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">О нас</a> |
     <a href="/ru/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Кто мы</a> |
