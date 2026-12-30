@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Проект перехода в лицей и университет без экзаменов (июль 2012 г.) | MSK Labs</title>
+  <meta name="description" content="Метки: Bizce · Проект · Образование/Обучение">
+  <script>!function(){var t=localStorage.getItem("user_theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"===t&&document.documentElement.setAttribute("data-theme","dark")}()</script>
+  <link rel="canonical" href="https://msklabs.org/ru/blog/meb-projesi-03-sinav-ve-kota.html">
+  <link rel="alternate" hreflang="ar" href="https://msklabs.org/ar/blog/meb-projesi-03-sinav-ve-kota.html">
+  <link rel="alternate" hreflang="de" href="https://msklabs.org/de/blog/meb-projesi-03-sinav-ve-kota.html">
+  <link rel="alternate" hreflang="en" href="https://msklabs.org/en/blog/meb-projesi-03-sinav-ve-kota.html">
+  <link rel="alternate" hreflang="es" href="https://msklabs.org/es/blog/meb-projesi-03-sinav-ve-kota.html">
+  <link rel="alternate" hreflang="fr" href="https://msklabs.org/fr/blog/meb-projesi-03-sinav-ve-kota.html">
+  <link rel="alternate" hreflang="id" href="https://msklabs.org/id/blog/meb-projesi-03-sinav-ve-kota.html">
+  <link rel="alternate" hreflang="ms" href="https://msklabs.org/ms/blog/meb-projesi-03-sinav-ve-kota.html">
+  <link rel="alternate" hreflang="ru" href="https://msklabs.org/ru/blog/meb-projesi-03-sinav-ve-kota.html">
+  <link rel="alternate" hreflang="tr" href="https://msklabs.org/tr/blog/meb-projesi-03-sinav-ve-kota.html">
+  <link rel="alternate" hreflang="x-default" href="https://msklabs.org/tr/blog/meb-projesi-03-sinav-ve-kota.html">
+  <meta property="og:title" content="Sınavsız Liseye ve Üniversiteye Geçiş Projesi — Bölüm 3: Öğrenci Sınavı, Dinamik Puanlama ve Kota Sistemi | MSK Labs">
+  <meta property="og:description" content="Öğrenci Sınavı, Dinamik Puanlama ve Kota Sistemi.">
+  <meta property="og:url" content="https://msklabs.org/blog/meb-projesi-03-sinav-ve-kota">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://msklabs.org/media/blog/bizce/005-meb-projesi-2012-03-sinav-ve-kota.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Sınavsız Liseye ve Üniversiteye Geçiş Projesi — Bölüm 3: Öğrenci Sınavı, Dinamik Puanlama ve Kota Sistemi (Temmuz 2012)",
+      "datePublished": "2026-10-12",
+      "author": {
+          "@type": "Person",
+          "name": "Mustafa Salih"
+      },
+      "publisher": {
+          "@type": "Organization",
+          "name": "MSK Labs",
+          "logo": {
+              "@type": "ImageObject",
+              "url": "https://msklabs.org/img/MSKLabsLogo.svg"
+          }
+      },
+      "mainEntityOfPage": "https://msklabs.org/blog/meb-projesi-03-sinav-ve-kota",
+      "description": "Öğrenci Sınavı, Dinamik Puanlama ve Kota Sistemi: Kademe geçme, geçer (50) ve yeter (80) not, dinamik soru puanlaması ve 8 hak kotası.",
+      "image": "https://msklabs.org/media/blog/bizce/005-meb-projesi-2012-03-sinav-ve-kota.webp"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/global.css?v=55">
+  <link rel="stylesheet" href="/assets/css/blog.css?v=55">
+  <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
+  <link rel="shortcut icon" href="/img/favicon.ico">
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/analytics.js"></script>
+    <meta name="google-adsense-account" content="ca-pub-2352990136419931">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2352990136419931" crossorigin="anonymous"></script>
+  <script src="/assets/js/yandex-ads.js?v=5" defer></script>
+  <link rel="stylesheet" href="/assets/css/lang-switcher.css?v=1">
+  <script src="/assets/js/lang-cookie.js?v=1" defer></script>
+</head>
+<body class="lang-ru">
+
+<header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle">
+        <span>✍️ BLOG</span>
+      </div>
+      <div class="header-logo-center">
+        <a href="/ru/" title="MSK Labs Ana Sayfa">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher" style="display:inline-flex;align-items:center;">
+          <details class="msk-lang-dd" aria-label="Выбрать язык">
+          <summary title="Выбрать язык">RU ▾</summary>
+          <div class="msk-lang-dd-list"><a href="/ar/blog/meb-projesi-03-sinav-ve-kota.html" data-msk-lang="ar" hreflang="ar" lang="ar"><span>العربية</span><span class="code">AR</span></a><a href="/de/blog/meb-projesi-03-sinav-ve-kota.html" data-msk-lang="de" hreflang="de" lang="de"><span>Deutsch</span><span class="code">DE</span></a><a href="/en/blog/meb-projesi-03-sinav-ve-kota.html" data-msk-lang="en" hreflang="en" lang="en"><span>English</span><span class="code">EN</span></a><a href="/es/blog/meb-projesi-03-sinav-ve-kota.html" data-msk-lang="es" hreflang="es" lang="es"><span>Español</span><span class="code">ES</span></a><a href="/fr/blog/meb-projesi-03-sinav-ve-kota.html" data-msk-lang="fr" hreflang="fr" lang="fr"><span>Français</span><span class="code">FR</span></a><a href="/id/blog/meb-projesi-03-sinav-ve-kota.html" data-msk-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span><span class="code">ID</span></a><a href="/ms/blog/meb-projesi-03-sinav-ve-kota.html" data-msk-lang="ms" hreflang="ms" lang="ms"><span>Bahasa Melayu</span><span class="code">MS</span></a><a href="/ru/blog/meb-projesi-03-sinav-ve-kota.html" data-msk-lang="ru" hreflang="ru" lang="ru" aria-current="true"><span>Русский</span><span class="code">RU</span></a><a href="/tr/blog/meb-projesi-03-sinav-ve-kota.html" data-msk-lang="tr" hreflang="tr" lang="tr"><span>Türkçe</span><span class="code">TR</span></a></div>
+        </details>
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Сменить тему">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Открыть/закрыть меню" onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/ru/">Главная</a>
+        <span class="nav-divider">|</span>
+        <a href="/ru/ramazan/">Дневник Рамадана</a>
+        <span class="nav-divider">|</span>
+        <a href="/ru/blog/" class="active-nav-link">Блог</a>
+        <span class="nav-divider">|</span>
+        <a href="/ru/apps.html">Наши приложения</a>
+        <span class="nav-divider">|</span>
+        <a href="/ru/about.html">О нас</a>
+        <span class="nav-divider">|</span>
+        <a href="/ru/destek.html">Поддержка</a>
+        <span class="nav-divider">|</span>
+        <a href="/ru/contact.html">Контакты</a>
+      </nav>
+    </div>
+  </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/ru/">🏠 Главная</a>
+    <a href="/ru/ramazan/">🌙 Дневник Рамадана</a>
+    <a href="/ru/blog/" class="active-nav-link">✍️ Блог</a>
+    <a href="/ru/apps.html">📱 Наши приложения</a>
+    <a href="/ru/about.html">ℹ️ О нас</a>
+    <a href="/ru/destek.html">🎫 Поддержка</a>
+    <a href="/ru/contact.html">📞 Контакты</a>
+  </div>
+</header>
+
+<div class="layout-wrapper">
+  <main class="portfolio-container main-content-area">
+
+    <div style="margin-bottom: 16px;">
+      <a href="/ru/blog/" style="display:inline-flex; align-items:center; gap:6px; text-decoration:none; font-weight:600; font-size:0.9rem; color:var(--primary-color, #0284c7);">← Tüm Blog Yazılarına Dön</a>
+    </div>
+
+    <article class="static-page-card">
+      <header style="margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color, #e2e8f0);">
+        <div class="post-meta" style="margin-bottom: 0.75rem; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+          <span class="post-tag">Eğitim Projesi · Bölüm 3/6</span>
+          <div style="display:flex; flex-direction:column; align-items:flex-end; text-align:right; font-size:0.85rem; color:var(--text-muted, #64748b); line-height:1.35;">
+            <strong style="color:var(--text-main, #0f172a); font-weight:600;">Mustafa Salih</strong>
+            <time datetime="2026-10-12">12 Ekim 2026</time>
+          </div>
+        </div>
+        <h1 style="font-size: 1.55rem; font-weight: 800; margin: 0 0 0.4rem 0; color: var(--text-main, #0f172a);">Проект перехода в лицей и университет без экзаменов (июль 2012 г.)</h1>
+        <p style="font-size: 1.05rem; font-weight: 600; color: var(--text-muted, #475569); margin: 0;">Bölüm 3 - Öğrenci Sınavı, Dinamik Puanlama ve Kota Sistemi</p>
+      </header>
+
+      <figure style="margin: 0 0 1.5rem 0; text-align: center;">
+        <img src="/media/blog/bizce/005-meb-projesi-2012-03-sinav-ve-kota.webp" alt="Öğrenci Sınavı, Dinamik Puanlama ve Kota Sistemi" style="width: 100%; max-height: 380px; object-fit: cover; border-radius: 14px;" loading="lazy">
+      </figure>
+
+      <div id="readContent"><h3>Часть 3 - Экзамен ученика, динамическая оценка и система квот</h3>
+<p><strong>Метки:</strong> <code>Bizce</code> · <code>Проект</code> · <code>Образование/Обучение</code></p>
+<p><strong>Прохождение ступени</strong></p>
+<p>В процессе прохождения ступени ученик больше не ждёт даты контрольной от учителя, конца семестра или конца года. Он записывается в экзаменационные центры MEB, работающие в закрытой, не подключённой к интернету сети (интранет или аналогичная защищённая сеть); при наличии мест он может сдать экзамен на компьютере сразу в момент обращения. Как только он решает постепенно оцениваемые задания и преодолевает порог, он переходит на следующую ступень. Такая гибкость может расслабить некоторых учеников, но многих подталкивает к более серьёзной ответственности. Кроме того, благодаря ступенчатому обучению освободившиеся кабинеты в существующих школах (особенно в центральных) можно превратить в залы для самостоятельной подготовки, чтобы ученик мог спокойно выполнять свой учебный план прямо в школе между уроками.</p>
+<p><strong>Проходной (50) и достаточный (80) балл — окончание школы (аттестат)</strong></p>
+<p>Для поступления в вуз требуется не менее <strong>80 (достаточно)</strong> баллов по обязательным профильным предметам (группа A) и не менее <strong>50 (проходной)</strong> баллов по остальным базовым предметам (группа B) до установленной MEB обязательной ступени. Таким образом, молодой человек, не планирующий поступать в университет, получает аттестат лицея, набрав минимум 50 баллов на каждой обязательной ступени MEB, и освобождается от продвинутых ступеней. Конечно, найдутся молодые люди, которые нацелятся лишь на 50 и рано направятся в собственное дело — например, в сельское хозяйство, ведение домашнего хозяйства или частный сектор. Насильно вмешиваться в выбор людей нельзя.</p>
+<p>Однако чтобы показать разницу между обучающимся и необучающимся даже в собственном деле, проводятся просветительские семинары. На них на примерах из реальной жизни сравниваются способы работы, затраты времени, порядок процессов и проблемы с качеством продукции у людей с профильным образованием и у тех, кто работает лишь по традиционным привычкам рынка; так практическая эффективность обучения становится наглядной. К непосетившим санкции применять не требуется.</p>
+<p><strong>Склонность ученика и смена направления</strong></p>
+<p>Ученик гуманитарной направленности может сдать точные предметы на 50 и сосредоточиться на своей основной области. А что, если в 10-м классе или даже после окончания лицея он передумает? Не подавая никому заявлений и не спрашивая разрешений, он готовится по нужным предметам и снова сдаёт соответствующие ступенчатые экзамены (для выпускников — например, после 3 бесплатных попыток за небольшую плату в двойном размере стандартного тарифа); новый результат автоматически заносится в запись предметного балла для выбора вуза. Поскольку система уже с 9-го класса чётко анализирует уровень ученика, он заранее видит, насколько близок к тому или иному факультету. В нынешней системе ученик с низким баллом аттестата не может улучшить его, несмотря на неравенство; здесь же у него есть возможность развиваться по собственной воле и в удобное время.</p>
+<p><strong>Устранение риска пропустить экзамен и различия учителей в оценивании</strong></p>
+<p>Эпоха потери единственного экзаменационного шанса (YKS, LGS) из-за болезни, семейных обстоятельств или транспортных сбоев заканчивается; за исключением периода ожидания, ученик сдаёт экзамен в тот день, когда чувствует себя готовым. Исчезает и пропасть между вопросами и устными оценками двух учителей одной школы. Больше нет ситуации, когда один учитель составляет сбалансированные задания, а другой ущемляет учеников словами <em>«кто решит сложное, тот и лёгкое сделает»</em>. Например, ученик с ограниченными математическими способностями легко решает базовые задания вроде подстановки в многочлен или определения его степени, но застревает на сложных шагах вроде деления многочленов; при сбалансированном измерении от базового к продвинутому он хотя бы отвечает на основные вопросы и оценивается последовательнее. <strong>А главное — будет окончательно и справедливо положен конец 100 баллам, которые в последнее время из желания угодить раздают ученикам в частных школах.</strong> Говоря прямо, право оценивания — за редким исключением — превратилось в невидимую палку в руках учителя. Когда эта палка исчезнет, класс станет местом для тех, кто действительно хочет учиться, а не для тех, кого согнала перекличка; и учитель будет не надзирателем, а образцовым человеком, передающим знания и уважаемым исключительно за компетентность, без страха перед оценками.</p>
+<p><strong>Подготовка экзаменационных вопросов и динамический балл</strong></p>
+<p>Система опирается на двухкомпонентный банк вопросов: открытый тренировочный фонд и закрытый экзаменационный фонд, доступный только из экзаменационных центров. Выучить наизусть десятки тысяч вопросов по одной ступени одного предмета практически невозможно; вместо борьбы с вероятностями через подготовительные курсы или центры самостоятельной подготовки главное — защищать закрытую сеть. В открытом тренировочном фонде действует <strong>постепенная (прогрессивная)</strong> система: по мере решения простых задач уровень сессии повышается; если на сложном месте доля успехов падает, система для укрепления базы опускает ученика на ступень ниже, либо он сам может выбрать закрепление на более низком уровне. Вопросы готовят учителя MEB и одобряет комиссия. Их баллы <strong>динамичны</strong>: чем выше доля правильных ответов, тем балл ниже; чем ниже — тем выше. Изменение удерживается в пределах 1–3 баллов из 100, либо вопросы сначала набирают просмотры в открытом фонде и переходят в экзаменационный с устоявшимся баллом.</p>
+<p>Учителям, присылающим вопросы в фонд MEB, число использований их вопросов на экзаменах сообщают с намеренной задержкой в 3, 6 или 12 месяцев (из-за риска передачи знакомым ученикам); вводится дневная/месячная квота отправки, а в зависимости от оценок и уровня балла вопроса выплачивается дополнительный доход.</p>
+<p><strong>Квоты сдачи экзамена (8 попыток, пауза 3–5 дней)</strong></p>
+<p>Ученик сдаёт одну и ту же ступень <strong>8 раз бесплатно</strong> (это число можно изменить; таков наш проект); чтобы предотвратить повторную попытку на следующий день по памяти и загрузку центров, между двумя экзаменами выдерживается пауза минимум <strong>3 или 5 дней</strong>. После 8 попыток взимается небольшая плата (например, цена одного симита). Учитывая, что сегодня ученик вынужден платить за один общий экзамен сумму, равную ста симитам, эта малая плата после 8 бесплатных попыток — не неравенство, а разумная мера для эффективного использования системы, помогающая ученику, который не хочет доплачивать и верно оценивает процедуру проверки знаний, осознаннее использовать бесплатные попытки.</p>
+<hr>
+<p><strong>Автор:</strong> Мустафа Салих, 12 октября 2026 г.</p>
+<hr>
+<blockquote><strong>Статистика (<code>RU</code>):</strong> Символы: 6491 | Слова: 889 | Строки: 16 | Абзацы: 8</blockquote></div>
+
+      <nav id="postSeriesBox" class="post-series-box" aria-label="Yazı Dizisi" style="margin-top: 2rem; padding: 1.25rem; background: var(--bg-surface, #f8fafc); border: 1px solid var(--border-color, #e2e8f0); border-radius: 12px;">
+        <h4 style="margin: 0 0 0.85rem 0; font-size: 1rem; font-weight: 700; color: var(--text-main, #0f172a);">📚 Yazı Dizisi: Sınavsız Liseye ve Üniversiteye Geçiş Projesi (6 Bölüm)</h4>
+        <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem;">
+          <li style="padding: 0.6rem 0.85rem; border-radius: 8px;"><a href="/ru/blog/meb-projesi-01-giris.html" style="color: var(--bizce-primary, #0284c7); font-weight: 600; text-decoration: none; display: block;">1. Bölüm 1 — Giriş: Neden Yazıldı, Neden Duyulmadı?</a></li>
+          <li style="padding: 0.6rem 0.85rem; border-radius: 8px;"><a href="/ru/blog/meb-projesi-02-kademeli-egitim.html" style="color: var(--bizce-primary, #0284c7); font-weight: 600; text-decoration: none; display: block;">2. Bölüm 2 — Kademeli Eğitim ve Ders Grupları</a></li>
+          <li style="padding: 0.65rem 0.85rem; border-radius: 8px; background: var(--bg-card, #ffffff); border: 1px solid var(--bizce-primary, #0284c7); display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+            <span style="font-weight: 700; color: var(--text-main, #0f172a);">3. Bölüm 3 — Öğrenci Sınavı, Dinamik Puanlama ve Kota Sistemi</span>
+            <span style="font-size: 0.78rem; font-weight: 600; color: var(--bizce-primary, #0284c7); background: rgba(2, 132, 199, 0.1); padding: 0.2rem 0.6rem; border-radius: 999px; white-space: nowrap;">(Şu an bu yazıyı okuyorsunuz)</span>
+          </li>
+          <li style="padding: 0.6rem 0.85rem; border-radius: 8px;"><a href="/ru/blog/meb-projesi-04-sinav-merkezleri.html" style="color: var(--bizce-primary, #0284c7); font-weight: 600; text-decoration: none; display: block;">4. Bölüm 4 — Bağımsız Sınav Merkezleri</a></li>
+          <li style="padding: 0.6rem 0.85rem; border-radius: 8px;"><a href="/ru/blog/meb-projesi-05-universite-gecis.html" style="color: var(--bizce-primary, #0284c7); font-weight: 600; text-decoration: none; display: block;">5. Bölüm 5 — Üniversiteye Geçiş, Puanlama ve 4 Aşamalı Averaj Sistemi</a></li>
+          <li style="padding: 0.6rem 0.85rem; border-radius: 8px;"><a href="/ru/blog/meb-projesi-06-ogretmen-ve-denetleme.html" style="color: var(--bizce-primary, #0284c7); font-weight: 600; text-decoration: none; display: block;">6. Bölüm 6 — Öğretmenin Rolü, Uzmanlık Basamakları ve Denetleme</a></li>
+        </ul>
+      </nav>
+
+      <nav id="postPrevNextBox" style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+  <a href="/ru/blog/meb-projesi-02-kademeli-egitim.html" style="flex:1;padding:0.9rem 1rem;border:1px solid var(--border-color,#cbd5e1);border-radius:10px;text-decoration:none;color:inherit;background:var(--bg-surface,#fff);"><div style="font-size:0.75rem;opacity:0.7;margin-bottom:0.25rem;">← Предыдущая статья</div><div style="font-weight:700;">Проект перехода в лицей и университет без экзаменов (июль 2012 г.)</div></a>
+  <a href="/ru/blog/meb-projesi-04-sinav-merkezleri.html" style="flex:1;padding:0.9rem 1rem;border:1px solid var(--border-color,#cbd5e1);border-radius:10px;text-decoration:none;color:inherit;background:var(--bg-surface,#fff);"><div style="font-size:0.75rem;opacity:0.7;margin-bottom:0.25rem;">Следующая статья →</div><div style="font-weight:700;">Проект перехода в лицей и университет без экзаменов (июль 2012 г.)</div></a>
+</nav>
+    </article>
+
+  </main>
+</div>
+
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/ru/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Главная</a> |
+    <a href="/ru/blog/" class="active-nav-link" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Блог</a> |
+    <a href="/ru/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Наши приложения</a> |
+    <a href="/ru/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">О нас</a> |
+    <a href="/ru/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Кто мы</a> |
+    <a href="/ru/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Контакты</a>
+  </div>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/ru/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Витрина</a> |
+    <a href="/ru/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Поддержка</a> |
+    <a href="/ru/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Частые вопросы</a> |
+    <a href="/ru/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Конфиденциальность</a> |
+    <a href="/ru/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Политика cookie</a> |
+    <a href="/ru/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Защита данных</a> |
+    <a href="/ru/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Условия использования</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. Все права защищены.
+  </p>
+</footer>
+
+<script src="/assets/js/layout.js?v=20261208_01" defer></script>
+</body>
+</html>

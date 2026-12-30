@@ -267,18 +267,32 @@
 }
 
 @media (max-width: 720px) {
+  .rmz-topbar {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .rmz-heading {
+    font-size: 1.06rem;
+  }
   .rmz-tabs-row {
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
+    margin-bottom: 10px;
   }
   .rmz-tabs {
     width: 100%;
     border-bottom: 1px solid var(--rmz-border);
+    padding-inline-start: 2px;
+  }
+  .rmz-tab {
+    padding: 6px 8px 5px;
+    font-size: 0.72rem;
   }
   .rmz-share-icons {
     width: 100%;
-    justify-content: flex-end;
+    justify-content: center;
+    gap: 8px;
     padding: 2px 0 6px;
   }
 }
@@ -421,6 +435,14 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .rmz-toolbar-left,
+  .rmz-toolbar-center,
+  .rmz-toolbar-right {
+    justify-content: center;
+    gap: 5px;
   }
 }
 

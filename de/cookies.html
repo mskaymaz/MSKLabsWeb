@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookie-Richtlinie und Präferenzverwaltung | MSK Labs</title>
+  <meta name="description" content="Cookie-Richtlinie, lokale Speichertechnologien und Grundsätze der Cookie-Präferenzverwaltung für die Webplattform von MSK Labs.">
+  <script>!function(){var t=localStorage.getItem("user_theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"===t&&document.documentElement.setAttribute("data-theme","dark")}()</script>
+  <link rel="canonical" href="https://msklabs.org/de/cookies.html">
+  <link rel="alternate" hreflang="ar" href="https://msklabs.org/ar/cookies.html">
+  <link rel="alternate" hreflang="de" href="https://msklabs.org/de/cookies.html">
+  <link rel="alternate" hreflang="en" href="https://msklabs.org/en/cookies.html">
+  <link rel="alternate" hreflang="es" href="https://msklabs.org/es/cookies.html">
+  <link rel="alternate" hreflang="fr" href="https://msklabs.org/fr/cookies.html">
+  <link rel="alternate" hreflang="id" href="https://msklabs.org/id/cookies.html">
+  <link rel="alternate" hreflang="ms" href="https://msklabs.org/ms/cookies.html">
+  <link rel="alternate" hreflang="ru" href="https://msklabs.org/ru/cookies.html">
+  <link rel="alternate" hreflang="tr" href="https://msklabs.org/tr/cookies.html">
+  <link rel="alternate" hreflang="x-default" href="https://msklabs.org/tr/cookies.html">
+  <meta property="og:title" content="Cookie-Richtlinie und Präferenzverwaltung | MSK Labs">
+  <meta property="og:description" content="Cookie-Richtlinie, lokale Speichertechnologien und Grundsätze der Cookie-Präferenzverwaltung für die Webplattform von MSK Labs.">
+  <meta property="og:url" content="https://msklabs.org/cookies">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://msklabs.org/img/MSKLabsLogo.svg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/global.css?v=31">
+
+  <link rel="icon" type="image/png" href="img/favicon-96x96.png" sizes="96x96">
+  <link rel="shortcut icon" href="img/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/analytics.js"></script>
+
+  <style>
+    /* 2pt Küçültülmüş Tipografi ve Kurumsal Düzen */
+    .legal-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 10px 16px;
+      background: var(--bg-card, #ffffff);
+      border: 1px solid var(--border-color, #cbd5e1);
+      border-radius: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted, #64748b);
+    }
+    .print-btn {
+      background: transparent;
+      border: 1px solid var(--border-color, #cbd5e1);
+      color: var(--text-main, #0f172a);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.80rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .print-btn:hover {
+      border-color: var(--primary-color, #0284c7);
+      color: var(--primary-color, #0284c7);
+    }
+    .open-pref-btn {
+      background: var(--primary-color, #0284c7);
+      border: 1px solid var(--primary-color, #0284c7);
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.80rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .open-pref-btn:hover {
+      opacity: 0.92;
+    }
+    .legal-content h2 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main, #0f172a);
+      margin: 28px 0 10px 0;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-color, #f1f5f9);
+    }
+    .legal-content h2:first-of-type {
+      margin-top: 0;
+    }
+    .legal-content h3 {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-main, #1e293b);
+      margin: 18px 0 6px 0;
+    }
+    .legal-content p, .legal-content li {
+      font-size: 0.86rem;
+      line-height: 1.68;
+      color: var(--text-main, #334155);
+    }
+    .legal-content ul, .legal-content ol {
+      padding-left: 22px;
+      margin: 10px 0 16px 0;
+    }
+    .legal-content li {
+      margin-bottom: 8px;
+    }
+    .cookie-highlight-box {
+      background: rgba(2, 132, 199, 0.05);
+      border-left: 4px solid var(--primary-color, #0284c7);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 16px 0 24px 0;
+    }
+    .cookie-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px 0;
+      font-size: 0.82rem;
+    }
+    .cookie-table th, .cookie-table td {
+      border: 1px solid var(--border-color, #cbd5e1);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .cookie-table th {
+      background: var(--bg-surface, #f1f5f9);
+      color: var(--text-main, #0f172a);
+      font-weight: 700;
+    }
+    .legal-footer-meta {
+      margin-top: 36px;
+      padding: 14px 18px;
+      background: var(--bg-surface, #f1f5f9);
+      border: 1px solid var(--border-color, #e2e8f0);
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted, #64748b);
+      line-height: 1.55;
+    }
+    .legal-footer-meta strong {
+      color: var(--text-main, #0f172a);
+    }
+    @media (max-width: 768px) {
+      .cookie-table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+    @media print {
+      .site-header-sticky, .site-footer, .desktop-ad, .print-btn, .infeed-ad-container, .legal-meta-bar, .open-pref-btn {
+        display: none !important;
+      }
+      .layout-wrapper, .portfolio-container {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .static-page-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/css/lang-switcher.css?v=1">
+  <script src="/assets/js/lang-cookie.js?v=1" defer></script>
+</head>
+<body class="lang-de">
+
+<header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle">
+        <span>🍪 ÇEREZ POLİTİKASI</span>
+      </div>
+      <div class="header-logo-center">
+        <a href="/de/" title="MSK Labs Ana Sayfa">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher" style="display:inline-flex;align-items:center;">
+          <details class="msk-lang-dd" aria-label="Sprache wählen">
+          <summary title="Sprache wählen">DE ▾</summary>
+          <div class="msk-lang-dd-list"><a href="/ar/cookies.html" data-msk-lang="ar" hreflang="ar" lang="ar"><span>العربية</span><span class="code">AR</span></a><a href="/de/cookies.html" data-msk-lang="de" hreflang="de" lang="de" aria-current="true"><span>Deutsch</span><span class="code">DE</span></a><a href="/en/cookies.html" data-msk-lang="en" hreflang="en" lang="en"><span>English</span><span class="code">EN</span></a><a href="/es/cookies.html" data-msk-lang="es" hreflang="es" lang="es"><span>Español</span><span class="code">ES</span></a><a href="/fr/cookies.html" data-msk-lang="fr" hreflang="fr" lang="fr"><span>Français</span><span class="code">FR</span></a><a href="/id/cookies.html" data-msk-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span><span class="code">ID</span></a><a href="/ms/cookies.html" data-msk-lang="ms" hreflang="ms" lang="ms"><span>Bahasa Melayu</span><span class="code">MS</span></a><a href="/ru/cookies.html" data-msk-lang="ru" hreflang="ru" lang="ru"><span>Русский</span><span class="code">RU</span></a><a href="/tr/cookies.html" data-msk-lang="tr" hreflang="tr" lang="tr"><span>Türkçe</span><span class="code">TR</span></a></div>
+        </details>
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Design wechseln">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Menü öffnen/schließen" onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/de/">Startseite</a>
+        <span class="nav-divider">|</span>
+        <a href="/de/ramazan/">Ramadan-Tagebuch</a>
+        <span class="nav-divider">|</span>
+        <a href="/de/blog/">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/de/apps.html">Unsere Apps</a>
+        <span class="nav-divider">|</span>
+        <a href="/de/about.html">Über uns</a>
+        <span class="nav-divider">|</span>
+        <a href="/de/destek.html">Support</a>
+        <span class="nav-divider">|</span>
+        <a href="/de/contact.html">Kontakt</a>
+      </nav>
+    </div>
+  </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/de/">🏠 Startseite</a>
+    <a href="/de/ramazan/">🌙 Ramadan-Tagebuch</a>
+    <a href="/de/blog/">✍️ Blog</a>
+    <a href="/de/apps.html">📱 Unsere Apps</a>
+    <a href="/de/about.html">ℹ️ Über uns</a>
+    <a href="/de/destek.html">🎫 Support</a>
+    <a href="/de/contact.html">📞 Kontakt</a>
+  </div>
+</header>
+
+<div class="layout-wrapper">
+
+  
+
+  <main class="portfolio-container">
+
+    <h1 class="page-title">
+      <span class="lang-tr">Cookie-Richtlinie</span>
+      
+      
+    </h1>
+
+    <div class="legal-meta-bar">
+      <div>
+        <span>🍪 </span>
+        <strong class="lang-tr">Şeffaf Çerez ve Tercih Yönetimi</strong>
+        
+        
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" onclick="if(typeof window.mskOpenCookieSettings==='function'){window.mskOpenCookieSettings();}else{alert('Çerez ayar paneli yükleniyor...');}" class="open-pref-btn" aria-label="Çerez Ayarları">
+          ⚙️ <span class="lang-tr">Çerez Ayarları</span>
+        </button>
+        <button type="button" onclick="window.print()" class="print-btn" aria-label="Yazdır">
+          🖨️ <span class="lang-tr">PDF / Yazdır</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="static-page-card legal-content">
+      <h2 style="font-size:1.35rem; font-weight:700; color:var(--text-main, #0f172a); margin-bottom:16px;">MSK Labs — Cookie-Richtlinie und Präferenzverwaltung (Entwurf)</h2>
+
+      <div class="legal-highlight-box" style="margin:16px 0; padding:14px 18px; border-radius:10px; background:var(--bg-surface, #f1f5f9); color:var(--text-main, #0f172a); border-left:4px solid var(--primary-color, #0284c7);"><p style="margin:0; line-height:1.7;"><strong>Belge Niteliği:</strong> Çevrim İçi Çerezler, Yerel Depolama (Local Storage) Teknolojileri ve Tercih Yönetimi Aydınlatma Metni  <br><strong>Kapsam:</strong> <code>msklabs.org</code> İnternet Sitesi ve Bağlı Tüm Web Alt Alan Adları</p></div>
+
+      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
+
+      <h2>🍪 Kern unserer Cookie-Richtlinie und unser Grundprinzip</h2>
+
+      <p>MSK Labs respektiert die Privatsphäre und Datensouveränität der Nutzer in höchstem Maße.</p>
+
+      <p>Mobil, Masaüstü ve Web yazılımlarımızda  <strong>hiçbir şekilde çerez veya çevrim içi izleme mekanizması kullanılmaz; bu uygulamalar tamamen yerel cihazınızda çalışır.</strong></p>
+
+      <p><code>msklabs.org</code> web sitemizde ise çerezler; yalnızca sitenin güvenli ve düzgün çalışmasını sağlamak, tercihlerinizi (tema ve dil) hatırlamak ve açık rıza vermeniz halinde ziyaret istatistiklerini anonim olarak ölçmek ve bağımsız yazılım geliştirme faaliyetlerimizi ücretsiz sürdürmek amacıyla sınırlı olarak kullanılır. <strong>Kişisel kimliğinizi doğrudan belirten veriler çerezlerde asla depolanmaz ve üçüncü şahıslarla paylaşılmaz ve satılmaz.</strong></p>
+
+      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
+
+      <h2>Artikel 1 — Was ist ein Cookie?</h2>
+
+      <p>Cookies sind sehr kleine Textdateien, meist bestehend aus Buchstaben und Ziffern, die Ihr Browser beim Besuch einer Website auf Ihrem Gerät speichert.</p>
+
+      <p>Cookies ermöglichen es der Website, Sie bei Ihrem nächsten Besuch wiederzuerkennen, Ihre Oberflächeneinstellungen (gewählte Sprache oder Dunkelmodus) beizubehalten und Ihre Vorgänge beim Navigieren unterbrechungsfrei fortzusetzen. Cookies enthalten für sich allein keine persönlichen Identitätsdaten wie Vorname, Nachname, Telefonnummer oder Adresse.</p>
+
+      <p>Çerezler ve çalışma prensipleri hakkında daha ayrıntılı bağımsız bilgiye <a href="https://www.aboutcookies.org" style="color:var(--primary-color, #0284c7); font-weight:600;" target="_blank" rel="noopener noreferrer">www.aboutcookies.org</a> ve <a href="https://www.allaboutcookies.org" style="color:var(--primary-color, #0284c7); font-weight:600;" target="_blank" rel="noopener noreferrer">www.allaboutcookies.org</a> adreslerinden ulaşabilirsiniz.</p>
+
+      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
+
+      <h2>Artikel 2 — Arten von Cookies und Nutzungsdauer</h2>
+
+      <p>Die auf unserer Website verwendeten Cookies gliedern sich nach Dauer und Anbieter in folgende Kategorien:</p>
+
+      <h3>A) Nach Nutzungsdauer:</h3>
+
+      <ul><li><strong>Oturum Çerezleri:</strong> Web sitesini ziyaretiniz süresince geçerli olan geçici çerezlerdir. Tarayıcınızı kapattığınız anda otomatik olarak silinirler.</li><li><strong>Kalıcı Çerezler:</strong> Tercihlerinizin hatırlanması için cihazınızda belirli bir son kullanma tarihine kadar saklanan çerezlerdir. Süreleri dolduğunda veya kullanıcı tarafından silindiğinde ortadan kalkar.</li></ul>
+
+      <h3>B) Nach Anbieter:</h3>
+
+      <ul><li><strong>Birinci Taraf Çerezler :</strong> Doğrudan MSK Labs (<code>msklabs.org</code>) tarafından yerleştirilen, site güvenliği ve arayüz tercihlerini yöneten çerezlerdir.</li><li><strong>Üçüncü Taraf Çerezler:</strong> Web sitemizde kullanılan onaylı harici servis sağlayıcıları (güvenlik sağlayıcımız Cloudflare ve reklam servisi Google AdSense) tarafından yerleştirilen çerezlerdir.</li></ul>
+
+      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
+
+      <h2>Artikel 3 — Unsere Cookie-Klassifizierung nach Verwendungszweck</h2>
+
+      <p>Die auf unserer Website eingesetzten Cookies und lokalen Speicherschlüssel sind nach Verwendungszweck in drei Hauptgruppen gegliedert:</p>
+
+      <h3>1. Notwendige und funktionale Cookies (Strictly Necessary):</h3>
+
+      <p>Diese Cookies sind technisch erforderlich, damit unsere Website sicher und stabil funktioniert, Seitenwechsel gewährleistet sind und grundlegende Nutzereinstellungen gespeichert bleiben. Bei Deaktivierung funktionieren einige Funktionen der Website möglicherweise nicht.</p>
+
+      <ul><li><strong>user_theme (localStorage):</strong> Arayüz temasını (Açık Mod / Gece Modu) hatırlar.</li><li><strong>user_lang (localStorage):</strong> Seçtiğiniz dili (TR, EN, AR) hatırlar ve dil sürekliliği sağlar.</li><li><strong>msk_cookie_consent (localStorage):</strong> Çerez onay ve tercih ayarlarınızı saklar.</li></ul>
+
+      <h3>2. Leistungs- und Analyse-Cookies (Analytics – Optional):</h3>
+
+      <p>Ziyaretçilerimizin sitemizi nasıl kullandığını, hangi sayfaların daha çok görüntülendiğini ve olası sistem hatalarını anonim olarak tespit etmemize yardımcı olur. Toplanan tüm istatistiki veriler kimliksizleştirilmiştir. <strong>Yalnızca çerez tercih merkezinden açık rıza vermeniz halinde etkinleştirilir.</strong></p>
+
+      <h3>3. Targeting- und Werbe-Cookies (Advertising – Optional):</h3>
+
+      <p>Bağımsız yazılım geliştirme projelerimizi ve ücretsiz indirme servislerimizi sürdürebilmek amacıyla sitemizde onaylı Google reklamları (Google AdSense) yayınlanabilir. Google, web sitemizi ve internetteki diğer siteleri geçmiş ziyaretlerinize dayanarak size uygun içerikler sunmak için çerezlerden faydalanabilir. <strong>Yalnızca açık rıza vermeniz durumunda etkinleşir.</strong></p>
+
+      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
+
+      <h2>Artikel 4 — Verwaltung und Kontrolle der Cookie-Präferenzen</h2>
+
+      <p>Die Verwaltung Ihrer Cookie-Präferenzen liegt vollständig in Ihrer Hand:</p>
+
+      <h3>A) Verwaltung über das MSK Labs Cookie-Präferenzpanel:</h3>
+
+      <p>Über das Cookie-Hinweispanel, das beim ersten Besuch unserer Website unten auf dem Bildschirm erscheint:</p>
+
+      <ul><li><strong>"Hepsini kabul et"</strong> butonuyla tüm kategorileri etkinleştirebilir,</li><li><strong>"Hepsini reddet"</strong> butonuyla zorunlu olmayan tüm analitik ve reklam çerezlerini tek tıkla engelleyebilir,</li><li><strong>"⚙ Ayarlar"</strong> butonu ile dilediğiniz kategoriyi bağımsız olarak açıp kapatabilirsiniz.</li><li>Wenn Sie Ihre Präferenzen später ändern möchten, können Sie das Panel jederzeit über den Link „Cookie-Hinweis“ am Seitenende erneut öffnen.</li></ul>
+
+      <h3>B) Cookie-Kontrolle über Browsereinstellungen:</h3>
+
+      <p>In den Einstellungen Ihres Internetbrowsers können Sie Cookies jederzeit löschen, blockieren oder Warnungen aktivieren:</p>
+
+      <ul><li><strong>Google Chrome:</strong> <a href="https://support.google.com/chrome/answer/95647" style="color:var(--primary-color, #0284c7); font-weight:600;" target="_blank" rel="noopener noreferrer">Chrome Çerez Yönetimi</a></li><li><strong>Mozilla Firefox:</strong> <a href="https://support.mozilla.org/tr/kb/cerezleri-engelleme" style="color:var(--primary-color, #0284c7); font-weight:600;" target="_blank" rel="noopener noreferrer">Firefox Çerez Engelleme</a></li><li><strong>Apple Safari:</strong> <a href="https://support.apple.com/tr-tr/guide/safari/sfri11471/mac" style="color:var(--primary-color, #0284c7); font-weight:600;" target="_blank" rel="noopener noreferrer">Safari Çerez Yönetimi</a></li><li><strong>Microsoft Edge:</strong> <a href="https://support.microsoft.com/tr-tr/microsoft-edge/tan%C4%B1mlama-bilgilerini-silme" style="color:var(--primary-color, #0284c7); font-weight:600;" target="_blank" rel="noopener noreferrer">Edge Çerez İzinleri</a></li></ul>
+
+      <h3>C) Personalisierte Werbung deaktivieren:</h3>
+
+      <p>Google'ın reklam çerezlerini yönetmek için <a href="https://www.google.com/settings/ads" style="color:var(--primary-color, #0284c7); font-weight:600;" target="_blank" rel="noopener noreferrer">Google Reklam Ayarları</a> sayfasını ziyaret edebilir veya <a href="https://www.aboutads.info/choices/" style="color:var(--primary-color, #0284c7); font-weight:600;" target="_blank" rel="noopener noreferrer">aboutads.info choices</a> üzerinden üçüncü taraf reklam ağlarını topluca devre dışı bırakabilirsiniz.</p>
+
+      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
+
+      <h2>Artikel 5 — Rechtsgrundlagen für die Verarbeitung personenbezogener Daten</h2>
+
+      <p>Die über Cookies verarbeiteten Daten werden gemäß Artikel 5 des KVKK-Gesetzes Nr. 6698 auf folgenden Rechtsgrundlagen verarbeitet:</p>
+
+      <ul><li><strong>Zorunlu ve Güvenlik Çerezleri:</strong> Kanun'un 5/2-f maddesi ("İlgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla, veri sorumlusunun meşru menfaatleri için veri işlenmesinin zorunlu olması") ve 5/2-c maddesi kapsamında açık rıza aranmaksızın işlenir.</li><li><strong>Performans, Analitik ve Reklam Çerezleri:</strong> Kanun'un 5/1 maddesi uyarınca kullanıcılarımızın <strong>açık rızası (opt-in)</strong> alınarak işlenir. Rıza verilmediği takdirde bu çerezler kesinlikle çalıştırılmaz.</li></ul>
+
+      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
+
+      <h2>Artikel 6 — Rechte der betroffenen Person und Antragstellung</h2>
+
+      <p>Çerezler vasıtasıyla işlenen kişisel verilerinize ilişkin olarak 6698 sayılı KVKK’nın 11. maddesi kapsamındaki tüm yasal haklarınız (öğrenme, silme, düzeltme, itiraz etme vb.) ile başvuru usulü hakkında ayrıntılı bilgiye <a href="/de/kvkk.html" style="color:var(--primary-color, #0284c7); font-weight:600;">KVKK Aydınlatma Metni</a> sayfamızdan ulaşabilirsiniz.</p>
+
+      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
+
+      <h2>Artikel 7 — Änderungen und Inkrafttreten</h2>
+
+      <p>MSK Labs, sitemizde kullanılan çerez teknolojilerindeki yenilikler veya mevzuat güncellemeleri doğrultusunda bu Çerez Politikası'nı güncelleme hakkını saklı tutar. Güncel metin <code>msklabs.org/cookies.html</code> adresinde yayımlandığı anda geçerlilik kazanır.</p>
+
+      <hr style="border:0; border-top:1px solid var(--border-color, #e2e8f0); margin:28px 0;">
+
+      <div class="legal-highlight-box" style="margin:16px 0; padding:14px 18px; border-radius:10px; background:var(--bg-surface, #f1f5f9); color:var(--text-main, #0f172a); border-left:4px solid var(--primary-color, #0284c7);"><p style="margin:0; line-height:1.7;">📅 <strong>Son Güncelleme:</strong> 30 Ekim 2026</p></div>
+    </div>
+
+
+    </main>
+
+  
+
+</div>
+
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/de/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Startseite</a> |
+    <a href="/de/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
+    <a href="/de/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Unsere Apps</a> |
+    <a href="/de/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Über uns</a> |
+    <a href="/de/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Wer wir sind</a> |
+    <a href="/de/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Kontakt</a>
+  </div>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/de/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Übersicht</a> |
+    <a href="/de/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Support</a> |
+    <a href="/de/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">FAQ</a> |
+    <a href="/de/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Datenschutz</a> |
+    <a href="/de/cookies.html" class="active-nav-link" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Cookie-Richtlinie</a> |
+    <a href="/de/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Datenschutz (KVKK)</a> |
+    <a href="/de/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Nutzungsbedingungen</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. Alle Rechte vorbehalten.
+  </p>
+</footer>
+<script src="/assets/js/layout.js?v=20261208_01"></script>
+</body>
+</html>
+

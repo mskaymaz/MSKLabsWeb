@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GC Pil Uyarı – Monitor de salud de hardware y batería | MSK Labs</title>
+    <meta name="description" content="GC Pil Uyarı es un servicio de monitoreo y notificación en segundo plano que prolonga la vida de la batería y protege la salud del hardware. Software gratuito de MSK Labs.">
+    
+    <meta name="theme-color" content="#0f172a">
+    <link rel="canonical" href="https://msklabs.org/es/apps/gcpiluyari.html">
+  <link rel="alternate" hreflang="ar" href="https://msklabs.org/ar/apps/gcpiluyari.html">
+  <link rel="alternate" hreflang="de" href="https://msklabs.org/de/apps/gcpiluyari.html">
+  <link rel="alternate" hreflang="en" href="https://msklabs.org/en/apps/gcpiluyari.html">
+  <link rel="alternate" hreflang="es" href="https://msklabs.org/es/apps/gcpiluyari.html">
+  <link rel="alternate" hreflang="fr" href="https://msklabs.org/fr/apps/gcpiluyari.html">
+  <link rel="alternate" hreflang="id" href="https://msklabs.org/id/apps/gcpiluyari.html">
+  <link rel="alternate" hreflang="ms" href="https://msklabs.org/ms/apps/gcpiluyari.html">
+  <link rel="alternate" hreflang="ru" href="https://msklabs.org/ru/apps/gcpiluyari.html">
+  <link rel="alternate" hreflang="tr" href="https://msklabs.org/tr/apps/gcpiluyari.html">
+  <link rel="alternate" hreflang="x-default" href="https://msklabs.org/tr/apps/gcpiluyari.html">
+    <meta property="og:title" content="GC Pil Uyarı – Monitor de salud de hardware y batería | MSK Labs">
+    <meta property="og:description" content="GC Pil Uyarı es un servicio de monitoreo y notificación en segundo plano que prolonga la vida de la batería y protege la salud del hardware. Software gratuito de MSK Labs.">
+    <meta property="og:url" content="https://msklabs.org/apps/gcpiluyari">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://msklabs.org/img/MSKLabsLogo.svg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "GC Pil Uyarı",
+      "operatingSystem": "Windows, Android",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "GC Pil Uyarı; batarya ömrünü artırıp donanım sağlığını koruyan arka plan izleme ve bildirim servisidir. Ücretsiz MSK Labs yazılımı.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "MSK Labs",
+        "url": "https://msklabs.org/"
+      }
+    }
+    </script>
+    <script>!function(){var t=localStorage.getItem("user_theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"===t&&document.documentElement.setAttribute("data-theme","dark")}()</script>
+
+    <!-- Google Fonts: Inter & Global Stylesheet -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/global.css?v=25">
+    
+    <style>
+      /* Üst Navigasyon */
+      .top-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: var(--text-main, #334155);
+        font-weight: 600;
+        font-size: 0.95rem;
+        background: var(--bg-card, #fff);
+        padding: 8px 16px;
+        border-radius: 8px;
+        border: 1px solid var(--border-color, #cbd5e1);
+        box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+        transition: all 0.2s ease;
+      }
+
+      .back-btn:hover {
+        background: var(--bg-surface-hover, #f1f5f9);
+        color: var(--primary-color, #2563eb);
+        transform: translateX(-3px);
+      }
+
+      /* Uygulama Hero Kartı */
+      .detail-card {
+        background: var(--bg-card, #ffffff);
+        border: 1px solid var(--border-color, #cbd5e1);
+        border-radius: 16px;
+        padding: 40px;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.03);
+        margin-bottom: 30px;
+      }
+
+      .app-header {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        margin-bottom: 24px;
+      }
+
+
+
+      .app-title-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .app-title-group h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0;
+        color: var(--text-main, #0f172a);
+      }
+
+      .badges {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .badge {
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .badge-platform {
+        background: var(--bg-surface, #ecfdf5);
+        color: var(--primary-color, #047857);
+        border: 1px solid var(--border-color, #cbd5e1);
+      }
+
+      .badge-status {
+        background: var(--bg-surface, #fffbeb);
+        color: var(--text-main, #b45309);
+        border: 1px solid var(--border-color, #fef3c7);
+      }
+
+      .app-description {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        color: var(--text-muted, #334155);
+        margin-bottom: 30px;
+      }
+
+      .features-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 16px;
+        color: var(--text-main, #0f172a);
+        border-bottom: 2px solid var(--border-color, #f3f4f6);
+        padding-bottom: 8px;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+        margin-bottom: 30px;
+      }
+
+      .feature-box {
+        background: var(--bg-surface, #f9fafb);
+        border: 1px solid var(--border-color, #f3f4f6);
+        border-radius: 12px;
+        padding: 16px 20px;
+      }
+
+      .feature-box h4 {
+        margin: 0 0 6px 0;
+        font-size: 1rem;
+        color: var(--text-main, #0f172a);
+      }
+
+      .feature-box p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--text-muted, #334155);
+        line-height: 1.45;
+      }
+
+      .action-btn-container {
+        text-align: center;
+        padding-top: 10px;
+      }
+
+      .status-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--bg-surface, #f3f4f6);
+        color: var(--text-main, #334155);
+        font-weight: 600;
+        padding: 14px 28px;
+        border-radius: 10px;
+        border: 1px dashed var(--border-color, #d1d5db);
+        font-size: 1rem;
+      }
+
+      @media (max-width: 600px) {
+        .detail-card { padding: 24px 16px; }
+        .app-header { gap: 16px; }
+        .app-big-icon { width: 60px; height: 60px; font-size: 32px; border-radius: 14px; }
+        .app-title-group h1 { font-size: 1.5rem; }
+        .app-description { font-size: 0.95rem; }
+        .features-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+    <!-- MSK Labs Favicon & Kısayol İkonları -->
+    <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
+    <link rel="shortcut icon" href="/img/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/analytics.js"></script>
+  <script src="/assets/js/layout.js?v=20261208_01"></script>
+    <meta name="google-adsense-account" content="ca-pub-2352990136419931">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2352990136419931" crossorigin="anonymous"></script>
+  <script src="/assets/js/yandex-ads.js?v=5" defer></script>
+  <link rel="stylesheet" href="/assets/css/lang-switcher.css?v=1">
+  <script src="/assets/js/lang-cookie.js?v=1" defer></script>
+</head>
+<body class="lang-es">
+
+<header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle">
+        <span>📱 UYGULAMALARIMIZ</span>
+      </div>
+      <div class="header-logo-center">
+        <a href="/es/" title="MSK Labs Ana Sayfa">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher" style="display:inline-flex;align-items:center;">
+          <details class="msk-lang-dd" aria-label="Seleccionar idioma">
+          <summary title="Seleccionar idioma">ES ▾</summary>
+          <div class="msk-lang-dd-list"><a href="/ar/apps/gcpiluyari.html" data-msk-lang="ar" hreflang="ar" lang="ar"><span>العربية</span><span class="code">AR</span></a><a href="/de/apps/gcpiluyari.html" data-msk-lang="de" hreflang="de" lang="de"><span>Deutsch</span><span class="code">DE</span></a><a href="/en/apps/gcpiluyari.html" data-msk-lang="en" hreflang="en" lang="en"><span>English</span><span class="code">EN</span></a><a href="/es/apps/gcpiluyari.html" data-msk-lang="es" hreflang="es" lang="es" aria-current="true"><span>Español</span><span class="code">ES</span></a><a href="/fr/apps/gcpiluyari.html" data-msk-lang="fr" hreflang="fr" lang="fr"><span>Français</span><span class="code">FR</span></a><a href="/id/apps/gcpiluyari.html" data-msk-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span><span class="code">ID</span></a><a href="/ms/apps/gcpiluyari.html" data-msk-lang="ms" hreflang="ms" lang="ms"><span>Bahasa Melayu</span><span class="code">MS</span></a><a href="/ru/apps/gcpiluyari.html" data-msk-lang="ru" hreflang="ru" lang="ru"><span>Русский</span><span class="code">RU</span></a><a href="/tr/apps/gcpiluyari.html" data-msk-lang="tr" hreflang="tr" lang="tr"><span>Türkçe</span><span class="code">TR</span></a></div>
+        </details>
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Cambiar tema">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Abrir/cerrar menú" onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/es/">Inicio</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/ramazan/">Diario de Ramadán</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/blog/">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/apps.html">Nuestras Apps</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/about.html">Acerca de</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/destek.html">Soporte</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/contact.html">Contacto</a>
+      </nav>
+    </div>
+  </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/es/">🏠 Inicio</a>
+    <a href="/es/ramazan/">🌙 Diario de Ramadán</a>
+    <a href="/es/blog/">✍️ Blog</a>
+    <a href="/es/apps.html">📱 Nuestras Apps</a>
+    <a href="/es/about.html">ℹ️ Acerca de</a>
+    <a href="/es/destek.html">🎫 Soporte</a>
+    <a href="/es/contact.html">📞 Contacto</a>
+  </div>
+</header>
+
+<div class="layout-wrapper">
+  <div class="portfolio-container">
+
+    <!-- Dil Destek Uyarısı & Çeviri Talebi Kutusu (Sadece EN ve AR dillerinde görünür) -->
+    
+
+    <!-- Uygulama Kartı -->
+    <div class="detail-card">
+      <div class="app-header">
+        <div class="app-big-icon">🔋</div>
+        <div class="app-title-group">
+          <h1>
+            <span class="lang-tr">GC Pil Uyarı</span>
+            
+            
+          </h1>
+          <div class="badges">
+            <span class="badge badge-platform">
+              <span class="lang-tr">💻 Masaüstü Sistem</span>
+              
+              
+            </span>
+            <span class="badge badge-status">
+              <span class="lang-tr">🚧 Yapım Aşamasında</span>
+            </span>
+            <span class="badge badge-free">
+              <span class="lang-tr">🆓 Ücretsizdir.</span>
+              
+              
+            </span>
+          </div>
+          <a href="#download-section" class="hero-download-btn">
+            <span class="lang-tr">🚀 Descargar aplicación</span>
+            
+            
+          </a>
+        </div>
+
+        <!-- Sağ Taraf: Global Dil Durumu & Laboratuvar Talep Butonları -->
+        <div class="app-header-right">
+          <div class="global-status-panel">
+            <span class="lang-tr">🌐 Dil Durumu: <strong class="status-tag active">TR (Aktif)</strong></span>
+            
+            
+          </div>
+          
+          
+
+          
+          
+        </div>
+      </div>
+
+      <div class="app-description">
+        <span class="lang-tr">Servicio de monitoreo y notificación en segundo plano que protege la salud del hardware. Controla de forma inteligente los niveles de carga para alargar la vida de la batería de su portátil.</span>
+        
+        
+      </div>
+
+      <div class="features-title">
+        <span class="lang-tr">Características destacadas</span>
+        
+        
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <h4>🔋 
+            <span class="lang-tr">Pil Sağlığı Koruması</span>
+            
+            
+          </h4>
+          <p>
+            <span class="lang-tr">Alertas de umbral que previenen la sobrecarga y la descarga profunda.</span>
+            
+            
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <h4>⚙️ 
+            <span class="lang-tr">Sessiz Arka Plan Servisi</span>
+            
+            
+          </h4>
+          <p>
+            <span class="lang-tr">Se ejecuta en la bandeja del sistema (System Tray) sin consumir recursos.</span>
+            
+            
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <h4>🔊 
+            <span class="lang-tr">Özelleştirilebilir Sesler</span>
+            
+            
+          </h4>
+          <p>
+            <span class="lang-tr">Alerta sonora y visual al alcanzar los niveles de carga establecidos.</span>
+            
+            
+          </p>
+        </div>
+      </div>
+
+      <!-- İndirme ve Yayın Kanalları Alanı -->
+      <div id="download-section" class="download-section">
+        <div class="download-section-title">
+          <span>
+            <span class="lang-tr">📥 İndirme Seçenekleri</span>
+            
+            
+          </span>
+          <span class="download-version-badge">
+            <span class="lang-tr">Durum: <strong>Yapım Aşamasında</strong></span>
+          </span>
+        </div>
+
+        <div class="download-grid">
+          <!-- GitHub Releases (Pasif) -->
+          <div class="download-card disabled">
+            <div class="download-card-header">
+              <div class="download-card-icon">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" class="store-brand-icon" aria-label="Hızlı İndirme"><path d="M7 16.5H5.5a4.5 4.5 0 0 1-.8-8.93A5.5 5.5 0 0 1 15.3 6.1a4 4 0 0 1 3.2 7.83" stroke="#16a34a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v8m0 0-3.5-3.5M12 17l3.5-3.5" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="download-card-title">GitHub</div>
+            </div>
+            <div class="download-card-status">
+              <span class="lang-tr">Muy pronto aquí</span>
+              
+              
+            </div>
+            <span class="download-tag tag-soon">
+              <span class="lang-tr">🛠️ En preparación</span>
+              
+              
+            </span>
+          </div>
+
+          <!-- Google Drive İndirme Bağlantısı (Pasif) -->
+          <div class="download-card disabled">
+            <div class="download-card-header">
+              <div class="download-card-icon">
+                <img src="/assets/img/store/google-drive.png" alt="Google Drive" class="store-brand-icon">
+              </div>
+              <div class="download-card-title">Google Drive</div>
+            </div>
+            <div class="download-card-status">
+              <span class="lang-tr">Muy pronto aquí</span>
+              
+              
+            </div>
+            <span class="download-tag tag-soon">
+              <span class="lang-tr">🛠️ En preparación</span>
+              
+              
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    </div> <!-- .portfolio-container Bitişi -->
+
+  </div>
+
+<script>
+  // MERKEZİ SİTE KONFİGÜRASYONU (Blogger & HTML Uyumlu)
+  window.SITE_CONFIG = window.SITE_CONFIG || {};
+  window.SITE_CONFIG.contactEmail = window.SITE_CONFIG.contactEmail || "iletisim@msklabs.org";
+
+  // E-posta adreslerini ve mailto bağlantılarını merkezi konfigürasyondan doldurur
+  function syncCentralConfig() {
+    var email = (window.SITE_CONFIG && window.SITE_CONFIG.contactEmail) ? window.SITE_CONFIG.contactEmail : "iletisim@msklabs.org";
+    
+    // Metin etiketlerini güncelle
+    document.querySelectorAll('.contact-email-text').forEach(function(el) {
+      el.textContent = email;
+    });
+
+    // Mailto bağlantılarını güncelle
+    document.querySelectorAll('a.contact-email-link').forEach(function(a) {
+      var subject = a.getAttribute('data-subject') || 'Talep';
+      var body = a.getAttribute('data-body') || '';
+      a.setAttribute('href', 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
+    });
+  }
+
+  // Sayfa Yüklenme Anında Çalışacak Ana Blok
+  (function() {
+    syncCentralConfig();
+
+    var pathMatch = (window.location.pathname || '').match(/^\/(en|ar)(\/|$)/i);
+      var urlParams = new URLSearchParams(window.location.search);
+      var langParam = urlParams.get('lang');
+      var savedLang = null;
+      try {
+        savedLang = localStorage.getItem('user_lang');
+      } catch (e) { }
+
+      var activeLang = (pathMatch ? pathMatch[1].toLowerCase() : null) || langParam || savedLang || 'tr';
+      if (typeof setLang === 'function') {
+        setLang(activeLang, false);
+      }
+  })();
+</script>
+
+
+  <!-- Standart Alt Footer Menusu -->
+  <footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/es/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Inicio</a> |
+    <a href="/es/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
+    <a href="/es/apps.html" class="active-nav-link" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Nuestras Apps</a> |
+    <a href="/es/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Acerca de</a> |
+    <a href="/es/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Quiénes somos</a> |
+    <a href="/es/contact.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Contacto</a>
+  </div>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/es/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Vitrina</a> |
+    <a href="/es/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Soporte</a> |
+    <a href="/es/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Preguntas frecuentes</a> |
+    <a href="/es/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Privacidad</a> |
+    <a href="/es/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Política de cookies</a> |
+    <a href="/es/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Protección de datos</a> |
+    <a href="/es/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Términos de uso</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. Todos los derechos reservados.
+  </p>
+</footer>
+</body>
+</html>
+

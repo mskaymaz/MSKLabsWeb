@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto y canales de soporte | MSK Labs</title>
+  <meta name="description" content="Canales de contacto corporativos de MSK Labs, mesa de soporte técnico con seguimiento por ticket, repositorio GitHub y datos de contacto de protección de datos.">
+  <script>!function(){var t=localStorage.getItem("user_theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"===t&&document.documentElement.setAttribute("data-theme","dark")}()</script>
+  <link rel="canonical" href="https://msklabs.org/es/contact.html">
+  <link rel="alternate" hreflang="ar" href="https://msklabs.org/ar/contact.html">
+  <link rel="alternate" hreflang="de" href="https://msklabs.org/de/contact.html">
+  <link rel="alternate" hreflang="en" href="https://msklabs.org/en/contact.html">
+  <link rel="alternate" hreflang="es" href="https://msklabs.org/es/contact.html">
+  <link rel="alternate" hreflang="fr" href="https://msklabs.org/fr/contact.html">
+  <link rel="alternate" hreflang="id" href="https://msklabs.org/id/contact.html">
+  <link rel="alternate" hreflang="ms" href="https://msklabs.org/ms/contact.html">
+  <link rel="alternate" hreflang="ru" href="https://msklabs.org/ru/contact.html">
+  <link rel="alternate" hreflang="tr" href="https://msklabs.org/tr/contact.html">
+  <link rel="alternate" hreflang="x-default" href="https://msklabs.org/tr/contact.html">
+  <meta property="og:title" content="Contacto y canales de soporte | MSK Labs">
+  <meta property="og:description" content="Canales de contacto corporativos de MSK Labs, mesa de soporte técnico con seguimiento por ticket, repositorio GitHub y datos de contacto de protección de datos.">
+  <meta property="og:url" content="https://msklabs.org/contact">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://msklabs.org/img/MSKLabsLogo.svg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/global.css?v=31">
+
+  <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
+  <link rel="shortcut icon" href="/img/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/analytics.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "İletişim & Destek Kanalları | MSK Labs",
+    "url": "https://msklabs.org/contact",
+    "description": "MSK Labs destek, geri bildirim ve kurumsal iş birliği iletişim kanalları.",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "MSK Labs",
+      "url": "https://msklabs.org",
+      "logo": "https://msklabs.org/img/MSKLabsLogo.svg",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "email": "destek@msklabs.org",
+          "contactType": "technical support",
+          "availableLanguage": ["Turkish"]
+        },
+        {
+          "@type": "ContactPoint",
+          "email": "iletisim@msklabs.org",
+          "contactType": "general inquiries",
+          "availableLanguage": ["Turkish"]
+        },
+        {
+          "@type": "ContactPoint",
+          "email": "iletisim@msklabs.org",
+          "contactType": "data protection",
+          "availableLanguage": ["Turkish"]
+        }
+      ]
+    }
+  }
+  </script>
+
+  <style>
+    .contact-intro-card {
+      background: var(--bg-card, #ffffff);
+      border: 1px solid var(--border-color, #cbd5e1);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--text-main, #334155);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .contact-card {
+      background: var(--bg-card, #ffffff);
+      border: 1px solid var(--border-color, #cbd5e1);
+      border-radius: 14px;
+      padding: 18px 18px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      box-sizing: border-box;
+    }
+    .contact-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+      border-color: var(--primary-color, #0284c7);
+    }
+    .contact-card-icon {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+    .contact-card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main, #0f172a);
+      margin: 0 0 6px 0;
+    }
+    .contact-card-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted, #64748b);
+      line-height: 1.60;
+      margin: 0 0 14px 0;
+      flex-grow: 1;
+    }
+    .contact-card-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--primary-color, #0284c7);
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .contact-card-action:hover {
+      text-decoration: underline;
+    }
+    .contact-card-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--primary-color, #0284c7);
+      color: #ffffff !important;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+      margin-top: auto;
+    }
+    .contact-card-btn:hover {
+      opacity: 0.92;
+    }
+    .contact-cta-box {
+      background: rgba(2, 132, 199, 0.05);
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+      margin-bottom: 24px;
+    }
+    .contact-cta-text h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--primary-color, #0284c7);
+      margin: 0 0 4px 0;
+    }
+    .contact-cta-text p {
+      font-size: 0.86rem;
+      color: var(--text-muted, #475569);
+      margin: 0;
+      line-height: 1.55;
+    }
+    .legal-footer-meta {
+      margin-top: 24px;
+      padding: 14px 18px;
+      background: var(--bg-hover, #f8fafc);
+      border: 1px solid var(--border-color, #e2e8f0);
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted, #64748b);
+      line-height: 1.55;
+    }
+    .legal-footer-meta strong {
+      color: var(--text-main, #0f172a);
+    }
+  </style>
+  <script src="/assets/js/yandex-ads.js?v=5" defer></script>
+  <link rel="stylesheet" href="/assets/css/lang-switcher.css?v=1">
+  <script src="/assets/js/lang-cookie.js?v=1" defer></script>
+</head>
+<body class="lang-es">
+
+<header class="site-header-sticky" data-static="true">
+  <div class="header-sticky-container">
+    <div class="header-top-row">
+      <div class="header-page-title" id="stickyHeaderTitle">
+        <span>📞 İLETİŞİM</span>
+      </div>
+      <div class="header-logo-center">
+        <a href="/es/" title="MSK Labs Ana Sayfa">
+          <img src="/img/MSKLabsLogo.svg" alt="MSK Labs Logo" class="header-logo-img logo-light">
+          <img src="/img/MSKLabsType_white.svg" alt="MSK Labs Logo" class="header-logo-img logo-dark">
+        </a>
+      </div>
+      <div class="header-actions-right">
+        <div class="lang-switcher" style="display:inline-flex;align-items:center;">
+          <details class="msk-lang-dd" aria-label="Seleccionar idioma">
+          <summary title="Seleccionar idioma">ES ▾</summary>
+          <div class="msk-lang-dd-list"><a href="/ar/contact.html" data-msk-lang="ar" hreflang="ar" lang="ar"><span>العربية</span><span class="code">AR</span></a><a href="/de/contact.html" data-msk-lang="de" hreflang="de" lang="de"><span>Deutsch</span><span class="code">DE</span></a><a href="/en/contact.html" data-msk-lang="en" hreflang="en" lang="en"><span>English</span><span class="code">EN</span></a><a href="/es/contact.html" data-msk-lang="es" hreflang="es" lang="es" aria-current="true"><span>Español</span><span class="code">ES</span></a><a href="/fr/contact.html" data-msk-lang="fr" hreflang="fr" lang="fr"><span>Français</span><span class="code">FR</span></a><a href="/id/contact.html" data-msk-lang="id" hreflang="id" lang="id"><span>Bahasa Indonesia</span><span class="code">ID</span></a><a href="/ms/contact.html" data-msk-lang="ms" hreflang="ms" lang="ms"><span>Bahasa Melayu</span><span class="code">MS</span></a><a href="/ru/contact.html" data-msk-lang="ru" hreflang="ru" lang="ru"><span>Русский</span><span class="code">RU</span></a><a href="/tr/contact.html" data-msk-lang="tr" hreflang="tr" lang="tr"><span>Türkçe</span><span class="code">TR</span></a></div>
+        </details>
+          <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Cambiar tema">🌙</button>
+        </div>
+        <div class="header-action-toggles">
+          <button type="button" class="hamburger-toggle-btn" id="hamburgerToggleBtn" aria-label="Abrir/cerrar menú" onclick="toggleMobileMenu()">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav-row" style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+      <nav class="top-main-nav" style="width: 100%; text-align: center;">
+        <a href="/es/">Inicio</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/ramazan/">Diario de Ramadán</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/blog/">Blog</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/apps.html">Nuestras Apps</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/about.html">Acerca de</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/destek.html">Soporte</a>
+        <span class="nav-divider">|</span>
+        <a href="/es/contact.html" class="active-nav-link">Contacto</a>
+      </nav>
+    </div>
+  </div>
+  <div class="mobile-drawer-menu" id="mobileDrawerMenu">
+    <a href="/es/">🏠 Inicio</a>
+    <a href="/es/ramazan/">🌙 Diario de Ramadán</a>
+    <a href="/es/blog/">✍️ Blog</a>
+    <a href="/es/apps.html">📱 Nuestras Apps</a>
+    <a href="/es/about.html">ℹ️ Acerca de</a>
+    <a href="/es/destek.html">🎫 Soporte</a>
+    <a href="/es/contact.html" class="active-nav-link">📞 Contacto</a>
+  </div>
+</header>
+
+<div class="layout-wrapper">
+  <main class="portfolio-container">
+
+    <h1 class="page-title">Contacto y canales de soporte</h1>
+
+    <!-- KURUMSAL GİRİŞ BİLGİLENDİRMESİ -->
+    <div class="contact-intro-card" data-static-locked="true">
+      MSK Labs; masaüstü, mobil ve web platformlarında bağımsız, güvenli ve kullanıcı odaklı yazılım çözümleri üretir. İletişim süreçlerimizin omurgasını; şeffaf, kayıt altına alınabilir ve bilet takip numaralı <strong>Destek &amp; Talep Masamız</strong> oluşturmaktadır. Uygulama desteği, hata bildirimi, kurumsal iş birliği veya veri gizliliği talepleriniz için aşağıdaki doğrudan kanallarımızdan bize ulaşabilirsiniz.
+    </div>
+
+    <!-- 6 KURUMSAL İLETİŞİM KARTI -->
+    <div class="contact-grid">
+
+      <!-- 1. Canlı Destek Masası & Bilet Sistemi -->
+      <div class="contact-card">
+        <div class="contact-card-icon">🎫</div>
+        <h2 class="contact-card-title">Mesa de soporte y solicitudes</h2>
+        <p class="contact-card-desc">
+          Puede enviar un informe de error o una solicitud de función para nuestras aplicaciones y consultar su estado al instante con su número de seguimiento.
+        </p>
+        <a href="/es/destek.html" class="contact-card-btn">
+          <span>🎫</span>
+          <span>Destek Masasına Git</span>
+        </a>
+      </div>
+
+      <!-- 2. Yetkili Kurumsal E-Posta Kanalları -->
+      <div class="contact-card">
+        <div class="contact-card-icon">✉️</div>
+        <h2 class="contact-card-title">Correo electrónico corporativo</h2>
+        <p class="contact-card-desc">
+          Puede comunicarse con nosotros a través de nuestras direcciones corporativas directas especializadas según el tema.
+        </p>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <a href="mailto:destek@msklabs.org" class="contact-card-action">
+            <span>📩</span> <span>destek@msklabs.org</span>
+          </a>
+          <a href="mailto:iletisim@msklabs.org" class="contact-card-action">
+            <span>📮</span> <span>iletisim@msklabs.org</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. SSS ve Bilgi Bankası -->
+      <div class="contact-card">
+        <div class="contact-card-icon">❓</div>
+        <h2 class="contact-card-title">Preguntas frecuentes</h2>
+        <p class="contact-card-desc">
+          Archivo de respuestas listas sobre instalación de aplicaciones, uso sin conexión, almacenamiento local de datos y seguridad.
+        </p>
+        <a href="/es/faq.html" class="contact-card-btn" style="background: transparent; color: var(--text-main, #0f172a) !important; border: 1px solid var(--border-color, #cbd5e1);">
+          <span>🔍</span>
+          <span>Soruları İncele</span>
+        </a>
+      </div>
+
+      <!-- 4. Açık Kaynak & GitHub -->
+      <div class="contact-card">
+        <div class="contact-card-icon">🐙</div>
+        <h2 class="contact-card-title">Desarrolladores y GitHub</h2>
+        <p class="contact-card-desc">
+          Nuestro centro en GitHub para repositorios de código abierto, cambios de versión y seguimiento técnico de errores (Issue Tracker).
+        </p>
+        <a href="https://github.com/mskaymaz" target="_blank" rel="noopener noreferrer" class="contact-card-action" style="margin-top:auto;">
+          <span>🔗</span> <span>GitHub</span>
+        </a>
+      </div>
+
+      <!-- 5. Çalışma Esasları & Yanıt Süreci -->
+      <div class="contact-card">
+        <div class="contact-card-icon">⏱️</div>
+        <h2 class="contact-card-title">Principios de trabajo</h2>
+        <p class="contact-card-desc">
+          Todas las solicitudes de soporte y avisos recibidos se revisan cuidadosamente; la solución y la información se envían lo antes posible directamente al correo electrónico indicado por el usuario.
+        </p>
+        <div style="font-size:0.82rem; color:var(--text-muted, #64748b); margin-top:auto;">
+          ⚖️ Proceso de resolución objetivo y transparente.
+        </div>
+      </div>
+
+      <!-- 6. Güvenlik & Doğrulama -->
+      <div class="contact-card">
+        <div class="contact-card-icon">🛡️</div>
+        <h2 class="contact-card-title">Verificación de seguridad</h2>
+        <p class="contact-card-desc">
+          MSK Labs adına tüm resmi yazışmalar yalnızca <code>iletisim@msklabs.org</code> adresinden yapılır. Asla telefonla veya e-postayla şifre veya kart bilgisi istenmez.
+        </p>
+        <div style="font-size:0.82rem; color:var(--text-muted, #64748b); margin-top:auto;">
+          🔒 Garantía de comunicación cifrada TLS 1.3
+        </div>
+      </div>
+
+    </div>
+
+    <!-- HIZLI DESTEK BİLETİ ÇAĞRI KUTUSU (CTA) -->
+    <div class="contact-cta-box">
+      <div class="contact-cta-text">
+        <h3>¿Desea informar de un error?</h3>
+        <p>Para informar errores, enviar sugerencias o pedir soporte técnico sobre nuestras aplicaciones, puede crear su ticket de soporte en directo al instante.</p>
+      </div>
+      <a href="/es/destek.html" class="contact-card-btn" style="padding: 10px 18px; font-size: 0.88rem; margin: 0;">
+        <span>🎫</span>
+        <span>Canlı Destek Masasına Git</span>
+      </a>
+    </div>
+
+    <!-- GÜNCELLEME VE KAPSAM BİLGİSİ EN ALTTA -->
+    <div class="legal-footer-meta">
+      <div>📅 <strong>Son Güncelleme ve Yürürlük Tarihi:</strong> 30 Ekim 2026</div>
+      <div style="margin-top:4px;">🌐 <strong>Uygulama Kapsamı:</strong> <code>msklabs.org</code> Web Platformu, Tüm Alt Alan Adları ve Bağımsız Yazılım Ekosistemi.</div>
+    </div>
+
+  </main>
+</div>
+
+<footer class="site-footer" id="site-footer" data-static="true" style="text-align: center; padding: 1.5rem 1rem; border-top: 1px solid #cbd5e1; margin-top: 2.5rem;">
+  <div class="footer-links-row1" style="margin-bottom: 0.4rem; font-weight: 600;">
+    <a href="/es/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Inicio</a> |
+    <a href="/es/blog/" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Blog</a> |
+    <a href="/es/apps.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Nuestras Apps</a> |
+    <a href="/es/about.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Acerca de</a> |
+    <a href="/es/bizkimiz.html" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Quiénes somos</a> |
+    <a href="/es/contact.html" class="active-nav-link" style="color: #475569; text-decoration: none; margin: 0 0.35rem;">Contacto</a>
+  </div>
+  <div class="footer-links-row2" style="margin-bottom: 0.75rem; font-weight: 500; font-size: 0.8rem;">
+    <a href="/es/vitrin.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Vitrina</a> |
+    <a href="/es/destek.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Soporte</a> |
+    <a href="/es/faq.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Preguntas frecuentes</a> |
+    <a href="/es/privacy.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Privacidad</a> |
+    <a href="/es/cookies.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Política de cookies</a> |
+    <a href="/es/kvkk.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Protección de datos</a> |
+    <a href="/es/terms.html" style="color: #64748b; text-decoration: none; margin: 0 0.35rem;">Términos de uso</a>
+  </div>
+  <p class="copyright-line" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+    © 2026 MSK Labs. Todos los derechos reservados.
+  </p>
+</footer>
+
+<script src="/assets/js/layout.js?v=20261208_01" defer></script>
+</body>
+</html>

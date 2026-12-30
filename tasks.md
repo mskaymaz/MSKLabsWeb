@@ -5,21 +5,9 @@
 > - **Hedef mimari (`AGENTS.md` §7):** 9 eşit alt klasör (`/tr/`, `/en/`, `/ar/`, `/fr/`, `/de/`, `/ru/`, `/es/`, `/ms/`, `/id/`), tarafsız `/` yönlendiricisi (`Accept-Language`, botlar hariç, `msk_lang` çerezi), eski TR kök yolları için `301` yönlendirme, tema ikonunun `10px` solunda ISO sıralı özgün-adlı açılır liste, karşılıklı `hreflang` + `canonical` + `ar` için `dir="rtl"` + `sitemap.xml` ve build-time tek kaynaklı üretim.
 > - **Ramazan Ajandası mobil geçiş notu (28.12.2026 - 14:54):** Mevcut tek `<iframe>` `src` değiştirme yapısı (`ramazan-ui.js`) her dil geçişinde belgeyi sıfırdan yükleyip yeniden boyutlandırıyor. `ml` mimarisinde mobil RAM ve senkronizasyon riskine girmemek için çoklu gizli `iframe` yerine **her dil için ayrı statik sayfa** (`/tr/ramazan/`, `/en/ramazan/`, ...) kullanılacak; `ramazan-ui.js`/`ramazan-sync.js` dili `?lang=` yerine `/xx/` yolundan okuyacak.
 
-## ML-I18N-001 — 9 Dilli Saf Statik HTML (`ml`) Mimarisi — Onaylanan Uygulama Planı [ ]
-- **Kesinleşen Diller (9):** `ar` (RTL), `de`, `en`, `es`, `fr`, `id`, `ms`, `ru`, `tr` (ISO sırasıyla, açılır listede özgün adlarıyla / endonym).
-- **Kesinleşen Kurallar (`AGENTS.md` §4 & §7):**
-  1. Eşit alt klasör: `/tr/`, `/en/`, `/ar/`, `/fr/`, `/de/`, `/ru/`, `/es/`, `/ms/`, `/id/` (tüm sayfalar dahil — kısmi 3 dil yok).
-  2. Tarafsız kök `/` (`x-default`): `functions/_middleware.js` yalnızca `/` isteğinde, botlar hariç ve `msk_lang` çerezi yokken `Accept-Language` ile `302` yönlendirir (varsayılan `/tr/`).
-  3. Dil değiştirici: Tema ikonunun `10px` solunda, özgün-adlı açılır liste, doğrudan statik `<a href="/xx/...">` linkleri + manuel seçimde `msk_lang` çerezi.
-  4. Eski URL koruması: Eski TR kök yolları (`/` hariç, `/assets/`, `robots.txt`, `sitemap.xml`, `ads.txt` hariç) `301` kalıcı yönlendirmeyle `/tr/...` adresine bağlanır.
-  5. SEO & Çıktı: Karşılıklı `hreflang` (`x-default` = `/`), `canonical`, `ar` için `dir="rtl"`, tüm dilleri kapsayan `sitemap.xml`; canlıda içerik/dil renderı için JS yok.
-  6. Ramazan Ajandası: Her dil için ayrı statik `/<lang>/ramazan/` sayfası (çoklu gizli `iframe` yok); `ramazan-ui.js`/`ramazan-sync.js` dili `/xx/` yolundan okur.
-- **Uygulama Aşamaları (Sıralı):**
-  1. [ ] Mevcut tüm aktif HTML sayfalarının ve çevrilecek metin bloklarının envanterini çıkar.
-  2. [ ] Tek kaynaklı build-time statik HTML üretim script'ini (`scripts/`) ve şablon/veri yapısını kur.
-  3. [ ] `TR` kaynak içeriklerini eksiksiz ve doğal çeviriyle diğer 8 dile (`en, ar, fr, de, ru, es, ms, id`) çevir (`blogs` metinlerinde sıfır kısaltma/değişiklik).
-  4. [ ] Üretim çıktısı + `functions/_middleware.js` + `301` yönlendirmeleri + `sitemap.xml` dosyalarını oluştur.
-  5. [ ] Yerelde (`localhost`) tüm 9 dil, RTL (`ar`), tema/dil menüsü, Yandex RTB reklamları ve Ramazan şehir/not/login akışlarını doğrula; onaydan sonra `main`'e geçir.
+## ML-I18N-001 — 9 Dilli Saf Statik HTML (`ml`) Mimarisi [ ]
+- **Detaylı Takip Dosyası:** Tüm kurallar, kaynak yolları (`blogs` + `UcAylar`), reklam/SEO gömme şartları ve 5 aşamalı kontrol listesi **`tasks_ml.md`** dosyasına taşındı (`30.12.2026 - 10:11`).
+- **Özet:** 9 eşit alt klasör (`/ar/`, `/de/`, `/en/`, `/es/`, `/fr/`, `/id/`, `/ms/`, `/ru/`, `/tr/`), **%100 saf statik HTML** (sıfır JS metin basımı), tarafsız `/` yönlendiricisi, `_redirects` (`301`), Yandex RTB + AdSense + SEO/hreflang/canonical gömülmesi.
 
 > 28.12.2026 - 14:01: Yandex RTB reklam boyutları sabitlendi ve `yandex-ads.js?v=5` olarak 35 aktif HTML sayfasında güncellendi (`3cc0667`).
 > - **Yandex Advertising Network / RTB (public):** Site ID `20739662` — `assets/js/yandex-ads.js?v=5` ile 4 blok: `R-A-20739662-1` (Sol Dikey `160×600`, `width:160px`, `>=1250px`), `R-A-20739662-2` (Sağ Dikey `160×600`, `width:160px`, `>=1250px`), `R-A-20739662-3` (Alt Yatay `970×90`, CSS: `max-width:994px; max-height:90px; overflow:hidden`), `R-A-20739662-4` (Orta Yatay hedef `90px` yükseklik / CSS: `max-width:728px`; şu an aktif sayfalarda kullanılmıyor, ekleneceği zaman `max-height:90px; overflow:hidden` uygulanacak). `hesap.html` ve `kitap/{tr,en,ar}.html` hariç; `@media print` ile yazdırmada gizli. *(Şifre, telefon ve kişisel veriler repo içine yazılmaz.)*
