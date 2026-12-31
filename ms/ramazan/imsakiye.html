@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/global.css?v=57">
-  <link rel="stylesheet" href="/ramazan/assets/ramazan.css?v=5">
+  <link rel="stylesheet" href="/ramazan/assets/ramazan.css?v=16">
   <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
   <link rel="shortcut icon" href="/img/favicon.ico">
   <script src="/assets/js/config.js?v=20261027_01" defer></script>
@@ -123,39 +123,31 @@
     </div>
   </div>
 
-  <section class="rmz-card rmz-no-print" aria-label="Konum Seçimi">
-    <div class="rmz-form-grid">
-      <div class="rmz-field">
-        <label for="rmzCountry">Negara</label>
-        <select id="rmzCountry"><option value="TR" selected>Türkiye</option></select>
+  <section class="rmz-no-print" aria-label="Pilih lokasi:" style="margin-bottom:10px;">
+    <div class="rmz-reader-toolbar rmz-no-print" style="margin-bottom:6px;">
+      <div class="rmz-toolbar-left">
+        <div class="rmz-inline-picker">
+          <span class="rmz-loc-label">Pilih lokasi:</span>
+          <select id="rmzCountry" aria-label="Country"></select>
+          <select id="rmzProvince" aria-label="Province" disabled></select>
+          <select id="rmzDistrict" aria-label="District" disabled></select>
+        </div>
       </div>
-      <div class="rmz-field">
-        <label for="rmzProvince">Negeri</label>
-        <select id="rmzProvince"><option value="">Pilih negeri</option></select>
-      </div>
-      <div class="rmz-field">
-        <label for="rmzDistrict">Bandar / Daerah</label>
-        <select id="rmzDistrict" disabled><option value="">Pilih bandar</option></select>
-      </div>
-      <div class="rmz-field" style="display:flex; align-items:flex-end; gap:8px; flex-wrap:wrap;">
-        <button id="rmzApplyCity" type="button" class="rmz-btn rmz-btn-primary">Guna Jadual</button>
-        <button id="rmzClearCity" type="button" class="rmz-btn">Padam</button>
-        <a id="rmzOpenInBook" class="rmz-btn" href="/ms/ramazan/">Buka di Jurnal (m.s. 3)</a>
+      <div class="rmz-toolbar-right">
+        <a id="rmzOpenInBook" class="rmz-btn rmz-btn-primary" href="/ms/ramazan/kitap/?only=3" target="_blank" rel="noopener">Buka di Jurnal (m.s. 3)</a>
       </div>
     </div>
-    <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
-      <span id="rmzImsStatus" class="rmz-muted" aria-live="polite">Anda boleh memilih negara dan bandar tanpa log masuk.</span>
-      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+    <div class="rmz-sticky-ctrl rmz-no-print" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <div style="min-width:0;flex:1 1 auto;"><span id="rmzImsStatus" class="rmz-muted" aria-live="polite">Sumber: Struktur Waktu Diyanet</span></div>
+      <div style="display:flex;align-items:center;gap:10px;flex:0 0 auto;">
+        <button id="rmzClearCity" type="button" class="rmz-btn">Padam</button>
         <button id="rmzPrintA4" type="button" class="rmz-btn">Cetak A4 / PDF</button>
-        <button id="rmzPrintA5" type="button" class="rmz-btn">Cetak A5 / PDF</button>
       </div>
     </div>
   </section>
 
   <section class="rmz-sheet" aria-label="2027 Ramazan İmsakiye Çizelgesi">
-    <div class="rmz-sheet-meta">
-      <div class="rmz-meta-box"><span class="lbl">Sumber</span><span class="val" id="rmzMetaSrc"></span></div>
-    </div>
+    <h2 id="rmzSheetTitle" hidden style="text-align:center;margin:0 0 8px;font-size:1.05rem;font-weight:700;letter-spacing:0.02em;color:var(--rmz-text);"></h2>
     <table class="rmz-cal-table">
       <thead>
         <tr>
@@ -201,6 +193,7 @@
         <tr data-c="0"><td>29</td><td></td><td class="is-tint"></td><td></td><td></td><td></td><td class="is-tint"></td><td></td></tr>
       </tbody>
     </table>
+    <div class="rmz-eid-strip" style="flex-wrap:nowrap;white-space:nowrap;font-family:inherit;font-size:10.5pt;line-height:1.15;padding:3px 10px;margin:6px auto 4px;width:fit-content;max-width:98%;"><strong>Solat Aidilfitri</strong><span id="rmzImsEidPlace">(...........)</span><span>· 9 Mac 2027 ·</span><input id="rmzImsEidTime" class="rmz-eid-input" type="text" placeholder="--:--" maxlength="5" aria-label="Solat Aidilfitri" style="width:58px;flex:0 0 58px;font-family:inherit;font-size:10.5pt;height:20px;border:0;border-bottom:1px solid currentColor;border-radius:0;background:transparent;"></div>
     <p class="rmz-cal-guide">
       <strong>Ramadan tahun ini 29 hari.</strong><span> (8 Feb – 8 Mac 2027; 9 Mac Hari Raya.) Ikuti waktu tempatan ketika bermusafir.</span><br>
       <a href="https://www.msklabs.org/ms/ramazan/imsakiye.html">www.msklabs.org</a><span> — pilih bandar anda untuk menyediakan, memuat turun atau mencetak jadual.</span>
@@ -234,7 +227,7 @@
 
 <script src="/ramazan/assets/ramazan-ui.js?v=6"></script>
 <script src="/ramazan/assets/ramazan-share.js?v=1"></script>
-<script src="/ramazan/assets/imsakiye.js?v=5"></script>
+<script src="/ramazan/assets/imsakiye.js?v=9"></script>
 <script>
   function toggleTheme(){
     var root=document.documentElement;

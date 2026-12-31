@@ -53,7 +53,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/global.css?v=57">
-  <link rel="stylesheet" href="/ramazan/assets/ramazan.css?v=15">
+  <link rel="stylesheet" href="/ramazan/assets/ramazan.css?v=16">
   <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
   <link rel="shortcut icon" href="/img/favicon.ico">
   <script src="/assets/js/config.js?v=20261027_01" defer></script>
@@ -157,6 +157,7 @@
       </div>
     </div>
     <div class="rmz-toolbar-right">
+      <label class="rmz-empty-toggle" style="height:30px;box-sizing:border-box;"><input id="rmzEmptyImsakiye" type="checkbox"> <span>Jadwal kosong</span></label>
       <a id="rmzOpenFullBook" class="rmz-btn rmz-btn-primary" href="/id/ramazan/kitap/" target="_blank" rel="noopener" data-i18n-tr="Tam Ekran Aç" data-i18n-en="Open Fullscreen" data-i18n-ar="فتح ملء الشاشة">Layar Penuh</a>
     </div>
   </div>
@@ -175,8 +176,8 @@
     </div>
     <div class="rmz-sticky-right">
       <span id="rmzSyncState" class="rmz-muted" aria-live="polite" style="font-size:0.78rem; font-weight:600;" data-i18n-tr="Misafir" data-i18n-en="Guest" data-i18n-ar="ضيف">Tamu</span>
+      <div class="rmz-zoom-box" role="group" aria-label="Zoom"><button id="rmzOuterZoomOut" type="button" aria-label="-"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></button><input id="rmzOuterZoomVal" class="rmz-zoom-inp" type="text" value="100%" maxlength="4" aria-label="Zoom %"><button id="rmzOuterZoomReset" type="button" aria-label="100%"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button><button id="rmzOuterZoomIn" type="button" aria-label="+"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button></div>
       <button id="rmzNavPrint" type="button" class="rmz-btn">Cetak</button>
-      <label class="rmz-empty-toggle"><input id="rmzEmptyImsakiye" type="checkbox"> <span>Jadwal kosong</span></label>
     </div>
   </div>
 
@@ -268,6 +269,28 @@
       }
     });
   });
+</script>
+<script>
+(function(){
+  var f=document.getElementById('rmzReaderFrame');
+  var out=document.getElementById('rmzOuterZoomOut');
+  var rst=document.getElementById('rmzOuterZoomReset');
+  var inn=document.getElementById('rmzOuterZoomIn');
+  var val=document.getElementById('rmzOuterZoomVal');
+  if(!f||!out||!inn) return;
+  function applyZ(target){
+    try{
+      var w=f.contentWindow;
+      if(!w||typeof w.__rmzSetZoom!=='function') return;
+      var nz=w.__rmzSetZoom(target);
+      if(val){if(val.tagName==='INPUT')val.value=Math.round(nz*100)+'%';else val.textContent=Math.round(nz*100)+'%';}
+    }catch(_e){}
+  }
+  out.addEventListener('click',function(){try{applyZ((f.contentWindow.__rmzZoom||1)-0.05);}catch(_e){}});
+  if(rst) rst.addEventListener('click',function(){applyZ(1);});
+  inn.addEventListener('click',function(){try{applyZ((f.contentWindow.__rmzZoom||1)+0.05);}catch(_e){}});
+  if(val&&val.tagName==='INPUT'){val.addEventListener('change',function(){var n=parseFloat(String(val.value||'').replace(/[^0-9.]/g,''));if(!isFinite(n)||n<=0){applyZ(1);return;}applyZ(n/100);});val.addEventListener('keydown',function(e){if(e.key==='Enter')val.blur();});}
+})();
 </script>
 </body>
 </html>

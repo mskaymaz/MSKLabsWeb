@@ -826,7 +826,7 @@
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 5px;
+  gap: 12px;
   justify-self: start;
 }
 .rmz-sticky-center {
@@ -841,7 +841,7 @@
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 6px;
+  gap: 15px;
   justify-self: end;
   white-space: nowrap;
 }
@@ -901,3 +901,41 @@
     justify-content: center;
   }
 }
+
+.rmz-zoom-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 30px;
+  padding: 0 3px;
+  box-sizing: border-box;
+  border: 1px solid var(--rmz-border);
+  border-radius: 7px;
+  background: var(--rmz-surface-soft);
+}
+.rmz-zoom-box button {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--rmz-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.rmz-zoom-box button:hover {
+  background: var(--rmz-surface);
+  border-color: var(--rmz-border);
+}
+.rmz-zoom-box .rmz-zoom-val {
+  font-size: 0.7rem;
+  font-weight: 700;
+  min-width: 32px;
+  text-align: center;
+  color: var(--rmz-text);
+}
+
+.rmz-zoom-box .rmz-zoom-inp{width:40px;height:22px;border:0;background:transparent;text-align:center;font-family:inherit;font-size:0.7rem;font-weight:700;color:var(--rmz-text);padding:0;outline:none}
