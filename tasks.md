@@ -62,3 +62,19 @@
 ### İndirme Bağlantıları & Favicon Güncellemesi (25.11.2026 - 14:55)
 - [x] **İndirme & Mağaza Kanalları:** Google Play ve Microsoft Store pasife alındı; `app.html`, `download.html`, `apps-data.js` ve statik uygulama sayfalarındaki kırık (404) linkler temizlenerek çalışan Hızlı CDN ve Google Drive linklerine bağlandı.
 - [x] **Favicon Standardizasyonu:** Yeni `img/MSKLabsFavicon.png` (ve orijinal `img/MSKLabsBroIco.svg` yedeği) eklenerek 40 kamu HTML sayfasına uygulandı; `app.html` ve alt sayfalardaki eksik ikon sorunu giderildi.
+
+
+## 30–31.12.2026 — 9 Dilli Canlı Yayın, Denetim ve Yandex YAN Tamamlandı
+- **Worker yönlendirme düzeltmesi (`4dc4989`):** `src/index.ts` içinde eski TR-only yönlendirmeler kaldırıldı; `/` botlara tarafsız `200`, kullanıcılara `msk_lang` / `Accept-Language` (yoksa `/tr/`) ile `302`, 9 dil alt klasörü ve `index.html` dizin çözümlemesi aktif edildi.
+- **TR Ramazan SEO temizliği (`f0a002e`):** `tr/ramazan/index.html` mükerrer eski `hreflang` satırları temizlendi ve `og:url` → `https://msklabs.org/tr/ramazan/` olarak güncellendi.
+- **9 dil yayın denetimi (`55a7f51` — 157 dosya):**
+  - 9 dil `app.html` dil menüsü (`.html.html` → `.html`), `date_counter`/`rekatsay`/`librarya` kılavuz linkleri (`.html` + `TR/EN/AR` eşleme ve `(EN)`/`(TR)` etiketi) düzeltildi (`BROKEN_LOCAL_REFS: 0`, `BAD_DIR: 0`, `SITEMAP: 360 / 0 eksik`).
+  - 9 dil `ramazan/kitap/index.html` dosyalarına `canonical`, karşılıklı 9 `hreflang` ve `x-default` eklendi (`9 / 9`).
+  - 8 yabancı dildeki 29'ar ortak Türkçe UI kalıntısı (`404.html`, `maintenance.html`, `cookies.html`, `contact.html` JSON-LD, `title="MSK Labs Ana Sayfa"`, `app.html`/`date_counter.html` uyarıları) çevrildi.
+- **Yandex YAN & `ads.txt` (`81a0a64` — 21 dosya):**
+  - `ads.txt` dosyasına Google AdSense `DIRECT` satırı korunarak Yandex'in 8 yetkili satırı (`yandex.com, 338966035, DIRECT` dahil) eklendi.
+  - `assets/js/yandex-ads.js` (`min-height:90px`, `darkTheme`, 9 dilli `aria-label`, `msk_cookie_consent` / `msk_cookie_consent_updated` rıza kontrolü) ve `cookie-consent.js` + 18 `privacy.html`/`cookies.html` dosyası güncellendi.
+- **Orta Yandex reklam yuvası (`016a75c` — 126 dosya):** 9 dil × 14 blog yazısının dikey ortasına (`</p>` sonrası, metin değiştirilmeden) `<div data-yandex-slot="middle"></div>` eklendi.
+- **Dış / Panel Takibi (bekleyen):**
+  - Yandex Partner panelindeki YAN anlaşma onayının (5 iş günü) tamamlanması ve istenirse `Aile filtresi`nin açılması.
+  - Google Search Console, Yandex Webmaster ve Bing Webmaster'da `sitemap.xml` (360 URL) dizinleme durumunun kontrolü.
