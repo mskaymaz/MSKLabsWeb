@@ -175,6 +175,11 @@
     for (var i = 0; i < nodes.length; i++) {
       nodes[i].textContent = placeText ? '(' + placeText + ')' : '(........................)';
     }
+    var titled = doc.querySelectorAll('[data-title*="{place}"]');
+    for (var j = 0; j < titled.length; j++) {
+      var tpl = titled[j].getAttribute('data-title') || '';
+      titled[j].textContent = tpl.replace('{place}', placeText || '……');
+    }
   }
 
   function applyToBookDoc(doc, lang, savedOrNull, emptyFlag) {
@@ -196,6 +201,7 @@
       }
       setEidPlaceText(doc, '');
       setInput(doc, 'calendar.eid_fitr_time', '');
+      setInput(doc, 'calendar.eid', '');
     } else {
       setInput(doc, 'calendar.place', savedOrNull.label || '');
       setInput(doc, 'calendar.year', savedOrNull.year || '2027 / 1448');
@@ -213,9 +219,13 @@
       setEidPlaceText(doc, savedOrNull.label || '');
       if (savedOrNull.eidFitrTime) {
         setInput(doc, 'calendar.eid_fitr_time', savedOrNull.eidFitrTime);
+        setInput(doc, 'calendar.eid', savedOrNull.eidFitrTime);
       } else {
-        var existingEid = doc.querySelector('input[data-field="calendar.eid_fitr_time"]');
-        if (existingEid && !existingEid.value) setInput(doc, 'calendar.eid_fitr_time', '');
+        var existingEid = doc.querySelector('input[data-field="calendar.eid"], input[data-field="calendar.eid_fitr_time"]');
+        if (existingEid && !existingEid.value) {
+          setInput(doc, 'calendar.eid_fitr_time', '');
+          setInput(doc, 'calendar.eid', '');
+        }
       }
     }
     doc.dispatchEvent(new Event('agenda:restored'));
