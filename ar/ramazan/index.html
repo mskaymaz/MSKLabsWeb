@@ -53,7 +53,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/global.css?v=57">
-  <link rel="stylesheet" href="/ramazan/assets/ramazan.css?v=12">
+  <link rel="stylesheet" href="/ramazan/assets/ramazan.css?v=15">
   <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
   <link rel="shortcut icon" href="/img/favicon.ico">
   <script src="/assets/js/config.js?v=20261027_01" defer></script>
@@ -149,18 +149,34 @@
 
   <div class="rmz-reader-toolbar rmz-no-print">
     <div class="rmz-toolbar-left">
-      <a id="rmzAccountBtn" class="rmz-btn" href="/ar/ramazan/hesap.html" data-i18n-tr="Giriş Yap" data-i18n-en="Sign In" data-i18n-ar="تسجيل الدخول">تسجيل الدخول</a>
-      <button id="rmzHelpBtn" type="button" class="rmz-btn rmz-help-btn" aria-label="معلومات" aria-haspopup="dialog" aria-expanded="false">?</button>
-      <button id="rmzClearLocalBtn" type="button" class="rmz-btn" data-i18n-tr="Kayıtları Sil" data-i18n-en="Clear Notes" data-i18n-ar="مسح السجلات">مسح السجلات</button>
-      <span id="rmzSyncState" class="rmz-muted" aria-live="polite" style="font-size:0.78rem; font-weight:600;" data-i18n-tr="Misafir" data-i18n-en="Guest" data-i18n-ar="ضيف">ضيف</span>
-      <button id="rmzSyncNowBtn" type="button" class="rmz-btn" hidden data-i18n-tr="Eşitle" data-i18n-en="Sync" data-i18n-ar="مزامنة">مزامنة</button>
-    </div>
-    <div class="rmz-toolbar-center">
-      <a id="rmzPickCityBtn" class="rmz-btn" href="/ar/ramazan/imsakiye.html" data-i18n-tr="Ülke / İl / İlçe Seç" data-i18n-en="Select Country / City" data-i18n-ar="اختر الدولة / المدينة">اختر الدولة / المدينة</a>
+      <div class="rmz-inline-picker" aria-label="اختر موقعك:">
+        <span class="rmz-loc-label">اختر موقعك:</span>
+        <select id="rmzInlineCountry" aria-label="Country"></select>
+        <select id="rmzInlineProvince" aria-label="Province" disabled></select>
+        <select id="rmzInlineDistrict" aria-label="District" disabled></select>
+      </div>
     </div>
     <div class="rmz-toolbar-right">
       <a id="rmzOpenFullBook" class="rmz-btn rmz-btn-primary" href="/ar/ramazan/kitap/" target="_blank" rel="noopener" data-i18n-tr="Tam Ekran Aç" data-i18n-en="Open Fullscreen" data-i18n-ar="فتح ملء الشاشة">ملء الشاشة</a>
-      <a id="rmzPrintBook" class="rmz-btn" href="/ar/ramazan/kitap/?mode=print" target="_blank" rel="noopener" data-i18n-tr="Yazdır" data-i18n-en="Print" data-i18n-ar="طباعة">طباعة</a>
+    </div>
+  </div>
+
+  <div class="rmz-sticky-ctrl rmz-no-print" id="rmzStickyCtrl">
+    <div class="rmz-sticky-left">
+      <a id="rmzAccountBtn" class="rmz-btn" href="/ar/ramazan/hesap.html" data-i18n-tr="Giriş Yap" data-i18n-en="Sign In" data-i18n-ar="تسجيل الدخول">تسجيل الدخول</a>
+      <button id="rmzHelpBtn" type="button" class="rmz-btn rmz-help-btn" aria-label="معلومات" aria-haspopup="dialog" aria-expanded="false">?</button>
+      <button id="rmzClearLocalBtn" type="button" class="rmz-btn" data-i18n-tr="Kayıtları Sil" data-i18n-en="Clear Notes" data-i18n-ar="مسح السجلات">مسح السجلات</button>
+      <button id="rmzSyncNowBtn" type="button" class="rmz-btn" hidden data-i18n-tr="Eşitle" data-i18n-en="Sync" data-i18n-ar="مزامنة">مزامنة</button>
+    </div>
+    <div class="rmz-sticky-center">
+      <button id="rmzNavPrev" type="button" class="rmz-btn" disabled>السابق</button>
+      <label class="rmz-sticky-folio-lbl">صفحة <select id="rmzNavFolio" aria-label="صفحة"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option><option value="41">41</option><option value="42">42</option><option value="43">43</option><option value="44">44</option><option value="45">45</option><option value="46">46</option><option value="47">47</option><option value="48">48</option><option value="49">49</option><option value="50">50</option><option value="51">51</option><option value="52">52</option></select> / 52</label>
+      <button id="rmzNavNext" type="button" class="rmz-btn">التالي</button>
+    </div>
+    <div class="rmz-sticky-right">
+      <span id="rmzSyncState" class="rmz-muted" aria-live="polite" style="font-size:0.78rem; font-weight:600;" data-i18n-tr="Misafir" data-i18n-en="Guest" data-i18n-ar="ضيف">ضيف</span>
+      <button id="rmzNavPrint" type="button" class="rmz-btn">طباعة</button>
+      <label class="rmz-empty-toggle"><input id="rmzEmptyImsakiye" type="checkbox"> <span>إمساكية فارغة</span></label>
     </div>
   </div>
 
@@ -209,7 +225,7 @@
   </p>
 </footer>
 
-<script src="/ramazan/assets/ramazan-ui.js?v=6"></script>
+<script src="/ramazan/assets/ramazan-ui.js?v=7"></script>
 <script src="/ramazan/assets/ramazan-sync.js?v=6"></script>
 <script src="/ramazan/assets/ramazan-share.js?v=1"></script>
 <script>
@@ -233,6 +249,24 @@
     if(e.data.type === 'rmz-reader-size' && typeof e.data.height === 'number' && e.data.height > 200){
       f.style.height = Math.ceil(e.data.height) + 'px';
     }
+  });
+</script>
+<script src="/ramazan/assets/ramazan-city-picker.js?v=3"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.RMZCityPicker) return;
+    var frame = document.getElementById('rmzReaderFrame');
+    window.RMZCityPicker.bindStickyNav(frame);
+    window.RMZCityPicker.mountInlinePicker({
+      countryEl: document.getElementById('rmzInlineCountry'),
+      provEl: document.getElementById('rmzInlineProvince'),
+      distEl: document.getElementById('rmzInlineDistrict'),
+      emptyEl: document.getElementById('rmzEmptyImsakiye'),
+      frameEl: frame,
+      onChange: function () {
+        if (frame) window.RMZCityPicker.applyToFrame(frame, window.RMZCityPicker.activeLang());
+      }
+    });
   });
 </script>
 </body>

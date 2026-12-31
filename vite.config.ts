@@ -203,6 +203,11 @@ export default defineConfig({
       '/api': {
         target: 'http://localhost:8787',
         changeOrigin: true
+      },
+      '/__r2_prayer': {
+        target: 'https://media.msklabs.org',
+        changeOrigin: true,
+        rewrite: (p) => p.replace(/^\/__r2_prayer/, '/prayer/2027/cities')
       }
     }
   },

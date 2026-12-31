@@ -402,37 +402,70 @@
 }
 
 .rmz-reader-toolbar {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.rmz-toolbar-left {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 6px;
-  align-items: center;
-  justify-self: start;
+  margin-bottom: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.rmz-toolbar-center {
-  display: flex;
-  justify-self: center;
+.rmz-reader-toolbar::-webkit-scrollbar {
+  display: none;
 }
 
+.rmz-toolbar-left,
+.rmz-toolbar-center,
 .rmz-toolbar-right {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-wrap: nowrap;
+  gap: 4px;
   align-items: center;
-  justify-self: end;
+  flex: 0 0 auto;
 }
 
-@media (max-width: 720px) {
+.rmz-reader-toolbar .rmz-btn {
+  height: 30px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  font-size: 0.74rem;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.rmz-reader-toolbar .rmz-help-btn {
+  padding: 5px 7px;
+  min-width: 24px;
+}
+
+.rmz-reader-toolbar .rmz-inline-picker {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.rmz-reader-toolbar .rmz-inline-picker select {
+  height: 30px;
+  box-sizing: border-box;
+  padding: 0 6px;
+  font-size: 0.74rem;
+  max-width: 112px;
+  min-width: 72px;
+}
+
+#rmzSyncState {
+  white-space: nowrap;
+  font-size: 0.72rem !important;
+  max-width: 115px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 960px) {
   .rmz-reader-toolbar {
-    display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 6px;
@@ -441,8 +474,13 @@
   .rmz-toolbar-left,
   .rmz-toolbar-center,
   .rmz-toolbar-right {
+    flex-wrap: wrap;
     justify-content: center;
     gap: 5px;
+  }
+  .rmz-reader-toolbar .rmz-inline-picker {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 }
 
@@ -680,5 +718,186 @@
   .rmz-cal-table td.is-tint {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+}
+
+/* Ortak 3'lu Konum Secici ve Bayram Namazi Satiri */
+.rmz-inline-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.rmz-inline-picker select {
+  padding: 5px 8px;
+  border: 1px solid var(--rmz-border);
+  border-radius: 6px;
+  background: var(--rmz-surface);
+  color: var(--rmz-text);
+  font-size: 0.78rem;
+  max-width: 145px;
+  min-width: 100px;
+}
+.rmz-empty-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--rmz-text);
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--rmz-border);
+  background: var(--rmz-surface-soft);
+}
+.rmz-empty-toggle input {
+  margin: 0;
+  cursor: pointer;
+}
+.rmz-eid-strip {
+  margin: 8px 0 6px;
+  padding: 6px 10px;
+  border: 1px dashed var(--rmz-accent, #1e3a8a);
+  border-radius: 6px;
+  background: var(--rmz-surface-soft, #f8fafc);
+  font-size: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+}
+.rmz-eid-input {
+  width: 68px;
+  text-align: center;
+  font-weight: 700;
+  padding: 2px 6px;
+  border: 1px solid var(--rmz-border, #cbd5e1);
+  border-radius: 4px;
+  background: var(--rmz-surface, #fff);
+  color: var(--rmz-text, #0f172a);
+}
+.rmz-picker-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.rmz-picker-card .rmz-inline-picker select {
+  max-width: 190px;
+  min-width: 130px;
+}
+@media (max-width: 720px) {
+  .rmz-inline-picker select {
+    flex: 1 1 30%;
+    max-width: none;
+    min-width: 90px;
+  }
+}
+
+/* Sticky Birlesik Kontrol Bari (Antet Altinda Sabit) */
+.rmz-loc-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--rmz-text);
+  white-space: nowrap;
+  margin-inline-end: 2px;
+}
+.rmz-sticky-ctrl {
+  position: sticky;
+  top: var(--rmz-header-h, 76px);
+  z-index: 35;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  margin-bottom: 6px;
+  background: var(--rmz-surface);
+  border: 1px solid var(--rmz-border);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+.rmz-sticky-left {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 5px;
+  justify-self: start;
+}
+.rmz-sticky-center {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 5px;
+  justify-self: center;
+  white-space: nowrap;
+}
+.rmz-sticky-right {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  justify-self: end;
+  white-space: nowrap;
+}
+.rmz-sticky-ctrl .rmz-btn,
+.rmz-sticky-ctrl select,
+.rmz-sticky-ctrl .rmz-empty-toggle {
+  height: 30px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  font-size: 0.74rem;
+  line-height: 1;
+  white-space: nowrap;
+  margin: 0;
+}
+.rmz-sticky-ctrl .rmz-help-btn {
+  min-width: 26px;
+  padding: 0 7px;
+}
+.rmz-sticky-ctrl select {
+  border: 1px solid var(--rmz-border);
+  border-radius: 6px;
+  background: var(--rmz-surface);
+  color: var(--rmz-text);
+  min-width: 46px;
+  padding: 0 4px;
+}
+.rmz-sticky-folio-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--rmz-text);
+}
+.rmz-sticky-ctrl #rmzSyncState {
+  font-size: 0.72rem;
+  font-weight: 600;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .rmz-sticky-ctrl {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+  .rmz-sticky-left,
+  .rmz-sticky-center,
+  .rmz-sticky-right {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 }

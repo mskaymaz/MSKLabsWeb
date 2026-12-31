@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/global.css?v=57">
-  <link rel="stylesheet" href="/ramazan/assets/ramazan.css?v=5">
+  <link rel="stylesheet" href="/ramazan/assets/ramazan.css?v=13">
   <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96">
   <link rel="shortcut icon" href="/img/favicon.ico">
   <script src="/assets/js/config.js?v=20261027_01" defer></script>
@@ -122,6 +122,16 @@
     </div>
   </div>
 
+  <section class="rmz-card rmz-picker-card" aria-label="Konum Seç">
+    <div class="rmz-inline-picker">
+      <select id="rmzInlineCountry" aria-label="Country"></select>
+      <select id="rmzInlineProvince" aria-label="Province" disabled></select>
+      <select id="rmzInlineDistrict" aria-label="District" disabled></select>
+      <label class="rmz-empty-toggle"><input id="rmzEmptyImsakiye" type="checkbox"> <span>İmsakiye boş olsun</span></label>
+    </div>
+    <span id="rmzDlStatus" class="rmz-muted" aria-live="polite" style="font-size:0.78rem;"></span>
+  </section>
+
   <div style="max-width:560px;margin:0 auto 1.25rem;">
     <article class="rmz-card">
       <h2>Türkçe (TR) — 52 Sayfa</h2>
@@ -189,6 +199,35 @@
     d.classList.toggle('is-active');
     if(b) b.textContent=d.classList.contains('is-active')?'✕':'☰';
   }
+</script>
+<script src="/ramazan/assets/ramazan-city-picker.js?v=1"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.RMZCityPicker) return;
+    var emptyChk = document.getElementById('rmzEmptyImsakiye');
+    var statusEl = document.getElementById('rmzDlStatus');
+    window.RMZCityPicker.mountInlinePicker({
+      countryEl: document.getElementById('rmzInlineCountry'),
+      provEl: document.getElementById('rmzInlineProvince'),
+      distEl: document.getElementById('rmzInlineDistrict'),
+      emptyEl: emptyChk,
+      statusEl: statusEl
+    });
+    document.querySelectorAll('a[download]').forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('/ramazan/kitap') === -1) return;
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var fname = a.getAttribute('download') || 'Ramazan_Ajandasi_2027.html';
+        var bookLang = window.RMZCityPicker.activeLang();
+        var isEmpty = !!(emptyChk && emptyChk.checked);
+        if (statusEl) statusEl.textContent = '...';
+        window.RMZCityPicker.buildAndDownloadBook(href, fname, bookLang, isEmpty)
+          .then(function () { if (statusEl) statusEl.textContent = isEmpty ? window.RMZCityPicker.t().cleared : (window.RMZCityPicker.getSavedCity() ? window.RMZCityPicker.getSavedCity().label : window.RMZCityPicker.t().ready); })
+          .catch(function () { window.location.href = href; });
+      });
+    });
+  });
 </script>
 </body>
 </html>

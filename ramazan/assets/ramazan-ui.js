@@ -76,6 +76,10 @@
   }
 
   function applySelectedCityToFrame(frame, lang) {
+    if (window.RMZCityPicker && typeof window.RMZCityPicker.applyToFrame === 'function') {
+      window.RMZCityPicker.applyToFrame(frame, lang);
+      return;
+    }
     if (!frame) return;
     try {
       var raw = localStorage.getItem(SELECTED_KEY);
