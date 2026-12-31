@@ -46,7 +46,7 @@
       catAnalyticsTitle: 'Performans ve Analitik',
       catAnalyticsDesc: 'Sayfa yükleme hızlarını optimize etmek ve anonim ziyaretçi istatistiklerini derlemek için kullanılır.',
       catMarketingTitle: 'Pazarlama ve Reklam Çerezleri',
-      catMarketingDesc: 'Google AdSense aracılığıyla ilgi alanlarınıza uygun kişiselleştirilmiş reklamlar sunulmasını sağlar.',
+      catMarketingDesc: 'Google AdSense / Yandex Advertising Network (YAN) aracılığıyla ilgi alanlarınıza uygun kişiselleştirilmiş reklamlar sunulmasını sağlar.',
       saveSettings: 'Tercihleri Kaydet',
       close: 'Kapat'
     },
@@ -65,7 +65,7 @@
       catAnalyticsTitle: 'Performance & Analytics',
       catAnalyticsDesc: 'Used to measure site speed and aggregate anonymous traffic metrics for optimization.',
       catMarketingTitle: 'Marketing & Advertising Cookies',
-      catMarketingDesc: 'Enables personalized and relevant Google AdSense advertising based on your interests.',
+      catMarketingDesc: 'Enables personalized and relevant Google AdSense / Yandex Advertising Network (YAN) advertising based on your interests.',
       saveSettings: 'Save Preferences',
       close: 'Close'
     },
@@ -84,7 +84,7 @@
       catAnalyticsTitle: 'الأداء والتحليلات',
       catAnalyticsDesc: 'تُستخدم لقياس سرعة الموقع وجمع إحصاءات الزوار مجهولة الهوية لتحسين التجربة.',
       catMarketingTitle: 'ملفات الإعلانات والتسويق',
-      catMarketingDesc: 'تتيح عرض إعلانات Google AdSense الملائمة لاهتماماتك.',
+      catMarketingDesc: 'تتيح عرض إعلانات Google AdSense / Yandex Advertising Network (YAN) الملائمة لاهتماماتك.',
       saveSettings: 'حفظ التفضيلات',
       close: 'إغلاق'
     },
@@ -103,7 +103,7 @@
       catAnalyticsTitle: 'Leistung & Analyse',
       catAnalyticsDesc: 'Zur Messung der Ladegeschwindigkeit und anonymen Besucherstatistik.',
       catMarketingTitle: 'Marketing & Werbung',
-      catMarketingDesc: 'Ermöglicht passende Google AdSense-Anzeigen.',
+      catMarketingDesc: 'Ermöglicht passende Google AdSense / Yandex Advertising Network (YAN)-Anzeigen.',
       saveSettings: 'Einstellungen speichern',
       close: 'Schließen'
     },
@@ -122,7 +122,7 @@
       catAnalyticsTitle: 'Rendimiento y Analítica',
       catAnalyticsDesc: 'Se usan para medir la velocidad y métricas anónimas de tráfico.',
       catMarketingTitle: 'Marketing y Publicidad',
-      catMarketingDesc: 'Permite anuncios personalizados mediante Google AdSense.',
+      catMarketingDesc: 'Permite anuncios personalizados mediante Google AdSense / Yandex Advertising Network (YAN).',
       saveSettings: 'Guardar preferencias',
       close: 'Cerrar'
     },
@@ -141,7 +141,7 @@
       catAnalyticsTitle: 'Performance et Analyse',
       catAnalyticsDesc: 'Utilisés pour mesurer la vitesse et des statistiques anonymes.',
       catMarketingTitle: 'Marketing et Publicité',
-      catMarketingDesc: 'Permet l’affichage de publicités Google AdSense adaptées.',
+      catMarketingDesc: 'Permet l’affichage de publicités Google AdSense / Yandex Advertising Network (YAN) adaptées.',
       saveSettings: 'Enregistrer',
       close: 'Fermer'
     },
@@ -160,7 +160,7 @@
       catAnalyticsTitle: 'Performa & Analitik',
       catAnalyticsDesc: 'Digunakan untuk mengukur kecepatan dan statistik anonim.',
       catMarketingTitle: 'Pemasaran & Iklan',
-      catMarketingDesc: 'Memungkinkan iklan Google AdSense yang relevan.',
+      catMarketingDesc: 'Memungkinkan iklan Google AdSense / Yandex Advertising Network (YAN) yang relevan.',
       saveSettings: 'Simpan Preferensi',
       close: 'Tutup'
     },
@@ -179,7 +179,7 @@
       catAnalyticsTitle: 'Prestasi & Analitik',
       catAnalyticsDesc: 'Digunakan untuk mengukur kelajuan dan statistik tanpa nama.',
       catMarketingTitle: 'Pemasaran & Iklan',
-      catMarketingDesc: 'Membolehkan iklan Google AdSense yang berkaitan.',
+      catMarketingDesc: 'Membolehkan iklan Google AdSense / Yandex Advertising Network (YAN) yang berkaitan.',
       saveSettings: 'Simpan Pilihan',
       close: 'Tutup'
     },
@@ -198,7 +198,7 @@
       catAnalyticsTitle: 'Производительность и аналитика',
       catAnalyticsDesc: 'Используются для измерения скорости и анонимной статистики.',
       catMarketingTitle: 'Маркетинг и реклама',
-      catMarketingDesc: 'Позволяет показывать релевантную рекламу Google AdSense.',
+      catMarketingDesc: 'Позволяет показывать релевантную рекламу Google AdSense / Yandex Advertising Network (YAN).',
       saveSettings: 'Сохранить настройки',
       close: 'Закрыть'
     }
