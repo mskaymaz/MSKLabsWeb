@@ -106,9 +106,43 @@
     }
   }
 
+  function injectMobileHeaderShare(sourceGroup) {
+    var toggles = document.querySelector('.header-action-toggles');
+    if (!toggles || toggles.querySelector('.msk-hdr-share-wrap')) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'msk-hdr-share-wrap';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'msk-hdr-share-btn';
+    btn.setAttribute('aria-label', 'Paylaş');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>';
+    var pop = document.createElement('div');
+    pop.className = 'msk-hdr-share-pop msk-share-icons';
+    pop.hidden = true;
+    pop.innerHTML = sourceGroup.innerHTML;
+    wrap.appendChild(btn);
+    wrap.appendChild(pop);
+    toggles.insertBefore(wrap, toggles.firstChild);
+    bindGroup(pop);
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = pop.hidden;
+      pop.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (e) {
+      if (!pop.hidden && !wrap.contains(e.target)) {
+        pop.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
   function init() {
     var groups = document.querySelectorAll('.msk-share-icons, .rmz-share-icons');
     for (var i = 0; i < groups.length; i++) bindGroup(groups[i]);
+    if (groups.length > 0) injectMobileHeaderShare(groups[0]);
   }
 
   if (document.readyState === 'loading') {

@@ -607,7 +607,7 @@ html.rmz-zoomed,html.rmz-zoomed body.reader{overflow:auto!important;height:auto!
 html.rmz-zoomed body.reader{display:inline-block!important;min-width:100%!important;padding:12px 12px 28px!important;box-sizing:border-box!important;text-align:center!important;white-space:nowrap!important}
 html.rmz-standalone.rmz-zoomed body.reader{padding-top:calc(var(--rmz-st-h, 102px) + 12px)!important}
 html.rmz-zoomed .reader section{display:none!important;position:static!important;visibility:hidden!important}
-html.rmz-zoomed .reader section.open{display:inline-block!important;position:relative!important;visibility:visible!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;zoom:var(--scale)!important;vertical-align:top!important;margin:0 6px!important;white-space:normal!important;text-align:start!important;cursor:grab!important;touch-action:none!important}
+html.rmz-zoomed .reader section.open{display:inline-block!important;position:relative!important;visibility:visible!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;zoom:var(--scale)!important;vertical-align:top!important;margin:0 6px!important;white-space:normal!important;text-align:start!important;cursor:grab!important;touch-action:pan-x pan-y!important}
 html.rmz-zoomed.rmz-panning .reader section.open{cursor:grabbing!important;user-select:none!important}
 
 /* RMZ-ONLY-3 */
@@ -978,12 +978,13 @@ window.addEventListener('beforeprint', layout);
     }
   });
   addEventListener('pointerdown', e => {
+    if (document.documentElement.classList.contains('rmz-zoomed')) { start = null; return; }
     start = e.isPrimary && e.button === 0 && e.target.closest('section') &&
       !e.target.closest('a,input,button,select,label,textarea,[contenteditable]') ? e : null;
   });
   addEventListener('pointercancel', () => start = null);
   addEventListener('pointerup', e => {
-    if (!start || start.pointerId !== e.pointerId) return;
+    if (!start || start.pointerId !== e.pointerId || document.documentElement.classList.contains('rmz-zoomed')) { start = null; return; }
     const dx = e.clientX - start.clientX;
     const dy = e.clientY - start.clientY;
     start = null;
@@ -1163,4 +1164,4 @@ window.addEventListener('beforeprint', layout);
 })();
 </script>
 <script id="rmzOnly3Jump">(function(){if(!document.documentElement.classList.contains('rmz-only-3'))return;var f=document.getElementById('folio');if(f){f.value='3';f.dispatchEvent(new Event('change',{bubbles:true}));}})();</script>
-</body></html>
+<script id="rmzPinchZoom">(function(){var d0=0,z0=1;function dist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}document.addEventListener("touchstart",function(e){if(e.touches.length===2&&window.__rmzSetZoom){d0=dist(e.touches);z0=window.__rmzZoom||1;}},{passive:true});document.addEventListener("touchmove",function(e){if(e.touches.length===2&&d0>0&&window.__rmzSetZoom){e.preventDefault();var next=z0*(dist(e.touches)/d0);window.__rmzSetZoom(next);}},{passive:false});document.addEventListener("touchend",function(e){if(e.touches.length<2)d0=0;},{passive:true});})();</script></body></html>

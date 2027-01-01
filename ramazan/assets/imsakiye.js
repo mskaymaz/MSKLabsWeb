@@ -416,5 +416,64 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', init);
+  function bindImsLocToggle() {
+    var locToggleBtn = document.getElementById('rmzLocToggleBtn');
+    var toolbar = document.querySelector('.rmz-reader-toolbar');
+    var locLbl = locToggleBtn ? locToggleBtn.querySelector('.rmz-loc-btn-lbl') : null;
+    var defaultLocTxt = locLbl ? locLbl.textContent : '';
+    var syncLocBtnLabel = function () {
+      if (!locLbl) return;
+      try {
+        var saved = JSON.parse(localStorage.getItem(SELECTED_KEY) || 'null');
+        locLbl.textContent = (saved && saved.label) ? saved.label : defaultLocTxt;
+      } catch (_e) {
+        locLbl.textContent = defaultLocTxt;
+      }
+    };
+    syncLocBtnLabel();
+    document.addEventListener('rmz:citychange', syncLocBtnLabel);
+
+    var hdr = document.querySelector('.site-header-sticky');
+    var updateHdr = function () {
+      document.documentElement.style.setProperty('--rmz-header-h', (hdr ? Math.round(hdr.getBoundingClientRect().height) : 0) + 'px');
+    };
+    updateHdr();
+    window.addEventListener('resize', updateHdr);
+
+    if (locToggleBtn && toolbar && !locToggleBtn.__rmzBound) {
+      locToggleBtn.__rmzBound = true;
+      var closeToolbar = function () {
+        toolbar.classList.remove('is-open');
+        locToggleBtn.setAttribute('aria-expanded', 'false');
+      };
+      if (!toolbar.querySelector('.rmz-loc-footer')) {
+        var foot = document.createElement('div');
+        foot.className = 'rmz-loc-footer';
+        var okBtn = document.createElement('button');
+        okBtn.type = 'button';
+        okBtn.className = 'rmz-btn rmz-loc-ok-btn';
+        okBtn.setAttribute('aria-label', 'OK');
+        okBtn.textContent = '✓';
+        okBtn.addEventListener('click', closeToolbar);
+        foot.style.justifyContent = 'flex-end';
+        foot.appendChild(okBtn);
+        toolbar.appendChild(foot);
+      }
+      locToggleBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = toolbar.classList.toggle('is-open');
+        locToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('pointerdown', function (e) {
+        if (toolbar.classList.contains('is-open') && !toolbar.contains(e.target) && !locToggleBtn.contains(e.target)) {
+          closeToolbar();
+        }
+      });
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    bindImsLocToggle();
+    init();
+  });
 })();

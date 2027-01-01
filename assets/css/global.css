@@ -576,11 +576,11 @@ html[dir="rtl"] .arrow-icon-directional {
   }
 
   .header-sticky-container {
-    padding: 0.5rem 1rem;
+    padding: 0.25rem 0.85rem;
   }
 
   .header-top-row {
-    min-height: 76px;
+    min-height: 68px;
   }
 
   .header-page-title {
@@ -599,16 +599,16 @@ html[dir="rtl"] .arrow-icon-directional {
 
   .header-actions-right {
     display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-end !important;
-    gap: 0.35rem !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0.25rem !important;
   }
 
   .header-action-toggles {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: flex-end !important;
-    gap: 6px !important;
+    gap: 4px !important;
   }
 
   .site-header-sticky .top-main-nav {

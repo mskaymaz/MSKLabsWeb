@@ -12,15 +12,15 @@
   var CACHE_NAME = 'rmz-imsakiye-2027-v1';
 
   var I18N = {
-    ar: { months: ['', 'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'], src: 'هيكل مواقيت ديانت', country: 'الدولة', prov: 'الولاية / المنطقة', dist: 'المدينة', empty: 'إمساكية فارغة', loading: 'جارٍ تحميل المواقيت...', err: 'تعذر تحميل المواقيت', cleared: 'الإمساكية فارغة.', ready: 'تم التحديث', eidLabel: 'صلاة عيد الفطر', eidDate: '9 مارس 2027' },
-    de: { months: ['', 'Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'], src: 'Diyanet Gebetszeiten', country: 'Land', prov: 'Provinz / Region', dist: 'Stadt / Bezirk', empty: 'Leerer Zeitplan', loading: 'Zeiten werden geladen...', err: 'Zeiten nicht geladen', cleared: 'Zeitplan ist leer.', ready: 'Aktualisiert', eidLabel: 'Eid-Gebet (Ramadanfest)', eidDate: '9. März 2027' },
-    en: { months: ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], src: 'Diyanet Prayer Times', country: 'Country', prov: 'Province / Region', dist: 'District / City', empty: 'Blank timetable', loading: 'Loading prayer times...', err: 'Failed to load times', cleared: 'Timetable is blank.', ready: 'Updated', eidLabel: 'Eid al-Fitr Prayer', eidDate: '9 Mar 2027' },
-    es: { months: ['', 'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'], src: 'Horarios Diyanet', country: 'País', prov: 'Provincia / Región', dist: 'Ciudad / Distrito', empty: 'Horario en blanco', loading: 'Cargando horarios...', err: 'Error al cargar horarios', cleared: 'El horario está vacío.', ready: 'Actualizado', eidLabel: 'Oración de Eid al-Fitr', eidDate: '9 mar 2027' },
-    fr: { months: ['', 'Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'], src: 'Horaires Diyanet', country: 'Pays', prov: 'Région / Province', dist: 'Ville / District', empty: 'Calendrier vierge', loading: 'Chargement...', err: 'Échec du chargement', cleared: 'Calendrier vierge.', ready: 'Mis à jour', eidLabel: 'Prière de l’Aïd el-Fitr', eidDate: '9 mars 2027' },
-    id: { months: ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'], src: 'Struktur Jadwal Diyanet', country: 'Negara', prov: 'Provinsi / Wilayah', dist: 'Kota / Kecamatan', empty: 'Jadwal kosong', loading: 'Memuat jadwal...', err: 'Gagal memuat jadwal', cleared: 'Jadwal kosong.', ready: 'Diperbarui', eidLabel: 'Salat Idulfitri', eidDate: '9 Mar 2027' },
-    ms: { months: ['', 'Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogos', 'Sep', 'Okt', 'Nov', 'Dis'], src: 'Struktur Waktu Diyanet', country: 'Negara', prov: 'Negeri / Wilayah', dist: 'Bandar / Daerah', empty: 'Jadual kosong', loading: 'Memuatkan waktu...', err: 'Gagal memuatkan waktu', cleared: 'Jadual kosong.', ready: 'Dikemas kini', eidLabel: 'Solat Aidilfitri', eidDate: '9 Mac 2027' },
-    ru: { months: ['', 'янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'], src: 'Расписание Диянет', country: 'Страна', prov: 'Регион / Область', dist: 'Город / Район', empty: 'Пустое расписание', loading: 'Загрузка времени...', err: 'Ошибка загрузки', cleared: 'Расписание пустое.', ready: 'Обновлено', eidLabel: 'Праздничный намаз (Ид аль-Фитр)', eidDate: '9 мар 2027' },
-    tr: { months: ['', 'Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'], src: 'Diyanet Namaz Vakitleri Yapısı', country: 'Ülke', prov: 'İl / Bölge', dist: 'İlçe', empty: 'İmsakiye boş olsun', loading: 'Vakitler yükleniyor...', err: 'Vakitler alınamadı', cleared: 'İmsakiye boş şablon.', ready: 'Uygulandı', eidLabel: 'Ramazan Bayramı Namazı', eidDate: '9 Mart 2027' }
+    ar: { months: ['', 'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'], src: 'هيكل مواقيت ديانت', country: 'الدولة', countryEmpty: 'الدولة / إمساكية فارغة', emptyHint: 'للحصول على إمساكية فارغة، اختر «الدولة / إمساكية فارغة» من القائمة.', prov: 'الولاية / المنطقة', dist: 'المدينة', empty: 'إمساكية فارغة', loading: 'جارٍ تحميل المواقيت...', err: 'تعذر تحميل المواقيت', cleared: 'الإمساكية فارغة.', ready: 'تم التحديث', eidLabel: 'صلاة عيد الفطر', eidDate: '9 مارس 2027' },
+    de: { months: ['', 'Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'], src: 'Diyanet Gebetszeiten', country: 'Land', countryEmpty: 'Land / Leerer Plan', emptyHint: 'Für leere Zeiten wählen Sie oben „Land / Leerer Plan“.', prov: 'Provinz / Region', dist: 'Stadt / Bezirk', empty: 'Leerer Zeitplan', loading: 'Zeiten werden geladen...', err: 'Zeiten nicht geladen', cleared: 'Zeitplan ist leer.', ready: 'Aktualisiert', eidLabel: 'Eid-Gebet (Ramadanfest)', eidDate: '9. März 2027' },
+    en: { months: ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], src: 'Diyanet Prayer Times', country: 'Country', countryEmpty: 'Country / Blank Timetable', emptyHint: 'For a blank timetable, select “Country / Blank Timetable” from the list.', prov: 'Province / Region', dist: 'District / City', empty: 'Blank timetable', loading: 'Loading prayer times...', err: 'Failed to load times', cleared: 'Timetable is blank.', ready: 'Updated', eidLabel: 'Eid al-Fitr Prayer', eidDate: '9 Mar 2027' },
+    es: { months: ['', 'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'], src: 'Horarios Diyanet', country: 'País', countryEmpty: 'País / Horario vacío', emptyHint: 'Si desea un horario vacío, seleccione «País / Horario vacío» en la lista.', prov: 'Provincia / Región', dist: 'Ciudad / Distrito', empty: 'Horario en blanco', loading: 'Cargando horarios...', err: 'Error al cargar horarios', cleared: 'El horario está vacío.', ready: 'Actualizado', eidLabel: 'Oración de Eid al-Fitr', eidDate: '9 mar 2027' },
+    fr: { months: ['', 'Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'], src: 'Horaires Diyanet', country: 'Pays', countryEmpty: 'Pays / Calendrier vierge', emptyHint: 'Pour un calendrier vierge, sélectionnez « Pays / Calendrier vierge ».', prov: 'Région / Province', dist: 'Ville / District', empty: 'Calendrier vierge', loading: 'Chargement...', err: 'Échec du chargement', cleared: 'Calendrier vierge.', ready: 'Mis à jour', eidLabel: 'Prière de l’Aïd el-Fitr', eidDate: '9 mars 2027' },
+    id: { months: ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'], src: 'Struktur Jadwal Diyanet', country: 'Negara', countryEmpty: 'Negara / Jadwal kosong', emptyHint: 'Untuk jadwal kosong, pilih “Negara / Jadwal kosong” di daftar.', prov: 'Provinsi / Wilayah', dist: 'Kota / Kecamatan', empty: 'Jadwal kosong', loading: 'Memuat jadwal...', err: 'Gagal memuat jadwal', cleared: 'Jadwal kosong.', ready: 'Diperbarui', eidLabel: 'Salat Idulfitri', eidDate: '9 Mar 2027' },
+    ms: { months: ['', 'Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogos', 'Sep', 'Okt', 'Nov', 'Dis'], src: 'Struktur Waktu Diyanet', country: 'Negara', countryEmpty: 'Negara / Jadual kosong', emptyHint: 'Untuk jadual kosong, pilih “Negara / Jadual kosong” dalam senarai.', prov: 'Negeri / Wilayah', dist: 'Bandar / Daerah', empty: 'Jadual kosong', loading: 'Memuatkan waktu...', err: 'Gagal memuatkan waktu', cleared: 'Jadual kosong.', ready: 'Dikemas kini', eidLabel: 'Solat Aidilfitri', eidDate: '9 Mac 2027' },
+    ru: { months: ['', 'янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'], src: 'Расписание Диянет', country: 'Страна', countryEmpty: 'Страна / Пустое расп.', emptyHint: 'Для пустого расписания выберите «Страна / Пустое расп.» в списке.', prov: 'Регион / Область', dist: 'Город / Район', empty: 'Пустое расписание', loading: 'Загрузка времени...', err: 'Ошибка загрузки', cleared: 'Расписание пустое.', ready: 'Обновлено', eidLabel: 'Праздничный намаз (Ид аль-Фитр)', eidDate: '9 мар 2027' },
+    tr: { months: ['', 'Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'], src: 'Diyanet Namaz Vakitleri Yapısı', country: 'Ülke', countryEmpty: 'Ülke Seç / Boş İmsakiye', emptyHint: 'Vakitlerin boş olmasını istiyorsanız listeyi Ülke Seç / Boş İmsakiye yapısına getiriniz.', prov: 'İl / Bölge', dist: 'İlçe', empty: 'İmsakiye boş olsun', loading: 'Vakitler yükleniyor...', err: 'Vakitler alınamadı', cleared: 'İmsakiye boş şablon.', ready: 'Uygulandı', eidLabel: 'Ramazan Bayramı Namazı', eidDate: '9 Mart 2027' }
   };
 
   var countriesCache = null;
@@ -341,7 +341,7 @@
       populateDists(selectProv || '', selectDist);
     };
 
-    cSel.innerHTML = '<option value="">' + dict.country + '</option>';
+    cSel.innerHTML = '<option value="">' + (dict.countryEmpty || dict.country) + '</option>';
     countries.forEach(function (c, i) {
       var o = document.createElement('option');
       o.value = String(i);
@@ -379,8 +379,14 @@
         pSel.innerHTML = '<option value="">' + dict.prov + '</option>';
         pSel.disabled = true;
         populateDists('');
+        setEmptyMode(true);
+        if (emptyChk) emptyChk.checked = true;
+        setMsg(dict.cleared);
+        onChange(null, true);
         return;
       }
+      setEmptyMode(false);
+      if (emptyChk) emptyChk.checked = false;
       applyCountry(Number(cSel.value));
     });
 
@@ -450,10 +456,80 @@
 
   function bindStickyNav(frame) {
     if (!frame) return;
+    var getDoc = function () {
+      try { return frame.contentDocument || (frame.contentWindow && frame.contentWindow.document); } catch (_e) { return null; }
+    };
     var prevBtn = document.getElementById('rmzNavPrev');
     var nextBtn = document.getElementById('rmzNavNext');
     var folioSel = document.getElementById('rmzNavFolio');
     var printBtn = document.getElementById('rmzNavPrint');
+    var locToggleBtn = document.getElementById('rmzLocToggleBtn');
+    var toolbar = document.querySelector('.rmz-reader-toolbar');
+    var locLbl = locToggleBtn ? locToggleBtn.querySelector('.rmz-loc-btn-lbl') : null;
+    var defaultLocTxt = locLbl ? locLbl.textContent : '';
+    var stickyBar = document.getElementById('rmzStickyCtrl');
+    if (stickyBar) {
+      stickyBar.querySelectorAll('.rmz-btn').forEach(function (btn) {
+        var lbl = btn.querySelector('.rmz-btn-lbl');
+        if (lbl && !btn.getAttribute('title')) {
+          var txt = lbl.textContent.trim();
+          if (txt) {
+            btn.setAttribute('title', txt);
+            if (!btn.getAttribute('aria-label')) btn.setAttribute('aria-label', txt);
+          }
+        }
+      });
+    }
+    var syncLocBtnLabel = function () {
+      if (!locLbl) return;
+      var saved = getSavedCity();
+      locLbl.textContent = (!isEmptyMode() && saved && saved.label) ? saved.label : defaultLocTxt;
+    };
+    syncLocBtnLabel();
+    document.addEventListener('rmz:citychange', syncLocBtnLabel);
+
+    if (locToggleBtn && toolbar && !locToggleBtn.__rmzBound) {
+      locToggleBtn.__rmzBound = true;
+      var closeToolbar = function () {
+        toolbar.classList.remove('is-open');
+        locToggleBtn.setAttribute('aria-expanded', 'false');
+      };
+      if (!toolbar.querySelector('.rmz-loc-footer')) {
+        var foot = document.createElement('div');
+        foot.className = 'rmz-loc-footer';
+        var hint = document.createElement('span');
+        hint.className = 'rmz-loc-hint';
+        hint.textContent = t().emptyHint || '';
+        var okBtn = document.createElement('button');
+        okBtn.type = 'button';
+        okBtn.className = 'rmz-btn rmz-loc-ok-btn';
+        okBtn.setAttribute('aria-label', 'OK');
+        okBtn.textContent = '✓';
+        okBtn.addEventListener('click', closeToolbar);
+        foot.appendChild(hint);
+        foot.appendChild(okBtn);
+        toolbar.appendChild(foot);
+      }
+      locToggleBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = toolbar.classList.toggle('is-open');
+        locToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('pointerdown', function (e) {
+        if (toolbar.classList.contains('is-open') && !toolbar.contains(e.target) && !locToggleBtn.contains(e.target)) {
+          closeToolbar();
+        }
+      });
+      var bindFrameClose = function () {
+        var d = getDoc();
+        if (d && !d.__rmzLocCloseBound) {
+          d.__rmzLocCloseBound = true;
+          d.addEventListener('pointerdown', closeToolbar);
+        }
+      };
+      frame.addEventListener('load', bindFrameClose);
+      bindFrameClose();
+    }
     if (!prevBtn && !nextBtn && !folioSel && !printBtn) return;
 
     var updateHeaderOffset = function () {
@@ -464,9 +540,6 @@
     updateHeaderOffset();
     window.addEventListener('resize', updateHeaderOffset);
 
-    var getDoc = function () {
-      try { return frame.contentDocument || (frame.contentWindow && frame.contentWindow.document); } catch (_e) { return null; }
-    };
     var syncFromFrame = function () {
       var d = getDoc();
       if (!d) return;
