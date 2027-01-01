@@ -613,6 +613,49 @@ html.rmz-only-3 .rmz-st-center{visibility:hidden!important}
 html.rmz-only-3 .reader section:not(#s3){display:none!important;visibility:hidden!important}
 html.rmz-only-3 .reader section#s3{display:block!important;visibility:visible!important;position:fixed!important;inset-inline-start:50%!important;inset-block-start:var(--middle)!important;transform:translate(-50%,-50%) scale(var(--scale))!important;margin:0!important}
 @media print{html.rmz-only-3 section:not(#s3){display:none!important}}
+
+/* RMZ-TOP-CLEAN-V7 */
+html.rmz-in-frame,html.rmz-in-frame body.reader,
+html.rmz-standalone,html.rmz-standalone body.reader{overflow:auto!important;height:auto!important;min-height:0!important;margin:0!important}
+body.reader{display:block!important;min-width:100%!important;padding:8px 8px 10px!important;box-sizing:border-box!important;text-align:center!important;white-space:nowrap!important}
+html.rmz-standalone body.reader{padding-top:calc(var(--rmz-st-h,102px) + 8px)!important;padding-bottom:10px!important}
+.reader section{display:none!important;position:static!important;visibility:hidden!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important}
+.reader section.open{display:inline-block!important;position:relative!important;visibility:visible!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;zoom:var(--scale)!important;vertical-align:top!important;margin:0 4px!important;white-space:normal!important;text-align:start!important;touch-action:pan-x pan-y!important}
+html.rmz-zoomed .reader section.open{cursor:grab!important}
+html.rmz-zoomed.rmz-panning .reader section.open{cursor:grabbing!important;user-select:none!important}
+html.rmz-only-3 .reader section#s3{display:inline-block!important;position:relative!important;visibility:visible!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;zoom:var(--scale)!important;margin:0 auto!important;vertical-align:top!important}
+@media print{body.reader,html.rmz-standalone body.reader{padding:0!important;white-space:normal!important}.reader section.open,html.rmz-only-3 .reader section#s3{zoom:1!important;margin:0!important}}
+
+/* RMZ-ST-ICON-V8 */
+#rmzStandaloneChrome .rmz-st-btn svg{width:17px;height:17px;flex-shrink:0;display:block}
+#rmzStandaloneChrome .rmz-st-lbl{display:none!important}
+#rmzStandaloneChrome #rmzStLocBtn{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+html.rmz-standalone #rmzStandaloneChrome nav.rmz-st-row2{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:6px!important}
+#rmzStandaloneChrome .rmz-st-left,#rmzStandaloneChrome .rmz-st-center,#rmzStandaloneChrome .rmz-st-right{display:flex!important;align-items:center!important;gap:5px!important;flex:0 0 auto!important;flex-wrap:nowrap!important}
+#rmzStandaloneChrome .rmz-st-btn{min-width:30px!important;height:30px!important;padding:0 6px!important;gap:4px!important}
+#rmzStandaloneChrome .rmz-st-btn-primary{padding:0 9px!important}
+#rmzStandaloneChrome .rmz-st-btn-primary .rmz-st-lbl{display:inline!important}
+@media (max-width:768px){
+  html.rmz-standalone #rmzStandaloneChrome{padding:5px 6px!important;gap:0!important}
+  html.rmz-standalone #rmzStandaloneChrome .rmz-st-row1{display:none!important;position:fixed!important;top:44px!important;inset-inline:8px!important;z-index:60!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;padding:10px 12px!important;background:#fff!important;border:1px solid #cbd5e1!important;border-radius:12px!important;box-shadow:0 12px 32px rgba(15,23,42,.24)!important}
+  html.rmz-standalone #rmzStandaloneChrome .rmz-st-row1.is-open{display:flex!important}
+  #rmzStandaloneChrome .rmz-st-loc-lbl,#rmzStandaloneChrome .rmz-st-empty,#rmzStandaloneChrome .rmz-st-guest,#rmzStandaloneChrome .rmz-zoom-box{display:none!important}
+  #rmzStandaloneChrome .rmz-view-box{display:inline-flex!important;margin-inline-start:2px!important;height:28px!important}
+  #rmzStandaloneChrome .rmz-view-box button{width:24px!important;height:20px!important}
+  #rmzStandaloneChrome .rmz-st-loc{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;width:100%!important}
+  #rmzStandaloneChrome #rmzStCountry,#rmzStandaloneChrome #rmzStProvince,#rmzStandaloneChrome #rmzStDistrict{max-width:none!important;min-width:0!important;width:100%!important}
+  #rmzStandaloneChrome .rmz-st-loc .msk-lang-dd{margin:0!important;grid-column:1 / -1!important;justify-self:end!important}
+  #rmzStandaloneChrome .rmz-st-r1-right{justify-content:flex-end!important;width:100%!important}
+  html.rmz-standalone #rmzStandaloneChrome nav.rmz-st-row2{padding:4px 6px!important;min-height:38px!important;gap:3px!important;overflow-x:auto!important;scrollbar-width:none!important}
+  html.rmz-standalone #rmzStandaloneChrome nav.rmz-st-row2::-webkit-scrollbar{display:none!important}
+  #rmzStandaloneChrome .rmz-st-left,#rmzStandaloneChrome .rmz-st-center,#rmzStandaloneChrome .rmz-st-right{gap:3px!important}
+  #rmzStandaloneChrome .rmz-st-folio-txt{display:none!important}
+  #rmzStandaloneChrome select#folio{min-width:42px!important;height:28px!important}
+  #rmzStandaloneChrome .rmz-st-btn{min-width:28px!important;height:28px!important;padding:0 5px!important}
+}
+@media (min-width:769px){
+  #rmzStandaloneChrome #rmzStLocBtn{display:none!important}
+}
 </style><link rel="stylesheet" href="/assets/css/lang-switcher.css?v=1"><style>#rmzStandaloneChrome .rmz-st-loc .msk-lang-dd{margin-inline-start:24px;margin-inline-end:0}#rmzStandaloneChrome .rmz-view-box{margin-inline-start:24px;display:inline-flex;align-items:center;gap:2px;height:30px;padding:0 3px;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:7px;background:#f8fafc}#rmzStandaloneChrome .rmz-view-box button{width:26px;height:22px;padding:0;border:1px solid transparent;border-radius:5px;background:transparent;color:#475569;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}#rmzStandaloneChrome .rmz-view-box button:hover{background:#fff;border-color:#cbd5e1;color:#0f172a}#rmzStandaloneChrome .rmz-view-box button.is-active{background:#fff;border-color:#94a3b8;color:#0f766e;box-shadow:0 1px 2px rgba(15,23,42,.08)}</style><script src="/assets/js/lang-cookie.js?v=1" defer></script><body>
     <div id="rmzStandaloneChrome">
   <div class="rmz-st-row1">
@@ -633,20 +676,21 @@ html.rmz-only-3 .reader section#s3{display:block!important;visibility:visible!im
   </div>
   <nav class="rmz-st-row2" aria-label="Controls">
     <div class="rmz-st-left">
-      <a class="rmz-st-btn" href="/id/ramazan/hesap.html">Masuk</a>
+      <button type="button" class="rmz-st-btn" id="rmzStLocBtn" aria-label="Location" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#dc2626" d="M12 1.5C7.86 1.5 4.5 4.86 4.5 9c0 5.45 7.5 13.5 7.5 13.5S19.5 14.45 19.5 9c0-4.14-3.36-7.5-7.5-7.5Zm0 10.2a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4Z"/></svg></button>
+      <a class="rmz-st-btn" href="/id/ramazan/hesap.html" title="Masuk" aria-label="Masuk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="rmz-st-lbl">Masuk</span></a>
       <button type="button" class="rmz-st-btn rmz-st-help" onclick="alert(this.dataset.msg)" data-msg="Catatan dan tanda centang disimpan langsung di browser tanpa masuk. Di perangkat bersama, tekan 'Hapus Catatan' setelah selesai. Untuk sinkronisasi lintas perangkat, silakan masuk." aria-label="?">?</button>
-      <button type="button" class="rmz-st-btn" id="rmzStClearBtn">Hapus Catatan</button>
+      <button type="button" class="rmz-st-btn" id="rmzStClearBtn" title="Hapus Catatan" aria-label="Hapus Catatan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg><span class="rmz-st-lbl">Hapus Catatan</span></button>
     </div>
     <div class="rmz-st-center">
-      <button class="rmz-st-btn" id="prev" type="button">Sebelumnya</button>
-      <label class="rmz-st-folio-lbl">Halaman <select id="folio"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option><option value="41">41</option><option value="42">42</option><option value="43">43</option><option value="44">44</option><option value="45">45</option><option value="46">46</option><option value="47">47</option><option value="48">48</option><option value="49">49</option><option value="50">50</option><option value="51">51</option><option value="52">52</option></select> / 52</label>
-      <button class="rmz-st-btn" id="next" type="button">Berikutnya</button>
+      <button class="rmz-st-btn" id="prev" type="button" title="Sebelumnya" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span class="rmz-st-lbl">Sebelumnya</span></button>
+      <label class="rmz-st-folio-lbl"><span class="rmz-st-folio-txt">Halaman </span><select id="folio"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option><option value="41">41</option><option value="42">42</option><option value="43">43</option><option value="44">44</option><option value="45">45</option><option value="46">46</option><option value="47">47</option><option value="48">48</option><option value="49">49</option><option value="50">50</option><option value="51">51</option><option value="52">52</option></select> / 52</label>
+      <button class="rmz-st-btn" id="next" type="button" title="Berikutnya" aria-label="Berikutnya"><span class="rmz-st-lbl">Berikutnya</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
       <div class="rmz-view-box" role="group" aria-label="Tampilan halaman"><button id="rmzViewSingle" type="button" onclick="window.__rmzSetViewMode('single')" title="Satu halaman" aria-label="Satu halaman" aria-pressed="false"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="1.8"/></svg></button><button id="rmzViewSpread" type="button" onclick="window.__rmzSetViewMode('spread')" title="Dua halaman" aria-label="Dua halaman" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4H10a2 2 0 0 1 2 2v14a1.5 1.5 0 0 0-1.5-1.5h-7A1.5 1.5 0 0 1 2 17V5.5Z"/><path d="M22 5.5A1.5 1.5 0 0 0 20.5 4H14a2 2 0 0 0-2 2v14a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 0 22 17V5.5Z"/></svg></button></div>
     </div>
     <div class="rmz-st-right">
       <span class="rmz-st-guest">Tamu</span>
       <div class="rmz-zoom-box" role="group" aria-label="Zoom"><button id="rmzZoomOut" type="button" onclick="window.__rmzSetZoom((window.__rmzZoom||1)-0.05)" aria-label="-"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></button><input id="rmzZoomVal" class="rmz-zoom-inp" type="text" value="100%" maxlength="4" aria-label="Zoom %" onchange="window.__rmzApplyZoomInput&&window.__rmzApplyZoomInput(this)" onkeydown="if(event.key==='Enter'){this.blur();}"><button id="rmzZoomReset" type="button" onclick="window.__rmzSetZoom(1)" aria-label="100%"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button><button id="rmzZoomIn" type="button" onclick="window.__rmzSetZoom((window.__rmzZoom||1)+0.05)" aria-label="+"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button></div>
-      <button class="rmz-st-btn" id="print" type="button">Cetak</button>
+      <button class="rmz-st-btn" id="print" type="button" title="Cetak" aria-label="Cetak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span class="rmz-st-lbl">Cetak</span></button>
     </div>
     <span id="guest-note" hidden style="display:none!important"></span><span id="print-warning" role="alert" hidden>Teks berbingkai merah terlalu panjang untuk dicetak. Mohon dipersingkat.</span>
   </nav>
@@ -860,7 +904,7 @@ function fitArabic(root) {
             const scale = box.closest('section').getBoundingClientRect().width / (210 * 96 / 25.4);
             box.style.setProperty('--word-width', Math.ceil(range.getBoundingClientRect().width / scale) + 1 + 'px');
         }
-        box.style.blockSize = text.offsetHeight / 8 + 'px';
+        const _ah = text.offsetHeight; if (_ah > 0) box.style.blockSize = _ah / 8 + 'px';
     }
 }
 
@@ -914,13 +958,14 @@ window.addEventListener('beforeprint', layout);
   function show(number, turn = 0) {
     const top = document.documentElement.classList.contains("rmz-standalone") ? Math.round((document.getElementById("rmzStandaloneChrome")||nav).getBoundingClientRect().bottom) : nav.offsetHeight;
     const height = Math.max(1, innerHeight - top - 12);
-    const vm=window.__rmzViewMode||(function(){try{return localStorage.getItem("rmz_view_mode")||"auto";}catch(_e){return"auto";}})();const spread=vm==="single"?false:vm==="spread"?true:(innerWidth>=800&&innerWidth>height);const _vs=document.getElementById("rmzViewSingle"),_vd=document.getElementById("rmzViewSpread");if(_vs){_vs.classList.toggle("is-active",!spread);_vs.setAttribute("aria-pressed",String(!spread));}if(_vd){_vd.classList.toggle("is-active",spread);_vd.setAttribute("aria-pressed",String(spread));}
+    const vm=window.__rmzViewMode||(function(){try{return localStorage.getItem("rmz_view_mode")||"auto";}catch(_e){return"auto";}})();const inFrame=document.body.classList.contains("rmz-in-frame");const spread=vm==="single"?false:vm==="spread"?true:(!inFrame&&innerWidth>=1000);const _vs=document.getElementById("rmzViewSingle"),_vd=document.getElementById("rmzViewSpread");if(_vs){_vs.classList.toggle("is-active",!spread);_vs.setAttribute("aria-pressed",String(!spread));}if(_vd){_vd.classList.toggle("is-active",spread);_vd.setAttribute("aria-pressed",String(spread));}
     page = Math.max(1, Math.min(number, pages.length));
     const pair = spread && page > 1 && page < pages.length;
     first = pair ? page - page % 2 : page;
     last = pair ? first + 1 : first;
     const width = 210 * 96 / 25.4;
-    const scale = Math.min((innerWidth - 12) / (spread ? 2 : 1) / width, height / (297 * 96 / 25.4));
+    const scale = Math.max(0.25, ((innerWidth - 20) / (spread ? 2 : 1) / width)) * (window.__rmzZoom || 1);
+    var _ch=document.getElementById('rmzStandaloneChrome');if(_ch&&document.documentElement.classList.contains('rmz-standalone'))document.documentElement.style.setProperty('--rmz-st-h',Math.round(_ch.getBoundingClientRect().height)+'px');/*__rmzSyncChromeH*/
     body.style.setProperty('--scale', scale);
     body.style.setProperty('--half', width * scale / 2 + 'px');
     body.style.setProperty('--middle', top + height / 2 + 5 + 'px');
@@ -930,6 +975,7 @@ window.addEventListener('beforeprint', layout);
       sheet.classList.toggle('first', pair && n === first);
       sheet.classList.toggle('second', pair && n === last);
     }
+    if (typeof fitArabic === 'function') { for (const sheet of pages) { if (sheet.classList.contains('open')) fitArabic(sheet); } }
     select.value = page;
     prev.disabled = first === 1;
     next.disabled = last === pages.length;
@@ -1162,4 +1208,4 @@ window.addEventListener('beforeprint', layout);
 })();
 </script>
 <script id="rmzOnly3Jump">(function(){if(!document.documentElement.classList.contains('rmz-only-3'))return;var f=document.getElementById('folio');if(f){f.value='3';f.dispatchEvent(new Event('change',{bubbles:true}));}})();</script>
-<script id="rmzPinchZoom">(function(){var d0=0,z0=1;function dist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}document.addEventListener("touchstart",function(e){if(e.touches.length===2&&window.__rmzSetZoom){d0=dist(e.touches);z0=window.__rmzZoom||1;}},{passive:true});document.addEventListener("touchmove",function(e){if(e.touches.length===2&&d0>0&&window.__rmzSetZoom){e.preventDefault();var next=z0*(dist(e.touches)/d0);window.__rmzSetZoom(next);}},{passive:false});document.addEventListener("touchend",function(e){if(e.touches.length<2)d0=0;},{passive:true});})();</script></body></html>
+<script id="rmzPinchZoom">(function(){var d0=0,z0=1;function dist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}document.addEventListener("touchstart",function(e){if(e.touches.length===2&&window.__rmzSetZoom){d0=dist(e.touches);z0=window.__rmzZoom||1;}},{passive:true});document.addEventListener("touchmove",function(e){if(e.touches.length===2&&d0>0&&window.__rmzSetZoom){e.preventDefault();var next=z0*(dist(e.touches)/d0);window.__rmzSetZoom(next);}},{passive:false});document.addEventListener("touchend",function(e){if(e.touches.length<2)d0=0;},{passive:true});})();</script><script id="rmzStIconInit">(function(){var b=document.getElementById('rmzStLocBtn'),r=document.querySelector('#rmzStandaloneChrome .rmz-st-row1');if(b&&r){b.addEventListener('click',function(e){e.stopPropagation();var o=r.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false');});document.addEventListener('pointerdown',function(e){if(r.classList.contains('is-open')&&!r.contains(e.target)&&!b.contains(e.target)){r.classList.remove('is-open');b.setAttribute('aria-expanded','false');}});}document.querySelectorAll('#rmzStandaloneChrome .rmz-st-btn').forEach(function(el){var l=el.querySelector('.rmz-st-lbl');if(l&&!el.getAttribute('title')){var t=l.textContent.trim();if(t){el.setAttribute('title',t);if(!el.getAttribute('aria-label'))el.setAttribute('aria-label',t);}}});})();</script></body></html>
