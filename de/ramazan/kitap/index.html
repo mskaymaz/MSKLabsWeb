@@ -676,6 +676,9 @@ html.rmz-only-3 .reader section:not(#s3){display:none!important;visibility:hidde
 html.rmz-only-3 .reader section#s3{display:block!important;visibility:visible!important;position:fixed!important;inset-inline-start:50%!important;inset-block-start:var(--middle)!important;transform:translate(-50%,-50%) scale(var(--scale))!important;margin:0!important}
 @media print{html.rmz-only-3 section:not(#s3){display:none!important}}
 
+/* RMZ-DE-VP-FIX */
+.viewport{position:static!important;inset:auto!important;overflow:visible!important;width:auto!important;height:auto!important}
+.desk{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;margin:0!important}
 /* RMZ-TOP-CLEAN-V7 */
 html.rmz-in-frame,html.rmz-in-frame body.reader,
 html.rmz-standalone,html.rmz-standalone body.reader{overflow:auto!important;height:auto!important;min-height:0!important;margin:0!important}
@@ -1029,20 +1032,20 @@ window.addEventListener('beforeprint', layout);
   let mode = null;
   let zoom = 100;
   body.classList.add('reader');window.__rmzZoom=1;window.__rmzSetZoom=function(z){var v=Math.max(0.6,Math.min(2,Math.round(z*20)/20));window.__rmzZoom=v;zoom=Math.round(v*100);var ch=document.getElementById('rmzStandaloneChrome');if(ch)document.documentElement.style.setProperty('--rmz-st-h',Math.round(ch.getBoundingClientRect().height)+'px');document.documentElement.classList.toggle('rmz-zoomed',v>1.001);var lbl=document.getElementById('rmzZoomVal');if(lbl){if(lbl.tagName==='INPUT')lbl.value=Math.round(v*100)+'%';else lbl.textContent=Math.round(v*100)+'%';};show(page);return v;};window.__rmzSetViewMode=function(m){window.__rmzViewMode=m;mode=m==='single'?1:m==='spread'?2:null;try{localStorage.setItem('rmz_view_mode',m);}catch(_e){}show(page);};
-  single.onclick = () => { mode = 1; show(page); };
-  double.onclick = () => { mode = 2; show(page); };
+  if (single) single.onclick = () => { mode = 1; show(page); };
+  if (double) double.onclick = () => { mode = 2; show(page); };
   function setZoom(value) {
     zoom = Math.max(50, Math.min(250, value));
     show(page);
   }
-  smaller.onclick = () => setZoom(zoom - 10);
-  larger.onclick = () => setZoom(zoom + 10);
-  percent.onclick = () => setZoom(100);
+  if (smaller) smaller.onclick = () => setZoom(zoom - 10);
+  if (larger) larger.onclick = () => setZoom(zoom + 10);
+  if (percent) percent.onclick = () => setZoom(100);
 
   function show(number, turn = 0) {
     const top = document.documentElement.classList.contains("rmz-standalone") ? Math.round((document.getElementById("rmzStandaloneChrome")||nav).getBoundingClientRect().bottom) : nav.offsetHeight;
     const height = Math.max(1, innerHeight - top - 12);
-    const inFrame = document.body.classList.contains("rmz-in-frame"); const _vm = window.__rmzViewMode || (function(){try{return localStorage.getItem("rmz_view_mode")||"auto";}catch(_e){return"auto";}})(); const spread = _vm === "single" ? false : _vm === "spread" ? true : (mode === null ? (!inFrame && innerWidth >= 1000) : mode === 2); const _vs=document.getElementById("rmzViewSingle"),_vd=document.getElementById("rmzViewSpread");if(_vs){_vs.classList.toggle("is-active",!spread);_vs.setAttribute("aria-pressed",String(!spread));}if(_vd){_vd.classList.toggle("is-active",spread);_vd.setAttribute("aria-pressed",String(spread));}
+    const inFrame = (document.documentElement.classList.contains("rmz-in-frame")||window.self!==window.top); const _vm = window.__rmzViewMode || (function(){try{return localStorage.getItem("rmz_view_mode")||"auto";}catch(_e){return"auto";}})(); const spread = _vm === "single" ? false : _vm === "spread" ? true : (mode === null ? (!inFrame && innerWidth >= 1000) : mode === 2); const _vs=document.getElementById("rmzViewSingle"),_vd=document.getElementById("rmzViewSpread");if(_vs){_vs.classList.toggle("is-active",!spread);_vs.setAttribute("aria-pressed",String(!spread));}if(_vd){_vd.classList.toggle("is-active",spread);_vd.setAttribute("aria-pressed",String(spread));}
     single.setAttribute('aria-pressed', String(!spread));
     double.setAttribute('aria-pressed', String(spread));
     smaller.disabled = zoom === 50;
