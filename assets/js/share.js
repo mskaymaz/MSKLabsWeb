@@ -41,7 +41,26 @@
     }, 2800);
   }
 
+  function copyFallback(link, statusEl, msg) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = link;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) { showStatus(statusEl, msg); return; }
+    } catch (_e) {}
+    window.prompt('', link);
+  }
+
   function bindGroup(root) {
+    if (!root || root.dataset.shareBound === '1') return;
+    root.dataset.shareBound = '1';
+
     var waBtn = root.querySelector('[data-share="wa"], #rmzShareWa');
     var xBtn = root.querySelector('[data-share="x"], #rmzShareX');
     var tgBtn = root.querySelector('[data-share="tg"], #rmzShareTg');
@@ -66,9 +85,11 @@
         var link = getShareUrl();
         var msg = COPIED_TEXT[getLang()] || COPIED_TEXT.tr;
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(link).then(function () { showStatus(statusEl, msg); }).catch(function () {});
+          navigator.clipboard.writeText(link)
+            .then(function () { showStatus(statusEl, msg); })
+            .catch(function () { copyFallback(link, statusEl, msg); });
         } else {
-          window.prompt('', link);
+          copyFallback(link, statusEl, msg);
         }
       });
     }
@@ -85,8 +106,14 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  function init() {
     var groups = document.querySelectorAll('.msk-share-icons, .rmz-share-icons');
     for (var i = 0; i < groups.length; i++) bindGroup(groups[i]);
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();

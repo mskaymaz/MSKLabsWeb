@@ -235,6 +235,7 @@
   color: #ffffff;
   text-decoration: none;
   cursor: pointer;
+  touch-action: manipulation;
   transition: transform 0.15s ease, filter 0.15s ease;
 }
 
