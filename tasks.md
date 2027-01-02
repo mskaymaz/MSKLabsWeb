@@ -93,3 +93,7 @@
 ## 02.01.2027 - 14:48 — 52 Sayfalık Ajandada İmsakiye Vakitlerinin Sıfırlanması Düzeltildi
 - `ramazan/assets/ramazan-sync.js`: `restoreAgenda()` içine `if (key && key.indexOf('calendar.') === 0 && !has) continue;` koruması eklenerek otomatik doldurulan `calendar.*` vakit/konum alanlarının misafir/üye geri yükleme sırasında silinmesi engellendi.
 - `ramazan/assets/imsakiye.js`: Kaydedilen şehir nesnesine `eidFitrTime` eklendi; 9 `<lang>/ramazan/index.html` ve `ramazan/index.html` dosyalarında `ramazan-sync.js?v=7` önbellek sürümü yükseltildi.
+
+## 02.01.2027 - 15:05 — Kalan 7 Dil (`mobil/`) Entegre Edildi ve 468 Sayfa Chrome Denetimi Tamamlandı
+- `ar, en, es, fr, id, ms, ru` dilleri `D:\Code\mskaymaz\UcAylar\docs\ajanda\2027\mobil` altından gömülü fontlar (`ar/ru`: 12, diğerleri: 9), güncel CSS, 52 `<section>`, `layout(sheet)`, `refreshFonts()`, mevcut araç çubuğu/iframe/imsakiye katmanı ve tam SEO etiketleriyle `ramazan/kitap/index.html` içine alındı.
+- Başsız Chrome (`468 sayfa`) denetimi: `0` JS hatası, `0` sayfa numarası (`footer`) binmesi; `AR/DE/ES/FR` `52/52` temiz, `EN #s33` (`1.9mm`), `ID/MS/RU #s40` (`1.0mm`), `TR #s33` (`0.9mm`) `main` altından hafif taşma (footer'a `4.6–5.5mm` boşluk var). 9/9 `ramazan/index.html`'de Yandex, AdSense, Analytics, `canonical`, `hreflang` doğrulandı.
