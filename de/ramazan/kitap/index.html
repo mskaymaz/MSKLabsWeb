@@ -1045,12 +1045,12 @@ window.addEventListener('beforeprint', layout);
   function show(number, turn = 0) {
     const top = document.documentElement.classList.contains("rmz-standalone") ? Math.round((document.getElementById("rmzStandaloneChrome")||nav).getBoundingClientRect().bottom) : nav.offsetHeight;
     const height = Math.max(1, innerHeight - top - 12);
-    const inFrame = (document.documentElement.classList.contains("rmz-in-frame")||window.self!==window.top); const _vm = window.__rmzViewMode || (function(){try{return localStorage.getItem("rmz_view_mode")||"auto";}catch(_e){return"auto";}})(); const spread = _vm === "single" ? false : _vm === "spread" ? true : (mode === null ? (!inFrame && innerWidth >= 1000) : mode === 2); const _vs=document.getElementById("rmzViewSingle"),_vd=document.getElementById("rmzViewSpread");if(_vs){_vs.classList.toggle("is-active",!spread);_vs.setAttribute("aria-pressed",String(!spread));}if(_vd){_vd.classList.toggle("is-active",spread);_vd.setAttribute("aria-pressed",String(spread));}
-    single.setAttribute('aria-pressed', String(!spread));
-    double.setAttribute('aria-pressed', String(spread));
-    smaller.disabled = zoom === 50;
-    larger.disabled = zoom === 250;
-    percent.textContent = zoom + '%';
+    const inFrame = (document.documentElement.classList.contains("rmz-in-frame")||window.self!==window.top); const _vm = window.__rmzViewMode || (function(){try{return localStorage.getItem("rmz_view_mode")||"auto";}catch(_e){return"auto";}})(); const spread = inFrame ? false : (_vm === "single" ? false : _vm === "spread" ? true : (mode === null ? innerWidth >= 1000 : mode === 2)); const _vs=document.getElementById("rmzViewSingle"),_vd=document.getElementById("rmzViewSpread");if(_vs){_vs.classList.toggle("is-active",!spread);_vs.setAttribute("aria-pressed",String(!spread));}if(_vd){_vd.classList.toggle("is-active",spread);_vd.setAttribute("aria-pressed",String(spread));}
+    if (single) single.setAttribute('aria-pressed', String(!spread));
+    if (double) double.setAttribute('aria-pressed', String(spread));
+    if (smaller) smaller.disabled = zoom === 50;
+    if (larger) larger.disabled = zoom === 250;
+    if (percent) percent.textContent = zoom + '%';
     page = Math.max(1, Math.min(number, pages.length));
     const pair = spread && page > 1 && page < pages.length;
     first = pair ? page - page % 2 : page;

@@ -954,7 +954,7 @@ window.addEventListener('beforeprint', layout);
   function show(number, turn = 0) {
     const top = document.documentElement.classList.contains("rmz-standalone") ? Math.round((document.getElementById("rmzStandaloneChrome")||nav).getBoundingClientRect().bottom) : nav.offsetHeight;
     const height = Math.max(1, innerHeight - top - 12);
-    const vm=window.__rmzViewMode||(function(){try{return localStorage.getItem("rmz_view_mode")||"auto";}catch(_e){return"auto";}})();const inFrame=(document.documentElement.classList.contains("rmz-in-frame")||window.self!==window.top);const spread=vm==="single"?false:vm==="spread"?true:(!inFrame&&innerWidth>=1000);const _vs=document.getElementById("rmzViewSingle"),_vd=document.getElementById("rmzViewSpread");if(_vs){_vs.classList.toggle("is-active",!spread);_vs.setAttribute("aria-pressed",String(!spread));}if(_vd){_vd.classList.toggle("is-active",spread);_vd.setAttribute("aria-pressed",String(spread));}
+    const vm=window.__rmzViewMode||(function(){try{return localStorage.getItem("rmz_view_mode")||"auto";}catch(_e){return"auto";}})();const inFrame=(document.documentElement.classList.contains("rmz-in-frame")||window.self!==window.top);const spread=inFrame?false:(vm==="single"?false:vm==="spread"?true:innerWidth>=1000);const _vs=document.getElementById("rmzViewSingle"),_vd=document.getElementById("rmzViewSpread");if(_vs){_vs.classList.toggle("is-active",!spread);_vs.setAttribute("aria-pressed",String(!spread));}if(_vd){_vd.classList.toggle("is-active",spread);_vd.setAttribute("aria-pressed",String(spread));}
     page = Math.max(1, Math.min(number, pages.length));
     const pair = spread && page > 1 && page < pages.length;
     first = pair ? page - page % 2 : page;
