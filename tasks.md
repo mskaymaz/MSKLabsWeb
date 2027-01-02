@@ -83,3 +83,6 @@
 ## 02.01.2027 - 03:35 — Ramazan Ajandası 9 Dil Ortak Yapı & SEO Senkronu
 - `D:\Code\mskaymaz\UcAylar\docs\ajanda\2027\mobilweb` altındaki 9 dil güncel HTML (gömülü `@font-face` + 52 `<section>`) ve 9 PDF, mevcut `MSKLabsWeb` arayüz mantığı (`RMZ-STANDALONE-V3`, `#rmzStandaloneChrome`, `rmz-st-btn`, `__rmzSetZoom`, `rmz-in-frame`) korunarak tüm `<lang>/ramazan/kitap/` dizinlerine entegre edildi.
 - 9 `ramazan/kitap/index.html` dosyasına `canonical`, karşılıklı 9 `hreflang` + `x-default`, `meta description`, `robots`, `og:*`, `twitter:*` ve `Book` JSON-LD (`isAccessibleForFree: true`) eklendi; `sitemap.xml` `369 URL` olarak güncellendi (`+9` kitap URL).
+
+## 02.01.2027 - 14:28 — DE ve TR Yeni Demo (`mobil/`) Canlı Test İçin Entegre Edildi
+- `D:\Code\mskaymaz\UcAylar\docs\ajanda\2027\mobil` altındaki `DE` ve `TR` HTML demoları (9 gömülü font, güncel CSS, 52 `<section>`, `fitArabic`/`fitText`/`layout(root)` gizli sayfa & `scale > 0` korumalı) mevcut araç çubuğu, `RMZ-STANDALONE-V3`, `3165` `data-field`, imsakiye/senkronizasyon ve SEO etiketleri korunarak `de/ramazan/kitap/index.html` ve `tr/ramazan/kitap/index.html` içine alındı. PDF'ler canlı onay sonrası güncellenecek.
