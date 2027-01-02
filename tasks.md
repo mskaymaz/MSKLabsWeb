@@ -97,3 +97,7 @@
 ## 02.01.2027 - 15:05 — Kalan 7 Dil (`mobil/`) Entegre Edildi ve 468 Sayfa Chrome Denetimi Tamamlandı
 - `ar, en, es, fr, id, ms, ru` dilleri `D:\Code\mskaymaz\UcAylar\docs\ajanda\2027\mobil` altından gömülü fontlar (`ar/ru`: 12, diğerleri: 9), güncel CSS, 52 `<section>`, `layout(sheet)`, `refreshFonts()`, mevcut araç çubuğu/iframe/imsakiye katmanı ve tam SEO etiketleriyle `ramazan/kitap/index.html` içine alındı.
 - Başsız Chrome (`468 sayfa`) denetimi: `0` JS hatası, `0` sayfa numarası (`footer`) binmesi; `AR/DE/ES/FR` `52/52` temiz, `EN #s33` (`1.9mm`), `ID/MS/RU #s40` (`1.0mm`), `TR #s33` (`0.9mm`) `main` altından hafif taşma (footer'a `4.6–5.5mm` boşluk var). 9/9 `ramazan/index.html`'de Yandex, AdSense, Analytics, `canonical`, `hreflang` doğrulandı.
+
+## 02.01.2027 - 16:14 — 9 Dilli Yeni PDF'ler (52/52 Denetimli) Yerleştirildi & Eski `ramazan/kitap/` Temizlendi
+- `D:\Code\mskaymaz\UcAylar\docs\ajanda\2027\mobil` altındaki **9 PDF** (`AR, DE, EN, ES, FR, ID, MS, RU, TR` · `16.2–17.0 MB`) isim sırasıyla `52/52` sayfa görsel denetiminden geçirildi (0 taşma, 0 kesilme, 0 footer binmesi, 0 bozuk glif) ve `<lang>/ramazan/kitap/Ramadan_Journal_<LANG>.pdf` altına byte-for-byte yerleştirildi.
+- Hiçbir aktif dosya tarafından referans verilmeyen eski `ramazan/kitap/{ar,en,tr}.html` dosyaları (`~6.7 MB`) ve klasörü temizlendi. *(Aktif ortak `ramazan/assets/*` ve `ramazan/data/*` korundu.)*
