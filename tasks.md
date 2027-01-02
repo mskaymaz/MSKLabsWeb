@@ -89,3 +89,7 @@
 
 ## 02.01.2027 - 14:44 — TR ve DE Sayfa Altı Taşma Düzeltmesi (`layout(sheet)` & `refreshFonts`)
 - `tr/ramazan/kitap/index.html` ve `de/ramazan/kitap/index.html` dosyalarında `show()` içinde `fitArabic(sheet)` yerine yeni `layout(sheet)` çağrısı yapıldı; font yüklemesi sonrası görünür sayfayı yeniden hesaplayan `refreshFonts()` (`document.fonts.ready` + `loadingdone`) eklendi. SEO, araç çubuğu, iframe ve `data-field` yapıları eksiksiz korundu.
+
+## 02.01.2027 - 14:48 — 52 Sayfalık Ajandada İmsakiye Vakitlerinin Sıfırlanması Düzeltildi
+- `ramazan/assets/ramazan-sync.js`: `restoreAgenda()` içine `if (key && key.indexOf('calendar.') === 0 && !has) continue;` koruması eklenerek otomatik doldurulan `calendar.*` vakit/konum alanlarının misafir/üye geri yükleme sırasında silinmesi engellendi.
+- `ramazan/assets/imsakiye.js`: Kaydedilen şehir nesnesine `eidFitrTime` eklendi; 9 `<lang>/ramazan/index.html` ve `ramazan/index.html` dosyalarında `ramazan-sync.js?v=7` önbellek sürümü yükseltildi.

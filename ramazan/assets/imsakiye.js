@@ -199,7 +199,8 @@
           label: label,
           year: '2027 / 1448',
           source: t.src,
-          days: days
+          days: days,
+          eidFitrTime: eidTime
         }));
       } catch (_e) {}
       if (!skipAccountSync) syncLocationToAccount(distObj.id);

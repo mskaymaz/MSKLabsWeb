@@ -98,6 +98,7 @@
         var el = list[i];
         var key = el.dataset.field;
         var has = Object.prototype.hasOwnProperty.call(fields, key);
+        if (key && key.indexOf('calendar.') === 0 && !has) continue;
         var val = has ? fields[key] : undefined;
         if (el.type === 'checkbox') el.checked = val === true;
         else el.value = typeof val === 'string' ? val : el.defaultValue;
