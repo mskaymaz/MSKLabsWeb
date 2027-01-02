@@ -79,3 +79,7 @@
 - **Dış / Panel Takibi (bekleyen):**
   - Yandex Partner panelindeki YAN anlaşma onayının (5 iş günü) tamamlanması ve istenirse `Aile filtresi`nin açılması.
   - Google Search Console, Yandex Webmaster ve Bing Webmaster'da `sitemap.xml` (360 URL) dizinleme durumunun kontrolü.
+
+## 02.01.2027 - 03:35 — Ramazan Ajandası 9 Dil Ortak Yapı & SEO Senkronu
+- `D:\Code\mskaymaz\UcAylar\docs\ajanda\2027\mobilweb` altındaki 9 dil güncel HTML (gömülü `@font-face` + 52 `<section>`) ve 9 PDF, mevcut `MSKLabsWeb` arayüz mantığı (`RMZ-STANDALONE-V3`, `#rmzStandaloneChrome`, `rmz-st-btn`, `__rmzSetZoom`, `rmz-in-frame`) korunarak tüm `<lang>/ramazan/kitap/` dizinlerine entegre edildi.
+- 9 `ramazan/kitap/index.html` dosyasına `canonical`, karşılıklı 9 `hreflang` + `x-default`, `meta description`, `robots`, `og:*`, `twitter:*` ve `Book` JSON-LD (`isAccessibleForFree: true`) eklendi; `sitemap.xml` `369 URL` olarak güncellendi (`+9` kitap URL).
