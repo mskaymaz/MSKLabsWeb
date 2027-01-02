@@ -86,3 +86,6 @@
 
 ## 02.01.2027 - 14:28 — DE ve TR Yeni Demo (`mobil/`) Canlı Test İçin Entegre Edildi
 - `D:\Code\mskaymaz\UcAylar\docs\ajanda\2027\mobil` altındaki `DE` ve `TR` HTML demoları (9 gömülü font, güncel CSS, 52 `<section>`, `fitArabic`/`fitText`/`layout(root)` gizli sayfa & `scale > 0` korumalı) mevcut araç çubuğu, `RMZ-STANDALONE-V3`, `3165` `data-field`, imsakiye/senkronizasyon ve SEO etiketleri korunarak `de/ramazan/kitap/index.html` ve `tr/ramazan/kitap/index.html` içine alındı. PDF'ler canlı onay sonrası güncellenecek.
+
+## 02.01.2027 - 14:44 — TR ve DE Sayfa Altı Taşma Düzeltmesi (`layout(sheet)` & `refreshFonts`)
+- `tr/ramazan/kitap/index.html` ve `de/ramazan/kitap/index.html` dosyalarında `show()` içinde `fitArabic(sheet)` yerine yeni `layout(sheet)` çağrısı yapıldı; font yüklemesi sonrası görünür sayfayı yeniden hesaplayan `refreshFonts()` (`document.fonts.ready` + `loadingdone`) eklendi. SEO, araç çubuğu, iframe ve `data-field` yapıları eksiksiz korundu.

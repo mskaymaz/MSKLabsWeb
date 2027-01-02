@@ -1250,7 +1250,7 @@ window.addEventListener('beforeprint', () => {
       sheet.classList.toggle('first', pair && n === first);
       sheet.classList.toggle('second', pair && n === last);
     }
-    for (const sheet of pages.slice(first - 1, last)) fitArabic(sheet);
+    if (typeof layout === 'function') { for (const sheet of pages.slice(first - 1, last)) layout(sheet); }
     select.value = page;
     prev.disabled = first === 1;
     next.disabled = last === pages.length;
@@ -1278,12 +1278,17 @@ window.addEventListener('beforeprint', () => {
   select.onchange = () => show(Number(select.value));
   addEventListener('resize', () => {
     show(page);
-    layout();
   });
   addEventListener('afterprint', () => {
     show(page);
-    layout();
   });
+  function refreshFonts() {
+    if (typeof layout === 'function') { for (const sheet of pages.slice(first - 1, last)) layout(sheet); }
+  }
+  if (document.fonts) {
+    document.fonts.ready.then(refreshFonts);
+    document.fonts.addEventListener('loadingdone', refreshFonts);
+  }
   addEventListener('hashchange', follow);
   addEventListener('click', e => {
     const link = e.target.closest('a[href^="#"]');
